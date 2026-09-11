@@ -1,6 +1,6 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
-import { StockBadge } from "@/components/stock-badge";
+import { StockToggleButton } from "@/components/stock-toggle-button";
 import { ProductActions } from "@/components/product-actions";
 import { Pagination } from "@/components/pagination";
 import Link from "next/link";
@@ -358,7 +358,8 @@ export default async function ProductsPage(props: {
 
                 {/* Status & Stock */}
                 <div className="hidden sm:flex items-center gap-3">
-                  <StockBadge
+                  <StockToggleButton
+                    productId={product.id}
                     quantity={product.stock_quantity}
                     trackingEnabled={product.stock_tracking_enabled}
                   />
@@ -374,7 +375,12 @@ export default async function ProductsPage(props: {
                 </div>
 
                 {/* Actions */}
-                <ProductActions productId={product.id} productName={product.name} status={product.status} />
+                <ProductActions
+                  productId={product.id}
+                  productName={product.name}
+                  status={product.status}
+                  stockQuantity={product.stock_quantity}
+                />
               </div>
             );
           })}

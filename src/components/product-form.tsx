@@ -89,6 +89,15 @@ export function ProductForm({
     setSuccess(null);
     setSaving(true);
 
+    const parsedVariants = formVariants.map((v) => ({
+      id: v.id,
+      name: v.name,
+      stockQuantity: parseInt(v.stockQuantity) || 0,
+    }));
+
+    const totalVariantStock = parsedVariants.reduce((sum, v) => sum + v.stockQuantity, 0);
+    const computedStock = parsedVariants.length > 0 ? totalVariantStock : parseInt(stockQuantity) || 0;
+
     const formData = {
       name,
       price: parseFloat(price) || 0,
@@ -96,13 +105,9 @@ export function ProductForm({
       categoryId: categoryId || null,
       description: description || null,
       stockTrackingEnabled,
-      stockQuantity: parseInt(stockQuantity) || 0,
+      stockQuantity: stockTrackingEnabled ? computedStock : 0,
       status,
-      variants: formVariants.map((v) => ({
-        id: v.id,
-        name: v.name,
-        stockQuantity: parseInt(v.stockQuantity) || 0,
-      })),
+      variants: parsedVariants,
     };
 
     let result;

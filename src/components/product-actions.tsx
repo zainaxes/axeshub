@@ -6,18 +6,21 @@ import {
   deleteProduct,
   duplicateProduct,
   toggleProductStatus,
+  toggleProductStock,
 } from "@/app/dashboard/products/actions";
 
 interface ProductActionsProps {
   productId: string;
   productName: string;
   status: string;
+  stockQuantity?: number;
 }
 
 export function ProductActions({
   productId,
   productName,
   status,
+  stockQuantity = 0,
 }: ProductActionsProps) {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
@@ -39,6 +42,14 @@ export function ProductActions({
     setShowMenu(false);
     const newStatus = status === "published" ? "draft" : "published";
     await toggleProductStatus(productId, newStatus);
+    setLoading(false);
+    router.refresh();
+  }
+
+  async function handleToggleStock() {
+    setLoading(true);
+    setShowMenu(false);
+    await toggleProductStock(productId);
     setLoading(false);
     router.refresh();
   }
@@ -74,7 +85,7 @@ export function ProductActions({
             className="fixed inset-0 z-40"
             onClick={() => setShowMenu(false)}
           />
-          <div className="absolute right-0 top-full z-50 mt-1 w-44 rounded-md border border-border bg-background shadow-lg py-1">
+          <div className="absolute right-0 top-full z-50 mt-1 w-48 rounded-md border border-border bg-background shadow-lg py-1">
             <button
               onClick={() => {
                 setShowMenu(false);
@@ -85,16 +96,23 @@ export function ProductActions({
               Edit
             </button>
             <button
-              onClick={handleDuplicate}
-              className="w-full text-left px-3 py-2 text-sm hover:bg-accent transition-colors"
+              onClick={handleToggleStock}
+              className="w-full text-left px-3 py-2 text-sm hover:bg-accent transition-colors flex items-center justify-between"
             >
-              Duplicate
+              <span>{stockQuantity > 0 ? "Mark Out of stock" : "Mark In stock"}</span>
+              <span className={`w-2 h-2 rounded-full ${stockQuantity > 0 ? "bg-red-500" : "bg-emerald-500"}`}></span>
             </button>
             <button
               onClick={handleToggleStatus}
               className="w-full text-left px-3 py-2 text-sm hover:bg-accent transition-colors"
             >
               {status === "published" ? "Unpublish" : "Publish"}
+            </button>
+            <button
+              onClick={handleDuplicate}
+              className="w-full text-left px-3 py-2 text-sm hover:bg-accent transition-colors"
+            >
+              Duplicate
             </button>
             <hr className="my-1 border-border" />
             <button

@@ -105,6 +105,9 @@ export async function createProduct(
       if (!cat) return { success: false, error: "Invalid category." };
     }
 
+    const totalVariantStock = data.variants.reduce((sum, v) => sum + (Number(v.stockQuantity) || 0), 0);
+    const finalStockQuantity = data.variants.length > 0 ? totalVariantStock : data.stockQuantity;
+
     // Insert product
     const { data: product, error: insertError } = await supabase
       .from("products")
@@ -117,7 +120,7 @@ export async function createProduct(
         price: data.price,
         sale_price: data.salePrice,
         stock_tracking_enabled: data.stockTrackingEnabled,
-        stock_quantity: data.stockQuantity,
+        stock_quantity: finalStockQuantity,
         status: data.status,
       })
       .select("id")
@@ -178,6 +181,10 @@ export async function updateProduct(
       if (!cat) return { success: false, error: "Invalid category." };
     }
 
+    const totalVariantStock = data.variants.length > 0
+      ? data.variants.reduce((sum, v) => sum + (Number(v.stockQuantity) || 0), 0)
+      : data.stockQuantity;
+
     // Update product
     const { error: updateError } = await supabase
       .from("products")
@@ -189,7 +196,7 @@ export async function updateProduct(
         price: data.price,
         sale_price: data.salePrice,
         stock_tracking_enabled: data.stockTrackingEnabled,
-        stock_quantity: data.stockQuantity,
+        stock_quantity: totalVariantStock,
         status: data.status,
       })
       .eq("id", productId)
@@ -390,3 +397,83 @@ export async function toggleProductStatus(
     return { success: false, error: "Something went wrong." };
   }
 }
+
+export async function toggleProductStock(
+  productId: string
+): Promise<ActionResult & { inStock?: boolean; stockQuantity?: number }> {
+  try {
+    const { storeId, client: supabase } = await getStoreAndClient();
+
+    // Fetch product and its variants
+    const { data: product, error: fetchErr } = await supabase
+      .from("products")
+      .select("id, stock_quantity, stock_tracking_enabled, product_variants(id, stock_quantity)")
+      .eq("id", productId)
+      .eq("store_id", storeId)
+      .single();
+
+    if (fetchErr || !product) {
+      return { success: false, error: "Product not found." };
+    }
+
+    const variants = (product.product_variants as { id: string; stock_quantity: number }[]) || [];
+    const hasPositiveStock = product.stock_quantity > 0 || variants.some((v) => v.stock_quantity > 0);
+    const currentlyInStock = product.stock_tracking_enabled ? hasPositiveStock : true;
+
+    if (currentlyInStock) {
+      // Toggle to OUT OF STOCK
+      await supabase
+        .from("products")
+        .update({
+          stock_quantity: 0,
+          stock_tracking_enabled: true,
+        })
+        .eq("id", productId)
+        .eq("store_id", storeId);
+
+      if (variants.length > 0) {
+        await supabase
+          .from("product_variants")
+          .update({ stock_quantity: 0 })
+          .eq("product_id", productId)
+          .eq("store_id", storeId);
+      }
+
+      revalidatePath("/dashboard/products");
+      revalidatePath("/dashboard");
+      return { success: true, inStock: false, stockQuantity: 0 };
+    } else {
+      // Toggle to IN STOCK
+      let newStock = 20;
+      if (variants.length > 0) {
+        newStock = 0;
+        for (const v of variants) {
+          const vStock = v.stock_quantity > 0 ? v.stock_quantity : 15;
+          newStock += vStock;
+          await supabase
+            .from("product_variants")
+            .update({ stock_quantity: vStock })
+            .eq("id", v.id)
+            .eq("store_id", storeId);
+        }
+      }
+
+      await supabase
+        .from("products")
+        .update({
+          stock_quantity: newStock,
+          stock_tracking_enabled: true,
+        })
+        .eq("id", productId)
+        .eq("store_id", storeId);
+
+      revalidatePath("/dashboard/products");
+      revalidatePath("/dashboard");
+      return { success: true, inStock: true, stockQuantity: newStock };
+    }
+  } catch (err) {
+    console.error("toggleProductStock error:", err);
+    return { success: false, error: "Failed to toggle stock status." };
+  }
+}
+

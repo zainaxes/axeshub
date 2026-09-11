@@ -74,7 +74,9 @@ export async function GET(
     : null;
 
   const totalStock =
-    variants.length > 0
+    product.stock_tracking_enabled === false
+      ? 9999
+      : variants.length > 0
       ? variants.reduce((sum, v) => sum + v.stock, 0)
       : product.stock_quantity;
 
