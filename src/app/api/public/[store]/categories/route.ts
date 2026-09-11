@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import type { PublicCategory } from "@/lib/types";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(
   _req: Request,
   props: { params: Promise<{ store: string }> }
@@ -51,7 +53,7 @@ export async function GET(
     { data: publicCategories },
     {
       headers: {
-        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "GET, OPTIONS",
       },
