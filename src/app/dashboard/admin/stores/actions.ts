@@ -39,14 +39,7 @@ export async function verifySuperAdmin(): Promise<{ isSuperAdmin: boolean; userI
     return { isSuperAdmin: false, userId: null };
   }
 
-  // Check role in profiles
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("user_id", user.id)
-    .single();
-
-  const isSuperAdmin = profile?.role === "superadmin" || user.email === "admin@zedwix.com";
+  const isSuperAdmin = user.email === "admin@zedwix.com";
   return { isSuperAdmin, userId: user.id };
 }
 
@@ -282,7 +275,7 @@ export async function getAllStoresWithOwners(): Promise<{ stores: StoreListItem[
   // Fetch all profiles to map store_id -> user_id
   const { data: profiles } = await adminClient
     .from("profiles")
-    .select("user_id, store_id, role");
+    .select("user_id, store_id");
 
   // Fetch auth users list
   const { data: authUsers } = await adminClient.auth.admin.listUsers();

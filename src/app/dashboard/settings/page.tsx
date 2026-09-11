@@ -17,7 +17,13 @@ export default async function SettingsPage() {
     .eq("id", ctx.storeId)
     .single();
 
-  if (!store) return null;
+  if (!store) {
+    return (
+      <div className="rounded-lg border border-border p-6 text-center text-muted-foreground">
+        Store settings could not be found.
+      </div>
+    );
+  }
 
   return (
     <div>

@@ -10,11 +10,27 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const ctx = await getCurrentStoreContext();
+  if (!ctx) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-4">
+        <div className="max-w-md w-full rounded-xl border border-border bg-card p-6 text-center shadow-sm">
+          <div className="text-4xl mb-3">🏬</div>
+          <h2 className="text-lg font-semibold text-foreground mb-2">No Store Assigned</h2>
+          <p className="text-sm text-muted-foreground mb-6">
+            Your account is authenticated, but no active store is linked to this profile. Please contact the administrator.
+          </p>
+          <div className="flex justify-center">
+            <LogoutButton />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
-  const isSuperAdmin = ctx?.isSuperAdmin ?? false;
-  const isManagingStore = ctx?.isManagingStore ?? false;
-  const storeName = ctx?.storeName ?? "Zedwix Engine";
-  const storeSlug = ctx?.storeSlug ?? "";
+  const isSuperAdmin = ctx.isSuperAdmin;
+  const isManagingStore = ctx.isManagingStore;
+  const storeName = ctx.storeName;
+  const storeSlug = ctx.storeSlug;
 
   return (
     <div className="flex h-screen overflow-hidden">

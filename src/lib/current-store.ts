@@ -29,12 +29,11 @@ export async function getCurrentStoreContext(): Promise<StoreContext | null> {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("store_id, role")
+    .select("store_id")
     .eq("user_id", user.id)
-    .single();
+    .maybeSingle();
 
-  const isSuperAdmin =
-    profile?.role === "superadmin" || user.email === "admin@zedwix.com";
+  const isSuperAdmin = user.email === "admin@zedwix.com";
 
   if (isSuperAdmin) {
     const cookieStore = await cookies();
@@ -79,7 +78,7 @@ export async function getCurrentStoreContext(): Promise<StoreContext | null> {
     .from("stores")
     .select("id, name, slug")
     .eq("id", profile.store_id)
-    .single();
+    .maybeSingle();
 
   return {
     userId: user.id,
