@@ -16,6 +16,12 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
 
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      setError("Configuration error: NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY is missing in your live hosting environment variables.");
+      setLoading(false);
+      return;
+    }
+
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -23,7 +29,8 @@ export default function LoginPage() {
     });
 
     if (error) {
-      setError("Invalid email or password. Please try again.");
+      console.error("Supabase signin error:", error);
+      setError(error.message || "Invalid email or password. Please try again.");
       setLoading(false);
       return;
     }
