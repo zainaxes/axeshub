@@ -8,6 +8,7 @@ import {
   uploadProductImages,
   deleteProductImage,
 } from "@/app/dashboard/products/image-actions";
+import { compressImageInBrowser, formatFileSize } from "@/lib/client-image-compressor";
 import { CURRENCY_SYMBOL, MAX_IMAGES_PER_PRODUCT } from "@/lib/constants";
 import type { Product, ProductVariant, ProductImage, Category } from "@/lib/types";
 
@@ -62,6 +63,9 @@ export function ProductForm({
 
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadPercent, setUploadPercent] = useState<number>(0);
+  const [uploadStage, setUploadStage] = useState<string>("");
+  const [compressionSummary, setCompressionSummary] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
@@ -133,25 +137,72 @@ export function ProductForm({
   }
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = e.target.files;
-    if (!files || files.length === 0 || !product) return;
+    const rawFiles = e.target.files;
+    if (!rawFiles || rawFiles.length === 0 || !product) return;
 
+    const fileList = Array.from(rawFiles);
     setUploading(true);
     setError(null);
+    setCompressionSummary(null);
+    setUploadPercent(5);
+    setUploadStage(`Preparing ${fileList.length} ${fileList.length === 1 ? "photo" : "photos"}...`);
 
-    const formData = new FormData();
-    for (const file of Array.from(files)) {
-      formData.append("images", file);
+    try {
+      const compressedFiles: File[] = [];
+      let totalOriginalBytes = 0;
+      let totalCompressedBytes = 0;
+
+      for (let i = 0; i < fileList.length; i++) {
+        const file = fileList[i];
+        const progressBase = Math.round(10 + (i / fileList.length) * 50);
+        setUploadPercent(progressBase);
+        setUploadStage(`Compressing image ${i + 1} of ${fileList.length} (WebP optimization)...`);
+
+        const result = await compressImageInBrowser(file);
+        compressedFiles.push(result.file);
+        totalOriginalBytes += result.originalSize;
+        totalCompressedBytes += result.compressedSize;
+      }
+
+      setUploadPercent(65);
+      const savedPercent = totalOriginalBytes > 0
+        ? Math.round(((totalOriginalBytes - totalCompressedBytes) / totalOriginalBytes) * 100)
+        : 0;
+
+      const summaryText = `Compressed ${formatFileSize(totalOriginalBytes)} ➔ ${formatFileSize(totalCompressedBytes)} (${savedPercent}% saved)`;
+      setCompressionSummary(summaryText);
+
+      setUploadStage(`Uploading optimized WebP ${fileList.length === 1 ? "photo" : "photos"} to cloud storage...`);
+      setUploadPercent(80);
+
+      const formData = new FormData();
+      for (const file of compressedFiles) {
+        formData.append("images", file);
+      }
+
+      const result = await uploadProductImages(product.id, formData);
+
+      setUploadPercent(100);
+      setUploadStage("Complete!");
+
+      if (!result.success) {
+        setError(result.error ?? "Failed to upload images.");
+      } else {
+        setSuccess(`Photo uploaded successfully! ${summaryText}`);
+        setTimeout(() => setSuccess(null), 5000);
+      }
+    } catch (err) {
+      console.error("Upload error:", err);
+      setError("An unexpected error occurred during compression or upload.");
+    } finally {
+      setTimeout(() => {
+        setUploading(false);
+        setUploadPercent(0);
+        setUploadStage("");
+      }, 1200);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      router.refresh();
     }
-
-    const result = await uploadProductImages(product.id, formData);
-    if (!result.success) {
-      setError(result.error ?? "Failed to upload images.");
-    }
-
-    setUploading(false);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-    router.refresh();
   }
 
   async function handleDeleteImage(imageId: string) {
@@ -250,6 +301,43 @@ export function ProductForm({
               </button>
             )}
           </div>
+
+          {/* Real-time Image Compression & Upload Progress Bar */}
+          {uploading && (
+            <div className="mt-3 p-4 rounded-xl border border-primary/25 bg-primary/5 space-y-2.5 transition-all shadow-xs animate-in fade-in duration-200">
+              <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+                <span className="flex items-center gap-2">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+                  </span>
+                  <span>{uploadStage || "Compressing & optimizing image..."}</span>
+                </span>
+                <span className="font-mono text-primary font-bold">{uploadPercent}%</span>
+              </div>
+
+              {/* Visual Progress Track */}
+              <div className="w-full bg-muted/80 rounded-full h-2.5 overflow-hidden border border-border/50">
+                <div
+                  className="bg-primary h-2.5 rounded-full transition-all duration-300 ease-out shadow-xs"
+                  style={{ width: `${uploadPercent}%` }}
+                ></div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between text-[11px] text-muted-foreground pt-0.5 gap-2">
+                <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
+                  <span>⚡</span>
+                  <span>Auto-converting to modern WebP (stripping heavy EXIF/GPS data)</span>
+                </span>
+                {compressionSummary && (
+                  <span className="font-semibold text-foreground bg-background px-2 py-0.5 rounded border border-border/60">
+                    {compressionSummary}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
           <input
             ref={fileInputRef}
             type="file"
