@@ -1,7 +1,8 @@
-import { createAdminClient } from "@/lib/supabase/admin";
+﻿import { createAdminClient } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
 import type { PublicProduct, PublicProductImage, PublicProductVariant, PublicCategory } from "@/lib/types";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { resolvePublicImageUrl } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,7 @@ export async function GET(
   const from = (page - 1) * limit;
   const to = from + limit - 1;
 
-  // Build query — only published products with count
+  // Build query â€” only published products with count
   let query = supabase
     .from("products")
     .select(
@@ -103,17 +104,12 @@ export async function GET(
     const imgs = (p.product_images as { id: string; storage_path: string; alt_text: string | null; sort_order: number }[] | null) ?? [];
     const sortedImgs = [...imgs].sort((a, b) => a.sort_order - b.sort_order);
 
-    const images: PublicProductImage[] = sortedImgs.map((img) => {
-      const { data } = supabase.storage
-        .from("product-images")
-        .getPublicUrl(img.storage_path);
-      return {
-        id: img.id,
-        url: data.publicUrl,
-        altText: img.alt_text,
-        sortOrder: img.sort_order,
-      };
-    });
+    const images: PublicProductImage[] = sortedImgs.map((img) => ({
+      id: img.id,
+      url: resolvePublicImageUrl(img.storage_path, supabase),
+      altText: img.alt_text,
+      sortOrder: img.sort_order,
+    }));
 
     const variants: PublicProductVariant[] = (
       (p.product_variants as { id: string; name: string; stock_quantity: number }[] | null) ?? []
@@ -182,3 +178,4 @@ export async function OPTIONS() {
     },
   });
 }
+

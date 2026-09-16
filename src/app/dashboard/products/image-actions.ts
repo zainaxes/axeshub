@@ -1,6 +1,7 @@
-"use server";
+﻿"use server";
 
 import { validateImageFile, processImage } from "@/lib/images";
+import { uploadOptimizedImage, deleteStorageFile } from "@/lib/storage";
 import { MAX_IMAGES_PER_PRODUCT } from "@/lib/constants";
 import { revalidatePath } from "next/cache";
 import type { ActionResult } from "@/lib/types";
@@ -58,17 +59,17 @@ export async function uploadProductImages(
       try {
         const processed = await processImage(file);
         const fileName = `${crypto.randomUUID()}.webp`;
-        const storagePath = `${storeId}/${productId}/${fileName}`;
 
-        const { error: uploadError } = await supabase.storage
-          .from("product-images")
-          .upload(storagePath, processed, {
-            contentType: "image/webp",
-            upsert: false,
-          });
+        const uploadResult = await uploadOptimizedImage(
+          supabase,
+          processed,
+          storeId,
+          productId,
+          fileName
+        );
 
-        if (uploadError) {
-          console.error("Storage upload error:", uploadError);
+        if (!uploadResult.success) {
+          console.error("Storage upload error:", uploadResult.error);
           continue;
         }
 
@@ -76,7 +77,7 @@ export async function uploadProductImages(
         await supabase.from("product_images").insert({
           product_id: productId,
           store_id: storeId,
-          storage_path: storagePath,
+          storage_path: uploadResult.storagePath,
           alt_text: null,
           sort_order: sortOrder,
         });
@@ -144,9 +145,7 @@ export async function deleteProductImage(
       .eq("storage_path", image.storage_path);
 
     if (!count || count === 0) {
-      await supabase.storage
-        .from("product-images")
-        .remove([image.storage_path]);
+      await deleteStorageFile(image.storage_path, supabase);
     }
 
     revalidatePath(`/dashboard/products/${image.product_id}/edit`);

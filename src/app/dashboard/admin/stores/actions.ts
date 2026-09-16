@@ -1,9 +1,10 @@
-"use server";
+﻿"use server";
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
+import { deleteManyStorageFiles } from "@/lib/storage";
 
 export interface CreateStoreInput {
   name: string;
@@ -180,7 +181,7 @@ export async function deleteClientStore(storeId: string) {
   const adminClient = createAdminClient();
 
   // 1. Get associated auth users to delete their account
-  //    SAFETY: Exclude superadmin profiles — never delete the admin's own account
+  //    SAFETY: Exclude superadmin profiles â€” never delete the admin's own account
   const { data: profiles } = await adminClient
     .from("profiles")
     .select("user_id")
@@ -199,7 +200,7 @@ export async function deleteClientStore(storeId: string) {
 
   if (images && images.length > 0) {
     const paths = images.map((img) => img.storage_path);
-    await adminClient.storage.from("product-images").remove(paths);
+    await deleteManyStorageFiles(paths, adminClient);
   }
 
   // 3. Delete store record (cascades to products, categories, variants, product_images, profiles)
@@ -212,7 +213,7 @@ export async function deleteClientStore(storeId: string) {
     return { error: `Failed to delete store: ${deleteError.message}` };
   }
 
-  // 4. Delete ONLY client auth user(s) — never the super admin
+  // 4. Delete ONLY client auth user(s) â€” never the super admin
   for (const p of clientProfiles) {
     await adminClient.auth.admin.deleteUser(p.user_id);
   }
@@ -320,3 +321,4 @@ export async function getAllStoresWithOwners(): Promise<{ stores: StoreListItem[
 
   return { stores: enrichedStores };
 }
+

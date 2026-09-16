@@ -1,7 +1,8 @@
-import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
+﻿import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { ProductForm } from "@/components/product-form";
 import { notFound, redirect } from "next/navigation";
 import type { ProductImage } from "@/lib/types";
+import { resolvePublicImageUrl } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
@@ -51,17 +52,11 @@ export default async function EditProductPage(
     .eq("store_id", storeId)
     .order("sort_order");
 
-  // Format images with public URLs
-  const formattedImages = (images ?? []).map((img) => {
-    const {
-      data: { publicUrl },
-    } = supabase.storage.from("product-images").getPublicUrl(img.storage_path);
-
-    return {
-      ...img,
-      url: publicUrl,
-    };
-  });
+  // Format images with public URLs (supports Cloudflare R2 & Supabase)
+  const formattedImages = (images ?? []).map((img) => ({
+    ...img,
+    url: resolvePublicImageUrl(img.storage_path, supabase),
+  }));
 
   return (
     <div>
@@ -76,3 +71,4 @@ export default async function EditProductPage(
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { slugify } from "@/lib/slugify";
 import { MAX_PRODUCT_NAME_LENGTH } from "@/lib/constants";
 import type { ActionResult } from "@/lib/types";
+import { deleteManyStorageFiles } from "@/lib/storage";
 
 import { getStoreAndClient } from "@/lib/current-store";
 
@@ -273,7 +274,7 @@ export async function deleteProduct(productId: string): Promise<ActionResult> {
       }
 
       if (pathsToDelete.length > 0) {
-        await supabase.storage.from("product-images").remove(pathsToDelete);
+        await deleteManyStorageFiles(pathsToDelete, supabase);
       }
     }
 
@@ -476,4 +477,5 @@ export async function toggleProductStock(
     return { success: false, error: "Failed to toggle stock status." };
   }
 }
+
 

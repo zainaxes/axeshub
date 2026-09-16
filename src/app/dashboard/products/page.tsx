@@ -1,4 +1,4 @@
-import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
+﻿import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import { StockToggleButton } from "@/components/stock-toggle-button";
 import { ProductActions } from "@/components/product-actions";
@@ -6,6 +6,7 @@ import { Pagination } from "@/components/pagination";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
+import { resolvePublicImageUrl } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
@@ -40,21 +41,32 @@ export default async function ProductsPage(props: {
     .eq("store_id", storeId)
     .order("sort_order");
 
-  // Fetch product counts grouped by category for quick navigation pills
-  const { data: allStoreProducts } = await supabase
+  // Optimized: count products using index-backed HEAD queries in parallel instead of fetching all rows into memory
+  const { count: totalStoreProductsCount } = await supabase
     .from("products")
-    .select("category_id")
+    .select("id", { count: "exact", head: true })
     .eq("store_id", storeId);
 
-  const countsByCategory = (allStoreProducts ?? []).reduce<Record<string, number>>(
-    (acc, p) => {
-      const key = p.category_id || "uncategorized";
-      acc[key] = (acc[key] || 0) + 1;
-      return acc;
-    },
-    {}
-  );
-  const totalStoreProducts = (allStoreProducts ?? []).length;
+  const totalStoreProducts = totalStoreProductsCount ?? 0;
+
+  const categoryCountEntries = await Promise.all([
+    ...(categories ?? []).map(async (cat) => {
+      const { count } = await supabase
+        .from("products")
+        .select("id", { count: "exact", head: true })
+        .eq("store_id", storeId)
+        .eq("category_id", cat.id);
+      return [cat.id, count ?? 0] as const;
+    }),
+    supabase
+      .from("products")
+      .select("id", { count: "exact", head: true })
+      .eq("store_id", storeId)
+      .is("category_id", null)
+      .then(({ count }) => ["uncategorized", count ?? 0] as const),
+  ]);
+
+  const countsByCategory = Object.fromEntries(categoryCountEntries);
 
   // Server-side pagination calculation
   const page = Math.max(1, parseInt(searchParams.page || "1", 10) || 1);
@@ -117,10 +129,7 @@ export default async function ProductsPage(props: {
       | null;
     if (!imgs || imgs.length === 0) return null;
     const sorted = [...imgs].sort((a, b) => a.sort_order - b.sort_order);
-    const { data } = supabase.storage
-      .from("product-images")
-      .getPublicUrl(sorted[0].storage_path);
-    return data.publicUrl;
+    return resolvePublicImageUrl(sorted[0].storage_path, supabase);
   }
 
   return (
@@ -396,3 +405,4 @@ export default async function ProductsPage(props: {
     </div>
   );
 }
+
