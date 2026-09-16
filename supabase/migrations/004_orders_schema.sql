@@ -1,4 +1,4 @@
-﻿-- Zedwix Engine: Orders Schema
+-- Zedwix Engine: Orders Schema
 -- Enables full Shopify-style order processing, line items, fulfillment, and customer tracking.
 
 -- ============================================================
@@ -39,20 +39,24 @@ CREATE INDEX IF NOT EXISTS idx_orders_store_created ON public.orders(store_id, c
 
 ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY Users can view own store orders
+DROP POLICY IF EXISTS "Users can view own store orders" ON public.orders;
+CREATE POLICY "Users can view own store orders"
   ON public.orders FOR SELECT
   USING (store_id = (SELECT public.get_user_store_id()));
 
-CREATE POLICY Users can insert own store orders
+DROP POLICY IF EXISTS "Users can insert own store orders" ON public.orders;
+CREATE POLICY "Users can insert own store orders"
   ON public.orders FOR INSERT
   WITH CHECK (store_id = (SELECT public.get_user_store_id()));
 
-CREATE POLICY Users can update own store orders
+DROP POLICY IF EXISTS "Users can update own store orders" ON public.orders;
+CREATE POLICY "Users can update own store orders"
   ON public.orders FOR UPDATE
   USING (store_id = (SELECT public.get_user_store_id()))
   WITH CHECK (store_id = (SELECT public.get_user_store_id()));
 
-CREATE POLICY Users can delete own store orders
+DROP POLICY IF EXISTS "Users can delete own store orders" ON public.orders;
+CREATE POLICY "Users can delete own store orders"
   ON public.orders FOR DELETE
   USING (store_id = (SELECT public.get_user_store_id()));
 
@@ -80,20 +84,24 @@ CREATE INDEX IF NOT EXISTS idx_order_items_store_id ON public.order_items(store_
 
 ALTER TABLE public.order_items ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY Users can view own store order items
+DROP POLICY IF EXISTS "Users can view own store order items" ON public.order_items;
+CREATE POLICY "Users can view own store order items"
   ON public.order_items FOR SELECT
   USING (store_id = (SELECT public.get_user_store_id()));
 
-CREATE POLICY Users can insert own store order items
+DROP POLICY IF EXISTS "Users can insert own store order items" ON public.order_items;
+CREATE POLICY "Users can insert own store order items"
   ON public.order_items FOR INSERT
   WITH CHECK (store_id = (SELECT public.get_user_store_id()));
 
-CREATE POLICY Users can update own store order items
+DROP POLICY IF EXISTS "Users can update own store order items" ON public.order_items;
+CREATE POLICY "Users can update own store order items"
   ON public.order_items FOR UPDATE
   USING (store_id = (SELECT public.get_user_store_id()))
   WITH CHECK (store_id = (SELECT public.get_user_store_id()));
 
-CREATE POLICY Users can delete own store order items
+DROP POLICY IF EXISTS "Users can delete own store order items" ON public.order_items;
+CREATE POLICY "Users can delete own store order items"
   ON public.order_items FOR DELETE
   USING (store_id = (SELECT public.get_user_store_id()));
 
