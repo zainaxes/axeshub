@@ -131,3 +131,76 @@ export interface DashboardStats {
   outOfStockCount: number;
 }
 
+
+// ==========================================
+// ORDER TYPES (Shopify-Style Order Handling)
+// ==========================================
+
+export type PaymentStatus = "unpaid" | "paid" | "refunded";
+export type FulfillmentStatus = "unfulfilled" | "shipped" | "delivered" | "cancelled";
+export type PaymentMethod = "cod" | "bank_transfer" | "card" | "custom";
+
+export interface Order {
+  id: string;
+  store_id: string;
+  order_number: number;
+  order_code: string;
+  customer_name: string;
+  customer_phone: string;
+  customer_email: string | null;
+  shipping_address: string;
+  city: string;
+  province: string | null;
+  postal_code: string | null;
+  order_notes: string | null;
+  subtotal: number;
+  shipping_fee: number;
+  discount_amount: number;
+  total_price: number;
+  payment_method: PaymentMethod;
+  payment_status: PaymentStatus;
+  fulfillment_status: FulfillmentStatus;
+  courier_name: string | null;
+  tracking_number: string | null;
+  tracking_url: string | null;
+  admin_notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderItem {
+  id: string;
+  order_id: string;
+  store_id: string;
+  product_id: string | null;
+  variant_id: string | null;
+  product_name: string;
+  variant_name: string | null;
+  sku: string | null;
+  price: number;
+  quantity: number;
+  image_url: string | null;
+  line_total: number;
+  created_at: string;
+}
+
+export interface OrderWithItems extends Order {
+  items: OrderItem[];
+}
+
+export interface CreateOrderInput {
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  shippingAddress: string;
+  city: string;
+  province?: string;
+  postalCode?: string;
+  orderNotes?: string;
+  paymentMethod?: PaymentMethod;
+  items: {
+    productId: string;
+    variantId?: string;
+    quantity: number;
+  }[];
+}

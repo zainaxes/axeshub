@@ -1,0 +1,279 @@
+import { createAdminClient } from "@/lib/supabase/admin";
+import { NextResponse } from "next/server";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { resolvePublicImageUrl } from "@/lib/storage";
+
+export const dynamic = "force-dynamic";
+
+export async function OPTIONS() {
+  return new NextResponse(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    },
+  });
+}
+
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ store: string }> }
+) {
+  const { store: storeSlug } = await props.params;
+
+  // Rate limit: 20 order submissions per minute per IP
+  const rateCheck = checkRateLimit(getClientIp(req), 20);
+  if (!rateCheck.allowed) return rateCheck.response;
+
+  const supabase = createAdminClient();
+
+  // Resolve store
+  const { data: store, error: storeErr } = await supabase
+    .from("stores")
+    .select("id, name, slug, whatsapp_number")
+    .eq("slug", storeSlug)
+    .single();
+
+  if (storeErr || !store) {
+    return NextResponse.json(
+      { error: "Store not found" },
+      {
+        status: 404,
+        headers: { "Access-Control-Allow-Origin": "*" },
+      }
+    );
+  }
+
+  // Parse and validate request body
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json(
+      { error: "Invalid JSON body" },
+      { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+    );
+  }
+
+  const {
+    customerName,
+    customerPhone,
+    customerEmail,
+    shippingAddress,
+    city,
+    province,
+    postalCode,
+    orderNotes,
+    paymentMethod = "cod",
+    items,
+  } = body;
+
+  if (!customerName || typeof customerName !== "string" || customerName.trim().length < 2) {
+    return NextResponse.json(
+      { error: "Please enter a valid customer name" },
+      { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+    );
+  }
+
+  if (!customerPhone || typeof customerPhone !== "string" || customerPhone.trim().length < 7) {
+    return NextResponse.json(
+      { error: "Please enter a valid phone number" },
+      { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+    );
+  }
+
+  if (!shippingAddress || typeof shippingAddress !== "string" || shippingAddress.trim().length < 4) {
+    return NextResponse.json(
+      { error: "Please enter a valid delivery address" },
+      { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+    );
+  }
+
+  if (!city || typeof city !== "string" || city.trim().length < 2) {
+    return NextResponse.json(
+      { error: "Please enter your city" },
+      { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+    );
+  }
+
+  if (!Array.isArray(items) || items.length === 0) {
+    return NextResponse.json(
+      { error: "Order must contain at least one item" },
+      { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+    );
+  }
+
+  // Fetch and validate each product
+  const validatedItems = [];
+  let subtotal = 0;
+
+  for (const item of items) {
+    if (!item.productId || !item.quantity || item.quantity <= 0) {
+      return NextResponse.json(
+        { error: "Invalid product or quantity in order items" },
+        { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+      );
+    }
+
+    const { data: product, error: prodErr } = await supabase
+      .from("products")
+      .select("id, name, price, sale_price, stock_quantity, stock_tracking_enabled, status, product_images(storage_path, sort_order)")
+      .eq("id", item.productId)
+      .eq("store_id", store.id)
+      .single();
+
+    if (prodErr || !product) {
+      return NextResponse.json(
+        { error: "Product not found in store" },
+        { status: 404, headers: { "Access-Control-Allow-Origin": "*" } }
+      );
+    }
+
+    if (product.status !== "published") {
+      return NextResponse.json(
+        { error: 'Product "' + product.name + '" is not currently available for purchase' },
+        { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+      );
+    }
+
+    // Inventory check
+    if (product.stock_tracking_enabled && product.stock_quantity < item.quantity) {
+      return NextResponse.json(
+        {
+          error: 'Sorry, "' + product.name + '" only has ' + product.stock_quantity + ' item(s) left in stock.',
+        },
+        { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+      );
+    }
+
+    // Resolve snapshot image
+    let imageUrl = null;
+    const imgs = product.product_images as Array<{ storage_path: string; sort_order: number }> | null;
+    if (imgs && imgs.length > 0) {
+      const sorted = [...imgs].sort((a, b) => a.sort_order - b.sort_order);
+      imageUrl = resolvePublicImageUrl(sorted[0].storage_path, supabase);
+    }
+
+    const unitPrice = product.sale_price !== null ? Number(product.sale_price) : Number(product.price);
+    const lineTotal = unitPrice * item.quantity;
+    subtotal += lineTotal;
+
+    validatedItems.push({
+      productId: product.id,
+      variantId: item.variantId || null,
+      variantName: item.variantName || null,
+      productName: product.name,
+      price: unitPrice,
+      quantity: item.quantity,
+      imageUrl,
+      lineTotal,
+      stockTrackingEnabled: product.stock_tracking_enabled,
+      currentStock: product.stock_quantity,
+    });
+  }
+
+  const shippingFee = 0;
+  const totalPrice = subtotal + shippingFee;
+
+  // Calculate next sequential order number for this store
+  const { data: lastOrder } = await supabase
+    .from("orders")
+    .select("order_number")
+    .eq("store_id", store.id)
+    .order("order_number", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const nextOrderNumber = (lastOrder?.order_number || 1000) + 1;
+  const orderCode = "#" + nextOrderNumber;
+
+  // Insert Order
+  const { data: newOrder, error: orderInsertErr } = await supabase
+    .from("orders")
+    .insert({
+      store_id: store.id,
+      order_number: nextOrderNumber,
+      order_code: orderCode,
+      customer_name: customerName.trim(),
+      customer_phone: customerPhone.trim(),
+      customer_email: customerEmail?.trim() || null,
+      shipping_address: shippingAddress.trim(),
+      city: city.trim(),
+      province: province?.trim() || null,
+      postal_code: postalCode?.trim() || null,
+      order_notes: orderNotes?.trim() || null,
+      subtotal,
+      shipping_fee: shippingFee,
+      discount_amount: 0,
+      total_price: totalPrice,
+      payment_method: paymentMethod,
+      payment_status: "unpaid",
+      fulfillment_status: "unfulfilled",
+    })
+    .select()
+    .single();
+
+  if (orderInsertErr || !newOrder) {
+    console.error("Order insert error:", orderInsertErr);
+    return NextResponse.json(
+      { error: "Failed to place order. Please check database configuration." },
+      { status: 500, headers: { "Access-Control-Allow-Origin": "*" } }
+    );
+  }
+
+  // Insert Order Items
+  const itemsToInsert = validatedItems.map((vi) => ({
+    order_id: newOrder.id,
+    store_id: store.id,
+    product_id: vi.productId,
+    variant_id: vi.variantId,
+    product_name: vi.productName,
+    variant_name: vi.variantName,
+    price: vi.price,
+    quantity: vi.quantity,
+    image_url: vi.imageUrl,
+    line_total: vi.lineTotal,
+  }));
+
+  const { error: itemsInsertErr } = await supabase.from("order_items").insert(itemsToInsert);
+  if (itemsInsertErr) {
+    console.error("Order items insert error:", itemsInsertErr);
+  }
+
+  // Decrement Stock
+  for (const vi of validatedItems) {
+    if (vi.stockTrackingEnabled) {
+      const newStock = Math.max(0, vi.currentStock - vi.quantity);
+      await supabase
+        .from("products")
+        .update({ stock_quantity: newStock })
+        .eq("id", vi.productId);
+    }
+  }
+
+  return NextResponse.json(
+    {
+      success: true,
+      message: "Order placed successfully",
+      order: {
+        id: newOrder.id,
+        orderNumber: newOrder.order_number,
+        orderCode: newOrder.order_code,
+        customerName: newOrder.customer_name,
+        total: newOrder.total_price,
+        status: newOrder.fulfillment_status,
+        paymentStatus: newOrder.payment_status,
+        createdAt: newOrder.created_at,
+        itemsCount: validatedItems.length,
+      },
+    },
+    {
+      status: 201,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-store",
+      },
+    }
+  );
+}
