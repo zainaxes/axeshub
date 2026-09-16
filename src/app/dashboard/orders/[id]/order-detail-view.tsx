@@ -6,15 +6,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { updateFulfillmentStatus, updatePaymentStatus, cancelAndRestockOrder } from "../actions";
 import { useRouter } from "next/navigation";
+import type { CustomerIntelligence } from "@/lib/types";
 
 interface OrderDetailProps {
   order: any;
   items: any[];
   storeName: string;
   storeWhatsapp: string | null;
+  intelligence: CustomerIntelligence;
 }
 
-export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
+export function OrderDetailView({ order, items, storeName, intelligence }: OrderDetailProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [courierName, setCourierName] = useState(order.courier_name || "Trax");
@@ -30,7 +32,6 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
     return p;
   }
 
-  // 1-Click WhatsApp customer message
   function getWhatsAppUrl() {
     const phone = cleanPhone(order.customer_phone);
     let msg = `Hi ${order.customer_name}! Thank you for ordering from ${storeName}.
@@ -45,7 +46,7 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
 `;
 
     if (order.fulfillment_status === "shipped" && order.tracking_number) {
-      msg += `🚚 Your parcel has been dispatched via *${order.courier_name || "Courier"}*!
+      msg += `Your parcel has been dispatched via *${order.courier_name || "Courier"}*.
 `;
       msg += `Tracking Number: *${order.tracking_number}*
 `;
@@ -98,14 +99,18 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
 
   return (
     <div className="space-y-6">
-      {/* Top Bar with Back Link and Quick Print */}
+      {/* Top Bar with Back Link, Print, and WhatsApp */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 print:hidden">
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard/orders"
             className="inline-flex items-center gap-1.5 rounded-lg border border-input bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
           >
-            ← Back to All Orders
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span>Back to All Orders</span>
           </Link>
           <h1 className="text-xl font-bold tracking-tight text-foreground">
             Order {order.order_code || `#${order.order_number}`}
@@ -115,22 +120,30 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-input bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
           >
-            🖨️ Print Courier Slip
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>Print Courier Label</span>
           </button>
           <a
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
           >
-            💬 Message Customer on WhatsApp
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>Customer WhatsApp</span>
           </a>
         </div>
       </div>
 
-      {/* Main Grid: Left is Order Items & Actions, Right is Customer Info */}
+      {/* Main Grid: Left is Order Items & Actions, Right is Customer Info & Intelligence */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: 2 Spans */}
         <div className="lg:col-span-2 space-y-6">
@@ -141,33 +154,39 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
                 <div className="text-xs font-semibold uppercase text-muted-foreground">Order Status</div>
                 <div className="flex items-center gap-2 mt-1">
                   {order.fulfillment_status === "unfulfilled" && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-500">
-                      🟡 Needs Packing & Dispatch
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-500">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                      Needs Packing & Dispatch
                     </span>
                   )}
                   {order.fulfillment_status === "shipped" && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-blue-500/15 px-2.5 py-1 text-xs font-bold text-blue-500">
-                      🚚 Dispatched ({order.courier_name || "Courier"} - {order.tracking_number || "No Tracking"})
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-blue-500/15 px-2.5 py-1 text-xs font-bold text-blue-500">
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                      Dispatched ({order.courier_name || "Courier"} - {order.tracking_number || "No Tracking"})
                     </span>
                   )}
                   {order.fulfillment_status === "delivered" && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-500">
-                      ✅ Delivered & Completed
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-500">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      Delivered & Completed
                     </span>
                   )}
                   {order.fulfillment_status === "cancelled" && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-500">
-                      ❌ Order Cancelled (Items Restocked)
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-500">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                      Order Cancelled (Items Restocked)
                     </span>
                   )}
 
                   {order.payment_status === "paid" ? (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-500">
-                      💵 Cash Paid
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-500">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      Cash Paid
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-zinc-500/15 px-2.5 py-1 text-xs font-bold text-zinc-400">
-                      💵 COD Unpaid
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-500/15 px-2.5 py-1 text-xs font-bold text-zinc-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
+                      COD Unpaid
                     </span>
                   )}
                 </div>
@@ -179,9 +198,15 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
                   <button
                     disabled={loading}
                     onClick={() => setShowShipModal(true)}
-                    className="rounded-lg bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
                   >
-                    🚚 Mark as Shipped with Courier
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="1" y="3" width="15" height="13" />
+                      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                      <circle cx="5.5" cy="18.5" r="2.5" />
+                      <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>
+                    <span>Dispatch with Courier</span>
                   </button>
                 )}
 
@@ -189,9 +214,13 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
                   <button
                     disabled={loading}
                     onClick={handleMarkDelivered}
-                    className="rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition-colors shadow-sm"
                   >
-                    ✅ Mark as Delivered
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                    <span>Mark as Delivered</span>
                   </button>
                 )}
 
@@ -200,34 +229,35 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
                   onClick={handleTogglePayment}
                   className="rounded-lg border border-input bg-background px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
                 >
-                  {order.payment_status === "paid" ? "Mark as Unpaid" : "💵 Cash Received (Mark Paid)"}
+                  {order.payment_status === "paid" ? "Mark as Unpaid" : "Payment Received (Mark Paid)"}
                 </button>
               </div>
             </div>
 
-            {/* Courier Dispatch Modal / Expandable Form */}
+            {/* Courier Dispatch Form */}
             {showShipModal && (
               <form onSubmit={handleMarkShipped} className="rounded-lg border border-blue-500/20 bg-blue-500/5 p-4 space-y-3">
-                <div className="text-xs font-bold text-foreground">Enter Courier Details:</div>
+                <div className="text-xs font-bold text-foreground">Select Courier & Consignment ID:</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Courier Service</label>
+                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Courier Partner</label>
                     <select
                       value={courierName}
                       onChange={(e) => setCourierName(e.target.value)}
                       className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none"
                     >
                       <option value="Trax">Trax Logistics</option>
+                      <option value="PostEx">PostEx Express</option>
                       <option value="TCS">TCS Express</option>
                       <option value="Leopard">Leopard Courier</option>
-                      <option value="M&P">M&P Courier</option>
+                      <option value="M&P">M&P Logistics</option>
                       <option value="DHL">DHL Express</option>
                       <option value="Rider">Rider Delivery</option>
-                      <option value="Self Delivery">Self / Hand Delivery</option>
+                      <option value="Self Delivery">Self / In-house Rider</option>
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Tracking ID / CN Number</label>
+                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Airway Bill / Tracking CN</label>
                     <input
                       type="text"
                       value={trackingNumber}
@@ -250,7 +280,7 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
                     disabled={loading}
                     className="rounded-md bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-700 transition-colors"
                   >
-                    Confirm Shipment
+                    Confirm Airway Bill
                   </button>
                 </div>
               </form>
@@ -277,7 +307,11 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-xs text-muted-foreground">
-                          📦
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <polyline points="21 15 16 10 5 21" />
+                          </svg>
                         </div>
                       )}
                     </div>
@@ -307,24 +341,30 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
                 <span>Subtotal</span>
                 <span>{CURRENCY_SYMBOL} {Number(order.subtotal || order.total_price).toLocaleString()}</span>
               </div>
+              {order.discount_amount > 0 && (
+                <div className="flex items-center justify-between text-emerald-500 font-medium">
+                  <span>Promo Discount ({order.coupon_code || "COUPON"})</span>
+                  <span>- {CURRENCY_SYMBOL} {Number(order.discount_amount).toLocaleString()}</span>
+                </div>
+              )}
               <div className="flex items-center justify-between text-muted-foreground">
-                <span>Shipping / Courier Fee</span>
-                <span>{order.shipping_fee > 0 ? `${CURRENCY_SYMBOL} ${order.shipping_fee}` : "FREE"}</span>
+                <span>Shipping Fee</span>
+                <span>{order.shipping_fee > 0 ? `${CURRENCY_SYMBOL} ${order.shipping_fee}` : "FREE DELIVERY"}</span>
               </div>
               <div className="flex items-center justify-between text-sm font-bold text-foreground pt-2 border-t border-border">
-                <span>Total Amount to Collect</span>
+                <span>Total Amount to Collect (COD)</span>
                 <span className="text-primary">{CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}</span>
               </div>
             </div>
           </div>
 
-          {/* Cancel Order Action (if not cancelled yet) */}
+          {/* Cancel Order Action */}
           {order.fulfillment_status !== "cancelled" && (
             <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-4 flex items-center justify-between print:hidden">
               <div>
                 <div className="text-xs font-bold text-destructive">Cancel this Order?</div>
                 <div className="text-[11px] text-muted-foreground">
-                  This will mark the order as cancelled and put all items back in stock.
+                  Marks order as cancelled and automatically returns inventory back into product stock.
                 </div>
               </div>
               <button
@@ -338,9 +378,46 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
           )}
         </div>
 
-        {/* Right Column: Customer & Delivery Info */}
+        {/* Right Column: Customer Intelligence & Delivery Details */}
         <div className="space-y-6">
-          {/* Customer Card */}
+          {/* Customer Intelligence Card */}
+          <div className="rounded-xl border border-border bg-card p-5 space-y-4 print:hidden">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
+                Customer Intelligence
+              </h2>
+              {intelligence.isVip ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-500">
+                  VIP Buyer
+                </span>
+              ) : intelligence.isHighRisk ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-500">
+                  High Return Risk
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                  New Customer
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 pt-1 border-t border-border text-xs">
+              <div className="rounded-lg bg-muted/40 p-2.5">
+                <div className="text-[10px] uppercase font-bold text-muted-foreground">Lifetime Orders</div>
+                <div className="text-base font-bold text-foreground mt-0.5">{intelligence.totalOrders}</div>
+                <div className="text-[10px] text-muted-foreground">{intelligence.completedOrders} Delivered</div>
+              </div>
+              <div className="rounded-lg bg-muted/40 p-2.5">
+                <div className="text-[10px] uppercase font-bold text-muted-foreground">Lifetime Spend</div>
+                <div className="text-base font-bold text-foreground mt-0.5">
+                  {CURRENCY_SYMBOL} {Number(intelligence.totalSpent).toLocaleString()}
+                </div>
+                <div className="text-[10px] text-muted-foreground">Across your store</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Customer & Address Card */}
           <div className="rounded-xl border border-border bg-card p-5 space-y-4">
             <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
               Customer Details
@@ -360,7 +437,7 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
                     href={`tel:${order.customer_phone}`}
                     className="text-[11px] text-primary hover:underline"
                   >
-                    📞 Call
+                    Call Client
                   </a>
                 </div>
               </div>
@@ -384,7 +461,7 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
 
               {order.order_notes && (
                 <div className="rounded-lg bg-muted/60 p-2.5 text-[11px] text-muted-foreground">
-                  <span className="font-bold text-foreground block mb-0.5">Customer Note:</span>
+                  <span className="font-bold text-foreground block mb-0.5">Customer Instructions:</span>
                   "{order.order_notes}"
                 </div>
               )}
@@ -398,33 +475,74 @@ export function OrderDetailView({ order, items, storeName }: OrderDetailProps) {
             </div>
           </div>
 
-          {/* Printable Courier Packing Label Card (Appears formatted when printing) */}
-          <div className="hidden print:block border-2 border-black p-4 text-black bg-white rounded-lg">
-            <div className="text-center border-b-2 border-black pb-2 mb-3">
-              <h2 className="text-xl font-bold uppercase">{storeName}</h2>
-              <div className="text-xs">PARCEL PACKING SLIP & COURIER DISPATCH</div>
-            </div>
-            <div className="grid grid-cols-2 gap-2 text-xs mb-3">
+          {/* Professional 4x6 Thermal Airway Bill Printable Label */}
+          <div className="hidden print:block border-2 border-black p-4 text-black bg-white rounded font-mono text-xs">
+            <div className="border-b-2 border-black pb-2 mb-2 flex justify-between items-center">
               <div>
-                <strong>Order:</strong> {order.order_code || `#${order.order_number}`}<br />
-                <strong>Date:</strong> {new Date(order.created_at).toLocaleDateString()}<br />
-                <strong>Payment:</strong> {order.payment_method.toUpperCase()} ({order.payment_status.toUpperCase()})
+                <div className="text-lg font-black">{storeName.toUpperCase()}</div>
+                <div className="text-[10px]">STANDARD COURIER AIRWAY BILL</div>
               </div>
               <div className="text-right">
-                <strong>Total Amount:</strong><br />
-                <span className="text-base font-bold">{CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}</span>
+                <div className="text-sm font-bold">{order.courier_name || "EXPRESS COD"}</div>
+                <div className="text-[10px]">TRACK: {order.tracking_number || "PENDING"}</div>
               </div>
             </div>
-            <div className="border-t border-b border-black py-2 mb-3 text-xs">
-              <strong>DELIVERY TO:</strong><br />
-              <div className="text-sm font-bold">{order.customer_name}</div>
-              <div>{order.customer_phone}</div>
-              <div className="mt-1">{order.shipping_address}, {order.city}</div>
+
+            {/* SVG Barcode Representation */}
+            <div className="py-2 text-center border-b border-black mb-2">
+              <svg className="w-full h-10 mx-auto" viewBox="0 0 200 40">
+                <rect x="10" y="0" width="3" height="35" fill="black" />
+                <rect x="16" y="0" width="2" height="35" fill="black" />
+                <rect x="22" y="0" width="4" height="35" fill="black" />
+                <rect x="30" y="0" width="1" height="35" fill="black" />
+                <rect x="34" y="0" width="3" height="35" fill="black" />
+                <rect x="42" y="0" width="5" height="35" fill="black" />
+                <rect x="52" y="0" width="2" height="35" fill="black" />
+                <rect x="58" y="0" width="4" height="35" fill="black" />
+                <rect x="66" y="0" width="2" height="35" fill="black" />
+                <rect x="72" y="0" width="5" height="35" fill="black" />
+                <rect x="80" y="0" width="1" height="35" fill="black" />
+                <rect x="85" y="0" width="4" height="35" fill="black" />
+                <rect x="94" y="0" width="3" height="35" fill="black" />
+                <rect x="102" y="0" width="2" height="35" fill="black" />
+                <rect x="108" y="0" width="4" height="35" fill="black" />
+                <rect x="116" y="0" width="2" height="35" fill="black" />
+                <rect x="122" y="0" width="3" height="35" fill="black" />
+                <rect x="130" y="0" width="4" height="35" fill="black" />
+                <rect x="140" y="0" width="2" height="35" fill="black" />
+                <rect x="146" y="0" width="5" height="35" fill="black" />
+                <rect x="156" y="0" width="2" height="35" fill="black" />
+                <rect x="164" y="0" width="4" height="35" fill="black" />
+                <rect x="174" y="0" width="2" height="35" fill="black" />
+                <rect x="180" y="0" width="3" height="35" fill="black" />
+              </svg>
+              <div className="text-[10px] tracking-widest font-bold mt-1">
+                {order.order_code || "#" + order.order_number}
+              </div>
             </div>
-            <div className="text-xs">
-              <strong>ITEMS:</strong>
+
+            <div className="grid grid-cols-2 gap-2 border-b border-black pb-2 mb-2">
+              <div>
+                <span className="text-[10px] font-bold block">COLLECT CASH ON DELIVERY:</span>
+                <span className="text-base font-black">{CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}</span>
+              </div>
+              <div className="text-right">
+                <span className="text-[10px] font-bold block">DESTINATION CITY:</span>
+                <span className="text-sm font-black">{order.city.toUpperCase()}</span>
+              </div>
+            </div>
+
+            <div className="border-b border-black pb-2 mb-2">
+              <span className="text-[10px] font-bold block">SHIP TO (CONSIGNEE):</span>
+              <div className="font-bold">{order.customer_name}</div>
+              <div>{order.customer_phone}</div>
+              <div className="mt-0.5">{order.shipping_address}, {order.city}</div>
+            </div>
+
+            <div className="text-[10px]">
+              <span className="font-bold block mb-0.5">PARCEL CONTENTS:</span>
               {items.map((it) => (
-                <div key={it.id} className="flex justify-between py-0.5">
+                <div key={it.id} className="flex justify-between">
                   <span>{it.quantity}x {it.product_name} {it.variant_name ? `(${it.variant_name})` : ""}</span>
                   <span>{CURRENCY_SYMBOL} {it.line_total}</span>
                 </div>

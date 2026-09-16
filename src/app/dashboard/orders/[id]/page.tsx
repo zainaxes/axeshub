@@ -1,6 +1,7 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { notFound, redirect } from "next/navigation";
 import { OrderDetailView } from "./order-detail-view";
+import type { CustomerIntelligence } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -47,12 +48,38 @@ export default async function OrderPage({ params }: OrderPageProps) {
     .eq("id", storeId)
     .single();
 
+  // Query Customer Intelligence History
+  const { data: customerHistory } = await supabase
+    .from("orders")
+    .select("id, total_price, fulfillment_status, payment_status, created_at")
+    .eq("store_id", storeId)
+    .eq("customer_phone", order.customer_phone);
+
+  const totalOrders = customerHistory?.length || 1;
+  const completedOrders = customerHistory?.filter((o) => o.fulfillment_status === "delivered").length || 0;
+  const cancelledOrders = customerHistory?.filter((o) => o.fulfillment_status === "cancelled").length || 0;
+  const totalSpent = customerHistory
+    ?.filter((o) => o.fulfillment_status !== "cancelled")
+    .reduce((sum, o) => sum + Number(o.total_price), 0) || Number(order.total_price);
+
+  const customerIntelligence: CustomerIntelligence = {
+    phone: order.customer_phone,
+    name: order.customer_name,
+    totalOrders,
+    completedOrders,
+    cancelledOrders,
+    totalSpent,
+    isVip: totalOrders >= 3 && cancelledOrders === 0,
+    isHighRisk: cancelledOrders > 0,
+  };
+
   return (
     <OrderDetailView
       order={order}
       items={items || []}
       storeName={store?.name || ctx.storeName || "Zedwix Store"}
       storeWhatsapp={store?.whatsapp_number || null}
+      intelligence={customerIntelligence}
     />
   );
 }

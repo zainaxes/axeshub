@@ -66,6 +66,7 @@ export async function POST(
     postalCode,
     orderNotes,
     paymentMethod = "cod",
+    couponCode,
     items,
   } = body;
 
@@ -173,8 +174,44 @@ export async function POST(
     });
   }
 
+  // Coupon Processing
+  let discountAmount = 0;
+  let appliedCouponCode: string | null = null;
+
+  if (couponCode && typeof couponCode === "string" && couponCode.trim()) {
+    const cleanCode = couponCode.trim().toUpperCase();
+    const { data: coup } = await supabase
+      .from("coupons")
+      .select("*")
+      .eq("store_id", store.id)
+      .ilike("code", cleanCode)
+      .eq("is_active", true)
+      .maybeSingle();
+
+    if (coup) {
+      const notExpired = !coup.expires_at || new Date(coup.expires_at).getTime() > Date.now();
+      const withinLimit = coup.usage_limit === null || coup.times_used < coup.usage_limit;
+      const meetsMin = subtotal >= Number(coup.min_order_amount);
+
+      if (notExpired && withinLimit && meetsMin) {
+        appliedCouponCode = coup.code;
+        if (coup.discount_type === "percentage") {
+          discountAmount = Math.round((subtotal * Number(coup.discount_value)) / 100);
+        } else if (coup.discount_type === "fixed") {
+          discountAmount = Math.min(subtotal, Number(coup.discount_value));
+        }
+
+        // Increment usage count
+        await supabase
+          .from("coupons")
+          .update({ times_used: coup.times_used + 1 })
+          .eq("id", coup.id);
+      }
+    }
+  }
+
   const shippingFee = 0;
-  const totalPrice = subtotal + shippingFee;
+  const totalPrice = Math.max(0, subtotal - discountAmount) + shippingFee;
 
   // Calculate next sequential order number for this store
   const { data: lastOrder } = await supabase
@@ -205,11 +242,12 @@ export async function POST(
       order_notes: orderNotes?.trim() || null,
       subtotal,
       shipping_fee: shippingFee,
-      discount_amount: 0,
+      discount_amount: discountAmount,
       total_price: totalPrice,
       payment_method: paymentMethod,
       payment_status: "unpaid",
       fulfillment_status: "unfulfilled",
+      coupon_code: appliedCouponCode,
     })
     .select()
     .single();
@@ -252,6 +290,14 @@ export async function POST(
     }
   }
 
+  // Mark any abandoned checkouts for this customer as recovered
+  await supabase
+    .from("abandoned_checkouts")
+    .update({ recovered: true })
+    .eq("store_id", store.id)
+    .eq("customer_phone", customerPhone.trim())
+    .eq("recovered", false);
+
   return NextResponse.json(
     {
       success: true,
@@ -261,6 +307,9 @@ export async function POST(
         orderNumber: newOrder.order_number,
         orderCode: newOrder.order_code,
         customerName: newOrder.customer_name,
+        subtotal: newOrder.subtotal,
+        discountAmount: newOrder.discount_amount,
+        couponCode: newOrder.coupon_code,
         total: newOrder.total_price,
         status: newOrder.fulfillment_status,
         paymentStatus: newOrder.payment_status,

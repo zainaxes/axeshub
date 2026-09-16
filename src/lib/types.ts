@@ -164,6 +164,10 @@ export interface Order {
   tracking_number: string | null;
   tracking_url: string | null;
   admin_notes: string | null;
+  coupon_code?: string | null;
+  courier_booking_id?: string | null;
+  courier_label_url?: string | null;
+  courier_status?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -203,4 +207,63 @@ export interface CreateOrderInput {
     variantId?: string;
     quantity: number;
   }[];
+}
+
+
+// ==========================================
+// ENTERPRISE SUITE TYPES (Shopify Replacement)
+// ==========================================
+
+export type CouponDiscountType = "percentage" | "fixed" | "free_shipping";
+
+export interface Coupon {
+  id: string;
+  store_id: string;
+  code: string;
+  discount_type: CouponDiscountType;
+  discount_value: number;
+  min_order_amount: number;
+  usage_limit: number | null;
+  times_used: number;
+  is_active: boolean;
+  expires_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AbandonedCheckout {
+  id: string;
+  store_id: string;
+  customer_name: string | null;
+  customer_phone: string;
+  cart_items: {
+    productId: string;
+    productName: string;
+    variantName?: string;
+    quantity: number;
+    price: number;
+  }[];
+  subtotal: number;
+  recovered: boolean;
+  created_at: string;
+}
+
+export interface CustomerIntelligence {
+  phone: string;
+  name: string;
+  totalOrders: number;
+  completedOrders: number;
+  cancelledOrders: number;
+  totalSpent: number;
+  isVip: boolean;
+  isHighRisk: boolean;
+}
+
+export interface AnalyticsMetrics {
+  netSales: number;
+  totalOrders: number;
+  averageOrderValue: number;
+  completionRate: number;
+  dailyRevenue: { date: string; label: string; amount: number; count: number }[];
+  topProducts: { id: string; name: string; unitsSold: number; revenue: number }[];
 }
