@@ -1,4 +1,4 @@
-import type { ProductStatus } from "./constants";
+﻿import type { ProductStatus } from "./constants";
 
 export interface Store {
   id: string;
@@ -41,6 +41,7 @@ export interface Product {
   stock_tracking_enabled: boolean;
   stock_quantity: number;
   status: ProductStatus;
+  is_hero_featured?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -82,6 +83,7 @@ export interface PublicProduct {
   salePrice: number | null;
   stock: number;
   status: ProductStatus;
+  isHero?: boolean;
   images: PublicProductImage[];
   variants: PublicProductVariant[];
   category: PublicCategory | null;
@@ -128,3 +130,4 @@ export interface DashboardStats {
   lowStockCount: number;
   outOfStockCount: number;
 }
+

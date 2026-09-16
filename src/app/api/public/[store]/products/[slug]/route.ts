@@ -78,6 +78,12 @@ export async function GET(
       ? variants.reduce((sum, v) => sum + v.stock, 0)
       : product.stock_quantity;
 
+  const isHero = Boolean(
+    (category && ["new-arrivals", "hero", "featured"].includes(category.slug.toLowerCase())) ||
+    (product.description && product.description.toLowerCase().includes("[hero]")) ||
+    (product as any).is_hero_featured
+  );
+
   const publicProduct: PublicProduct = {
     id: product.id,
     name: product.name,
@@ -87,6 +93,7 @@ export async function GET(
     salePrice: product.sale_price ? Number(product.sale_price) : null,
     stock: totalStock,
     status: product.status,
+    isHero,
     images,
     variants,
     category,
@@ -114,5 +121,6 @@ export async function OPTIONS() {
     },
   });
 }
+
 
 

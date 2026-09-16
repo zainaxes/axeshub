@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -49,6 +49,15 @@ export function ProductForm({
     product?.stock_quantity?.toString() ?? "0"
   );
   const [status, setStatus] = useState(product?.status ?? "draft");
+  const [isHeroFeatured, setIsHeroFeatured] = useState<boolean>(
+    Boolean(
+      product?.description?.includes("[HERO]") ||
+      categories.find((c) => c.id === product?.category_id)?.slug === "new-arrivals"
+    )
+  );
+  const [pendingCreateFiles, setPendingCreateFiles] = useState<
+    { file: File; previewUrl: string }[]
+  >([]);
 
   // Variants
   const [formVariants, setFormVariants] = useState<
@@ -102,12 +111,21 @@ export function ProductForm({
     const totalVariantStock = parsedVariants.reduce((sum, v) => sum + v.stockQuantity, 0);
     const computedStock = parsedVariants.length > 0 ? totalVariantStock : parseInt(stockQuantity) || 0;
 
+    let finalDesc = description.trim();
+    if (isHeroFeatured) {
+      if (!finalDesc.includes("[HERO]")) {
+        finalDesc = finalDesc ? `${finalDesc}\n\n[HERO]` : "[HERO]";
+      }
+    } else {
+      finalDesc = finalDesc.replace(/\n*\[HERO\]/g, "").trim();
+    }
+
     const formData = {
       name,
       price: parseFloat(price) || 0,
       salePrice: salePrice ? parseFloat(salePrice) : null,
       categoryId: categoryId || null,
-      description: description || null,
+      description: finalDesc || null,
       stockTrackingEnabled,
       stockQuantity: stockTrackingEnabled ? computedStock : 0,
       status,
@@ -118,6 +136,21 @@ export function ProductForm({
     if (mode === "create") {
       result = await createProduct(formData);
       if (result.success && result.productId) {
+        if (pendingCreateFiles.length > 0) {
+          setUploading(true);
+          setUploadPercent(20);
+          setUploadStage(`Uploading ${pendingCreateFiles.length} photo(s)...`);
+          try {
+            const uploadData = new FormData();
+            for (let i = 0; i < pendingCreateFiles.length; i++) {
+              const compressed = await compressImageInBrowser(pendingCreateFiles[i].file);
+              uploadData.append("images", compressed.file);
+            }
+            await uploadProductImages(result.productId, uploadData);
+          } catch (uploadErr) {
+            console.error("Auto upload on create failed:", uploadErr);
+          }
+        }
         router.push(`/dashboard/products/${result.productId}/edit`);
         return;
       }
@@ -138,9 +171,21 @@ export function ProductForm({
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const rawFiles = e.target.files;
-    if (!rawFiles || rawFiles.length === 0 || !product) return;
-
+    if (!rawFiles || rawFiles.length === 0) return;
     const fileList = Array.from(rawFiles);
+
+    if (mode === "create") {
+      const remainingSlots = MAX_IMAGES_PER_PRODUCT - pendingCreateFiles.length;
+      const toAdd = fileList.slice(0, remainingSlots).map((file) => ({
+        file,
+        previewUrl: URL.createObjectURL(file),
+      }));
+      setPendingCreateFiles((prev) => [...prev, ...toAdd]);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
+    if (!product) return;
     setUploading(true);
     setError(null);
     setCompressionSummary(null);
@@ -169,7 +214,7 @@ export function ProductForm({
         ? Math.round(((totalOriginalBytes - totalCompressedBytes) / totalOriginalBytes) * 100)
         : 0;
 
-      const summaryText = `Compressed ${formatFileSize(totalOriginalBytes)} ➔ ${formatFileSize(totalCompressedBytes)} (${savedPercent}% saved)`;
+      const summaryText = `Compressed ${formatFileSize(totalOriginalBytes)} âž” ${formatFileSize(totalCompressedBytes)} (${savedPercent}% saved)`;
       setCompressionSummary(summaryText);
 
       setUploadStage(`Uploading optimized WebP ${fileList.length === 1 ? "photo" : "photos"} to cloud storage...`);
@@ -251,28 +296,45 @@ export function ProductForm({
         </div>
       )}
 
-      {/* Images (edit mode only) */}
-      {mode === "edit" && product && (
-        <div>
-          <label className="block text-sm font-medium mb-2">Photos</label>
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 mb-3">
-            {images.map((img) => (
+      {/* Product Photos (Enabled for both Create and Edit) */}
+      <div>
+        <div className="flex items-center justify-between mb-2">
+          <label className="block text-sm font-medium">Product Photos</label>
+          <span className="text-xs text-muted-foreground">
+            {mode === "create"
+              ? (pendingCreateFiles.length + "/" + MAX_IMAGES_PER_PRODUCT + " photos selected")
+              : (images.length + "/" + MAX_IMAGES_PER_PRODUCT + " photos uploaded")}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 mb-3">
+          {/* Create Mode: Local Pending Photos */}
+          {mode === "create" &&
+            pendingCreateFiles.map((item, idx) => (
               <div
-                key={img.id}
-                className="relative group aspect-square rounded-md overflow-hidden border border-border bg-muted"
+                key={idx}
+                className="relative group aspect-square rounded-md overflow-hidden border border-border bg-black/40 flex items-center justify-center"
               >
                 <img
-                  src={img.url}
-                  alt={img.alt_text ?? "Product image"}
-                  className="h-full w-full object-cover"
+                  src={item.previewUrl}
+                  alt={"Preview " + (idx + 1)}
+                  className="h-full w-full object-contain p-1"
                 />
+                {idx === 0 && (
+                  <span className="absolute bottom-1 left-1 bg-amber-500 text-black text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
+                    Cover / Hero
+                  </span>
+                )}
                 <button
                   type="button"
-                  onClick={() => handleDeleteImage(img.id)}
-                  className="absolute top-1 right-1 rounded-full bg-white/90 p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50"
-                  aria-label="Delete image"
+                  onClick={() => {
+                    URL.revokeObjectURL(item.previewUrl);
+                    setPendingCreateFiles((prev) => prev.filter((_, i) => i !== idx));
+                  }}
+                  className="absolute top-1 right-1 rounded-full bg-white/90 p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50 text-red-600 shadow"
+                  aria-label="Remove photo"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-red-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
@@ -280,80 +342,123 @@ export function ProductForm({
               </div>
             ))}
 
-            {images.length < MAX_IMAGES_PER_PRODUCT && (
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={uploading}
-                className="aspect-square rounded-md border-2 border-dashed border-border flex flex-col items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors disabled:opacity-50"
+          {/* Edit Mode: Uploaded Images from Cloud */}
+          {mode === "edit" &&
+            images.map((img, idx) => (
+              <div
+                key={img.id}
+                className="relative group aspect-square rounded-md overflow-hidden border border-border bg-black/40 flex items-center justify-center"
               >
-                {uploading ? (
-                  <span className="text-xs">Uploading...</span>
-                ) : (
-                  <>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="12" y1="5" x2="12" y2="19" />
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                    </svg>
-                    <span className="text-xs mt-1">Add photo</span>
-                  </>
-                )}
-              </button>
-            )}
-          </div>
-
-          {/* Real-time Image Compression & Upload Progress Bar */}
-          {uploading && (
-            <div className="mt-3 p-4 rounded-xl border border-primary/25 bg-primary/5 space-y-2.5 transition-all shadow-xs animate-in fade-in duration-200">
-              <div className="flex items-center justify-between text-xs font-semibold text-foreground">
-                <span className="flex items-center gap-2">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-                  </span>
-                  <span>{uploadStage || "Compressing & optimizing image..."}</span>
-                </span>
-                <span className="font-mono text-primary font-bold">{uploadPercent}%</span>
-              </div>
-
-              {/* Visual Progress Track */}
-              <div className="w-full bg-muted/80 rounded-full h-2.5 overflow-hidden border border-border/50">
-                <div
-                  className="bg-primary h-2.5 rounded-full transition-all duration-300 ease-out shadow-xs"
-                  style={{ width: `${uploadPercent}%` }}
-                ></div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between text-[11px] text-muted-foreground pt-0.5 gap-2">
-                <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
-                  <span>⚡</span>
-                  <span>Auto-converting to modern WebP (stripping heavy EXIF/GPS data)</span>
-                </span>
-                {compressionSummary && (
-                  <span className="font-semibold text-foreground bg-background px-2 py-0.5 rounded border border-border/60">
-                    {compressionSummary}
+                <img
+                  src={img.url}
+                  alt={img.alt_text ?? "Product image"}
+                  className="h-full w-full object-contain p-1"
+                />
+                {idx === 0 && (
+                  <span className="absolute bottom-1 left-1 bg-amber-500 text-black text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
+                    Cover / Hero
                   </span>
                 )}
+                <button
+                  type="button"
+                  onClick={() => handleDeleteImage(img.id)}
+                  className="absolute top-1 right-1 rounded-full bg-white/90 p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50 text-red-600 shadow"
+                  aria-label="Delete image"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
               </div>
-            </div>
+            ))}
+
+          {/* Add Photo Button */}
+          {(mode === "create" ? pendingCreateFiles.length : images.length) < MAX_IMAGES_PER_PRODUCT && (
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={uploading}
+              className="aspect-square rounded-md border-2 border-dashed border-border flex flex-col items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors disabled:opacity-50"
+            >
+              {uploading ? (
+                <span className="text-xs">Uploading...</span>
+              ) : (
+                <>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  <span className="text-xs mt-1">Add photos</span>
+                </>
+              )}
+            </button>
           )}
-
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-            multiple
-            onChange={handleImageUpload}
-            className="hidden"
-          />
         </div>
-      )}
 
-      {mode === "create" && (
-        <p className="text-sm text-muted-foreground">
-          You can add photos after saving the product.
-        </p>
-      )}
+        {/* Real-time Image Compression & Upload Progress Bar */}
+        {uploading && (
+          <div className="mt-3 p-4 rounded-xl border border-primary/25 bg-primary/5 space-y-2.5 transition-all shadow-xs animate-in fade-in duration-200">
+            <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+              <span className="flex items-center gap-2">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+                </span>
+                <span>{uploadStage || "Compressing & optimizing image..."}</span>
+              </span>
+              <span className="font-mono text-primary font-bold">{uploadPercent + "%"}</span>
+            </div>
+
+            <div className="w-full bg-muted/80 rounded-full h-2.5 overflow-hidden border border-border/50">
+              <div
+                className="bg-primary h-2.5 rounded-full transition-all duration-300 ease-out shadow-xs"
+                style={{ width: uploadPercent + "%" }}
+              ></div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between text-[11px] text-muted-foreground pt-0.5 gap-2">
+              <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
+                <span>âš¡</span>
+                <span>Auto-converting to modern WebP (stripping heavy EXIF/GPS data)</span>
+              </span>
+              {compressionSummary && (
+                <span className="font-semibold text-foreground bg-background px-2 py-0.5 rounded border border-border/60">
+                  {compressionSummary}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          multiple
+          onChange={handleImageUpload}
+          className="hidden"
+        />
+      </div>
+
+      {/* Hero Showcase Option */}
+      <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 flex items-start gap-3">
+        <input
+          id="hero-featured"
+          type="checkbox"
+          checked={isHeroFeatured}
+          onChange={(e) => setIsHeroFeatured(e.target.checked)}
+          className="mt-1 h-4 w-4 rounded border-gray-300 text-amber-600 focus:ring-amber-500"
+        />
+        <div>
+          <label htmlFor="hero-featured" className="text-sm font-semibold text-foreground cursor-pointer flex items-center gap-1.5">
+            <span>â˜… Feature in Hero Section / Showcase</span>
+          </label>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            When checked, this product and its photos are prominently showcased in the store&apos;s hero section. Tapping the hero showcase immediately opens this piece for direct ordering.
+          </p>
+        </div>
+      </div>
 
       {/* Product name */}
       <div>
@@ -654,3 +759,4 @@ export function ProductForm({
     </form>
   );
 }
+
