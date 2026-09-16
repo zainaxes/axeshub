@@ -115,6 +115,7 @@ export interface PublicStore {
   whatsappNumber: string | null;
   instagramUrl: string | null;
   contactNumber: string | null;
+  themeConfig?: ThemeConfig | null;
 }
 
 /** Generic action result for server actions */
@@ -300,4 +301,49 @@ export interface StoreNotification {
   link?: string | null;
   is_read: boolean;
   created_at: string;
+}
+
+
+// ==========================================
+// VISUAL STOREFRONT THEME CONFIG TYPES
+// ==========================================
+
+export interface AnnouncementConfig {
+  enabled: boolean;
+  text: string;
+}
+
+export interface HeroConfig {
+  eyebrow: string;
+  headingLine1: string;
+  headingLine2: string;
+  description: string;
+  primaryBtnText?: string;
+  secondaryBtnText?: string;
+  featuredProductId?: string | null;
+}
+
+export interface BrandingConfig {
+  accentColor: string;
+  badgeText: string;
+}
+
+export interface ReviewItem {
+  name: string;
+  city: string;
+  rating: number;
+  comment: string;
+}
+
+export interface SocialProofConfig {
+  enabled: boolean;
+  badge: string;
+  reviews: ReviewItem[];
+}
+
+export interface ThemeConfig {
+  announcement: AnnouncementConfig;
+  hero: HeroConfig;
+  branding: BrandingConfig;
+  socialProof: SocialProofConfig;
 }

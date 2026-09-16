@@ -19,7 +19,7 @@ export async function GET(
 
   const { data: store, error } = await supabase
     .from("stores")
-    .select("name, slug, whatsapp_number, instagram_url, contact_number")
+    .select("name, slug, whatsapp_number, instagram_url, contact_number, theme_config")
     .eq("slug", storeSlug)
     .single();
 
@@ -36,6 +36,7 @@ export async function GET(
     whatsappNumber: store.whatsapp_number,
     instagramUrl: store.instagram_url,
     contactNumber: store.contact_number,
+    themeConfig: (store as any).theme_config || null,
   };
 
   return NextResponse.json(
