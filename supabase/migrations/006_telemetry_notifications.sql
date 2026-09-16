@@ -1,6 +1,24 @@
 -- Zedwix Engine: Centralized Telemetry, Error Logging & Notifications Schema
 
+-- ============================================================
+-- 0. HELPER FUNCTION: is_super_admin()
+-- ============================================================
+CREATE OR REPLACE FUNCTION public.is_super_admin()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  SELECT COALESCE(
+    (SELECT (auth.jwt() ->> 'email') = 'admin@zedwix.com'),
+    false
+  );
+$$;
+
+-- ============================================================
 -- 1. STORE ERRORS TABLE (Centralized Telemetry Feed)
+-- ============================================================
 CREATE TABLE IF NOT EXISTS public.store_errors (
   id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   store_id     uuid REFERENCES public.stores(id) ON DELETE CASCADE,
@@ -50,7 +68,9 @@ CREATE POLICY "Users can update own store errors"
     OR (SELECT public.is_super_admin())
   );
 
+-- ============================================================
 -- 2. STORE NOTIFICATIONS TABLE
+-- ============================================================
 CREATE TABLE IF NOT EXISTS public.store_notifications (
   id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   store_id     uuid REFERENCES public.stores(id) ON DELETE CASCADE,
