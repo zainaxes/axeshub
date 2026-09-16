@@ -267,3 +267,37 @@ export interface AnalyticsMetrics {
   dailyRevenue: { date: string; label: string; amount: number; count: number }[];
   topProducts: { id: string; name: string; unitsSold: number; revenue: number }[];
 }
+
+
+// ==========================================
+// STORE TELEMETRY & NOTIFICATIONS
+// ==========================================
+
+export type StoreErrorSeverity = "info" | "warning" | "critical";
+
+export interface StoreError {
+  id: string;
+  store_id: string | null;
+  store_slug: string;
+  error_type: string;
+  message: string;
+  stack_trace?: string | null;
+  page_url?: string | null;
+  user_agent?: string | null;
+  severity: StoreErrorSeverity;
+  is_resolved: boolean;
+  resolved_at?: string | null;
+  created_at: string;
+  store_name?: string;
+}
+
+export interface StoreNotification {
+  id: string;
+  store_id: string;
+  title: string;
+  message: string;
+  type: "order_created" | "lead_captured" | "system_error" | "low_stock" | "info";
+  link?: string | null;
+  is_read: boolean;
+  created_at: string;
+}
