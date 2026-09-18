@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy:ota": "node scripts/deploy-ota.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1133.0",
