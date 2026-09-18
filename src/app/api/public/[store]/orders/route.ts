@@ -31,7 +31,7 @@ export async function POST(
   // Resolve store
   const { data: store, error: storeErr } = await supabase
     .from("stores")
-    .select("id, name, slug, whatsapp_number")
+    .select("id, name, slug, whatsapp_number, theme_config")
     .eq("slug", storeSlug)
     .single();
 
@@ -206,6 +206,29 @@ export async function POST(
           .from("coupons")
           .update({ times_used: coup.times_used + 1 })
           .eq("id", coup.id);
+      }
+    } else {
+      // Fallback: Check store theme_config.coupons
+      const tc = (store.theme_config as any) || {};
+      const couponsList: any[] = Array.isArray(tc.coupons) ? tc.coupons : [];
+      const tcCoupon = couponsList.find(
+        (c) => (c.code || "").trim().toUpperCase() === cleanCode && c.isActive !== false
+      );
+
+      if (tcCoupon) {
+        const notExpired = !tcCoupon.expiresAt || new Date(tcCoupon.expiresAt).getTime() > Date.now();
+        const withinLimit = tcCoupon.usageLimit === null || (tcCoupon.timesUsed || 0) < tcCoupon.usageLimit;
+        const meetsMin = subtotal >= Number(tcCoupon.minOrderAmount || 0);
+
+        if (notExpired && withinLimit && meetsMin) {
+          appliedCouponCode = (tcCoupon.code || cleanCode).toUpperCase();
+          const dVal = Number(tcCoupon.discountValue || 0);
+          if (tcCoupon.discountType === "percentage") {
+            discountAmount = Math.round((subtotal * dVal) / 100);
+          } else {
+            discountAmount = Math.min(subtotal, dVal);
+          }
+        }
       }
     }
   }
