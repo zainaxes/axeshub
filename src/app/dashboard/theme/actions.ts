@@ -75,10 +75,27 @@ export async function saveThemeData(
   try {
     const { storeId, client } = await getStoreAndClient();
 
+    // Fetch existing theme_config to preserve shipping, coupons, and countdownTimer
+    const { data: storeData } = await client
+      .from("stores")
+      .select("theme_config")
+      .eq("id", storeId)
+      .single();
+
+    const existingTc = (storeData?.theme_config as Record<string, any>) || {};
+    const mergedConfig = {
+      ...existingTc,
+      ...config,
+      // Retain existing shipping config if not explicitly overwritten
+      shipping: config.shipping || existingTc.shipping,
+      coupons: (config as any).coupons || existingTc.coupons,
+      countdownTimer: (config as any).countdownTimer || existingTc.countdownTimer,
+    };
+
     const { error: updateErr } = await client
       .from("stores")
       .update({
-        theme_config: config,
+        theme_config: mergedConfig,
         updated_at: new Date().toISOString(),
       })
       .eq("id", storeId);

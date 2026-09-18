@@ -1,4 +1,4 @@
-﻿import type { ProductStatus } from "./constants";
+import type { ProductStatus } from "./constants";
 
 export interface Store {
   id: string;
@@ -341,9 +341,17 @@ export interface SocialProofConfig {
   reviews: ReviewItem[];
 }
 
+export interface ShippingConfig {
+  deliveryFee: number;
+  freeShippingEnabled: boolean;
+  freeShippingThreshold: number | null;
+  estimatedDays?: string;
+}
+
 export interface ThemeConfig {
   announcement: AnnouncementConfig;
   hero: HeroConfig;
   branding: BrandingConfig;
   socialProof: SocialProofConfig;
+  shipping?: ShippingConfig;
 }

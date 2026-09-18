@@ -42,4 +42,10 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
       },
     ],
   },
+  shipping: {
+    deliveryFee: 250,
+    freeShippingEnabled: true,
+    freeShippingThreshold: 3000,
+    estimatedDays: "2-4 Business Days",
+  },
 };

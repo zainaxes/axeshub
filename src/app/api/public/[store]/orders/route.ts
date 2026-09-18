@@ -177,6 +177,7 @@ export async function POST(
   // Coupon Processing
   let discountAmount = 0;
   let appliedCouponCode: string | null = null;
+  let isFreeShippingCoupon = false;
 
   if (couponCode && typeof couponCode === "string" && couponCode.trim()) {
     const cleanCode = couponCode.trim().toUpperCase();
@@ -199,6 +200,8 @@ export async function POST(
           discountAmount = Math.round((subtotal * Number(coup.discount_value)) / 100);
         } else if (coup.discount_type === "fixed") {
           discountAmount = Math.min(subtotal, Number(coup.discount_value));
+        } else if (coup.discount_type === "free_shipping") {
+          isFreeShippingCoupon = true;
         }
 
         // Increment usage count
@@ -225,6 +228,8 @@ export async function POST(
           const dVal = Number(tcCoupon.discountValue || 0);
           if (tcCoupon.discountType === "percentage") {
             discountAmount = Math.round((subtotal * dVal) / 100);
+          } else if (tcCoupon.discountType === "free_shipping") {
+            isFreeShippingCoupon = true;
           } else {
             discountAmount = Math.min(subtotal, dVal);
           }
@@ -233,7 +238,32 @@ export async function POST(
     }
   }
 
-  const shippingFee = 0;
+  // Dynamic Shipping Fee Calculation (configured by store manager in Settings)
+  const tc = (store.theme_config as any) || {};
+  const shippingConfig = tc.shipping || {
+    deliveryFee: 250,
+    freeShippingEnabled: true,
+    freeShippingThreshold: 3000,
+  };
+
+  let shippingFee = Math.max(0, Number(shippingConfig.deliveryFee ?? 250));
+
+  // Check if cart subtotal qualifies for free shipping
+  if (
+    shippingConfig.freeShippingEnabled &&
+    shippingConfig.freeShippingThreshold !== null &&
+    shippingConfig.freeShippingThreshold !== undefined
+  ) {
+    if (subtotal >= Number(shippingConfig.freeShippingThreshold)) {
+      shippingFee = 0;
+    }
+  }
+
+  // Check if applied promo code gave free shipping
+  if (isFreeShippingCoupon) {
+    shippingFee = 0;
+  }
+
   const totalPrice = Math.max(0, subtotal - discountAmount) + shippingFee;
 
   // Calculate next sequential order number for this store

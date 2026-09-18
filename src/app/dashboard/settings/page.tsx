@@ -13,7 +13,7 @@ export default async function SettingsPage() {
 
   const { data: store } = await supabase
     .from("stores")
-    .select("id, name, slug, whatsapp_number, instagram_url, contact_number")
+    .select("id, name, slug, whatsapp_number, instagram_url, contact_number, theme_config")
     .eq("id", ctx.storeId)
     .single();
 
