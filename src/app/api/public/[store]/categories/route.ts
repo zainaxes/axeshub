@@ -30,7 +30,7 @@ export async function GET(
 
   const { data: categories, error } = await supabase
     .from("categories")
-    .select("id, name, slug, sort_order")
+    .select("id, name, slug, sort_order, image_url, storage_path")
     .eq("store_id", store.id)
     .order("sort_order");
 
@@ -46,6 +46,7 @@ export async function GET(
     id: c.id,
     name: c.name,
     slug: c.slug,
+    imageUrl: c.image_url || null,
     sortOrder: c.sort_order,
   }));
 

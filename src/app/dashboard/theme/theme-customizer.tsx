@@ -249,6 +249,61 @@ export function ThemeCustomizer({ initialConfig, products, storeName, storeSlug 
                   Selecting a product here pins it to the hero showcase card with an editorial photo.
                 </p>
               </div>
+
+              {/* Hero Background Images (Slideshow / Beautification) */}
+              <div className="border-t border-border pt-4 mt-4">
+                <div className="flex items-center justify-between mb-2">
+                  <label className="text-xs font-mono font-semibold text-muted-foreground">
+                    Hero Section Background Images (Animated Carousel)
+                  </label>
+                  <span className="text-[11px] text-muted-foreground">Pure background beautification</span>
+                </div>
+                
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+                  {(config.hero.backgroundImages || []).map((bgUrl, idx) => (
+                    <div key={idx} className="relative aspect-video rounded-lg overflow-hidden border border-border group bg-black/40">
+                      <img src={bgUrl} alt={`Hero background ${idx + 1}`} className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const updated = (config.hero.backgroundImages || []).filter((_, i) => i !== idx);
+                          updateHero({ backgroundImages: updated });
+                        }}
+                        className="absolute top-1 right-1 bg-black/70 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Delete background"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+
+                  <label className="aspect-video rounded-lg border-2 border-dashed border-border flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors text-muted-foreground hover:text-foreground">
+                    <span className="text-sm font-bold">+</span>
+                    <span className="text-[11px] font-medium">Add Image</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                          const dataUrl = event.target?.result as string;
+                          if (dataUrl) {
+                            const current = config.hero.backgroundImages || [];
+                            updateHero({ backgroundImages: [...current, dataUrl] });
+                          }
+                        };
+                        reader.readAsDataURL(file);
+                      }}
+                    />
+                  </label>
+                </div>
+                <p className="text-[11px] text-muted-foreground">
+                  Upload multiple background photos for your hero section. On your storefront, they smoothly fade and cycle automatically as ambient background artwork.
+                </p>
+              </div>
             </div>
           )}
 

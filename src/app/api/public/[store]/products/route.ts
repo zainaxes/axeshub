@@ -1,4 +1,4 @@
-﻿import { createAdminClient } from "@/lib/supabase/admin";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
 import type { PublicProduct, PublicProductImage, PublicProductVariant, PublicCategory } from "@/lib/types";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -48,7 +48,7 @@ export async function GET(
   let query = supabase
     .from("products")
     .select(
-      "id, name, slug, description, price, sale_price, stock_quantity, stock_tracking_enabled, status, product_images(id, storage_path, alt_text, sort_order), product_variants(id, name, stock_quantity), categories(id, name, slug, sort_order)",
+      "id, name, slug, description, overview, product_care, is_hero_featured, price, sale_price, stock_quantity, stock_tracking_enabled, status, product_images(id, storage_path, alt_text, sort_order), product_variants(id, name, stock_quantity), categories(id, name, slug, sort_order)",
       { count: "exact" }
     )
     .eq("store_id", store.id)
@@ -100,7 +100,7 @@ export async function GET(
   }
 
   // Transform to public shape
-  const publicProducts: PublicProduct[] = (products ?? []).map((p) => {
+  const publicProducts: PublicProduct[] = (products ?? []).map((p: any) => {
     const imgs = (p.product_images as { id: string; storage_path: string; alt_text: string | null; sort_order: number }[] | null) ?? [];
     const sortedImgs = [...imgs].sort((a, b) => a.sort_order - b.sort_order);
 
@@ -130,9 +130,9 @@ export async function GET(
         : p.stock_quantity;
 
     const isHero = Boolean(
+      p.is_hero_featured ||
       (cat && ["new-arrivals", "hero", "featured"].includes(cat.slug.toLowerCase())) ||
-      (p.description && p.description.toLowerCase().includes("[hero]")) ||
-      (p as any).is_hero_featured
+      (p.description && p.description.toLowerCase().includes("[hero]"))
     );
 
     return {
@@ -140,6 +140,8 @@ export async function GET(
       name: p.name,
       slug: p.slug,
       description: p.description,
+      overview: p.overview || null,
+      productCare: p.product_care || null,
       price: Number(p.price),
       salePrice: p.sale_price ? Number(p.sale_price) : null,
       stock: totalStock,

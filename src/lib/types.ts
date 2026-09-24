@@ -24,6 +24,8 @@ export interface Category {
   store_id: string;
   name: string;
   slug: string;
+  image_url?: string | null;
+  storage_path?: string | null;
   sort_order: number;
   created_at: string;
   updated_at: string;
@@ -36,6 +38,8 @@ export interface Product {
   name: string;
   slug: string;
   description: string | null;
+  overview?: string | null;
+  product_care?: string | null;
   price: number;
   sale_price: number | null;
   stock_tracking_enabled: boolean;
@@ -79,6 +83,8 @@ export interface PublicProduct {
   name: string;
   slug: string;
   description: string | null;
+  overview?: string | null;
+  productCare?: string | null;
   price: number;
   salePrice: number | null;
   stock: number;
@@ -106,6 +112,7 @@ export interface PublicCategory {
   id: string;
   name: string;
   slug: string;
+  imageUrl?: string | null;
   sortOrder: number;
 }
 
@@ -321,6 +328,7 @@ export interface HeroConfig {
   primaryBtnText?: string;
   secondaryBtnText?: string;
   featuredProductId?: string | null;
+  backgroundImages?: string[];
 }
 
 export interface BrandingConfig {
@@ -354,4 +362,56 @@ export interface ThemeConfig {
   branding: BrandingConfig;
   socialProof: SocialProofConfig;
   shipping?: ShippingConfig;
+}
+
+// ==========================================
+// CUSTOMER PROFILE & COMMUNITY REVIEWS
+// ==========================================
+
+export interface CustomerCartItem {
+  id: string;
+  name: string;
+  price: number;
+  size?: string;
+  quantity: number;
+  image?: string;
+}
+
+export interface CustomerProfile {
+  id: string;
+  store_id: string;
+  email: string;
+  name: string;
+  phone?: string | null;
+  shipping_address?: string | null;
+  avatar_url?: string | null;
+  cart_items: CustomerCartItem[];
+  last_active_at?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface StoreReview {
+  id: string;
+  store_id: string;
+  customer_id: string;
+  customer_name: string;
+  customer_city?: string | null;
+  product_id?: string | null;
+  subject: string;
+  comment: string;
+  rating: number;
+  agree_count: number;
+  disagree_count: number;
+  user_vote?: "agree" | "disagree" | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ReviewVote {
+  id: string;
+  review_id: string;
+  customer_id: string;
+  vote_type: "agree" | "disagree";
+  created_at: string;
 }

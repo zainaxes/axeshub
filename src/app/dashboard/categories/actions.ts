@@ -6,8 +6,12 @@ import { MAX_CATEGORY_NAME_LENGTH } from "@/lib/constants";
 import type { ActionResult, Category } from "@/lib/types";
 import { getStoreAndClient } from "@/lib/current-store";
 
+import { validateImageFile, processImage } from "@/lib/images";
+import { uploadOptimizedImage, deleteStorageFile, resolvePublicImageUrl } from "@/lib/storage";
+
 export async function createCategory(
-  name: string
+  name: string,
+  formData?: FormData
 ): Promise<ActionResult & { category?: Category }> {
   try {
     if (!name || name.trim().length === 0) {
@@ -46,6 +50,31 @@ export async function createCategory(
 
     const sortOrder = (lastCategory?.sort_order ?? -1) + 1;
 
+    let storagePath: string | null = null;
+    let imageUrl: string | null = null;
+
+    if (formData) {
+      const file = formData.get("image") as File | null;
+      if (file && file.size > 0) {
+        const valErr = validateImageFile(file);
+        if (!valErr) {
+          const processed = await processImage(file);
+          const fileName = `cat_${crypto.randomUUID()}.webp`;
+          const uploadRes = await uploadOptimizedImage(
+            supabase,
+            processed,
+            storeId,
+            "categories",
+            fileName
+          );
+          if (uploadRes.success) {
+            storagePath = uploadRes.storagePath;
+            imageUrl = uploadRes.url || resolvePublicImageUrl(uploadRes.storagePath, supabase);
+          }
+        }
+      }
+    }
+
     const { data: newCategory, error } = await supabase
       .from("categories")
       .insert({
@@ -53,6 +82,8 @@ export async function createCategory(
         name: name.trim(),
         slug,
         sort_order: sortOrder,
+        image_url: imageUrl,
+        storage_path: storagePath,
       })
       .select("*")
       .single();
@@ -74,7 +105,8 @@ export async function createCategory(
 
 export async function updateCategory(
   categoryId: string,
-  name: string
+  name: string,
+  formData?: FormData
 ): Promise<ActionResult> {
   try {
     if (!name || name.trim().length === 0) {
@@ -87,7 +119,7 @@ export async function updateCategory(
     // Check for duplicate slug (excluding current)
     const { data: existing } = await supabase
       .from("categories")
-      .select("id")
+      .select("id, storage_path")
       .eq("store_id", storeId)
       .eq("slug", slug)
       .neq("id", categoryId)
@@ -97,9 +129,50 @@ export async function updateCategory(
       return { success: false, error: "A category with this name already exists." };
     }
 
+    const updates: Record<string, any> = {
+      name: name.trim(),
+      slug,
+    };
+
+    if (formData) {
+      const removeImage = formData.get("removeImage") === "true";
+      const file = formData.get("image") as File | null;
+
+      if (removeImage) {
+        const { data: currentCat } = await supabase
+          .from("categories")
+          .select("storage_path")
+          .eq("id", categoryId)
+          .eq("store_id", storeId)
+          .single();
+        if (currentCat?.storage_path) {
+          await deleteStorageFile(currentCat.storage_path, supabase);
+        }
+        updates.image_url = null;
+        updates.storage_path = null;
+      } else if (file && file.size > 0) {
+        const valErr = validateImageFile(file);
+        if (!valErr) {
+          const processed = await processImage(file);
+          const fileName = `cat_${crypto.randomUUID()}.webp`;
+          const uploadRes = await uploadOptimizedImage(
+            supabase,
+            processed,
+            storeId,
+            "categories",
+            fileName
+          );
+          if (uploadRes.success) {
+            updates.storage_path = uploadRes.storagePath;
+            updates.image_url = uploadRes.url || resolvePublicImageUrl(uploadRes.storagePath, supabase);
+          }
+        }
+      }
+    }
+
     const { error } = await supabase
       .from("categories")
-      .update({ name: name.trim(), slug })
+      .update(updates)
       .eq("id", categoryId)
       .eq("store_id", storeId);
 

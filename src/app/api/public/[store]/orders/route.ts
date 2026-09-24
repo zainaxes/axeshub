@@ -68,7 +68,22 @@ export async function POST(
     paymentMethod = "cod",
     couponCode,
     items,
+    sessionToken,
+    customerProfileId: rawProfileId,
   } = body;
+
+  let customerProfileId: string | null = rawProfileId || null;
+  if (!customerProfileId && sessionToken && typeof sessionToken === "string") {
+    const { data: custProf } = await supabase
+      .from("customer_profiles")
+      .select("id")
+      .eq("store_id", store.id)
+      .eq("session_token", sessionToken.trim())
+      .maybeSingle();
+    if (custProf) {
+      customerProfileId = custProf.id;
+    }
+  }
 
   if (!customerName || typeof customerName !== "string" || customerName.trim().length < 2) {
     return NextResponse.json(
@@ -301,6 +316,7 @@ export async function POST(
       payment_status: "unpaid",
       fulfillment_status: "unfulfilled",
       coupon_code: appliedCouponCode,
+      customer_profile_id: customerProfileId || null,
     })
     .select()
     .single();
@@ -350,6 +366,81 @@ export async function POST(
     .eq("store_id", store.id)
     .eq("customer_phone", customerPhone.trim())
     .eq("recovered", false);
+
+  // Clear customer cart in profile if customer profile is linked
+  if (customerProfileId) {
+    await supabase
+      .from("customer_profiles")
+      .update({ cart_items: [] })
+      .eq("id", customerProfileId);
+  }
+
+  // 1. Prepare comprehensive notification payload for Zedwix Mobile App & Owner Dashboard
+  const itemsSummaryText = validatedItems
+    .map((item, idx) => `${idx + 1}. ${item.productName}${item.variantName ? ` (${item.variantName})` : ""} x ${item.quantity} = $${item.lineTotal}`)
+    .join("\n");
+
+  const comprehensiveNotificationMessage = `New Order Placed: ${orderCode}
+Customer: ${customerName.trim()}
+Phone: ${customerPhone.trim()}
+Email: ${customerEmail?.trim() || "Not provided"}
+Address: ${shippingAddress.trim()}, ${city.trim()}${province ? `, ${province.trim()}` : ""}
+Payment Method: ${paymentMethod}
+Subtotal: $${subtotal} | Shipping: $${shippingFee} | Discount: $${discountAmount}
+Total Amount: $${totalPrice}
+
+Ordered Products:
+${itemsSummaryText}`;
+
+  // Insert notification for store owner
+  await supabase.from("store_notifications").insert({
+    store_id: store.id,
+    title: `⚡ New Order ${orderCode} Received ($${totalPrice})`,
+    message: comprehensiveNotificationMessage,
+    type: "order_created",
+    link: newOrder.id,
+    is_read: false,
+  });
+
+  // Also broadcast to realtime channel for instant mobile sound and UI alert
+  try {
+    const channel = supabase.channel("zedwix-owner-live");
+    await channel.send({
+      type: "broadcast",
+      event: "ORDER_CREATED",
+      payload: {
+        id: newOrder.order_code,
+        storeId: store.id,
+        storeName: store.name,
+        client: {
+          name: customerName.trim(),
+          business: store.name,
+          whatsapp: customerPhone.trim(),
+          email: customerEmail?.trim() || "",
+          address: `${shippingAddress.trim()}, ${city.trim()}`,
+        },
+        purchase: {
+          plan: store.name,
+          amountDueToday: totalPrice,
+          deliveryOptionId: "standard",
+          paymentMethod: paymentMethod,
+          itemsCount: validatedItems.length,
+          items: validatedItems.map(it => ({
+            name: it.productName,
+            size: it.variantName || "M",
+            quantity: it.quantity,
+            price: it.price,
+            lineTotal: it.lineTotal,
+            image: it.imageUrl
+          }))
+        },
+        status: "Payment Review",
+        createdAt: newOrder.created_at,
+      },
+    });
+  } catch (realtimeErr) {
+    console.warn("Realtime order broadcast notice:", realtimeErr);
+  }
 
   return NextResponse.json(
     {

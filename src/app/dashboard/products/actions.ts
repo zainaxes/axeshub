@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
@@ -54,9 +54,12 @@ interface ProductFormData {
   salePrice: number | null;
   categoryId: string | null;
   description: string | null;
+  overview?: string | null;
+  productCare?: string | null;
   stockTrackingEnabled: boolean;
   stockQuantity: number;
   status: string;
+  isHeroFeatured?: boolean;
   variants: { id?: string; name: string; stockQuantity: number }[];
 }
 
@@ -118,11 +121,14 @@ export async function createProduct(
         name: data.name.trim(),
         slug,
         description: data.description?.trim() || null,
+        overview: data.overview?.trim() || null,
+        product_care: data.productCare?.trim() || null,
         price: data.price,
         sale_price: data.salePrice,
         stock_tracking_enabled: data.stockTrackingEnabled,
         stock_quantity: finalStockQuantity,
         status: data.status,
+        is_hero_featured: Boolean(data.isHeroFeatured),
       })
       .select("id")
       .single();
@@ -194,11 +200,14 @@ export async function updateProduct(
         name: data.name.trim(),
         slug,
         description: data.description?.trim() || null,
+        overview: data.overview?.trim() || null,
+        product_care: data.productCare?.trim() || null,
         price: data.price,
         sale_price: data.salePrice,
         stock_tracking_enabled: data.stockTrackingEnabled,
         stock_quantity: totalVariantStock,
         status: data.status,
+        is_hero_featured: Boolean(data.isHeroFeatured),
       })
       .eq("id", productId)
       .eq("store_id", storeId);

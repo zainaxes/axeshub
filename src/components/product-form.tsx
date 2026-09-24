@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -42,6 +42,8 @@ export function ProductForm({
   const [catCreating, setCatCreating] = useState(false);
   const [catError, setCatError] = useState<string | null>(null);
   const [description, setDescription] = useState(product?.description ?? "");
+  const [overview, setOverview] = useState(product?.overview ?? "");
+  const [productCare, setProductCare] = useState(product?.product_care ?? "");
   const [stockTrackingEnabled, setStockTrackingEnabled] = useState(
     product?.stock_tracking_enabled ?? true
   );
@@ -51,6 +53,7 @@ export function ProductForm({
   const [status, setStatus] = useState(product?.status ?? "draft");
   const [isHeroFeatured, setIsHeroFeatured] = useState<boolean>(
     Boolean(
+      product?.is_hero_featured ||
       product?.description?.includes("[HERO]") ||
       categories.find((c) => c.id === product?.category_id)?.slug === "new-arrivals"
     )
@@ -126,9 +129,12 @@ export function ProductForm({
       salePrice: salePrice ? parseFloat(salePrice) : null,
       categoryId: categoryId || null,
       description: finalDesc || null,
+      overview: overview.trim() || null,
+      productCare: productCare.trim() || null,
       stockTrackingEnabled,
       stockQuantity: stockTrackingEnabled ? computedStock : 0,
       status,
+      isHeroFeatured,
       variants: parsedVariants,
     };
 
@@ -605,10 +611,46 @@ export function ProductForm({
           id="product-description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          rows={4}
-          placeholder="Describe your product..."
+          rows={3}
+          placeholder="General product description..."
           className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary resize-y"
         />
+      </div>
+
+      {/* Product Overview (Bullet points / Highlights) */}
+      <div>
+        <label htmlFor="product-overview" className="block text-sm font-medium mb-1.5">
+          Product Overview &amp; Key Features
+        </label>
+        <textarea
+          id="product-overview"
+          value={overview}
+          onChange={(e) => setOverview(e.target.value)}
+          rows={3}
+          placeholder="e.g.&#10;• Tailored relaxed fit for all-day comfort&#10;• Heavyweight 280 GSM cotton blend&#10;• Reinforced double-stitched seams"
+          className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary resize-y font-mono text-xs"
+        />
+        <p className="text-[11px] text-muted-foreground mt-1">
+          Each line appears as a curated bullet point in the website&apos;s product modal overview.
+        </p>
+      </div>
+
+      {/* Product Care Instructions */}
+      <div>
+        <label htmlFor="product-care" className="block text-sm font-medium mb-1.5">
+          Product Care &amp; Washing Instructions
+        </label>
+        <textarea
+          id="product-care"
+          value={productCare}
+          onChange={(e) => setProductCare(e.target.value)}
+          rows={2}
+          placeholder="e.g. Machine wash cold with similar colors. Do not bleach. Tumble dry low or hang dry."
+          className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary resize-y"
+        />
+        <p className="text-[11px] text-muted-foreground mt-1">
+          Specific washing, drying, and maintenance tips shown directly to shoppers.
+        </p>
       </div>
 
       {/* Variants / Sizes */}
