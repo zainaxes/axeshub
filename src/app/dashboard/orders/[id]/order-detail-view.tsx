@@ -4,9 +4,11 @@ import { useState } from "react";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import Image from "next/image";
-import { updateFulfillmentStatus, updatePaymentStatus, cancelAndRestockOrder } from "../actions";
+import { updateFulfillmentStatus, updatePaymentStatus, cancelAndRestockOrder, dispatchOrderWithCourier } from "../actions";
 import { useRouter } from "next/navigation";
 import type { CustomerIntelligence } from "@/lib/types";
+import { CourierLogisticsService } from "@/lib/couriers/courier-service";
+import type { CourierProvider } from "@/lib/couriers/types";
 
 interface OrderDetailProps {
   order: any;
@@ -59,9 +61,28 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
 
   async function handleMarkShipped(e: React.FormEvent) {
     e.preventDefault();
+    await handleAutoDispatchCourier(trackingNumber);
+  }
+
+  async function handleAutoDispatchCourier(customCn?: string) {
     setLoading(true);
-    await updateFulfillmentStatus(order.id, "shipped", courierName, trackingNumber);
-    setShowShipModal(false);
+    const provider: CourierProvider = courierName.toLowerCase().includes("postex")
+      ? "postex"
+      : courierName.toLowerCase().includes("leopard")
+      ? "leopards"
+      : courierName.toLowerCase().includes("tcs")
+      ? "tcs"
+      : "trax";
+
+    const res = await dispatchOrderWithCourier(order.id, provider, customCn || trackingNumber || undefined);
+    if (res.success) {
+      setShowShipModal(false);
+      if (res.whatsappUrl) {
+        window.open(res.whatsappUrl, "_blank");
+      }
+    } else {
+      alert(res.error || "Failed to dispatch courier");
+    }
     setLoading(false);
     router.refresh();
   }
@@ -163,6 +184,25 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     <span className="inline-flex items-center gap-1.5 rounded-md bg-blue-500/15 px-2.5 py-1 text-xs font-bold text-blue-500">
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                       Dispatched ({order.courier_name || "Courier"} - {order.tracking_number || "No Tracking"})
+                      {order.tracking_number && (
+                        <a
+                          href={CourierLogisticsService.getTrackingUrl(
+                            order.courier_name?.toLowerCase().includes("postex")
+                              ? "postex"
+                              : order.courier_name?.toLowerCase().includes("leopard")
+                              ? "leopards"
+                              : order.courier_name?.toLowerCase().includes("tcs")
+                              ? "tcs"
+                              : "trax",
+                            order.tracking_number
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ml-1 underline font-semibold text-blue-400 hover:text-blue-300"
+                        >
+                          Track ↗
+                        </a>
+                      )}
                     </span>
                   )}
                   {order.fulfillment_status === "delivered" && (
@@ -210,6 +250,25 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   </button>
                 )}
 
+                {order.fulfillment_status === "shipped" && order.tracking_number && (
+                  <a
+                    href={CourierLogisticsService.generateDispatchedWhatsAppUrl({
+                      customerName: order.customer_name,
+                      customerPhone: order.customer_phone,
+                      orderCode: order.order_code || String(order.order_number),
+                      storeName,
+                      courierName: order.courier_name || "Trax",
+                      trackingNumber: order.tracking_number,
+                      totalAmount: Number(order.total_price),
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                  >
+                    <span>📲 Send WhatsApp Tracking</span>
+                  </a>
+                )}
+
                 {order.fulfillment_status === "shipped" && (
                   <button
                     disabled={loading}
@@ -237,7 +296,10 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
             {/* Courier Dispatch Form */}
             {showShipModal && (
               <form onSubmit={handleMarkShipped} className="rounded-lg border border-blue-500/20 bg-blue-500/5 p-4 space-y-3">
-                <div className="text-xs font-bold text-foreground">Select Courier & Consignment ID:</div>
+                <div className="flex items-center justify-between">
+                  <div className="text-xs font-bold text-foreground">Select Courier & Consignment ID:</div>
+                  <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">⚡ 1-Click Auto Dispatch Ready</span>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Courier Partner</label>
@@ -246,10 +308,10 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                       onChange={(e) => setCourierName(e.target.value)}
                       className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none"
                     >
-                      <option value="Trax">Trax Logistics</option>
-                      <option value="PostEx">PostEx Express</option>
-                      <option value="TCS">TCS Express</option>
-                      <option value="Leopard">Leopard Courier</option>
+                      <option value="Trax">Trax Logistics (Auto AWB)</option>
+                      <option value="PostEx">PostEx Express (Auto AWB)</option>
+                      <option value="TCS">TCS Express (Auto AWB)</option>
+                      <option value="Leopard">Leopard Courier (Auto AWB)</option>
                       <option value="M&P">M&P Logistics</option>
                       <option value="DHL">DHL Express</option>
                       <option value="Rider">Rider Delivery</option>
@@ -257,17 +319,17 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Airway Bill / Tracking CN</label>
+                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Airway Bill / Tracking CN (Optional)</label>
                     <input
                       type="text"
                       value={trackingNumber}
                       onChange={(e) => setTrackingNumber(e.target.value)}
-                      placeholder="e.g. TRX-982341"
+                      placeholder="Leave empty for instant auto-generated AWB"
                       className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none"
                     />
                   </div>
                 </div>
-                <div className="flex items-center justify-end gap-2 pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/50">
                   <button
                     type="button"
                     onClick={() => setShowShipModal(false)}
@@ -275,13 +337,25 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   >
                     Cancel
                   </button>
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="rounded-md bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-700 transition-colors"
-                  >
-                    Confirm Airway Bill
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={loading}
+                      onClick={() => handleAutoDispatchCourier()}
+                      className="rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-1.5 text-xs font-bold text-white hover:opacity-90 shadow-sm transition-opacity"
+                    >
+                      ⚡ 1-Click Auto AWB & Dispatch
+                    </button>
+                    {trackingNumber.trim() && (
+                      <button
+                        type="submit"
+                        disabled={loading}
+                        className="rounded-md bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-700 transition-colors"
+                      >
+                        Save Custom CN
+                      </button>
+                    )}
+                  </div>
                 </div>
               </form>
             )}

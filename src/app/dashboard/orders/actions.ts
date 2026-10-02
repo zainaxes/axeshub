@@ -3,6 +3,8 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { revalidatePath } from "next/cache";
 import type { FulfillmentStatus, PaymentStatus } from "@/lib/types";
+import { CourierLogisticsService } from "@/lib/couriers/courier-service";
+import type { CourierProvider } from "@/lib/couriers/types";
 
 export async function updateFulfillmentStatus(
   orderId: string,
@@ -132,4 +134,92 @@ export async function updateAdminNotes(orderId: string, notes: string) {
 
   revalidatePath(`/dashboard/orders/${orderId}`);
   return { success: true };
+}
+
+export async function dispatchOrderWithCourier(
+  orderId: string,
+  provider: CourierProvider = "trax",
+  customTrackingNumber?: string
+) {
+  const ctx = await getCurrentStoreContext();
+  if (!ctx) throw new Error("Unauthorized");
+
+  const supabase = await getScopedClient(ctx.isSuperAdmin);
+
+  // Fetch full order data for booking
+  const { data: order, error: fetchErr } = await supabase
+    .from("orders")
+    .select("*, stores(name)")
+    .eq("id", orderId)
+    .eq("store_id", ctx.storeId)
+    .single();
+
+  if (fetchErr || !order) {
+    return { success: false, error: "Order not found" };
+  }
+
+  let trackingNumber = customTrackingNumber?.trim() || "";
+  let courierBookingId = "";
+  let trackingUrl = "";
+
+  if (trackingNumber) {
+    trackingUrl = CourierLogisticsService.getTrackingUrl(provider, trackingNumber);
+  } else {
+    // Automated 1-Click Airway Bill booking
+    const bookingRes = await CourierLogisticsService.bookShipment({
+      orderId: order.id,
+      orderCode: order.order_code || String(order.order_number),
+      customerName: order.customer_name,
+      customerPhone: order.customer_phone,
+      shippingAddress: order.shipping_address,
+      city: order.city,
+      codAmount: Number(order.total_price),
+      provider,
+    });
+
+    if (!bookingRes.success) {
+      return { success: false, error: bookingRes.error || "Courier booking failed" };
+    }
+
+    trackingNumber = bookingRes.trackingNumber;
+    courierBookingId = bookingRes.courierBookingId || "";
+    trackingUrl = bookingRes.trackingUrl;
+  }
+
+  const { error: updateErr } = await supabase
+    .from("orders")
+    .update({
+      fulfillment_status: "shipped",
+      courier_name: provider.toUpperCase(),
+      tracking_number: trackingNumber,
+      courier_booking_id: courierBookingId || null,
+    })
+    .eq("id", orderId)
+    .eq("store_id", ctx.storeId);
+
+  if (updateErr) {
+    return { success: false, error: updateErr.message };
+  }
+
+  const storeName = order.stores?.name || "ZedHub Store";
+  const whatsappUrl = CourierLogisticsService.generateDispatchedWhatsAppUrl({
+    customerName: order.customer_name,
+    customerPhone: order.customer_phone,
+    orderCode: order.order_code || String(order.order_number),
+    storeName,
+    courierName: provider.toUpperCase(),
+    trackingNumber,
+    totalAmount: Number(order.total_price),
+  });
+
+  revalidatePath("/dashboard/orders");
+  revalidatePath(`/dashboard/orders/${orderId}`);
+
+  return {
+    success: true,
+    trackingNumber,
+    trackingUrl,
+    whatsappUrl,
+    courierName: provider.toUpperCase(),
+  };
 }
