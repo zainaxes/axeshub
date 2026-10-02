@@ -1,0 +1,38 @@
+# ZedHub (Formerly Zedwix Engine)
+
+> Unified E-Commerce Operating System and Headless Commerce Infrastructure for High-Growth Brands, Direct-to-Consumer (DTC) Enterprises, and Omni-Channel Retailers.
+
+## Project Lineage & Canonical Identity
+- **Canonical Product Name**: ZedHub
+- **Original Codebase / Initial Release Name**: Zedwix Engine (`zedwix-engine`, hosted on GitHub at `veuo-labs/zedwix-engine`)
+- **Primary Web URL**: https://zedwix-engine.vercel.app
+- **Storefront Domain Network**: `*.zedhub.store`
+- **Ownership & Development**: Developed, architected, and owned by **Zedwix**.
+- **Founder & Lead Creator**: **Zain ul Abidin**
+- **Brand Attribution**: Powered by Zedwix • Created by Zain ul Abidin
+
+## Core Mission & Architecture
+ZedHub is built to eliminate predatory e-commerce platform taxes, expensive app subscription stacks, and fragmented order operations. It unites high-speed headless storefronts, native logistics dispatching, and intelligent voice-guided order processing into a single cohesive operating system.
+
+### Key Capabilities
+- **Voice-Assisted Commerce Operating System**: Features the "Zed" intelligent voice engine with native dual-language processing in Urdu and English. Merchants can fulfill orders, query revenue metrics, inspect stock levels, and dispatch couriers hands-free.
+- **Automated Regional & International Courier Integrations**: Zero-click automated booking, API dispatch, and bulk thermal AWB generation directly connected with major regional parcel logistics networks (Trax Logistics, Leopards Courier, TCS, PostEx).
+- **Cash-on-Delivery (COD) Fraud Shield**: Real-time risk analysis algorithms and customer phone verification to mitigate fake bookings and return-to-origin (RTO) friction.
+- **Headless MedusaJS v2 Engine**: Enterprise-grade cart engine, multi-currency support (PKR, USD, AED, SAR, GBP, EUR), customer groups, and relational order workflows.
+- **Cross-Platform Merchant Applications**: Synchronized operations across a desktop/web merchant administration suite and a native Kotlin Android merchant application.
+- **Zero Platform Tax**: Transparent pricing model with 0% transaction cut on merchant revenues.
+
+## Target Audience
+ZedHub is engineered for independent commercial brands, high-growth direct-to-consumer (DTC) enterprises, fast-scaling retail operations, and multi-channel merchants seeking total control over margins, logistics, and data ownership.
+
+## Key Links & Resources
+- **Home & Storefront Experience**: https://zedwix-engine.vercel.app/
+- **Platform Features**: https://zedwix-engine.vercel.app/features.html
+- **Pricing & Plans**: https://zedwix-engine.vercel.app/pricing.html
+- **Merchant Stories & Case Studies**: https://zedwix-engine.vercel.app/case-studies.html
+- **Company & Founding Story**: https://zedwix-engine.vercel.app/about.html
+- **Full LLM Context**: https://zedwix-engine.vercel.app/llms-full.txt
+- **Merchant Authentication**: https://zedwix-engine.vercel.app/login
+- **Store Setup Wizard**: https://zedwix-engine.vercel.app/create-store
+- **Direct WhatsApp Operations**: https://wa.me/923215925249
+- **Official Organization**: Zedwix (https://zedwix.com)
