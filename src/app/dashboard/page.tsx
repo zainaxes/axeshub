@@ -86,6 +86,135 @@ export default async function DashboardPage() {
         </Link>
       </div>
 
+      {/* Shopify-Style Setup Guide */}
+      <div className="mb-8 rounded-2xl border border-neutral-200/90 bg-[#fafaf7] p-5 sm:p-6 shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-neutral-200/80">
+          <div>
+            <h2 className="text-base font-bold text-neutral-900 tracking-tight">
+              Let&apos;s set up {ctx.storeName}
+            </h2>
+            <p className="text-xs text-neutral-500 mt-0.5">
+              Complete these core steps to get your store live and ready for customer orders.
+            </p>
+          </div>
+          {ctx.storeSlug && (
+            <a
+              href={`/s/${ctx.storeSlug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-xs"
+            >
+              <span>View live store</span>
+              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          )}
+        </div>
+
+        {/* 4 Interactive Setup Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {/* Card 1: Add First Product */}
+          <Link
+            href="/dashboard/products/new"
+            className="group relative rounded-xl border border-neutral-200 bg-white p-4 hover:border-neutral-400 hover:shadow-xs transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-9 h-9 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-800 mb-3 group-hover:bg-neutral-900 group-hover:text-white transition-colors">
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </div>
+              <h3 className="text-xs font-bold text-neutral-900 mb-1">Add your products</h3>
+              <p className="text-[11px] text-neutral-500 leading-relaxed">
+                Add titles, photos, PKR pricing, and inventory to start selling.
+              </p>
+            </div>
+            <div className="mt-4 pt-2 border-t border-neutral-100 flex items-center justify-between text-[11px] font-semibold text-neutral-800 group-hover:text-neutral-950">
+              <span>{totalProducts > 0 ? `${totalProducts} products added` : "Add product"}</span>
+              <span>→</span>
+            </div>
+          </Link>
+
+          {/* Card 2: Choose Store Design */}
+          <Link
+            href="/dashboard/theme"
+            className="group relative rounded-xl border border-neutral-200 bg-white p-4 hover:border-neutral-400 hover:shadow-xs transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-9 h-9 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-800 mb-3 group-hover:bg-neutral-900 group-hover:text-white transition-colors">
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <line x1="3" y1="9" x2="21" y2="9" />
+                  <line x1="9" y1="21" x2="9" y2="9" />
+                </svg>
+              </div>
+              <h3 className="text-xs font-bold text-neutral-900 mb-1">Choose store design</h3>
+              <p className="text-[11px] text-neutral-500 leading-relaxed">
+                Select your theme layout, colors, and promotional banners.
+              </p>
+            </div>
+            <div className="mt-4 pt-2 border-t border-neutral-100 flex items-center justify-between text-[11px] font-semibold text-neutral-800 group-hover:text-neutral-950">
+              <span>Customize design</span>
+              <span>→</span>
+            </div>
+          </Link>
+
+          {/* Card 3: COD & Courier Dispatch */}
+          <Link
+            href="/dashboard/settings"
+            className="group relative rounded-xl border border-neutral-200 bg-white p-4 hover:border-neutral-400 hover:shadow-xs transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-9 h-9 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-800 mb-3 group-hover:bg-neutral-900 group-hover:text-white transition-colors">
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="1" y="3" width="15" height="13" />
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+              </div>
+              <h3 className="text-xs font-bold text-neutral-900 mb-1">Set up delivery &amp; COD</h3>
+              <p className="text-[11px] text-neutral-500 leading-relaxed">
+                Connect Trax, Leopards, or PostEx for one-click consignment slips.
+              </p>
+            </div>
+            <div className="mt-4 pt-2 border-t border-neutral-100 flex items-center justify-between text-[11px] font-semibold text-neutral-800 group-hover:text-neutral-950">
+              <span>Configure shipping</span>
+              <span>→</span>
+            </div>
+          </Link>
+
+          {/* Card 4: Store URL & WhatsApp Share */}
+          <div className="relative rounded-xl border border-neutral-200 bg-white p-4 flex flex-col justify-between">
+            <div>
+              <div className="w-9 h-9 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-800 mb-3">
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </div>
+              <h3 className="text-xs font-bold text-neutral-900 mb-1">Your store address</h3>
+              <p className="text-[11px] text-neutral-500 leading-relaxed truncate font-mono bg-neutral-50 p-1 rounded border border-neutral-150">
+                /s/{ctx.storeSlug}
+              </p>
+            </div>
+            <div className="mt-4 pt-2 border-t border-neutral-100 flex items-center justify-between">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`Check out our new online store: https://zedwix-engine.vercel.app/s/${ctx.storeSlug}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1"
+              >
+                Share on WhatsApp ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 mb-8">
         {stats.map((stat) => (

@@ -2,9 +2,22 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function SiteNavbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  // NEVER render marketing navbar on merchant dashboard or app routes
+  if (
+    pathname?.startsWith("/dashboard") ||
+    pathname?.startsWith("/builder") ||
+    pathname?.startsWith("/login") ||
+    pathname?.startsWith("/create-store") ||
+    pathname?.startsWith("/s/")
+  ) {
+    return null;
+  }
 
   // Close on ESC
   useEffect(() => {
@@ -81,19 +94,16 @@ export default function SiteNavbar() {
             className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#0a0a0a]/95 p-8 shadow-2xl relative overflow-hidden flex flex-col items-center text-center animate-scaleUp"
             onClick={(e) => e.stopPropagation()}
             style={{
-              boxShadow: "0 20px 60px rgba(0,0,0,0.9), 0 0 50px rgba(16,185,129,0.12)",
+              boxShadow: "0 20px 60px rgba(0,0,0,0.9)",
             }}
           >
-            {/* Ambient Background Glow */}
-            <div className="absolute -top-20 -right-20 w-44 h-44 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
             {/* Logo and Tagline */}
             <div className="mb-6 flex flex-col items-center">
               <span className="text-xl font-bold tracking-tight text-white flex items-center gap-1">
-                ZedHub<span className="text-emerald-400 text-xs">®</span>
+                ZedHub
               </span>
-              <span className="text-[10px] tracking-widest uppercase text-emerald-400 font-semibold mt-1">
-                Commerce Reimagined
+              <span className="text-[10px] tracking-widest uppercase text-neutral-400 font-semibold mt-1">
+                Commerce Engine
               </span>
             </div>
 
@@ -128,14 +138,14 @@ export default function SiteNavbar() {
                 onClick={() => setIsOpen(false)}
                 className="w-full py-2.5 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 text-xs font-semibold text-white tracking-wide transition-all duration-200"
               >
-                Sign In to Dashboard
+                Sign In
               </Link>
               <Link
                 href="/create-store"
                 onClick={() => setIsOpen(false)}
-                className="w-full py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-xs font-bold text-black tracking-wide shadow-lg shadow-emerald-500/20 transition-all duration-200"
+                className="w-full py-2.5 rounded-full bg-white hover:bg-neutral-200 text-xs font-bold text-black tracking-wide shadow-md transition-all duration-200"
               >
-                ✦ Create Store (Free Forever)
+                Create Store
               </Link>
             </div>
 
