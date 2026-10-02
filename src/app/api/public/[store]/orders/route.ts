@@ -2,6 +2,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { resolvePublicImageUrl } from "@/lib/storage";
+import { OrderNotificationService } from "@/lib/notifications/order-notifier";
 
 export const dynamic = "force-dynamic";
 
@@ -442,10 +443,44 @@ ${itemsSummaryText}`;
     console.warn("Realtime order broadcast notice:", realtimeErr);
   }
 
+  // Zero-Cost Multi-Channel Notifications ($0 Forever)
+  const notificationPayload = {
+    orderNumber: String(newOrder.order_code),
+    customerName: String(customerName.trim()),
+    customerPhone: String(customerPhone.trim()),
+    customerEmail: customerEmail?.trim() || undefined,
+    shippingAddress: String(shippingAddress.trim()),
+    city: String(city.trim()),
+    items: validatedItems.map((it) => ({
+      productName: it.productName,
+      quantity: it.quantity,
+      price: it.price,
+      variantName: it.variantName || undefined,
+    })),
+    subtotal: Number(subtotal),
+    shippingFee: Number(shippingFee),
+    discountAmount: Number(discountAmount),
+    totalPrice: Number(totalPrice),
+    paymentMethod: String(paymentMethod),
+    storeName: String(store.name),
+  };
+
+  // 1. Dispatch Telegram push alert to merchant (background, non-blocking)
+  OrderNotificationService.sendTelegramAlert(notificationPayload).catch(() => {});
+
+  // 2. Dispatch customer email receipt if provided (background, non-blocking)
+  if (customerEmail?.trim()) {
+    OrderNotificationService.sendEmailReceipt(notificationPayload).catch(() => {});
+  }
+
+  // 3. Generate instant WhatsApp direct link for customer
+  const whatsappReceiptUrl = OrderNotificationService.generateWhatsAppReceiptUrl(notificationPayload);
+
   return NextResponse.json(
     {
       success: true,
       message: "Order placed successfully",
+      whatsappReceiptUrl,
       order: {
         id: newOrder.id,
         orderNumber: newOrder.order_number,
