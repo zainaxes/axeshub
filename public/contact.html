@@ -19,42 +19,28 @@
 }
 </script></head><body>
 
-<!-- ZEDHUB CUSTOM NAVBAR -->
-<nav style="position: fixed; top: 0; left: 0; width: 100%; z-index: 99999; display: flex; justify-content: space-between; align-items: center; padding: 12px 5%; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(30, 41, 59, 0.8); font-family: 'Montserrat', sans-serif; flex-wrap: wrap; gap: 12px;">
-  <a href="/index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0;">
-    <img src="/logo.png" alt="ZedHub Logo" style="width: 36px; height: 36px; border-radius: 8px; background: white; padding: 2px;">
-    <span style="font-weight: 800; font-size: 22px; color: white; letter-spacing: -0.5px;">ZedHub</span>
-    <span style="font-size: 10px; font-weight: 700; color: #34d399; background: rgba(2, 44, 34, 0.8); padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(6, 78, 59, 0.6); text-transform: uppercase; display: inline-block;">Commerce OS</span>
-  </a>
 
-  <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; justify-content: center;">
-    <div style="display: flex; gap: 16px; align-items: center; overflow-x: auto; white-space: nowrap; padding-bottom: 2px;" class="nav-desktop-links">
-      <a href="/index.html" style="color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;">Home</a>
-      <a href="/features.html" style="color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;">Features</a>
-      <a href="/pricing.html" style="color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;">Pricing</a>
-      <a href="/case-studies.html" style="color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;">Merchants</a>
-      <a href="/about.html" style="color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;">About</a>
+<div class="page-wrapper"><div data-animation="default" data-collapse="all" data-duration="0" data-easing="ease" data-easing2="ease" role="banner" class="navbar w-nav"><div class="nav-wrapper"><div class="nav-block"><nav role="navigation" id="w-node-c2542d53-6b88-3662-fe25-ad3632729fbd-32729fba" class="nav-menu w-nav-menu"><div class="nav-menu-container"><div class="nav-menu-content"><div class="nav-menu-list"><div class="nav-overflow"><a href="index.html" class="nav-link w-inline-block"><div class="nav-text">Home</div><div class="nav-text">Home</div></a></div><div class="nav-overflow"><a href="features.html" class="nav-link w-inline-block"><div class="nav-text">Features</div><div class="nav-text">Features</div></a></div><div class="nav-overflow"><a href="pricing.html" class="nav-link w-inline-block"><div class="nav-text">Pricing</div><div class="nav-text">Pricing</div></a></div><div class="nav-overflow"><a href="case-studies.html" class="nav-link w-inline-block"><div class="nav-text">Merchants</div><div class="nav-text">Merchants</div></a></div><div class="nav-overflow"><a href="about.html" class="nav-link w-inline-block"><div class="nav-text">About</div><div class="nav-text">About</div></a></div><div class="nav-overflow"><a href="blog.html" class="nav-link w-inline-block"><div class="nav-text">Blog</div><div class="nav-text">Blog</div></a></div><div class="nav-overflow"><a href="contact.html" aria-current="page" class="nav-link w-inline-block w--current"><div class="nav-text">Contact</div><div class="nav-text">Contact</div></a></div>
+<!-- ZEDHUB NATIVE AUTH BUTTONS -->
+<div class="nav-overflow">
+  <a href="/login" class="nav-link w-inline-block">
+    <div class="nav-text">Sign In</div>
+    <div class="nav-text">Sign In</div>
+  </a>
+</div>
+<div class="nav-overflow" style="display: flex; align-items: center; margin-left: 20px;">
+  <a href="/create-store" class="main-button w-inline-block" style="padding: 10px 24px; font-size: 14px;">
+    <div class="button-block">
+      <div class="button-text-wrap">
+        <div class="button-text">Create Store</div>
+        <div class="button-text">Create Store</div>
+      </div>
     </div>
-    
-    <div style="display: flex; gap: 12px; align-items: center; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 24px;" class="nav-auth-buttons">
-      <a href="/login" style="color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s;">Sign In</a>
-      <a href="/create-store" style="background: linear-gradient(to right, #10b981, #2dd4bf); color: #022c22; text-decoration: none; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2); display: flex; align-items: center; gap: 6px; flex-shrink: 0;">Create Store <span style="font-size: 12px;">→</span></a>
-    </div>
-  </div>
-</nav>
-<style>
-  /* Ensure body doesn't hide behind fixed navbar */
-  body { padding-top: 72px !important; }
-  /* Hide the old hamburger menu button since we now have a full top navbar */
-  .navbar.w-nav { display: none !important; }
-  
-  @media (max-width: 768px) {
-    body { padding-top: 120px !important; }
-    .nav-auth-buttons { border-left: none !important; padding-left: 0 !important; width: 100%; justify-content: center; }
-  }
-</style>
-<!-- END ZEDHUB CUSTOM NAVBAR -->
-<div class="page-wrapper"><div data-animation="default" data-collapse="all" data-duration="0" data-easing="ease" data-easing2="ease" role="banner" class="navbar w-nav"><div class="nav-wrapper"><div class="nav-block"><nav role="navigation" id="w-node-c2542d53-6b88-3662-fe25-ad3632729fbd-32729fba" class="nav-menu w-nav-menu"><div class="nav-menu-container"><div class="nav-menu-content"><div class="nav-menu-list"><div class="nav-overflow"><a href="index.html" class="nav-link w-inline-block"><div class="nav-text">Home</div><div class="nav-text">Home</div></a></div><div class="nav-overflow"><a href="features.html" class="nav-link w-inline-block"><div class="nav-text">Features</div><div class="nav-text">Features</div></a></div><div class="nav-overflow"><a href="pricing.html" class="nav-link w-inline-block"><div class="nav-text">Pricing</div><div class="nav-text">Pricing</div></a></div><div class="nav-overflow"><a href="case-studies.html" class="nav-link w-inline-block"><div class="nav-text">Merchants</div><div class="nav-text">Merchants</div></a></div><div class="nav-overflow"><a href="about.html" class="nav-link w-inline-block"><div class="nav-text">About</div><div class="nav-text">About</div></a></div><div class="nav-overflow"><a href="blog.html" class="nav-link w-inline-block"><div class="nav-text">Blog</div><div class="nav-text">Blog</div></a></div><div class="nav-overflow"><a href="contact.html" aria-current="page" class="nav-link w-inline-block w--current"><div class="nav-text">Contact</div><div class="nav-text">Contact</div></a></div><div class="nav-overflow"><div class="nav-social-media">
+    <div class="button-line"></div>
+  </a>
+</div>
+<!-- END ZEDHUB NATIVE AUTH BUTTONS -->
+<div class="nav-overflow"><div class="nav-social-media">
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
   <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem 1.5rem; min-width: 220px;">
     <div style="color: #60A5FA; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">Direct Email</div>
