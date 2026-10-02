@@ -130,7 +130,7 @@ async function run() {
     versionName,
     apkUrl: `${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`,
     fileSizeMb: parseFloat(apkSizeMb),
-    releaseNotes: "• AI Voice Assistant with Gemini 2.0 Flash Function Calling\n• Draggable floating assistant robot icon\n• Real-time voice queries for revenue, stock, and orders\n• Voice inventory updates & shipping rate management\n• Full multi-language support (English, Urdu, Hindi)",
+    releaseNotes: "• Upgraded AI Voice Assistant to Gemini 3.8 Flash (fastest, high-accuracy)\n• Instant model fallback to Gemini 3 Flash Preview\n• Accurate function-calling with Call ID tracking\n• Fixed robot icon tap gesture for instant opening\n• Full multi-language support (English, Urdu, Hindi)",
     forceUpdate: false,
     updatedAt: new Date().toISOString()
   };
