@@ -473,19 +473,25 @@ ${itemsSummaryText}`;
     OrderNotificationService.sendEmailReceipt(notificationPayload).catch(() => {});
   }
 
-  // 3. Generate instant WhatsApp direct link for customer
-  const whatsappReceiptUrl = OrderNotificationService.generateWhatsAppReceiptUrl(notificationPayload);
+  // 3. Optional WhatsApp helper link (for voluntary customer support, NOT forced merchant chat clutter)
+  const whatsappHelpUrl = OrderNotificationService.generateWhatsAppReceiptUrl(notificationPayload);
 
   return NextResponse.json(
     {
       success: true,
-      message: "Order placed successfully",
-      whatsappReceiptUrl,
+      message: "Order placed successfully! Track your order status in real time below.",
+      notificationMode: "in_app",
+      trackingUrl: `/orders/track?code=${newOrder.order_code}`,
+      whatsappHelpUrl,
+      // Retained for backward-compatibility if client wants an optional 'Chat on WhatsApp' button
+      whatsappReceiptUrl: whatsappHelpUrl,
       order: {
         id: newOrder.id,
         orderNumber: newOrder.order_number,
         orderCode: newOrder.order_code,
         customerName: newOrder.customer_name,
+        shippingAddress: newOrder.shipping_address,
+        city: newOrder.city,
         subtotal: newOrder.subtotal,
         discountAmount: newOrder.discount_amount,
         couponCode: newOrder.coupon_code,
