@@ -13,15 +13,25 @@ export default async function DashboardLayout({
   const ctx = await getCurrentStoreContext();
   if (!ctx) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-4">
-        <div className="max-w-md w-full rounded-xl border border-border bg-card p-6 text-center shadow-sm">
-          <div className="text-4xl mb-3">🏬</div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">No Store Assigned</h2>
-          <p className="text-sm text-muted-foreground mb-6">
-            Your account is authenticated, but no active store is linked to this profile. Please contact the administrator.
+      <div className="min-h-screen flex items-center justify-center bg-slate-950 p-4 text-slate-100">
+        <div className="max-w-md w-full rounded-2xl border border-slate-800 bg-slate-900/80 p-8 text-center shadow-2xl backdrop-blur-xl">
+          <div className="w-14 h-14 rounded-2xl bg-white p-2 mx-auto mb-4 border border-slate-700 shadow-md">
+            <img src="/logo.png" alt="ZedHub Logo" className="w-full h-full object-contain" />
+          </div>
+          <h2 className="text-xl font-bold text-white mb-2">Welcome to ZedHub</h2>
+          <p className="text-sm text-slate-400 mb-6 leading-relaxed">
+            Your account is authenticated, but you haven't created or connected a store yet. Launch your live store in 30 seconds:
           </p>
-          <div className="flex justify-center">
-            <LogoutButton />
+          <div className="flex flex-col gap-3">
+            <Link
+              href="/create-store"
+              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20"
+            >
+              🚀 Launch Your Store Now (30 Sec)
+            </Link>
+            <div className="flex justify-center pt-2">
+              <LogoutButton />
+            </div>
           </div>
         </div>
       </div>

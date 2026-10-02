@@ -114,8 +114,11 @@ export function Sidebar({ isSuperAdmin = false, isManagingStore = false, storeNa
   return (
     <aside className="hidden md:flex md:w-60 md:flex-col md:border-r border-border bg-background">
       <div className="flex h-14 items-center justify-between border-b border-border px-4">
-        <Link href={isSuperAdmin && !isManagingStore ? "/dashboard/admin/stores" : "/dashboard/products"} className="text-base font-semibold tracking-tight">
-          Zedwix Engine
+        <Link href={isSuperAdmin && !isManagingStore ? "/dashboard/admin/stores" : "/dashboard/products"} className="flex items-center gap-2 text-base font-bold tracking-tight">
+          <div className="w-6 h-6 rounded-md overflow-hidden bg-white p-0.5 border border-border shadow-xs flex items-center justify-center">
+            <img src="/logo.png" alt="ZedHub" className="w-full h-full object-contain" />
+          </div>
+          <span>ZedHub</span>
         </Link>
         {isSuperAdmin && (
           <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">

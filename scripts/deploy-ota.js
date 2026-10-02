@@ -130,7 +130,7 @@ async function run() {
     versionName,
     apkUrl: `${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`,
     fileSizeMb: parseFloat(apkSizeMb),
-    releaseNotes: "• Full Store Manager: Create, edit, and delete categories via voice\n• Granular Voice Permissions: Enable/disable assistant capabilities in Settings\n• In-App Navigation: Direct voice navigation to any portion or screen\n• Fixed Urdu/Hindi Speech & TTS: Resolved Speaking hang with auto phonetic fallback & safety watchdog\n• Store Settings & Rates: Modify store profile, delivery fees, and order statuses\n• Powered by Gemini 3.8 Flash with intelligent tool-calling",
+    releaseNotes: "• Rebranded to ZedHub with official new brand identity & icons\n• Renamed AI Voice Store Manager to Zed\n• Self-Serve Store Creation Wizard: Launch stores in 30 seconds with zero manual setup\n• Instant slug validation & automated catalog seeding\n• Full category CRUD, stock delta control & granular voice permissions\n• Resilient multilingual speech & TTS fallback engine",
     forceUpdate: false,
     updatedAt: new Date().toISOString()
   };

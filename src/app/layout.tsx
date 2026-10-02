@@ -8,8 +8,12 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Zedwix Engine",
-  description: "Product management for Zedwix client websites",
+  title: "ZedHub — Modern Commerce OS & Store Platform",
+  description: "Launch your high-converting online brand in 30 seconds with ZedHub. Powered by Medusa 2 architecture, Zed AI Voice Store Manager, and zero monthly fees forever.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({
