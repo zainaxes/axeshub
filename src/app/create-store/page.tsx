@@ -120,26 +120,29 @@ export default function CreateStorePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-emerald-500 selection:text-white">
+    <div
+      className="min-h-screen bg-[#050505] text-[#f5f5f5] flex flex-col justify-between selection:bg-emerald-500 selection:text-black relative overflow-hidden"
+      style={{ fontFamily: "'Montserrat', sans-serif" }}
+    >
+      {/* Background Ambience */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
+
       {/* Top Header */}
-      <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-xl overflow-hidden bg-white p-1 border border-slate-700 shadow-md transition-transform group-hover:scale-105">
-            <Image src="/logo.png" alt="ZedHub Logo" width={36} height={36} className="w-full h-full object-contain" />
-          </div>
-          <div>
-            <span className="font-bold text-lg tracking-tight text-white">ZedHub</span>
-            <span className="text-[11px] font-medium text-emerald-400 bg-emerald-950/80 px-1.5 py-0.5 rounded ml-2 border border-emerald-800/60">
-              SETUP WIZARD
-            </span>
-          </div>
+      <header className="border-b border-white/[0.06] bg-black/40 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2 group">
+          <span className="font-bold text-lg tracking-tight text-white flex items-center gap-1 group-hover:opacity-80 transition-opacity">
+            ZedHub<span className="text-emerald-400 text-xs">®</span>
+          </span>
+          <span className="text-[10px] font-semibold tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 ml-2">
+            SETUP WIZARD
+          </span>
         </Link>
 
         <div className="flex items-center gap-4 text-xs">
-          <span className="text-slate-400 hidden sm:inline">Already have a store?</span>
+          <span className="text-white/40 hidden sm:inline">Already registered?</span>
           <Link
             href="/login"
-            className="px-3.5 py-1.5 rounded-lg border border-slate-700 hover:border-slate-500 text-slate-200 transition-colors font-medium"
+            className="px-3.5 py-1.5 rounded-full border border-white/10 hover:border-emerald-500/30 text-white/80 hover:text-white transition-colors font-medium text-xs"
           >
             Sign In
           </Link>
@@ -436,21 +439,58 @@ export default function CreateStorePage() {
         </div>
 
         {/* Value Prop Badges */}
-        <div className="mt-8 grid grid-cols-3 gap-4 text-center text-xs text-slate-400">
-          <div className="p-3 rounded-xl bg-slate-900/40 border border-slate-800/60">
-            <span className="block text-emerald-400 font-bold text-sm mb-0.5">$0 / mo</span>
-            Free Hosting Forever
+        <div className="mt-8 grid grid-cols-3 gap-3 text-center text-xs text-white/50">
+          <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
+            <span className="block text-emerald-400 font-bold text-sm mb-0.5">✦ Free Forever</span>
+            First 300 Early Access
           </div>
-          <div className="p-3 rounded-xl bg-slate-900/40 border border-slate-800/60">
-            <span className="block text-emerald-400 font-bold text-sm mb-0.5">30 Seconds</span>
-            Instant Live Storefront
+          <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
+            <span className="block text-emerald-400 font-bold text-sm mb-0.5">60 Seconds</span>
+            Auto Trax & Leopards
           </div>
-          <div className="p-3 rounded-xl bg-slate-900/40 border border-slate-800/60">
+          <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
             <span className="block text-emerald-400 font-bold text-sm mb-0.5">Zed AI</span>
-            Voice Store Manager
+            Urdu & English Voice
           </div>
         </div>
       </main>
+
+      {/* Footer Credits */}
+      <footer className="w-full px-6 py-6 border-t border-white/[0.06] bg-black/50 backdrop-blur-md z-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <div>
+          <span>Brought to you by </span>
+          <strong className="text-white/90">Zedwix</strong>
+          <span> • Created by </span>
+          <strong className="text-white/90">Zain ul Abidin</strong>
+        </div>
+
+        <div className="flex items-center gap-5">
+          <a
+            href="https://wa.me/923215925249"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-emerald-400 transition-colors"
+          >
+            WhatsApp (+923215925249)
+          </a>
+          <a
+            href="https://www.instagram.com/zedwix"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-emerald-400 transition-colors"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://www.linkedin.com/in/zedwix"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-emerald-400 transition-colors"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }

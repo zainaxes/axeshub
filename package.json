@@ -16,6 +16,7 @@
     "@supabase/supabase-js": "^2.116.0",
     "grapesjs": "^0.23.6",
     "next": "16.3.4",
+    "playwright": "^1.63.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "sharp": "^0.35.4"
