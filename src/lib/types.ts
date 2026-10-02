@@ -368,6 +368,19 @@ export interface ThemeConfig {
 // CUSTOMER PROFILE & COMMUNITY REVIEWS
 // ==========================================
 
+export interface BuilderPage {
+  id: string;
+  store_id: string;
+  page_name: string;
+  page_slug: string;
+  html: string | null;
+  css: string | null;
+  components_json: any | null;
+  styles_json: any | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface CustomerCartItem {
   id: string;
   name: string;

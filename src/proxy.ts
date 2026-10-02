@@ -46,6 +46,26 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Custom Domain & Subdomain Tenant Resolution (Option B: Cloudflare for SaaS)
+  const host = request.headers.get("host")?.toLowerCase() || "";
+  const isAppHost = 
+    host.includes("localhost") || 
+    host.includes("127.0.0.1") || 
+    host.includes("zedwix.com") || 
+    host.includes("vercel.app");
+
+  // If request arrives from a merchant's custom domain (e.g., shop.fashionest.com)
+  if (!isAppHost && !pathname.startsWith("/api") && !pathname.startsWith("/_next")) {
+    const customUrl = request.nextUrl.clone();
+    // Route root or paths seamlessly to the merchant's storefront renderer
+    if (pathname === "/" || pathname === "") {
+      customUrl.pathname = `/s/${host}`;
+    } else if (!pathname.startsWith("/s/")) {
+      customUrl.pathname = `/s/${host}${pathname}`;
+    }
+    return NextResponse.rewrite(customUrl);
+  }
+
   return supabaseResponse;
 }
 

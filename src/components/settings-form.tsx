@@ -12,6 +12,7 @@ interface SettingsFormProps {
     instagram_url: string | null;
     contact_number: string | null;
     theme_config?: any;
+    custom_domain?: string | null;
   };
 }
 
@@ -25,6 +26,9 @@ export function SettingsForm({ store }: SettingsFormProps) {
   );
   const [contactNumber, setContactNumber] = useState(
     store.contact_number ?? ""
+  );
+  const [customDomain, setCustomDomain] = useState(
+    store.custom_domain || store.theme_config?.custom_domain || ""
   );
 
   // Shipping Configuration State
@@ -63,6 +67,7 @@ export function SettingsForm({ store }: SettingsFormProps) {
       whatsappNumber,
       instagramUrl,
       contactNumber,
+      customDomain: customDomain.trim(),
       shipping: {
         deliveryFee: Math.max(0, Number(deliveryFee) || 0),
         freeShippingEnabled,
@@ -129,8 +134,49 @@ export function SettingsForm({ store }: SettingsFormProps) {
             {store.slug}
           </p>
           <p className="text-xs text-muted-foreground mt-1">
-            Store slug is permanent and maps directly to your web storefront address.
+            Store slug is permanent and maps directly to your web storefront address at <code>/s/{store.slug}</code>.
           </p>
+        </div>
+
+        {/* Custom Domain (Option B: Cloudflare for SaaS Architecture) */}
+        <div className="rounded-lg border border-border bg-card p-4 space-y-3">
+          <div>
+            <label htmlFor="custom-domain" className="block text-sm font-medium text-foreground">
+              Custom Domain (Cloudflare / SSL Powered)
+            </label>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Connect your own custom domain (e.g. <code>shop.yourbrand.com</code> or <code>yourbrand.com</code>).
+            </p>
+          </div>
+
+          <div className="flex gap-2">
+            <input
+              id="custom-domain"
+              type="text"
+              value={customDomain}
+              onChange={(e) => setCustomDomain(e.target.value.toLowerCase().replace(/https?:\/\//, "").replace(/\/$/, ""))}
+              placeholder="e.g. shop.fashionest.com"
+              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+            />
+          </div>
+
+          {customDomain && (
+            <div className="rounded-md bg-muted/60 border border-border p-3 text-xs space-y-1.5 font-mono">
+              <div className="font-sans font-semibold text-foreground flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                DNS Configuration for {customDomain}:
+              </div>
+              <div className="text-muted-foreground font-sans">
+                Add the following DNS record at your domain provider (GoDaddy, Namecheap, Cloudflare):
+              </div>
+              <div className="bg-background border border-border rounded px-2.5 py-1.5 text-xs text-foreground select-all">
+                <strong>Type:</strong> CNAME &nbsp;|&nbsp; <strong>Name:</strong> {customDomain.includes(".") && !customDomain.startsWith("www.") ? customDomain.split(".")[0] : "@"} &nbsp;|&nbsp; <strong>Target:</strong> cname.zedwix.com
+              </div>
+              <p className="font-sans text-[11px] text-muted-foreground">
+                Automatic SSL is issued by Cloudflare Edge Gateway within 5-15 minutes once DNS propagates.
+              </p>
+            </div>
+          )}
         </div>
 
         <div>

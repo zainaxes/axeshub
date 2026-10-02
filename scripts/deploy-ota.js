@@ -130,7 +130,7 @@ async function run() {
     versionName,
     apkUrl: `${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`,
     fileSizeMb: parseFloat(apkSizeMb),
-    releaseNotes: "• Dynamic Delivery Charges & Free Shipping Threshold management\n• Live shipping fee calculations on storefront cart and checkout\n• Direct store manager control over courier rates to avoid fuel price loss\n• In-app delivery fee sync to web storefront and database",
+    releaseNotes: "• AI Voice Assistant with Gemini 2.0 Flash Function Calling\n• Draggable floating assistant robot icon\n• Real-time voice queries for revenue, stock, and orders\n• Voice inventory updates & shipping rate management\n• Full multi-language support (English, Urdu, Hindi)",
     forceUpdate: false,
     updatedAt: new Date().toISOString()
   };
