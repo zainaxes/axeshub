@@ -130,7 +130,7 @@ async function run() {
     versionName,
     apkUrl: `${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`,
     fileSizeMb: parseFloat(apkSizeMb),
-    releaseNotes: "• Upgraded AI Voice Assistant to Gemini 3.8 Flash (fastest, high-accuracy)\n• Instant model fallback to Gemini 3 Flash Preview\n• Accurate function-calling with Call ID tracking\n• Fixed robot icon tap gesture for instant opening\n• Full multi-language support (English, Urdu, Hindi)",
+    releaseNotes: "• Full Store Manager: Create, edit, and delete categories via voice\n• Granular Voice Permissions: Enable/disable assistant capabilities in Settings\n• In-App Navigation: Direct voice navigation to any portion or screen\n• Fixed Urdu/Hindi Speech & TTS: Resolved Speaking hang with auto phonetic fallback & safety watchdog\n• Store Settings & Rates: Modify store profile, delivery fees, and order statuses\n• Powered by Gemini 3.8 Flash with intelligent tool-calling",
     forceUpdate: false,
     updatedAt: new Date().toISOString()
   };
