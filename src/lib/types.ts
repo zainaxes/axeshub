@@ -42,6 +42,9 @@ export interface Product {
   product_care?: string | null;
   price: number;
   sale_price: number | null;
+  cost_per_item?: number | null;
+  sku?: string | null;
+  barcode?: string | null;
   stock_tracking_enabled: boolean;
   stock_quantity: number;
   status: ProductStatus;
@@ -66,6 +69,9 @@ export interface ProductVariant {
   store_id: string;
   name: string;
   stock_quantity: number;
+  cost_per_item?: number | null;
+  sku?: string | null;
+  barcode?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -399,6 +405,9 @@ export interface CustomerProfile {
   shipping_address?: string | null;
   avatar_url?: string | null;
   cart_items: CustomerCartItem[];
+  loyalty_points: number;
+  vip_tier: "Bronze" | "Silver" | "Gold" | "VIP";
+  total_spent: number;
   last_active_at?: string;
   created_at: string;
   updated_at: string;
@@ -417,8 +426,14 @@ export interface StoreReview {
   agree_count: number;
   disagree_count: number;
   user_vote?: "agree" | "disagree" | null;
+  status: "published" | "pending" | "rejected";
+  is_verified_buyer: boolean;
+  is_pinned: boolean;
+  merchant_reply?: string | null;
+  replied_at?: string | null;
   created_at: string;
   updated_at: string;
+  product?: { id: string; name: string } | null;
 }
 
 export interface ReviewVote {
@@ -428,3 +443,67 @@ export interface ReviewVote {
   vote_type: "agree" | "disagree";
   created_at: string;
 }
+
+// ==========================================
+// UPSELLS & CROSS-SELLS ENGINE (Shopify App Replacement)
+// ==========================================
+
+export type UpsellOfferType = "product_addon" | "checkout_bump" | "frequently_bought_together";
+export type UpsellDiscountType = "percentage" | "fixed" | "none";
+
+export interface UpsellOffer {
+  id: string;
+  store_id: string;
+  title: string;
+  description: string | null;
+  offer_type: UpsellOfferType;
+  trigger_product_id: string | null;
+  offer_product_id: string;
+  discount_type: UpsellDiscountType;
+  discount_value: number;
+  is_active: boolean;
+  impressions_count: number;
+  conversions_count: number;
+  created_at: string;
+  updated_at: string;
+  trigger_product?: { id: string; name: string } | null;
+  offer_product?: { id: string; name: string; price: number; sale_price: number | null } | null;
+}
+
+// ==========================================
+// MARKETING AUTOMATION & RECOVERY (Klaviyo / SMSBump Replacement)
+// ==========================================
+
+export type AutomationTriggerEvent =
+  | "abandoned_checkout"
+  | "order_created"
+  | "order_shipped"
+  | "order_delivered"
+  | "customer_registered";
+
+export type AutomationChannel = "whatsapp_link" | "email" | "webhook";
+
+export interface AutomationRule {
+  id: string;
+  store_id: string;
+  trigger_event: AutomationTriggerEvent;
+  channel: AutomationChannel;
+  delay_minutes: number;
+  is_active: boolean;
+  template_subject: string | null;
+  template_body: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface LoyaltyTransaction {
+  id: string;
+  store_id: string;
+  customer_id: string;
+  points: number;
+  reason: string;
+  order_id?: string | null;
+  created_at: string;
+}
+
+

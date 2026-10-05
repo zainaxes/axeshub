@@ -52,6 +52,9 @@ interface ProductFormData {
   name: string;
   price: number;
   salePrice: number | null;
+  costPerItem?: number | null;
+  sku?: string | null;
+  barcode?: string | null;
   categoryId: string | null;
   description: string | null;
   overview?: string | null;
@@ -60,7 +63,7 @@ interface ProductFormData {
   stockQuantity: number;
   status: string;
   isHeroFeatured?: boolean;
-  variants: { id?: string; name: string; stockQuantity: number }[];
+  variants: { id?: string; name: string; stockQuantity: number; costPerItem?: number | null; sku?: string | null; barcode?: string | null }[];
 }
 
 function validateProduct(data: ProductFormData): string | null {
@@ -78,6 +81,9 @@ function validateProduct(data: ProductFormData): string | null {
   }
   if (data.salePrice !== null && data.salePrice > data.price) {
     return "Sale price cannot exceed the regular price.";
+  }
+  if (data.costPerItem !== null && data.costPerItem !== undefined && data.costPerItem < 0) {
+    return "Cost per item cannot be negative.";
   }
   if (data.stockQuantity < 0) {
     return "Stock quantity cannot be negative.";
@@ -125,6 +131,9 @@ export async function createProduct(
         product_care: data.productCare?.trim() || null,
         price: data.price,
         sale_price: data.salePrice,
+        cost_per_item: data.costPerItem || null,
+        sku: data.sku?.trim() || null,
+        barcode: data.barcode?.trim() || null,
         stock_tracking_enabled: data.stockTrackingEnabled,
         stock_quantity: finalStockQuantity,
         status: data.status,
@@ -145,6 +154,9 @@ export async function createProduct(
         store_id: storeId,
         name: v.name.trim(),
         stock_quantity: v.stockQuantity,
+        cost_per_item: v.costPerItem || null,
+        sku: v.sku?.trim() || null,
+        barcode: v.barcode?.trim() || null,
       }));
 
       const { error: variantError } = await supabase
@@ -204,6 +216,9 @@ export async function updateProduct(
         product_care: data.productCare?.trim() || null,
         price: data.price,
         sale_price: data.salePrice,
+        cost_per_item: data.costPerItem || null,
+        sku: data.sku?.trim() || null,
+        barcode: data.barcode?.trim() || null,
         stock_tracking_enabled: data.stockTrackingEnabled,
         stock_quantity: totalVariantStock,
         status: data.status,
@@ -230,6 +245,9 @@ export async function updateProduct(
         store_id: storeId,
         name: v.name.trim(),
         stock_quantity: v.stockQuantity,
+        cost_per_item: v.costPerItem || null,
+        sku: v.sku?.trim() || null,
+        barcode: v.barcode?.trim() || null,
       }));
 
       await supabase.from("product_variants").insert(variantRows);

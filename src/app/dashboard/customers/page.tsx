@@ -20,7 +20,7 @@ export default async function CustomersDashboardPage() {
   // Fetch real registered customer profiles
   const { data: customerData, error } = await supabase
     .from("customer_profiles")
-    .select("id, name, email, phone, shipping_address, avatar_url, cart_items, last_active_at, created_at")
+    .select("id, name, email, phone, shipping_address, avatar_url, cart_items, loyalty_points, vip_tier, total_spent, last_active_at, created_at")
     .eq("store_id", storeId)
     .order("created_at", { ascending: false });
 
@@ -100,6 +100,7 @@ export default async function CustomersDashboardPage() {
                 <tr className="border-b border-border bg-muted/40 font-semibold text-muted-foreground">
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Contact</th>
+                  <th className="py-3 px-4">Tier Status</th>
                   <th className="py-3 px-4">Address</th>
                   <th className="py-3 px-4">Active Cart Items</th>
                   <th className="py-3 px-4">Joined</th>
@@ -128,14 +129,29 @@ export default async function CustomersDashboardPage() {
                       <td className="py-3.5 px-4 font-mono">
                         {c.phone || <span className="text-muted-foreground italic">No phone</span>}
                       </td>
+                      <td className="py-3.5 px-4">
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${
+                            c.vip_tier === "VIP"
+                              ? "bg-purple-100 text-purple-800 border border-purple-300"
+                              : c.vip_tier === "Gold"
+                              ? "bg-amber-100 text-amber-800 border border-amber-300"
+                              : c.vip_tier === "Silver"
+                              ? "bg-slate-200 text-slate-800 border border-slate-300"
+                              : "bg-orange-50 text-orange-800 border border-orange-200"
+                          }`}
+                        >
+                          {c.vip_tier || "Bronze"} ({c.loyalty_points || 0} pts)
+                        </span>
+                      </td>
                       <td className="py-3.5 px-4 max-w-[200px] truncate text-muted-foreground">
                         {c.shipping_address || <span className="italic">Not specified</span>}
                       </td>
                       <td className="py-3.5 px-4">
                         {cartCount > 0 ? (
                           <div className="space-y-1">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400">
-                              🛒 {cartCount} item{cartCount > 1 ? "s" : ""} (Rs. {cartSubtotal.toLocaleString()})
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-800 border border-amber-300">
+                              {cartCount} item{cartCount > 1 ? "s" : ""} (Rs. {cartSubtotal.toLocaleString()})
                             </span>
                             <div className="text-[11px] text-muted-foreground max-w-[220px] truncate">
                               {(c.cart_items || []).map((it) => `${it.name} (x${it.quantity})`).join(", ")}

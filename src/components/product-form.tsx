@@ -35,6 +35,11 @@ export function ProductForm({
   const [salePrice, setSalePrice] = useState(
     product?.sale_price?.toString() ?? ""
   );
+  const [costPerItem, setCostPerItem] = useState(
+    product?.cost_per_item?.toString() ?? ""
+  );
+  const [sku, setSku] = useState(product?.sku ?? "");
+  const [barcode, setBarcode] = useState(product?.barcode ?? "");
   const [categoryList, setCategoryList] = useState(categories);
   const [categoryId, setCategoryId] = useState(product?.category_id ?? "");
   const [isAddingCategory, setIsAddingCategory] = useState(false);
@@ -64,12 +69,15 @@ export function ProductForm({
 
   // Variants
   const [formVariants, setFormVariants] = useState<
-    { id?: string; name: string; stockQuantity: string }[]
+    { id?: string; name: string; stockQuantity: string; costPerItem?: string; sku?: string; barcode?: string }[]
   >(
     variants.map((v) => ({
       id: v.id,
       name: v.name,
       stockQuantity: v.stock_quantity.toString(),
+      costPerItem: v.cost_per_item?.toString() ?? "",
+      sku: v.sku ?? "",
+      barcode: v.barcode ?? "",
     }))
   );
 
@@ -109,6 +117,9 @@ export function ProductForm({
       id: v.id,
       name: v.name,
       stockQuantity: parseInt(v.stockQuantity) || 0,
+      costPerItem: v.costPerItem ? parseFloat(v.costPerItem) : null,
+      sku: v.sku?.trim() || null,
+      barcode: v.barcode?.trim() || null,
     }));
 
     const totalVariantStock = parsedVariants.reduce((sum, v) => sum + v.stockQuantity, 0);
@@ -127,6 +138,9 @@ export function ProductForm({
       name,
       price: parseFloat(price) || 0,
       salePrice: salePrice ? parseFloat(salePrice) : null,
+      costPerItem: costPerItem ? parseFloat(costPerItem) : null,
+      sku: sku.trim() || null,
+      barcode: barcode.trim() || null,
       categoryId: categoryId || null,
       description: finalDesc || null,
       overview: overview.trim() || null,
@@ -483,11 +497,11 @@ export function ProductForm({
         />
       </div>
 
-      {/* Price row */}
-      <div className="grid grid-cols-2 gap-4">
+      {/* Price & COGS row */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label htmlFor="product-price" className="block text-sm font-medium mb-1.5">
-            Price ({CURRENCY_SYMBOL})
+            Selling Price ({CURRENCY_SYMBOL})
           </label>
           <input
             id="product-price"
@@ -503,7 +517,7 @@ export function ProductForm({
         </div>
         <div>
           <label htmlFor="product-sale-price" className="block text-sm font-medium mb-1.5">
-            Sale price ({CURRENCY_SYMBOL})
+            Sale Price ({CURRENCY_SYMBOL})
           </label>
           <input
             id="product-sale-price"
@@ -513,6 +527,51 @@ export function ProductForm({
             min="0"
             step="0.01"
             placeholder="Optional"
+            className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+          />
+        </div>
+        <div>
+          <label htmlFor="product-cost-price" className="block text-sm font-medium mb-1.5">
+            Cost per item ({CURRENCY_SYMBOL})
+          </label>
+          <input
+            id="product-cost-price"
+            type="number"
+            value={costPerItem}
+            onChange={(e) => setCostPerItem(e.target.value)}
+            min="0"
+            step="0.01"
+            placeholder="Cost to produce/buy"
+            className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+          />
+        </div>
+      </div>
+
+      {/* SKU & Barcode row */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="product-sku" className="block text-sm font-medium mb-1.5">
+            SKU (Stock Keeping Unit)
+          </label>
+          <input
+            id="product-sku"
+            type="text"
+            value={sku}
+            onChange={(e) => setSku(e.target.value)}
+            placeholder="e.g. TSH-BLK-001"
+            className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+          />
+        </div>
+        <div>
+          <label htmlFor="product-barcode" className="block text-sm font-medium mb-1.5">
+            Barcode (ISBN, UPC, GTIN)
+          </label>
+          <input
+            id="product-barcode"
+            type="text"
+            value={barcode}
+            onChange={(e) => setBarcode(e.target.value)}
+            placeholder="e.g. 8901234567890"
             className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
           />
         </div>

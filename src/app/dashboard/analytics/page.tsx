@@ -15,8 +15,8 @@ export default async function AnalyticsPage() {
   const storeId = ctx.storeId;
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch orders and order items
-  const [ordersRes, itemsRes] = await Promise.all([
+  // Fetch orders, order items with product cost, and products
+  const [ordersRes, itemsRes, productsRes] = await Promise.all([
     supabase
       .from("orders")
       .select("id, total_price, subtotal, discount_amount, fulfillment_status, payment_status, created_at")
@@ -24,12 +24,24 @@ export default async function AnalyticsPage() {
       .order("created_at", { ascending: true }),
     supabase
       .from("order_items")
-      .select("product_name, quantity, price, line_total")
+      .select("product_id, product_name, quantity, price, line_total")
+      .eq("store_id", storeId),
+    supabase
+      .from("products")
+      .select("id, cost_per_item")
       .eq("store_id", storeId),
   ]);
 
   const orders = ordersRes.data || [];
   const items = itemsRes.data || [];
+  const products = productsRes.data || [];
+
+  const productCostMap = new Map<string, number>();
+  products.forEach((p) => {
+    if (p.cost_per_item !== null && p.cost_per_item !== undefined) {
+      productCostMap.set(p.id, Number(p.cost_per_item));
+    }
+  });
 
   const nonCancelledOrders = orders.filter((o) => o.fulfillment_status !== "cancelled");
   const completedOrders = orders.filter((o) => o.fulfillment_status === "delivered");
@@ -37,6 +49,16 @@ export default async function AnalyticsPage() {
   const totalOrdersCount = nonCancelledOrders.length;
   const averageOrderValue = totalOrdersCount > 0 ? Math.round(netSales / totalOrdersCount) : 0;
   const deliverySuccessRate = orders.length > 0 ? Math.round((completedOrders.length / orders.length) * 100) : 0;
+
+  // Calculate COGS and Gross Profit
+  let totalCogs = 0;
+  items.forEach((it) => {
+    if (it.product_id && productCostMap.has(it.product_id)) {
+      totalCogs += (productCostMap.get(it.product_id)! * (it.quantity || 1));
+    }
+  });
+  const grossProfit = Math.max(0, netSales - totalCogs);
+  const profitMargin = netSales > 0 ? Math.round((grossProfit / netSales) * 100) : 0;
 
   // Aggregate daily revenue for the last 7 days
   const now = new Date();
@@ -94,7 +116,7 @@ export default async function AnalyticsPage() {
       </div>
 
       {/* KPI Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
         <div className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-center justify-between text-muted-foreground">
             <span className="text-xs font-semibold uppercase tracking-wider">Net Sales</span>
@@ -107,6 +129,19 @@ export default async function AnalyticsPage() {
             {CURRENCY_SYMBOL} {netSales.toLocaleString()}
           </div>
           <div className="text-xs text-muted-foreground mt-0.5">Total collected & confirmed</div>
+        </div>
+
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="flex items-center justify-between text-muted-foreground">
+            <span className="text-xs font-semibold uppercase tracking-wider">Gross Profit</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </div>
+          <div className="text-2xl font-bold text-emerald-600 mt-2">
+            {CURRENCY_SYMBOL} {grossProfit.toLocaleString()}
+          </div>
+          <div className="text-xs text-muted-foreground mt-0.5">{profitMargin}% margin after COGS</div>
         </div>
 
         <div className="rounded-xl border border-border bg-card p-4">

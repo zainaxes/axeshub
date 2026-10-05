@@ -52,11 +52,13 @@ export async function GET(
     if (customer) currentCustomerId = customer.id;
   }
 
-  // Fetch reviews
+  // Fetch reviews (only published, pinned first, then newest)
   const { data: reviews, error } = await supabase
     .from("store_reviews")
-    .select("id, customer_name, customer_city, subject, comment, rating, agree_count, disagree_count, created_at, product_id")
+    .select("id, customer_name, customer_city, subject, comment, rating, agree_count, disagree_count, created_at, product_id, is_verified_buyer, is_pinned, merchant_reply")
     .eq("store_id", store.id)
+    .neq("status", "rejected")
+    .order("is_pinned", { ascending: false })
     .order("created_at", { ascending: false });
 
   if (error) {
