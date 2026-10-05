@@ -506,4 +506,46 @@ export interface LoyaltyTransaction {
   created_at: string;
 }
 
+// ==========================================
+// TIERED QUANTITY BREAKS (Kaching Bundles Replacement)
+// ==========================================
+
+export interface QuantityBreak {
+  id: string;
+  store_id: string;
+  product_id: string | null;
+  min_quantity: number;
+  discount_percentage: number;
+  badge_label: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  product?: { id: string; name: string; price: number } | null;
+}
+
+// ==========================================
+// CUSTOMER SUPPORT & TICKETING (Gorgias Replacement)
+// ==========================================
+
+export type TicketStatus = "open" | "in_progress" | "resolved" | "closed";
+export type TicketPriority = "low" | "normal" | "urgent";
+
+export interface SupportTicket {
+  id: string;
+  store_id: string;
+  ticket_number: number;
+  customer_name: string;
+  customer_email: string | null;
+  customer_phone: string;
+  order_code: string | null;
+  subject: string;
+  message: string;
+  status: TicketStatus;
+  priority: TicketPriority;
+  merchant_notes: string | null;
+  resolved_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 

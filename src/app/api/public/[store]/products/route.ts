@@ -33,6 +33,11 @@ export async function GET(
   const url = new URL(req.url);
   const categorySlug = url.searchParams.get("category");
   const rawSearch = url.searchParams.get("q") || url.searchParams.get("search");
+  const sortBy = url.searchParams.get("sort"); // price_asc, price_desc, newest, popular
+  const minPrice = url.searchParams.get("min_price") ? parseFloat(url.searchParams.get("min_price")!) : null;
+  const maxPrice = url.searchParams.get("max_price") ? parseFloat(url.searchParams.get("max_price")!) : null;
+  const inStockOnly = url.searchParams.get("in_stock") === "true";
+
   // Sanitize search: escape ILIKE wildcards and limit length
   const searchQuery = rawSearch
     ? rawSearch.slice(0, 200).replace(/%/g, "\\%").replace(/_/g, "\\_")
@@ -44,7 +49,7 @@ export async function GET(
   const from = (page - 1) * limit;
   const to = from + limit - 1;
 
-  // Build query â€” only published products with count
+  // Build query - only published products with count
   let query = supabase
     .from("products")
     .select(
@@ -52,12 +57,35 @@ export async function GET(
       { count: "exact" }
     )
     .eq("store_id", store.id)
-    .eq("status", "published")
-    .order("created_at", { ascending: false });
+    .eq("status", "published");
+
+  // Dynamic sorting (Search & Discovery)
+  if (sortBy === "price_asc") {
+    query = query.order("price", { ascending: true });
+  } else if (sortBy === "price_desc") {
+    query = query.order("price", { ascending: false });
+  } else if (sortBy === "popular") {
+    query = query.order("is_hero_featured", { ascending: false }).order("created_at", { ascending: false });
+  } else {
+    query = query.order("created_at", { ascending: false });
+  }
+
+  // Price range filters
+  if (minPrice !== null && !isNaN(minPrice)) {
+    query = query.gte("price", minPrice);
+  }
+  if (maxPrice !== null && !isNaN(maxPrice)) {
+    query = query.lte("price", maxPrice);
+  }
+
+  // In-stock availability filter
+  if (inStockOnly) {
+    query = query.gt("stock_quantity", 0);
+  }
 
   // Search filter
   if (searchQuery) {
-    query = query.ilike("name", `%${searchQuery}%`);
+    query = query.or(`name.ilike.%${searchQuery}%,description.ilike.%${searchQuery}%`);
   }
 
   // Category filter
