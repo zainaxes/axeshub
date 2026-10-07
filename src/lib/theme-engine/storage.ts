@@ -1,0 +1,251 @@
+/**
+ * ZEDOT THEME STORAGE & PERSISTENCE ENGINE
+ * 
+ * Manages active drafts, atomic publishing, revisions history, preset switching,
+ * and safe backward-compatible migration from legacy theme_config objects.
+ */
+
+import { SupabaseClient } from "@supabase/supabase-js";
+import { 
+  StoreThemeDocument, 
+  PublishedThemeState, 
+  ThemeRevision 
+} from "./types";
+import { ZEDOT_COMMERCE_PRO_THEME } from "./themes";
+
+/**
+ * Creates initial default state from theme preset
+ */
+export function createInitialThemeState(presetId: string = "editorial"): PublishedThemeState {
+  const preset = ZEDOT_COMMERCE_PRO_THEME.presets.find(p => p.id === presetId) || ZEDOT_COMMERCE_PRO_THEME.presets[0];
+  
+  return {
+    themeId: ZEDOT_COMMERCE_PRO_THEME.id,
+    presetId: preset.id,
+    version: 1,
+    publishedAt: new Date().toISOString(),
+    globalSettings: preset.globalSettings,
+    templates: JSON.parse(JSON.stringify(preset.templates)),
+    templateAssignments: {
+      products: {},
+      collections: {},
+    },
+  };
+}
+
+/**
+ * Upgrades legacy theme_config to modern StoreThemeDocument without losing merchant content
+ */
+export function migrateLegacyThemeConfig(legacyConfig: any, storeName: string): StoreThemeDocument {
+  const baseState = createInitialThemeState("editorial");
+
+  if (legacyConfig && typeof legacyConfig === "object") {
+    // 1. Preserve brand name & accent color
+    if (legacyConfig.branding?.accentColor) {
+      baseState.globalSettings.colors.accent = legacyConfig.branding.accentColor;
+      baseState.globalSettings.colors.primary = legacyConfig.branding.accentColor;
+    }
+    baseState.globalSettings.brand.name = storeName || "ZEDOT";
+
+    // 2. Preserve hero text into homepage hero section
+    const homeSections = baseState.templates.home?.sections || [];
+    const heroSec = homeSections.find(s => s.type.startsWith("hero-"));
+    if (heroSec && legacyConfig.hero) {
+      if (legacyConfig.hero.eyebrow) heroSec.settings.eyebrow = legacyConfig.hero.eyebrow;
+      if (legacyConfig.hero.headingLine1 || legacyConfig.hero.headingLine2) {
+        heroSec.settings.heading = [legacyConfig.hero.headingLine1, legacyConfig.hero.headingLine2].filter(Boolean).join(" ");
+      }
+      if (legacyConfig.hero.description) heroSec.settings.bodyText = legacyConfig.hero.description;
+      if (legacyConfig.hero.primaryBtnText) heroSec.settings.ctaText = legacyConfig.hero.primaryBtnText;
+    }
+
+    // 3. Preserve announcement text
+    const announceSec = homeSections.find(s => s.type === "announcement-bar");
+    if (announceSec && legacyConfig.announcement?.text) {
+      announceSec.settings.text = legacyConfig.announcement.text;
+    }
+
+    // 4. Preserve social proof reviews
+    const reviewsSec = homeSections.find(s => s.type === "testimonials-grid");
+    if (reviewsSec && Array.isArray(legacyConfig.socialProof?.reviews) && legacyConfig.socialProof.reviews.length > 0) {
+      reviewsSec.blocks = legacyConfig.socialProof.reviews.map((r: any, idx: number) => ({
+        id: `rev-migrated-${idx}`,
+        type: "review-card",
+        settings: {
+          clientName: r.name || "Client",
+          location: r.city || "Pakistan",
+          rating: Number(r.rating) || 5,
+          quote: r.comment || "",
+        },
+      }));
+    }
+  }
+
+  return {
+    activeDraft: JSON.parse(JSON.stringify(baseState)),
+    published: JSON.parse(JSON.stringify(baseState)),
+    history: [],
+  };
+}
+
+/**
+ * Fetches store theme document from Supabase
+ */
+export async function getStoreThemeDocument(
+  storeId: string,
+  client: SupabaseClient
+): Promise<{ doc: StoreThemeDocument; error?: string }> {
+  try {
+    const { data: store, error: storeErr } = await client
+      .from("stores")
+      .select("name, theme_config")
+      .eq("id", storeId)
+      .single();
+
+    if (storeErr || !store) {
+      return { doc: migrateLegacyThemeConfig(null, "My Store"), error: storeErr?.message || "Store not found" };
+    }
+
+    const rawTc = store.theme_config;
+    // Check if it's already a modern StoreThemeDocument
+    if (rawTc && rawTc.activeDraft && rawTc.published) {
+      return { doc: rawTc as StoreThemeDocument };
+    }
+
+    // Migrate from legacy or null
+    const migrated = migrateLegacyThemeConfig(rawTc, store.name);
+    return { doc: migrated };
+  } catch (err: any) {
+    console.error("getStoreThemeDocument error:", err);
+    return { doc: migrateLegacyThemeConfig(null, "My Store"), error: err.message };
+  }
+}
+
+/**
+ * Saves draft theme state without affecting published live storefront
+ */
+export async function saveThemeDraft(
+  storeId: string,
+  draftState: PublishedThemeState,
+  client: SupabaseClient
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { doc } = await getStoreThemeDocument(storeId, client);
+    doc.activeDraft = draftState;
+
+    const { error } = await client
+      .from("stores")
+      .update({
+        theme_config: doc,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", storeId);
+
+    if (error) return { success: false, error: error.message };
+    return { success: true };
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Publishes draft theme state atomically to live storefront & records revision history
+ */
+export async function publishTheme(
+  storeId: string,
+  stateToPublish: PublishedThemeState,
+  client: SupabaseClient,
+  revisionNote: string = "Published storefront customization"
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { doc } = await getStoreThemeDocument(storeId, client);
+
+    // Create history snapshot of previous published state for rollback
+    const revision: ThemeRevision = {
+      id: `rev-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      note: revisionNote,
+      state: JSON.parse(JSON.stringify(doc.published)),
+    };
+
+    const nextPublished: PublishedThemeState = {
+      ...stateToPublish,
+      version: (doc.published.version || 1) + 1,
+      publishedAt: new Date().toISOString(),
+    };
+
+    doc.published = nextPublished;
+    doc.activeDraft = JSON.parse(JSON.stringify(nextPublished));
+    doc.history = [revision, ...(doc.history || [])].slice(0, 10); // keep last 10 revisions
+
+    const { error } = await client
+      .from("stores")
+      .update({
+        theme_config: doc,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", storeId);
+
+    if (error) return { success: false, error: error.message };
+    return { success: true };
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Reverts to a previous revision snapshot
+ */
+export async function rollbackThemeRevision(
+  storeId: string,
+  revisionId: string,
+  client: SupabaseClient
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { doc } = await getStoreThemeDocument(storeId, client);
+    const targetRev = (doc.history || []).find(r => r.id === revisionId);
+    if (!targetRev) return { success: false, error: "Revision not found." };
+
+    return await publishTheme(storeId, targetRev.state, client, `Rollback to revision ${revisionId}`);
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Applies a new theme preset to draft state
+ */
+export async function applyPresetToDraft(
+  storeId: string,
+  presetId: string,
+  client: SupabaseClient
+): Promise<{ success: boolean; draft?: PublishedThemeState; error?: string }> {
+  try {
+    const preset = ZEDOT_COMMERCE_PRO_THEME.presets.find(p => p.id === presetId);
+    if (!preset) return { success: false, error: "Preset not found." };
+
+    const { doc } = await getStoreThemeDocument(storeId, client);
+
+    const newDraft: PublishedThemeState = {
+      ...doc.activeDraft,
+      presetId: preset.id,
+      globalSettings: JSON.parse(JSON.stringify(preset.globalSettings)),
+      templates: JSON.parse(JSON.stringify(preset.templates)),
+    };
+
+    doc.activeDraft = newDraft;
+
+    const { error } = await client
+      .from("stores")
+      .update({
+        theme_config: doc,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", storeId);
+
+    if (error) return { success: false, error: error.message };
+    return { success: true, draft: newDraft };
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}

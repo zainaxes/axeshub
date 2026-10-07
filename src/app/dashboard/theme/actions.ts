@@ -2,126 +2,139 @@
 
 import { getStoreAndClient } from "@/lib/current-store";
 import { revalidatePath } from "next/cache";
-import { ThemeConfig } from "@/lib/types";
-import { DEFAULT_THEME_CONFIG } from "@/lib/theme-defaults";
+import { 
+  getStoreThemeDocument, 
+  saveThemeDraft, 
+  publishTheme, 
+  applyPresetToDraft,
+  rollbackThemeRevision
+} from "@/lib/theme-engine/storage";
+import { loadStoreCommerceContext, CommerceContext } from "@/lib/theme-engine/bindings";
+import { StoreThemeDocument, PublishedThemeState } from "@/lib/theme-engine/types";
+import { AVAILABLE_THEMES } from "@/lib/theme-engine/themes";
 
-export async function getThemeData(): Promise<{
-  themeConfig: ThemeConfig;
-  products: { id: string; name: string; slug: string; price: number; salePrice?: number | null; imageUrl?: string }[];
+export interface ThemeStudioData {
+  themeDoc: StoreThemeDocument;
+  commerce: CommerceContext;
+  availableThemes: typeof AVAILABLE_THEMES;
   storeName: string;
   storeSlug: string;
   error?: string;
-}> {
-  try {
-    const { storeId, client, ctx } = await getStoreAndClient();
-
-    // Fetch store theme config
-    const { data: store, error: storeErr } = await client
-      .from("stores")
-      .select("name, slug, theme_config")
-      .eq("id", storeId)
-      .single();
-
-    if (storeErr || !store) {
-      return {
-        themeConfig: DEFAULT_THEME_CONFIG,
-        products: [],
-        storeName: "My Store",
-        storeSlug: "",
-        error: storeErr?.message || "Store not found",
-      };
-    }
-
-    // Fetch store products for featured piece selector
-    const { data: productsData } = await client
-      .from("products")
-      .select("id, name, slug, price, sale_price, images")
-      .eq("store_id", storeId)
-      .eq("is_archived", false)
-      .order("created_at", { ascending: false });
-
-    const products = (productsData || []).map((p: any) => ({
-      id: p.id,
-      name: p.name,
-      slug: p.slug,
-      price: Number(p.price) || 0,
-      salePrice: p.sale_price ? Number(p.sale_price) : null,
-      imageUrl: p.images && p.images.length > 0 ? p.images[0].url : undefined,
-    }));
-
-    const themeConfig: ThemeConfig = (store as any).theme_config || DEFAULT_THEME_CONFIG;
-
-    return {
-      themeConfig,
-      products,
-      storeName: store.name,
-      storeSlug: store.slug,
-    };
-  } catch (err: any) {
-    console.error("getThemeData error:", err);
-    return {
-      themeConfig: DEFAULT_THEME_CONFIG,
-      products: [],
-      storeName: "",
-      storeSlug: "",
-      error: err.message,
-    };
-  }
 }
 
-export async function saveThemeData(
-  config: ThemeConfig
-): Promise<{ success: boolean; error?: string }> {
+/**
+ * Loads the complete Theme Studio data payload
+ */
+export async function getThemeStudioData(): Promise<ThemeStudioData> {
   try {
     const { storeId, client } = await getStoreAndClient();
 
-    // Fetch existing theme_config to preserve shipping, coupons, and countdownTimer
-    const { data: storeData } = await client
-      .from("stores")
-      .select("theme_config")
-      .eq("id", storeId)
-      .single();
+    const [docResult, commerce] = await Promise.all([
+      getStoreThemeDocument(storeId, client),
+      loadStoreCommerceContext(storeId, client),
+    ]);
 
-    const existingTc = (storeData?.theme_config as Record<string, any>) || {};
-    const mergedConfig = {
-      ...existingTc,
-      ...config,
-      // Retain existing shipping config if not explicitly overwritten
-      shipping: config.shipping || existingTc.shipping,
-      coupons: (config as any).coupons || existingTc.coupons,
-      countdownTimer: (config as any).countdownTimer || existingTc.countdownTimer,
+    return {
+      themeDoc: docResult.doc,
+      commerce,
+      availableThemes: AVAILABLE_THEMES,
+      storeName: commerce.store.name,
+      storeSlug: commerce.store.slug,
+      error: docResult.error,
     };
+  } catch (err: any) {
+    console.error("getThemeStudioData error:", err);
+    throw new Error(err.message || "Failed to load theme studio data.");
+  }
+}
 
-    const { error: updateErr } = await client
+/**
+ * Saves draft configuration without affecting live storefront
+ */
+export async function saveThemeDraftAction(
+  draft: PublishedThemeState
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { storeId, client } = await getStoreAndClient();
+    return await saveThemeDraft(storeId, draft, client);
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Publishes draft atomically to the live storefront
+ */
+export async function publishThemeAction(
+  stateToPublish: PublishedThemeState,
+  note?: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { storeId, client, ctx } = await getStoreAndClient();
+    const res = await publishTheme(storeId, stateToPublish, client, note);
+    if (res.success) {
+      if (ctx?.storeSlug) {
+        revalidatePath(`/s/${ctx.storeSlug}`);
+        revalidatePath(`/s/${ctx.storeSlug}/new-drops`);
+      }
+      revalidatePath("/dashboard/theme");
+    }
+    return res;
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Applies a theme preset to the draft
+ */
+export async function applyPresetAction(
+  presetId: string
+): Promise<{ success: boolean; draft?: PublishedThemeState; error?: string }> {
+  try {
+    const { storeId, client } = await getStoreAndClient();
+    const res = await applyPresetToDraft(storeId, presetId, client);
+    revalidatePath("/dashboard/theme");
+    return res;
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Reverts to a previous revision
+ */
+export async function rollbackRevisionAction(
+  revisionId: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { storeId, client, ctx } = await getStoreAndClient();
+    const res = await rollbackThemeRevision(storeId, revisionId, client);
+    if (res.success && ctx?.storeSlug) {
+      revalidatePath(`/s/${ctx.storeSlug}`);
+      revalidatePath("/dashboard/theme");
+    }
+    return res;
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Backwards compatibility helper for legacy theme config
+ */
+export async function saveThemeData(config: any): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { storeId, client, ctx } = await getStoreAndClient();
+    const { error } = await client
       .from("stores")
-      .update({
-        theme_config: mergedConfig,
-        updated_at: new Date().toISOString(),
-      })
+      .update({ theme_config: config })
       .eq("id", storeId);
-
-    if (updateErr) {
-      return { success: false, error: updateErr.message };
-    }
-
-    // If featuredProductId is set, update is_hero flags
-    if (config.hero.featuredProductId) {
-      await client
-        .from("products")
-        .update({ is_hero: false })
-        .eq("store_id", storeId);
-
-      await client
-        .from("products")
-        .update({ is_hero: true })
-        .eq("id", config.hero.featuredProductId)
-        .eq("store_id", storeId);
-    }
-
+    if (error) throw error;
+    if (ctx?.storeSlug) revalidatePath(`/s/${ctx.storeSlug}`);
     revalidatePath("/dashboard/theme");
     return { success: true };
   } catch (err: any) {
-    console.error("saveThemeData error:", err);
     return { success: false, error: err.message };
   }
 }
