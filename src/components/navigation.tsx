@@ -176,11 +176,11 @@ export function DashboardTopBar({
             href={isSuperAdmin && !isManagingStore ? "/dashboard/admin/stores" : "/dashboard"}
             className="flex items-center gap-2"
           >
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center p-1 shadow-xs">
-              <img src="/logo.png" alt="ZedHub" className="w-full h-full object-contain filter brightness-110" />
+            <div className="w-7 h-7 rounded-full overflow-hidden border border-emerald-500/30 flex items-center justify-center shadow-xs">
+              <img src="/zedot-logo.png" alt="ZEDOT" className="w-full h-full object-cover" />
             </div>
             <span className="font-semibold text-sm tracking-tight text-white/95 hidden sm:inline">
-              ZedHub
+              ZEDOT
             </span>
           </Link>
 

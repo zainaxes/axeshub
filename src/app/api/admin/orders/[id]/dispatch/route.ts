@@ -76,7 +76,7 @@ export async function POST(
     return NextResponse.json({ error: updateErr.message }, { status: 500 });
   }
 
-  const storeName = order.stores?.name || "ZedHub Store";
+  const storeName = order.stores?.name || "ZEDOT Store";
   const whatsappUrl = CourierLogisticsService.generateDispatchedWhatsAppUrl({
     customerName: order.customer_name,
     customerPhone: order.customer_phone,

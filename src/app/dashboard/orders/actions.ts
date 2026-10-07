@@ -201,7 +201,7 @@ export async function dispatchOrderWithCourier(
     return { success: false, error: updateErr.message };
   }
 
-  const storeName = order.stores?.name || "ZedHub Store";
+  const storeName = order.stores?.name || "ZEDOT Store";
   const whatsappUrl = CourierLogisticsService.generateDispatchedWhatsAppUrl({
     customerName: order.customer_name,
     customerPhone: order.customer_phone,

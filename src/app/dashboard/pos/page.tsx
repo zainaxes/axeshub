@@ -66,14 +66,20 @@ export default async function PointOfSalePage() {
             📱
           </div>
           <h2 className="text-xl font-bold text-white tracking-tight">
-            Sign in and start selling with POS
+            Sign in and start selling with ZEDOT POS
           </h2>
           <p className="text-xs text-emerald-200/70 max-w-md">
-            Scan the QR code with your mobile camera or tablet to download the Zedhub POS companion app. All in-store transactions synchronize live with your store.
+            Scan the QR code with your phone or tablet to download the ZEDOT POS companion app. Commerce, Built In — all in-store transactions synchronize live with your store.
           </p>
         </div>
 
-        <div className="bg-white p-3 rounded-2xl shadow-xl shrink-0 flex flex-col items-center">
+        <a 
+          href="https://pub-2d74ef5720014a50b17f3a9a5cf2be0a.r2.dev/updates/zedot-manager.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-white p-3 rounded-2xl shadow-xl shrink-0 flex flex-col items-center hover:scale-105 transition-transform"
+          title="Click or scan to download ZEDOT APK"
+        >
           {/* Stylized QR Code Visual */}
           <div className="w-28 h-28 bg-neutral-950 rounded-lg p-2 flex flex-col justify-between">
             <div className="flex justify-between">
@@ -85,7 +91,7 @@ export default async function PointOfSalePage() {
               </div>
             </div>
             <div className="flex items-center justify-center">
-              <span className="text-[9px] font-bold text-emerald-400 font-mono">ZED-POS</span>
+              <span className="text-[9px] font-bold text-emerald-400 font-mono">ZEDOT</span>
             </div>
             <div className="flex justify-between">
               <div className="w-7 h-7 bg-white rounded-xs p-1 flex items-center justify-center">
@@ -94,8 +100,8 @@ export default async function PointOfSalePage() {
               <div className="w-4 h-4 bg-white/70 rounded-xs" />
             </div>
           </div>
-          <span className="text-[10px] font-semibold text-neutral-800 mt-2">Scan to install</span>
-        </div>
+          <span className="text-[10px] font-semibold text-neutral-800 mt-2">Tap / Scan to install</span>
+        </a>
       </div>
 
       {/* Analytics Card matching Screenshot (156) */}
@@ -147,7 +153,7 @@ export default async function PointOfSalePage() {
             👥
           </div>
           <div>
-            <h3 className="text-xs font-bold text-neutral-900">What&apos;s new in Zedhub POS</h3>
+            <h3 className="text-xs font-bold text-neutral-900">What&apos;s new in ZEDOT POS</h3>
             <p className="text-[11px] text-neutral-500">
               Stay current on retail releases, hardware compatibility, and cash tracking workflows.
             </p>

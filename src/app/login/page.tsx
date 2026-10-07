@@ -71,7 +71,7 @@ export default function AuthPage() {
           whatsapp: signupWhatsapp,
           type: "store-registration",
           submittedAt: new Date().toISOString(),
-          brand: "ZedHub (Powered by Zedwix)",
+          brand: "ZEDOT",
         }),
       });
 
@@ -102,14 +102,19 @@ export default function AuthPage() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
 
       {/* Top Header */}
-      <header className="w-full px-6 py-5 flex items-center justify-between z-20 border-b border-white/[0.06] bg-black/40 backdrop-blur-md">
-        <Link href="/" className="flex items-center gap-2 group">
-          <span className="text-xl font-bold tracking-tight text-white group-hover:opacity-80 transition-opacity">
-            ZedHub
-          </span>
-          <span className="text-[10px] tracking-widest uppercase text-neutral-400 font-semibold px-2 py-0.5 rounded-full border border-white/10 bg-white/5 ml-1">
-            Merchant
-          </span>
+      <header className="w-full px-6 py-4 flex items-center justify-between z-20 border-b border-white/[0.06] bg-black/40 backdrop-blur-md">
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+            <img src="/zedot-logo.png" alt="ZEDOT" className="w-full h-full object-cover" />
+          </div>
+          <div>
+            <span className="text-lg font-bold tracking-tight text-white group-hover:opacity-80 transition-opacity">
+              ZEDOT
+            </span>
+            <span className="text-[10px] block text-emerald-400 font-medium">
+              Commerce, Built In.
+            </span>
+          </div>
         </Link>
 
         <div className="flex items-center gap-3">
@@ -119,7 +124,6 @@ export default function AuthPage() {
             rel="noreferrer"
             className="hidden sm:flex items-center gap-1.5 text-xs text-white/70 hover:text-white transition-colors px-3 py-1.5 rounded-full border border-white/10 hover:border-white/30"
           >
-            {/* Authentic WhatsApp SVG */}
             <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
               <path d="M12.001 2C6.477 2 2 6.477 2 12c0 1.891.526 3.662 1.442 5.177L2 22l4.982-1.411A9.957 9.957 0 0012 22c5.524 0 10-4.477 10-10s-4.476-10-10-10zm5.419 14.167c-.226.634-1.312 1.218-1.808 1.272-.496.054-1.127.079-3.488-.9-2.844-1.179-4.66-4.088-4.802-4.276-.142-.188-1.151-1.534-1.151-2.926 0-1.392.73-2.076.988-2.36.258-.284.563-.355.75-.355.188 0 .375.002.539.01.175.008.411-.067.643.491.24.577.82 2.003.892 2.148.072.145.12.316.024.508-.096.192-.144.312-.288.484-.144.172-.303.384-.433.516-.144.144-.294.3-.127.587.168.288.745 1.229 1.6 1.99 1.102.981 2.03 1.285 2.318 1.429.288.144.456.12.624-.072.168-.192.72-.841.912-1.129.192-.288.384-.24.648-.144.264.096 1.68.792 1.968.936.288.144.48.216.552.336.072.12.072.696-.154 1.33z" />
             </svg>
@@ -137,11 +141,17 @@ export default function AuthPage() {
       {/* Main Authentication Card */}
       <main className="flex-1 flex items-center justify-center px-4 py-12 z-10">
         <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0d0d0d] p-7 sm:p-9 shadow-2xl relative">
-          {/* Heading */}
+          {/* Brand Heading & Taglines */}
           <div className="text-center mb-6">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              {mode === "signin" ? "Sign In" : "Create Store"}
+            <div className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold mb-3">
+              Why Buy What Should Be Built In?
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">
+              {mode === "signin" ? "Sign In to ZEDOT" : "Launch with ZEDOT"}
             </h1>
+            <p className="text-xs text-white/60">
+              Built Around Your Business. Not Around Apps.
+            </p>
           </div>
 
           {/* Tab Switcher */}
@@ -216,7 +226,7 @@ export default function AuthPage() {
                     Password
                   </label>
                   <a
-                    href="https://wa.me/923215925249?text=Hi%2C%20I%20need%20help%20recovering%20my%20ZedHub%20store%20password."
+                    href="https://wa.me/923215925249?text=Hi%2C%20I%20need%20help%20recovering%20my%20ZEDOT%20store%20password."
                     target="_blank"
                     rel="noreferrer"
                     className="text-[10px] text-white/40 hover:text-white transition-colors"
@@ -341,7 +351,7 @@ export default function AuthPage() {
       <footer className="w-full px-6 py-6 border-t border-white/[0.06] bg-black/50 backdrop-blur-md z-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
         <div>
           <span>Powered by </span>
-          <strong className="text-white">Zedwix</strong>
+          <strong className="text-white">ZEDOT</strong>
           <span> • Created by </span>
           <strong className="text-white">Zain ul Abidin</strong>
         </div>

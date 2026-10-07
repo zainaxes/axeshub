@@ -14,10 +14,11 @@ export default async function DashboardLayout({
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-950 p-4 text-slate-100">
         <div className="max-w-md w-full rounded-2xl border border-slate-800 bg-slate-900/80 p-8 text-center shadow-2xl backdrop-blur-xl">
-          <div className="w-14 h-14 rounded-2xl bg-white p-2 mx-auto mb-4 border border-slate-700 shadow-md">
-            <img src="/logo.png" alt="ZedHub Logo" className="w-full h-full object-contain" />
+          <div className="w-16 h-16 rounded-2xl bg-black p-1.5 mx-auto mb-4 border border-slate-700 shadow-md">
+            <img src="/zedot-logo.png" alt="ZEDOT Logo" className="w-full h-full object-contain rounded-xl" />
           </div>
-          <h2 className="text-xl font-bold text-white mb-2">Welcome to ZedHub</h2>
+          <h2 className="text-xl font-bold text-white mb-1">Welcome to ZEDOT</h2>
+          <p className="text-xs font-semibold text-emerald-400 uppercase tracking-widest mb-2">Commerce, Built In.</p>
           <p className="text-sm text-slate-400 mb-6 leading-relaxed">
             Your account is authenticated, but you haven't created or connected a store yet. Launch your live store in 30 seconds:
           </p>

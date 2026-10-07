@@ -100,10 +100,10 @@ export default function SiteNavbar() {
             {/* Logo and Tagline */}
             <div className="mb-6 flex flex-col items-center">
               <span className="text-xl font-bold tracking-tight text-white flex items-center gap-1">
-                ZedHub
+                ZEDOT
               </span>
-              <span className="text-[10px] tracking-widest uppercase text-neutral-400 font-semibold mt-1">
-                Commerce Engine
+              <span className="text-[10px] tracking-widest uppercase text-emerald-400 font-semibold mt-1">
+                Commerce, Built In.
               </span>
             </div>
 
@@ -206,7 +206,7 @@ export default function SiteNavbar() {
 
             {/* Footer Credits */}
             <p className="mt-5 text-[10px] text-white/40">
-              Brought to you by <strong className="text-white/70">Zedwix</strong> • Created by <strong className="text-white/70">Zain ul Abidin</strong>
+              Brought to you by <strong className="text-white/70">ZEDOT</strong> • Created by <strong className="text-white/70">Zain ul Abidin</strong>
             </p>
           </div>
         </div>

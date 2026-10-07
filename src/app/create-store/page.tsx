@@ -56,7 +56,7 @@ export default function CreateStorePage() {
         const data = await res.json();
         if (data.available) {
           setSlugStatus("available");
-          setSlugMessage(`${data.slug}.zedhub.store is available`);
+          setSlugMessage(`${data.slug}.zedot.store is available`);
         } else {
           setSlugStatus("unavailable");
           setSlugMessage(data.reason || "This store address is unavailable.");
@@ -96,7 +96,7 @@ export default function CreateStorePage() {
         throw new Error(data.error || "Store creation failed");
       }
 
-      setCreationStepMsg("Authenticating session with ZedHub...");
+      setCreationStepMsg("Authenticating session with ZEDOT...");
       const supabase = createClient();
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email,
@@ -128,13 +128,18 @@ export default function CreateStorePage() {
 
       {/* Top Header */}
       <header className="border-b border-white/[0.06] bg-black/40 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <span className="font-bold text-lg tracking-tight text-white flex items-center gap-1 group-hover:opacity-80 transition-opacity">
-            ZedHub
-          </span>
-          <span className="text-[10px] font-semibold tracking-wider text-neutral-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/10 ml-2">
-            Store Setup
-          </span>
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+            <img src="/zedot-logo.png" alt="ZEDOT" className="w-full h-full object-cover" />
+          </div>
+          <div>
+            <span className="font-bold text-lg tracking-tight text-white flex items-center gap-1 group-hover:opacity-80 transition-opacity">
+              ZEDOT
+            </span>
+            <span className="text-[10px] block text-emerald-400 font-medium">
+              Commerce, Built In.
+            </span>
+          </div>
         </Link>
 
         <div className="flex items-center gap-4 text-xs">
@@ -360,7 +365,7 @@ export default function CreateStorePage() {
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-white">Create Owner Credentials</h1>
                 <p className="text-white/50 text-sm mt-1">
-                  You will use these credentials to log in to your ZedHub merchant dashboard.
+                  You will use these credentials to log in to your ZEDOT merchant dashboard.
                 </p>
               </div>
 
@@ -438,7 +443,7 @@ export default function CreateStorePage() {
       <footer className="w-full px-6 py-6 border-t border-white/[0.06] bg-black/50 backdrop-blur-md z-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
         <div>
           <span>Powered by </span>
-          <strong className="text-white">Zedwix</strong>
+          <strong className="text-white">ZEDOT</strong>
           <span> • Created by </span>
           <strong className="text-white">Zain ul Abidin</strong>
         </div>

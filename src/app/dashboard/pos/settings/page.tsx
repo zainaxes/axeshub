@@ -149,7 +149,7 @@ export default async function PosSettingsPage() {
             </div>
             <div>
               <div className="text-sm font-bold flex items-center gap-2">
-                Zedwix POS Pro Enabled
+                ZEDOT POS Pro Enabled
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-medium border border-emerald-400/30">
                   Active
                 </span>

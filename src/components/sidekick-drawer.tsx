@@ -64,7 +64,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
       if (qLower.includes("discount") || qLower.includes("buy x") || qLower.includes("coupon")) {
         reply = {
           role: "assistant",
-          content: "You can create 4 Shopify-parity discount types in Zedhub: Amount off products, Buy X Get Y, Amount off order, and Free shipping. Each supports automatic application or custom promo codes.",
+          content: "You can create 4 Shopify-parity discount types in ZEDOT: Amount off products, Buy X Get Y, Amount off order, and Free shipping. Each supports automatic application or custom promo codes.",
           actionUrl: "/dashboard/discounts",
           actionLabel: "Open Discounts Manager →",
         };
@@ -105,7 +105,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
                   AI
                 </span>
               </h2>
-              <p className="text-[11px] text-white/60">Zedhub Merchant Assistant</p>
+              <p className="text-[11px] text-white/60">ZEDOT Merchant Assistant</p>
             </div>
           </div>
           <button 

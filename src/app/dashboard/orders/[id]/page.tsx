@@ -77,7 +77,7 @@ export default async function OrderPage({ params }: OrderPageProps) {
     <OrderDetailView
       order={order}
       items={items || []}
-      storeName={store?.name || ctx.storeName || "Zedwix Store"}
+      storeName={store?.name || ctx.storeName || "ZEDOT Store"}
       storeWhatsapp={store?.whatsapp_number || null}
       intelligence={customerIntelligence}
     />

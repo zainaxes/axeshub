@@ -129,7 +129,7 @@ export function OrderSoundAlert({ storeSlug }: OrderSoundAlertProps) {
       const perm = await Notification.requestPermission();
       setNotificationsGranted(perm === "granted");
       if (perm === "granted") {
-        new Notification("ZedHub Alerts Enabled", {
+        new Notification("ZEDOT Alerts Enabled", {
           body: "You will now receive sound and instant desktop alerts for incoming customer orders without needing WhatsApp.",
         });
       }

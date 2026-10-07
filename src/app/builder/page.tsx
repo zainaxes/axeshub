@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import grapesjs from "grapesjs";
 import "grapesjs/dist/css/grapes.min.css";
 
-export default function ZedwixBuilderPage() {
+export default function ZedotBuilderPage() {
   const [editor, setEditor] = useState<any>(null);
   const [isSaving, setIsSaving] = useState(false);
   const editorRef = useRef<HTMLDivElement>(null);
@@ -12,7 +12,7 @@ export default function ZedwixBuilderPage() {
   useEffect(() => {
     if (!editorRef.current) return;
 
-    // Massively Expanded GrapesJS Configuration (Zedwix Core & Pro Features)
+    // Massively Expanded GrapesJS Configuration (ZEDOT Core & Pro Features)
     const e = grapesjs.init({
       container: editorRef.current,
       fromElement: true,

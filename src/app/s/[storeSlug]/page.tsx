@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 
 // This is the live renderer that takes the JSON/HTML payload from Supabase
-// and injects it directly into the page, allowing Zedwix to host the store natively.
+// and injects it directly into the page, allowing ZEDOT to host the store natively.
 
 export default async function LiveStorefrontPage({
   params,

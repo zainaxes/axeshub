@@ -97,7 +97,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
 
             <h2 className="text-lg font-bold text-zinc-900 mb-2">Manage POS devices</h2>
             <p className="text-sm text-zinc-600 mb-6 leading-relaxed">
-              Devices appear here when they&apos;re registered to your store and running Zedwix POS 11.9 or later.
+              Devices appear here when they&apos;re registered to your store and running ZEDOT POS 1.5 or later.
             </p>
 
             <button

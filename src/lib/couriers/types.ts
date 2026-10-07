@@ -1,5 +1,5 @@
 /**
- * ZedHub Unified Courier Logistics Types
+ * ZEDOT Unified Courier Logistics Types
  * Supports automated 1-Click Airway Bill (AWB) generation across major carriers.
  */
 

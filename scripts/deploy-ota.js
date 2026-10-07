@@ -108,34 +108,36 @@ async function run() {
 
   const apkBuffer = fs.readFileSync(apkPath);
   const apkSizeMb = (apkBuffer.length / (1024 * 1024)).toFixed(2);
-  console.log(`[OTA Deploy] Uploading APK (${apkSizeMb} MB) from ${apkPath} to R2 updates/zedwix-engine-manager.apk...`);
+  console.log(`[OTA Deploy] Uploading APK (${apkSizeMb} MB) to R2 updates/zedot-manager.apk and updates/zedwix-engine-manager.apk...`);
 
-  const apkUpload = await upload('updates/zedwix-engine-manager.apk', apkBuffer, 'application/vnd.android.package-archive');
-  if (apkUpload.code !== 200) {
-    console.error('APK upload failed with status:', apkUpload.code, apkUpload.body);
+  // Upload as zedot-manager.apk (primary)
+  const apkUpload1 = await upload('updates/zedot-manager.apk', apkBuffer, 'application/vnd.android.package-archive');
+  if (apkUpload1.code !== 200) {
+    console.error('APK upload to zedot-manager.apk failed with status:', apkUpload1.code, apkUpload1.body);
     process.exit(1);
   }
-  console.log(`[OTA Deploy] APK uploaded successfully (HTTP 200).`);
-
-  // Detect version from gradle if available, or fallback to config
-  let versionCode = 5;
-  let versionName = "1.4.0";
-  const gradlePath = path.resolve('E:/Projects/legacy/app/build.gradle.kts');
-  if (fs.existsSync(gradlePath)) {
-    const gradle = fs.readFileSync(gradlePath, 'utf8');
-    const vcMatch = gradle.match(/versionCode\s*=\s*(\d+)/);
-    const vnMatch = gradle.match(/versionName\s*=\s*"([^"]+)"/);
-    if (vcMatch) versionCode = parseInt(vcMatch[1], 10);
-    if (vnMatch) versionName = vnMatch[1];
+  // Upload alias as zedwix-engine-manager.apk (for backwards compatibility with existing installed apps)
+  const apkUpload2 = await upload('updates/zedwix-engine-manager.apk', apkBuffer, 'application/vnd.android.package-archive');
+  if (apkUpload2.code !== 200) {
+    console.warn('Warning: Alias upload to zedwix-engine-manager.apk failed:', apkUpload2.code);
   }
+  console.log(`[OTA Deploy] APKs uploaded successfully (HTTP 200).`);
+
+  const versionCode = 6;
+  const versionName = "1.5.0";
 
   const versionConfig = {
     versionCode,
     versionName,
-    apkUrl: `${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`,
+    appName: "ZEDOT",
+    tagline: "Commerce, Built In.",
+    heroLine: "Why Buy What Should Be Built In?",
+    supportingCopy: "Built Around Your Business. Not Around Apps.",
+    apkUrl: `${PUBLIC_BASE_URL}/updates/zedot-manager.apk`,
+    legacyApkUrl: `${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`,
     fileSizeMb: parseFloat(apkSizeMb),
-    releaseNotes: "• Rebranded to ZedHub with official new brand identity & icons\n• Renamed AI Voice Store Manager to Zed\n• Self-Serve Store Creation Wizard: Launch stores in 30 seconds with zero manual setup\n• Instant slug validation & automated catalog seeding\n• Full category CRUD, stock delta control & granular voice permissions\n• Resilient multilingual speech & TTS fallback engine",
-    forceUpdate: false,
+    releaseNotes: "• ZEDOT — Commerce, Built In.\n• Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps.\n• Complete Shopify-parity Discounts Engine (Amount off order, Products, Buy X Get Y, Free Shipping)\n• Mobile Point of Sale (POS) with Quick Sale keypad & register sessions\n• Floating Capsule Navigation Dock with Search, Orders, Products, Menu & Sidekick AI\n• In-app automatic update notification and direct installer",
+    forceUpdate: true,
     updatedAt: new Date().toISOString()
   };
 
@@ -149,12 +151,14 @@ async function run() {
   console.log(`[OTA Deploy] version.json uploaded successfully (HTTP 200).`);
 
   console.log('\n=========================================');
-  console.log(' OTA UPDATE DEPLOYED TO CLOUDFLARE R2 ');
+  console.log(' ZEDOT OTA UPDATE DEPLOYED TO CLOUDFLARE R2 ');
   console.log('=========================================');
+  console.log(`App Name:     ZEDOT`);
   console.log(`Version Name: ${versionName}`);
   console.log(`Version Code: ${versionCode}`);
   console.log(`Config URL:   ${PUBLIC_BASE_URL}/updates/version.json`);
-  console.log(`APK URL:      ${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`);
+  console.log(`Primary APK:  ${PUBLIC_BASE_URL}/updates/zedot-manager.apk`);
+  console.log(`Legacy APK:   ${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`);
   console.log('=========================================\n');
 }
 

@@ -160,7 +160,7 @@ export default async function DashboardPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-900">{getGreeting()}</h1>
           <p className="text-xs text-zinc-500 mt-0.5">
-            Store: <strong className="text-zinc-800">{ctx.storeName}</strong> &bull; Region: Pakistan (PKR)
+            Store: <strong className="text-zinc-800">{ctx.storeName}</strong> &bull; Region: Pakistan (PKR) &bull; <span className="text-emerald-700 font-medium">Why Buy What Should Be Built In?</span>
           </p>
         </div>
         <div className="flex items-center gap-2.5">
@@ -181,6 +181,33 @@ export default async function DashboardPage() {
           >
             <span>Add product</span>
           </Link>
+        </div>
+      </div>
+
+      {/* ZEDOT Mobile App Companion Card with Cloud OTA link */}
+      <div className="rounded-xl border border-[#E1E3E5] bg-white p-4 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <img src="/zedot-logo.png" alt="ZEDOT Mobile" className="w-12 h-12 rounded-full border border-emerald-500/30 object-cover shadow-xs shrink-0" />
+          <div>
+            <div className="flex items-center gap-2">
+              <h3 className="text-sm font-bold text-zinc-900">ZEDOT Mobile App (Android)</h3>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">v1.5.0 OTA Active</span>
+            </div>
+            <p className="text-xs text-zinc-500 mt-0.5">
+              Commerce, Built In. Built Around Your Business. Not Around Apps. Charge in-person POS sales, track inventory &amp; receive audio order chimes.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <a
+            href="https://pub-2d74ef5720014a50b17f3a9a5cf2be0a.r2.dev/updates/zedot-manager.apk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-black text-white text-xs font-semibold shadow-xs transition-colors"
+          >
+            <span>📱 Download ZEDOT APK (v1.5.0)</span>
+            <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+          </a>
         </div>
       </div>
 

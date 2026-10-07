@@ -1,7 +1,7 @@
 import type { CourierProvider, ShipmentBookingRequest, ShipmentBookingResponse } from "./types";
 
 /**
- * ZedHub Unified Courier Logistics Engine ($0 App Tax)
+ * ZEDOT Unified Courier Logistics Engine ($0 App Tax)
  * Directly orchestrates courier booking, airway bill generation, and customer tracking links.
  */
 export class CourierLogisticsService {

@@ -376,7 +376,7 @@ export async function POST(
       .eq("id", customerProfileId);
   }
 
-  // 1. Prepare comprehensive notification payload for Zedwix Mobile App & Owner Dashboard
+  // 1. Prepare comprehensive notification payload for ZEDOT Mobile App & Owner Dashboard
   const itemsSummaryText = validatedItems
     .map((item, idx) => `${idx + 1}. ${item.productName}${item.variantName ? ` (${item.variantName})` : ""} x ${item.quantity} = $${item.lineTotal}`)
     .join("\n");

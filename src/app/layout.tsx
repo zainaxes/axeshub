@@ -8,74 +8,62 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zedwix-engine.vercel.app"),
+  metadataBase: new URL("https://zedot.app"),
   title: {
-    default: "ZedHub — Unified E-Commerce Operating System & Commerce Engine",
-    template: "%s | ZedHub",
+    default: "ZEDOT — Commerce, Built In.",
+    template: "%s | ZEDOT",
   },
   description:
-    "ZedHub (formerly Zedwix Engine) is the unified e-commerce infrastructure for modern brands, high-growth direct-to-consumer enterprises, and omni-channel retailers. Powered by MedusaJS v2, Zed AI Urdu & English Voice Assistant, automated courier dispatches (Trax & Leopards), and 0% platform commission.",
+    "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps. ZEDOT is the unified commerce operating system for modern brands, multi-channel retailers, and direct-to-consumer enterprises.",
   keywords: [
-    "ZedHub",
-    "Zedwix Engine",
-    "zedwix-engine",
-    "Zedwix",
-    "Zain ul Abidin",
+    "ZEDOT",
+    "Commerce Built In",
+    "Why Buy What Should Be Built In",
+    "Built Around Your Business Not Around Apps",
     "e-commerce engine",
     "commerce operating system",
     "headless commerce",
-    "Urdu voice assistant",
-    "Trax courier API",
-    "Leopards courier integration",
+    "Shopify alternative",
     "zero commission ecommerce",
-    "Pakistan ecommerce platform",
-    "DTC retail software",
+    "point of sale",
   ],
-  authors: [{ name: "Zain ul Abidin" }, { name: "Zedwix", url: "https://zedwix.com" }],
-  creator: "Zain ul Abidin",
-  publisher: "Zedwix",
+  authors: [{ name: "ZEDOT" }],
+  creator: "ZEDOT",
+  publisher: "ZEDOT",
   alternates: {
-    canonical: "https://zedwix-engine.vercel.app",
+    canonical: "https://zedot.app",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://zedwix-engine.vercel.app",
-    siteName: "ZedHub (Powered by Zedwix)",
-    title: "ZedHub — Unified E-Commerce Operating System",
+    url: "https://zedot.app",
+    siteName: "ZEDOT — Commerce, Built In.",
+    title: "ZEDOT — Commerce, Built In.",
     description:
-      "Enterprise e-commerce operating system for modern brands. Voice-guided order management, zero-click courier dispatch, and zero platform commission.",
+      "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps.",
     images: [
       {
-        url: "/6995302bd78651f6cf0f7066/69a62eb04a9ed9a25f485453_open-graph-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "ZedHub Commerce OS",
+        url: "/zedot-logo.png",
+        width: 1024,
+        height: 1024,
+        alt: "ZEDOT Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZedHub — Unified E-Commerce Operating System",
+    title: "ZEDOT — Commerce, Built In.",
     description:
-      "Enterprise e-commerce operating system for modern brands. Voice-guided order management, automated courier dispatch, and zero platform commission.",
-    creator: "@zedwix",
-    images: ["/6995302bd78651f6cf0f7066/69a62eb04a9ed9a25f485453_open-graph-image.jpg"],
+      "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps.",
+    images: ["/zedot-logo.png"],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
   icons: {
-    icon: "/icon.png",
-    apple: "/apple-icon.png",
+    icon: "/favicon.png",
+    apple: "/zedot-logo.png",
   },
 };
 
@@ -84,14 +72,14 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://zedwix-engine.vercel.app/#software",
-      "name": "ZedHub",
-      "alternateName": ["Zedwix Engine", "zedwix-engine", "ZedHub Commerce Engine"],
+      "@id": "https://zedot.store/#software",
+      "name": "ZEDOT",
+      "alternateName": ["ZEDOT Commerce", "ZEDOT Commerce Engine"],
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Android, Cloud",
-      "url": "https://zedwix-engine.vercel.app",
+      "url": "https://zedot.store",
       "description":
-        "Unified high-performance e-commerce operating system and headless commerce infrastructure for modern independent brands, high-growth direct-to-consumer (DTC) enterprises, and omni-channel retailers. Features voice-guided store administration in Urdu and English, automated courier logistics dispatch (Trax, Leopards, TCS, PostEx), and Cash-on-Delivery (COD) fraud verification shield.",
+        "Why Buy What Should Be Built In? ZEDOT is the unified commerce platform built around your business, not around apps. Features voice-guided store administration in Urdu and English, automated courier logistics dispatch (Trax, Leopards, TCS, PostEx), and Cash-on-Delivery (COD) fraud verification shield.",
       "creator": {
         "@type": "Person",
         "name": "Zain ul Abidin",
@@ -99,12 +87,12 @@ const jsonLd = {
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Zedwix",
-        "url": "https://zedwix.com",
+        "name": "ZEDOT",
+        "url": "https://zedot.store",
         "sameAs": [
           "https://github.com/veuo-labs/zedwix-engine",
-          "https://www.instagram.com/zedwix",
-          "https://www.linkedin.com/in/zedwix",
+          "https://www.instagram.com/zedot",
+          "https://www.linkedin.com/in/zedot",
         ],
       },
       "offers": {
@@ -116,9 +104,9 @@ const jsonLd = {
     },
     {
       "@type": "Organization",
-      "@id": "https://zedwix.com/#organization",
-      "name": "Zedwix",
-      "url": "https://zedwix.com",
+      "@id": "https://zedot.store/#organization",
+      "name": "ZEDOT",
+      "url": "https://zedot.store",
       "founder": {
         "@type": "Person",
         "name": "Zain ul Abidin",

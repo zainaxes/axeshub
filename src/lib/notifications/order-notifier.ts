@@ -1,5 +1,5 @@
 /**
- * Zedwix Zero-Cost Multi-Channel Notification Engine ($0 Forever)
+ * ZEDOT Zero-Cost Multi-Channel Notification Engine ($0 Forever)
  *
  * 1. Telegram Bot Alerts: Instant push notifications to merchant's phone on new orders.
  *    (100% Free, Unlimited, 0ms latency, No Meta API fees)
