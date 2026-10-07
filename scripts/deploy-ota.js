@@ -91,6 +91,10 @@ async function upload(key, contentBuffer, contentType) {
 
 async function run() {
   const apkCandidatePaths = [
+    path.resolve(process.cwd(), '../zedwix-android-app/android/app/build/outputs/apk/debug/app-debug.apk'),
+    path.resolve(process.cwd(), '../zedwix-android-app/android/app/build/outputs/apk/release/app-release-unsigned.apk'),
+    path.resolve(process.cwd(), '../zedwix-android-app/android/app/build/outputs/apk/release/app-release.apk'),
+    path.resolve('E:/Projects/Apps/zedwix-android-app/android/app/build/outputs/apk/debug/app-debug.apk'),
     path.resolve(process.cwd(), '../legacy/zedwix-engine-manager.apk'),
     path.resolve('E:/Projects/legacy/zedwix-engine-manager.apk'),
     path.resolve(process.cwd(), '../legacy/app/build/outputs/apk/release/app-release.apk')
