@@ -6,6 +6,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { exitStoreManagement } from "@/app/dashboard/admin/stores/actions";
 import { OrderSoundAlert } from "@/components/order-sound-alert";
 import { LogoutButton } from "@/components/logout-button";
+import { GlobalCommandPalette } from "@/components/global-command-palette";
+import { SidekickDrawer } from "@/components/sidekick-drawer";
+import { Sparkles } from "lucide-react";
 
 interface NavigationProps {
   isSuperAdmin?: boolean;
@@ -69,7 +72,7 @@ const mainNavItems = [
   },
   {
     label: "Discounts",
-    href: "/dashboard/coupons",
+    href: "/dashboard/discounts",
     icon: (
       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
@@ -153,7 +156,8 @@ export function DashboardTopBar({
   isSuperAdmin = false,
   isManagingStore = false,
 }: NavigationProps) {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isSidekickOpen, setIsSidekickOpen] = useState(false);
   const initials = storeName
     ? storeName
         .split(" ")
@@ -164,112 +168,139 @@ export function DashboardTopBar({
     : "MS";
 
   return (
-    <header className="h-[52px] w-full bg-[#091A17] border-b border-[#13362f] px-4 flex items-center justify-between text-white shrink-0 z-40 select-none">
-      {/* Left: Logo & Store Switcher */}
-      <div className="flex items-center gap-3 min-w-[200px]">
-        <Link
-          href={isSuperAdmin && !isManagingStore ? "/dashboard/admin/stores" : "/dashboard"}
-          className="flex items-center gap-2"
-        >
-          <div className="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center p-1 shadow-xs">
-            <img src="/logo.png" alt="ZedHub" className="w-full h-full object-contain filter brightness-110" />
-          </div>
-          <span className="font-semibold text-sm tracking-tight text-white/95 hidden sm:inline">
-            ZedHub
-          </span>
-        </Link>
-
-        {/* Store Identifier Pill */}
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-white/90 text-xs font-medium cursor-pointer transition-colors max-w-[160px]">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
-          <span className="truncate">{storeName}</span>
-          <svg className="w-3 h-3 text-white/60 ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </div>
-
-        {isSuperAdmin && (
-          <span className="hidden lg:inline-flex items-center rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300 border border-emerald-500/30">
-            SUPER ADMIN
-          </span>
-        )}
-      </div>
-
-      {/* Center: Shopify-Style Search Bar */}
-      <div className="flex-1 max-w-md mx-4 hidden md:block">
-        <div className="relative flex items-center w-full">
-          <div className="absolute left-3 text-white/50 pointer-events-none">
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-          </div>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search orders, products, customers..."
-            className="w-full h-8 pl-8 pr-16 text-xs text-white/95 placeholder:text-white/45 bg-white/[0.08] hover:bg-white/[0.12] focus:bg-white/[0.14] border border-white/10 focus:border-emerald-500/50 rounded-lg outline-none transition-all shadow-inner"
-          />
-          <div className="absolute right-2 flex items-center pointer-events-none">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-mono text-white/45 bg-white/10 rounded border border-white/10">
-              Ctrl K
-            </kbd>
-          </div>
-        </div>
-      </div>
-
-      {/* Right: Actions, View Store, Alerts, Profile */}
-      <div className="flex items-center gap-2.5 min-w-[200px] justify-end">
-        {/* Prominent "View Store ↗" Button */}
-        {storeSlug && (
-          <a
-            href={`/s/${storeSlug}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Open customer storefront in new tab"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium transition-colors shadow-xs"
+    <>
+      <header className="h-[52px] w-full bg-[#091A17] border-b border-[#13362f] px-4 flex items-center justify-between text-white shrink-0 z-40 select-none">
+        {/* Left: Logo & Store Switcher */}
+        <div className="flex items-center gap-3 min-w-[200px]">
+          <Link
+            href={isSuperAdmin && !isManagingStore ? "/dashboard/admin/stores" : "/dashboard"}
+            className="flex items-center gap-2"
           >
-            <svg className="w-3.5 h-3.5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-              <circle cx="12" cy="12" r="3" />
+            <div className="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center p-1 shadow-xs">
+              <img src="/logo.png" alt="ZedHub" className="w-full h-full object-contain filter brightness-110" />
+            </div>
+            <span className="font-semibold text-sm tracking-tight text-white/95 hidden sm:inline">
+              ZedHub
+            </span>
+          </Link>
+
+          {/* Store Identifier Pill */}
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-white/90 text-xs font-medium cursor-pointer transition-colors max-w-[160px]">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
+            <span className="truncate">{storeName}</span>
+            <svg className="w-3 h-3 text-white/60 ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <polyline points="6 9 12 15 18 9" />
             </svg>
-            <span className="hidden sm:inline">View store</span>
-            <svg className="w-3 h-3 text-emerald-300/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </a>
-        )}
-
-        {/* Order Audio Sound Alert Indicator */}
-        <OrderSoundAlert storeSlug={storeSlug} />
-
-        {/* Notification Bell */}
-        <button
-          aria-label="Notifications"
-          className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center text-white/70 hover:text-white transition-colors"
-        >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-          </svg>
-        </button>
-
-        {/* Store Avatar & Logout */}
-        <div className="flex items-center gap-2 pl-1 border-l border-white/10">
-          <div
-            title={storeName}
-            className="w-7 h-7 rounded-full bg-emerald-700 border border-emerald-500/40 text-white font-bold text-[11px] flex items-center justify-center shadow-xs"
-          >
-            {initials}
           </div>
-          <div className="hidden sm:block text-xs font-medium text-white/80">
-            <LogoutButton />
+
+          {isSuperAdmin && (
+            <span className="hidden lg:inline-flex items-center rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300 border border-emerald-500/30">
+              SUPER ADMIN
+            </span>
+          )}
+        </div>
+
+        {/* Center: Shopify-Style Search Bar */}
+        <div className="flex-1 max-w-md mx-4 hidden md:block">
+          <button
+            type="button"
+            onClick={() => setIsCommandPaletteOpen(true)}
+            className="relative flex items-center w-full text-left group"
+          >
+            <div className="absolute left-3 text-white/50 group-hover:text-white/80 pointer-events-none transition-colors">
+              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+            <div className="w-full h-8 pl-8 pr-16 text-xs text-white/60 group-hover:text-white/90 bg-white/[0.08] hover:bg-white/[0.12] border border-white/10 focus:border-emerald-500/50 rounded-lg flex items-center transition-all shadow-inner">
+              Search orders, products, customers...
+            </div>
+            <div className="absolute right-2 flex items-center pointer-events-none">
+              <kbd className="px-1.5 py-0.5 text-[10px] font-mono text-white/45 bg-white/10 rounded border border-white/10">
+                Ctrl K
+              </kbd>
+            </div>
+          </button>
+        </div>
+
+        {/* Right: Actions, View Store, Alerts, Sidekick, Profile */}
+        <div className="flex items-center gap-2.5 min-w-[200px] justify-end">
+          {/* Sidekick Assistant Trigger */}
+          <button
+            type="button"
+            onClick={() => setIsSidekickOpen(true)}
+            title="Ask Sidekick AI"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition-colors shadow-xs"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span className="hidden lg:inline">Sidekick</span>
+          </button>
+
+          {/* Prominent "View Store ↗" Button */}
+          {storeSlug && (
+            <a
+              href={`/s/${storeSlug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open customer storefront in new tab"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium transition-colors shadow-xs"
+            >
+              <svg className="w-3.5 h-3.5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span className="hidden sm:inline">View store</span>
+              <svg className="w-3 h-3 text-emerald-300/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          )}
+
+          {/* Order Audio Sound Alert Indicator */}
+          <OrderSoundAlert storeSlug={storeSlug} />
+
+          {/* Notification Bell */}
+          <button
+            aria-label="Notifications"
+            className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center text-white/70 hover:text-white transition-colors"
+          >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          </button>
+
+          {/* Store Avatar & Logout */}
+          <div className="flex items-center gap-2 pl-1 border-l border-white/10">
+            <div
+              title={storeName}
+              className="w-7 h-7 rounded-full bg-emerald-700 border border-emerald-500/40 text-white font-bold text-[11px] flex items-center justify-center shadow-xs"
+            >
+              {initials}
+            </div>
+            <div className="hidden sm:block text-xs font-medium text-white/80">
+              <LogoutButton />
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Global Command Palette Dialog */}
+      <GlobalCommandPalette 
+        isOpen={isCommandPaletteOpen} 
+        onClose={() => setIsCommandPaletteOpen(false)} 
+        storeSlug={storeSlug} 
+      />
+
+      {/* Sidekick AI Drawer */}
+      <SidekickDrawer
+        isOpen={isSidekickOpen}
+        onClose={() => setIsSidekickOpen(false)}
+        storeName={storeName}
+      />
+    </>
   );
 }
 
@@ -399,6 +430,24 @@ export function Sidebar({
                 <circle cx="12" cy="12" r="4" />
               </svg>
               <span>Themes &amp; Styling</span>
+            </Link>
+
+            {/* Point of Sale (POS) Channel */}
+            <Link
+              href="/dashboard/pos"
+              className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
+                pathname.startsWith("/dashboard/pos")
+                  ? "bg-[#d7d7cc] text-[#000000] font-semibold shadow-2xs"
+                  : "text-[#1a1a1a] hover:bg-[#deded4] hover:text-[#000000] font-[450]"
+              }`}
+            >
+              <svg className="w-4 h-4 text-[#2a2a2a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                <path d="M3 3h18v18H3z" />
+                <path d="M7 8h10" />
+                <path d="M7 12h10" />
+                <path d="M7 16h6" />
+              </svg>
+              <span>Point of Sale</span>
             </Link>
           </div>
         )}

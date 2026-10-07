@@ -49,8 +49,19 @@ export interface Product {
   stock_quantity: number;
   status: ProductStatus;
   is_hero_featured?: boolean;
+  custom_fields?: ProductCustomField[];
   created_at: string;
   updated_at: string;
+}
+
+export interface ProductCustomField {
+  id: string;
+  label: string;
+  type: "text" | "textarea" | "select" | "file";
+  required: boolean;
+  options?: string[];
+  placeholder?: string;
+  max_length?: number;
 }
 
 export interface ProductImage {
@@ -199,6 +210,7 @@ export interface OrderItem {
   quantity: number;
   image_url: string | null;
   line_total: number;
+  custom_attributes?: Record<string, string> | null;
   created_at: string;
 }
 
@@ -547,5 +559,194 @@ export interface SupportTicket {
   created_at: string;
   updated_at: string;
 }
+
+// ==========================================
+// RETURNS & EXCHANGES PORTAL (Loop Returns Replacement)
+// ==========================================
+
+export type ReturnRequestType = "refund" | "exchange" | "store_credit";
+export type ReturnReason =
+  | "defective_or_damaged"
+  | "wrong_item_received"
+  | "size_fit_issue"
+  | "not_as_described"
+  | "changed_mind";
+export type ReturnStatus = "pending" | "approved" | "rejected" | "completed";
+
+export interface OrderReturnItem {
+  product_id?: string;
+  product_name: string;
+  variant_name?: string;
+  quantity: number;
+  reason: ReturnReason;
+}
+
+export interface OrderReturn {
+  id: string;
+  store_id: string;
+  order_id: string;
+  order_code: string;
+  customer_name: string;
+  customer_phone: string;
+  request_type: ReturnRequestType;
+  reason: ReturnReason;
+  status: ReturnStatus;
+  customer_notes: string | null;
+  merchant_notes: string | null;
+  items_json: OrderReturnItem[];
+  exchange_item_name: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+// ==========================================
+// WISHLIST & SAVED ITEMS (Wishlist Plus Replacement)
+// ==========================================
+
+export interface CustomerWishlistItem {
+  id: string;
+  store_id: string;
+  customer_id?: string | null;
+  guest_token?: string | null;
+  product_id: string;
+  created_at: string;
+  product?: {
+    id: string;
+    name: string;
+    slug: string;
+    price: number;
+    sale_price: number | null;
+    stock_quantity: number;
+    product_images?: { id: string; storage_path: string }[];
+  } | null;
+}
+
+// ==========================================
+// ADVANCED DISCOUNTS ENGINE (Shopify Parity)
+// ==========================================
+
+export type DiscountType = "amount_off_product" | "buy_x_get_y" | "amount_off_order" | "free_shipping";
+export type DiscountMethod = "code" | "automatic";
+export type DiscountValueType = "percentage" | "fixed_amount" | "free";
+export type DiscountAppliesTo = "all" | "specific_products" | "specific_collections";
+export type DiscountEligibility = "all" | "customer_segments" | "specific_customers";
+export type DiscountMinimumRequirement = "none" | "min_amount" | "min_quantity";
+
+export interface BuyXGetYConfig {
+  buysQuantity?: number;
+  buysValue?: number;
+  buysType?: "quantity" | "amount";
+  buysAppliesTo?: "specific_products" | "specific_collections";
+  buysTargetIds?: string[];
+  getsQuantity?: number;
+  getsAppliesTo?: "specific_products" | "specific_collections";
+  getsTargetIds?: string[];
+  discountValueType?: DiscountValueType;
+  discountValue?: number;
+  maxUsesPerOrder?: number | null;
+}
+
+export interface DiscountCombinations {
+  product_discounts: boolean;
+  order_discounts: boolean;
+  shipping_discounts: boolean;
+}
+
+export interface Discount {
+  id: string;
+  store_id: string;
+  title: string;
+  code: string | null;
+  discount_type: DiscountType;
+  method: DiscountMethod;
+  value_type: DiscountValueType;
+  value: number;
+  applies_to: DiscountAppliesTo;
+  target_ids: string[];
+  buy_x_get_y_config?: BuyXGetYConfig;
+  eligibility: DiscountEligibility;
+  eligible_customer_ids: string[];
+  minimum_requirement_type: DiscountMinimumRequirement;
+  minimum_requirement_value: number;
+  usage_limit_total: number | null;
+  usage_limit_per_customer: boolean;
+  total_usage_count: number;
+  combinations: DiscountCombinations;
+  starts_at: string;
+  ends_at: string | null;
+  is_active: boolean;
+  sales_channel_access: string[];
+  tags: string[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DiscountRedemption {
+  id: string;
+  discount_id: string;
+  store_id: string;
+  order_id: string | null;
+  customer_email: string | null;
+  amount_discounted: number;
+  redeemed_at: string;
+}
+
+// ==========================================
+// POINT OF SALE (POS) ECOSYSTEM
+// ==========================================
+
+export type PosSessionStatus = "open" | "closed";
+export type PosCashActionType = "addition" | "removal" | "drawer_open";
+export type PosDeviceType = "terminal" | "tablet" | "phone";
+export type PosDeviceStatus = "active" | "inactive" | "pending";
+
+export interface PosRegisterSession {
+  id: string;
+  store_id: string;
+  register_name: string;
+  opened_by_user_id?: string | null;
+  opened_by_name: string;
+  cash_at_open: number;
+  cash_at_close?: number | null;
+  cash_activity: number;
+  discrepancy: number;
+  status: PosSessionStatus;
+  opened_at: string;
+  closed_at?: string | null;
+}
+
+export interface PosCashLog {
+  id: string;
+  session_id: string;
+  store_id: string;
+  action_type: PosCashActionType;
+  amount: number;
+  reason_code?: string | null;
+  created_at: string;
+}
+
+export interface PosDevice {
+  id: string;
+  store_id: string;
+  name: string;
+  device_type: PosDeviceType;
+  device_identifier?: string | null;
+  os_version?: string | null;
+  app_version?: string | null;
+  status: PosDeviceStatus;
+  last_seen_at: string;
+  created_at: string;
+}
+
+export interface PosSettings {
+  store_id: string;
+  reason_codes_enabled: boolean;
+  recent_carts_expiry_hours: number;
+  refund_to_store_credit: boolean;
+  require_return_reasons: boolean;
+  updated_at: string;
+}
+
+
 
 
