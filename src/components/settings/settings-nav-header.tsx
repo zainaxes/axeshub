@@ -13,6 +13,9 @@ import {
   Wallet,
   UserCheck,
   Bell,
+  Lock,
+  FileText,
+  Shield,
 } from "lucide-react";
 
 interface SettingsNavHeaderProps {
@@ -56,6 +59,22 @@ export function SettingsNavHeader({
       icon: <Bell className="w-4 h-4" />,
     },
     {
+      label: "Privacy",
+      href: "/dashboard/settings/privacy",
+      icon: <Lock className="w-4 h-4" />,
+    },
+    {
+      label: "Policies",
+      href: "/dashboard/settings/policies",
+      icon: <FileText className="w-4 h-4" />,
+    },
+    {
+      label: "Security",
+      href: "/dashboard/settings/security",
+      icon: <ShieldCheck className="w-4 h-4" />,
+      exact: true,
+    },
+    {
       label: "Plan & Billing",
       href: "/dashboard/settings/plan",
       icon: <CreditCard className="w-4 h-4" />,
@@ -68,7 +87,7 @@ export function SettingsNavHeader({
     {
       label: "Roles & Permissions",
       href: "/dashboard/settings/roles",
-      icon: <ShieldCheck className="w-4 h-4" />,
+      icon: <Shield className="w-4 h-4" />,
     },
     {
       label: "Activity Log",

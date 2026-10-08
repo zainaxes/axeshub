@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   StoreNotificationSettings,
   StoreNotificationTemplate,
@@ -372,6 +373,29 @@ export function NotificationsView({
           <span className="font-medium">{statusMessage.text}</span>
         </div>
       )}
+
+      {/* Mobile Push Notifications & Sounds Quick Link (Tasks 69-72) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-sky-500/20 bg-sky-500/5 shadow-sm">
+        <div className="flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
+            <Smartphone className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold text-foreground">Mobile Push Notifications & Sounds</h3>
+            <p className="text-xs text-muted-foreground">
+              Configure device OS permissions, critical alerts, setup tips, and the ZedHub Cha-ching tone.
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href="/dashboard/settings/notifications/push"
+          className="px-4 py-2 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-muted transition-colors shadow-sm inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+        >
+          <span>Configure Push</span>
+          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+        </Link>
+      </div>
 
       {/* ==================================================================== */}
       {/* G1. SENDER EMAIL CONFIGURATION (Task 43)                              */}

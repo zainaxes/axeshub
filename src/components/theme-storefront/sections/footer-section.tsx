@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ShieldCheck, Truck, CreditCard } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
+import { StorePolicyModal } from "@/components/theme-storefront/store-policy-modal";
+import { StoreCookieBanner } from "@/components/theme-storefront/store-cookie-banner";
 
 interface FooterSectionProps {
   sectionId: string;
@@ -106,8 +108,13 @@ export function FooterSection({
           </div>
         </div>
 
+        {/* Published Store Policies (Tasks 61, 67, 68) */}
+        <div className="mt-8 pt-4 border-t border-neutral-900/60">
+          <StorePolicyModal storeSlug={storeSlug} />
+        </div>
+
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-500 text-[11px]">
+        <div className="mt-6 pt-6 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-500 text-[11px]">
           <p>© {new Date().getFullYear()} {commerce.store.name}. Powered by <strong className="text-neutral-300">ZEDOT</strong>.</p>
           <div className="flex items-center gap-3">
             <span className="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono text-[10px]">
@@ -119,6 +126,9 @@ export function FooterSection({
           </div>
         </div>
       </div>
+
+      {/* Storefront Cookie Consent Banner (Task 62) */}
+      <StoreCookieBanner storeSlug={storeSlug} />
     </footer>
   );
 }
