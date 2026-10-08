@@ -63,6 +63,18 @@ interface ProductFormData {
   stockQuantity: number;
   status: string;
   isHeroFeatured?: boolean;
+  productType?: string | null;
+  vendor?: string | null;
+  publishingChannels?: string[];
+  catalogs?: string[];
+  shippingRequired?: boolean;
+  weight?: number | null;
+  weightUnit?: string | null;
+  tags?: string[];
+  collections?: string[];
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  seoHandle?: string | null;
   variants: { id?: string; name: string; stockQuantity: number; costPerItem?: number | null; sku?: string | null; barcode?: string | null }[];
 }
 
@@ -138,6 +150,18 @@ export async function createProduct(
         stock_quantity: finalStockQuantity,
         status: data.status,
         is_hero_featured: Boolean(data.isHeroFeatured),
+        product_type: data.productType || null,
+        vendor: data.vendor || "My Store",
+        publishing_channels: data.publishingChannels || ["online_store", "pos"],
+        catalogs: data.catalogs || [],
+        shipping_required: data.shippingRequired ?? true,
+        weight: data.weight || null,
+        weight_unit: data.weightUnit || "kg",
+        tags: data.tags || [],
+        collections: data.collections || [],
+        seo_title: data.seoTitle || null,
+        seo_description: data.seoDescription || null,
+        seo_handle: data.seoHandle || null,
       })
       .select("id")
       .single();
@@ -223,6 +247,18 @@ export async function updateProduct(
         stock_quantity: totalVariantStock,
         status: data.status,
         is_hero_featured: Boolean(data.isHeroFeatured),
+        product_type: data.productType || null,
+        vendor: data.vendor || "My Store",
+        publishing_channels: data.publishingChannels || ["online_store", "pos"],
+        catalogs: data.catalogs || [],
+        shipping_required: data.shippingRequired ?? true,
+        weight: data.weight || null,
+        weight_unit: data.weightUnit || "kg",
+        tags: data.tags || [],
+        collections: data.collections || [],
+        seo_title: data.seoTitle || null,
+        seo_description: data.seoDescription || null,
+        seo_handle: data.seoHandle || null,
       })
       .eq("id", productId)
       .eq("store_id", storeId);

@@ -123,8 +123,8 @@ async function run() {
   }
   console.log(`[OTA Deploy] APKs uploaded successfully (HTTP 200).`);
 
-  const versionCode = 6;
-  const versionName = "1.5.0";
+  const versionCode = 7;
+  const versionName = "1.6.0";
 
   const versionConfig = {
     versionCode,
@@ -136,7 +136,7 @@ async function run() {
     apkUrl: `${PUBLIC_BASE_URL}/updates/zedot-manager.apk`,
     legacyApkUrl: `${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`,
     fileSizeMb: parseFloat(apkSizeMb),
-    releaseNotes: "• ZEDOT — Commerce, Built In.\n• Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps.\n• Complete Shopify-parity Discounts Engine (Amount off order, Products, Buy X Get Y, Free Shipping)\n• Mobile Point of Sale (POS) with Quick Sale keypad & register sessions\n• Floating Capsule Navigation Dock with Search, Orders, Products, Menu & Sidekick AI\n• In-app automatic update notification and direct installer",
+    releaseNotes: "• ZEDOT v1.6.0 — Commerce, Built In.\n• Draft Orders Engine with custom items, line-item tax (16% GST / exempt), payment terms (due on receipt, Net 15/30/60), and atomic conversion to active order\n• Inventory Transfers with transactional multi-location stock movement & carrier tracking\n• B2B Wholesale Companies with legal entities, locations, contacts, and wholesale terms\n• Sessions by Location Analytics Report matching Video 2\n• Agent Zed AI Copilot in header & navigation with natural language store intelligence",
     forceUpdate: true,
     updatedAt: new Date().toISOString()
   };

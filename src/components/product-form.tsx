@@ -63,6 +63,25 @@ export function ProductForm({
       categories.find((c) => c.id === product?.category_id)?.slug === "new-arrivals"
     )
   );
+
+  // Shopify Parity Attributes
+  const [productType, setProductType] = useState(product?.product_type ?? "");
+  const [vendor, setVendor] = useState(product?.vendor ?? "My Store");
+  const [publishingChannels, setPublishingChannels] = useState<string[]>(
+    product?.publishing_channels ?? ["Online Store", "Point of Sale"]
+  );
+  const [catalogs, setCatalogs] = useState<string[]>(product?.catalogs ?? []);
+  const [shippingRequired, setShippingRequired] = useState(product?.shipping_required ?? true);
+  const [weight, setWeight] = useState(product?.weight?.toString() ?? "0.5");
+  const [weightUnit, setWeightUnit] = useState(product?.weight_unit ?? "kg");
+  const [tagsInput, setTagsInput] = useState(product?.tags?.join(", ") ?? "");
+  const [selectedCollections, setSelectedCollections] = useState<string[]>(
+    product?.collections ?? ["Home page"]
+  );
+  const [seoTitle, setSeoTitle] = useState(product?.seo_title ?? "");
+  const [seoDescription, setSeoDescription] = useState(product?.seo_description ?? "");
+  const [seoHandle, setSeoHandle] = useState(product?.seo_handle ?? "");
+
   const [pendingCreateFiles, setPendingCreateFiles] = useState<
     { file: File; previewUrl: string }[]
   >([]);
@@ -149,6 +168,18 @@ export function ProductForm({
       stockQuantity: stockTrackingEnabled ? computedStock : 0,
       status,
       isHeroFeatured,
+      productType: productType.trim() || null,
+      vendor: vendor.trim() || null,
+      publishingChannels,
+      catalogs,
+      shippingRequired,
+      weight: shippingRequired && weight ? parseFloat(weight) : null,
+      weightUnit: shippingRequired ? weightUnit : null,
+      tags: tagsInput.split(",").map((t) => t.trim()).filter(Boolean),
+      collections: selectedCollections,
+      seoTitle: seoTitle.trim() || null,
+      seoDescription: seoDescription.trim() || null,
+      seoHandle: seoHandle.trim() || null,
       variants: parsedVariants,
     };
 
@@ -807,6 +838,218 @@ export function ProductForm({
         </div>
       )}
 
+      {/* Publishing & Sales Channels */}
+      <div className="rounded-lg border border-border p-4 space-y-3 bg-card">
+        <div className="flex items-center justify-between">
+          <label className="block text-sm font-semibold">Publishing &amp; Sales Channels</label>
+          <span className="text-xs text-muted-foreground">{publishingChannels.length} channels selected</span>
+        </div>
+        <div className="space-y-2">
+          {["Online Store", "Point of Sale", "Shopify Markets"].map((ch) => {
+            const isChecked = publishingChannels.includes(ch);
+            return (
+              <label key={ch} className="flex items-center justify-between text-sm cursor-pointer py-1 border-b border-border/40 last:border-0">
+                <span>{ch}</span>
+                <input
+                  type="checkbox"
+                  checked={isChecked}
+                  onChange={(e) => {
+                    if (e.target.checked) {
+                      setPublishingChannels((prev) => [...prev, ch]);
+                    } else {
+                      setPublishingChannels((prev) => prev.filter((x) => x !== ch));
+                    }
+                  }}
+                  className="h-4 w-4 rounded border-input text-primary focus:ring-primary"
+                />
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Shipping */}
+      <div className="rounded-lg border border-border p-4 space-y-3 bg-card">
+        <label className="flex items-center justify-between text-sm font-semibold cursor-pointer">
+          <span>This is a physical product (requires shipping)</span>
+          <input
+            type="checkbox"
+            checked={shippingRequired}
+            onChange={(e) => setShippingRequired(e.target.checked)}
+            className="h-4 w-4 rounded border-input text-primary focus:ring-primary"
+          />
+        </label>
+        {shippingRequired && (
+          <div className="pt-2">
+            <label className="block text-xs font-medium text-muted-foreground mb-1">
+              Weight
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                value={weight}
+                onChange={(e) => setWeight(e.target.value)}
+                placeholder="0.0"
+                className="flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary"
+              />
+              <select
+                value={weightUnit}
+                onChange={(e) => setWeightUnit(e.target.value)}
+                className="w-24 rounded-md border border-input bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary"
+              >
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="lb">lb</option>
+                <option value="oz">oz</option>
+              </select>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Organization: Type, Vendor, Collections, Tags */}
+      <div className="rounded-lg border border-border p-4 space-y-4 bg-card">
+        <div className="font-semibold text-sm">Product Organization</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="product-type" className="block text-xs font-medium text-muted-foreground mb-1">
+              Product Type
+            </label>
+            <input
+              id="product-type"
+              type="text"
+              value={productType}
+              onChange={(e) => setProductType(e.target.value)}
+              placeholder="e.g. T-Shirt, Footwear, Perfume"
+              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+            />
+          </div>
+          <div>
+            <label htmlFor="product-vendor" className="block text-xs font-medium text-muted-foreground mb-1">
+              Vendor / Brand
+            </label>
+            <input
+              id="product-vendor"
+              type="text"
+              value={vendor}
+              onChange={(e) => setVendor(e.target.value)}
+              placeholder="e.g. My Store"
+              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="product-collections" className="block text-xs font-medium text-muted-foreground mb-1">
+            Collections
+          </label>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {["Home page", "New Arrivals", "Best Sellers", "Summer 2026"].map((col) => {
+              const active = selectedCollections.includes(col);
+              return (
+                <button
+                  key={col}
+                  type="button"
+                  onClick={() => {
+                    if (active) {
+                      setSelectedCollections((prev) => prev.filter((c) => c !== col));
+                    } else {
+                      setSelectedCollections((prev) => [...prev, col]);
+                    }
+                  }}
+                  className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
+                    active
+                      ? "bg-primary text-primary-foreground border-primary font-medium"
+                      : "bg-muted/40 text-muted-foreground border-border hover:bg-muted"
+                  }`}
+                >
+                  {col} {active ? "âœ“" : "+"}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="product-tags" className="block text-xs font-medium text-muted-foreground mb-1">
+            Tags (comma-separated)
+          </label>
+          <input
+            id="product-tags"
+            type="text"
+            value={tagsInput}
+            onChange={(e) => setTagsInput(e.target.value)}
+            placeholder="cotton, summer, unisex, casual"
+            className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+          />
+        </div>
+      </div>
+
+      {/* Search Engine Optimization (SEO) */}
+      <div className="rounded-lg border border-border p-4 space-y-4 bg-card">
+        <div className="flex items-center justify-between">
+          <div className="font-semibold text-sm">Search Engine Listing</div>
+          <span className="text-xs text-muted-foreground">Google preview</span>
+        </div>
+
+        {/* Live Search Snippet */}
+        <div className="bg-muted/40 border border-border/70 rounded-md p-3 text-xs space-y-1">
+          <div className="text-blue-600 dark:text-blue-400 font-medium text-sm truncate">
+            {seoTitle || name || "Product Title"}
+          </div>
+          <div className="text-emerald-700 dark:text-emerald-400 font-mono text-[11px] truncate">
+            https://store.zedwix.com/products/{seoHandle || (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "handle")}
+          </div>
+          <div className="text-muted-foreground line-clamp-2 text-xs">
+            {seoDescription || description || "Add a meta description to see how your product listing might look in search results."}
+          </div>
+        </div>
+
+        <div className="space-y-3 pt-1">
+          <div>
+            <label htmlFor="seo-title" className="block text-xs font-medium text-muted-foreground mb-1">
+              Page title
+            </label>
+            <input
+              id="seo-title"
+              type="text"
+              value={seoTitle}
+              onChange={(e) => setSeoTitle(e.target.value)}
+              placeholder={name || "SEO Page title"}
+              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+            />
+          </div>
+          <div>
+            <label htmlFor="seo-description" className="block text-xs font-medium text-muted-foreground mb-1">
+              Meta description
+            </label>
+            <textarea
+              id="seo-description"
+              rows={2}
+              value={seoDescription}
+              onChange={(e) => setSeoDescription(e.target.value)}
+              placeholder="Search engine meta description..."
+              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary resize-y"
+            />
+          </div>
+          <div>
+            <label htmlFor="seo-handle" className="block text-xs font-medium text-muted-foreground mb-1">
+              URL handle
+            </label>
+            <input
+              id="seo-handle"
+              type="text"
+              value={seoHandle}
+              onChange={(e) => setSeoHandle(e.target.value)}
+              placeholder="product-url-slug"
+              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-mono placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+            />
+          </div>
+        </div>
+      </div>
+
       {/* Status */}
       <div>
         <label className="block text-sm font-medium mb-2">Status</label>
@@ -820,7 +1063,7 @@ export function ProductForm({
               onChange={() => setStatus("published")}
               className="h-4 w-4 text-primary focus:ring-primary"
             />
-            <span className="text-sm">Published</span>
+            <span className="text-sm">Active</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input

@@ -23,14 +23,14 @@ export function formatFileSize(bytes: number): string {
 
 export async function compressImageInBrowser(
   file: File,
-  maxWidth = 1400,
-  maxHeight = 1400,
-  quality = 0.82
+  maxWidth = 1200,
+  maxHeight = 1200,
+  quality = 0.72
 ): Promise<CompressionResult> {
   const originalSize = file.size;
 
-  // If already small WebP under 120KB, pass through
-  if (file.type === "image/webp" && file.size < 120 * 1024) {
+  // If already small WebP under 80KB, pass through
+  if (file.type === "image/webp" && file.size < 80 * 1024) {
     return {
       file,
       originalSize,
