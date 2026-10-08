@@ -9,6 +9,9 @@ import {
   ShieldCheck,
   Clock,
   ArrowLeft,
+  ShoppingCart,
+  Wallet,
+  UserCheck,
 } from "lucide-react";
 
 interface SettingsNavHeaderProps {
@@ -30,6 +33,21 @@ export function SettingsNavHeader({
       href: "/dashboard/settings",
       icon: <Sliders className="w-4 h-4" />,
       exact: true,
+    },
+    {
+      label: "Checkout",
+      href: "/dashboard/settings/checkout",
+      icon: <ShoppingCart className="w-4 h-4" />,
+    },
+    {
+      label: "Payments",
+      href: "/dashboard/settings/payments",
+      icon: <Wallet className="w-4 h-4" />,
+    },
+    {
+      label: "Customer Accounts",
+      href: "/dashboard/settings/customer-accounts",
+      icon: <UserCheck className="w-4 h-4" />,
     },
     {
       label: "Plan & Billing",

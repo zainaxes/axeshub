@@ -32,7 +32,7 @@ export async function POST(
   // Resolve store
   const { data: store, error: storeErr } = await supabase
     .from("stores")
-    .select("id, name, slug, whatsapp_number, theme_config, order_id_prefix, order_id_suffix, auto_fulfill_mode, auto_archive_orders")
+    .select("id, name, slug, whatsapp_number, theme_config, order_id_prefix, order_id_suffix, auto_fulfill_mode, auto_archive_orders, payment_capture_method")
     .eq("slug", storeSlug)
     .single();
 
@@ -45,6 +45,16 @@ export async function POST(
       }
     );
   }
+
+  // Fetch active store checkout configuration
+  const { data: checkoutConfig } = await supabase
+    .from("checkout_configurations")
+    .select("*")
+    .eq("store_id", store.id)
+    .eq("is_active", true)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
 
   // Parse and validate request body
   let body: any;
@@ -71,6 +81,7 @@ export async function POST(
     items,
     sessionToken,
     customerProfileId: rawProfileId,
+    tipAmount: rawTipAmount,
   } = body;
 
   let customerProfileId: string | null = rawProfileId || null;
@@ -86,6 +97,23 @@ export async function POST(
     }
   }
 
+  // Task 24: Enforce checkout sign-in requirement
+  if (checkoutConfig?.require_signin && !customerProfileId) {
+    return NextResponse.json(
+      { error: "Customer account sign-in is required before checkout on this store. Please log in or create an account." },
+      { status: 401, headers: { "Access-Control-Allow-Origin": "*" } }
+    );
+  }
+
+  // Task 22: Enforce contact method
+  if (checkoutConfig?.contact_method === "email_only" && (!customerEmail || !customerEmail.includes("@"))) {
+    return NextResponse.json(
+      { error: "A valid customer email address is required for checkout." },
+      { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+    );
+  }
+
+  // Task 25: Enforce customer information controls
   if (!customerName || typeof customerName !== "string" || customerName.trim().length < 2) {
     return NextResponse.json(
       { error: "Please enter a valid customer name" },
@@ -93,7 +121,18 @@ export async function POST(
     );
   }
 
-  if (!customerPhone || typeof customerPhone !== "string" || customerPhone.trim().length < 7) {
+  if (checkoutConfig?.name_requirement === "first_and_last_name") {
+    const words = customerName.trim().split(/\s+/).filter(Boolean);
+    if (words.length < 2) {
+      return NextResponse.json(
+        { error: "Please enter your full name (both first and last name)." },
+        { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+      );
+    }
+  }
+
+  const phoneRequired = checkoutConfig?.shipping_phone_behavior !== "dont_include";
+  if (phoneRequired && (!customerPhone || typeof customerPhone !== "string" || customerPhone.trim().length < 7)) {
     return NextResponse.json(
       { error: "Please enter a valid phone number" },
       { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
@@ -119,6 +158,19 @@ export async function POST(
       { error: "Order must contain at least one item" },
       { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
     );
+  }
+
+  // Task 30: Enforce Add-to-cart inventory / item quantity protection
+  if (checkoutConfig?.add_to_cart_limit_enabled) {
+    const maxQty = checkoutConfig.max_cart_item_quantity || 10;
+    for (const it of items) {
+      if (it.quantity > maxQty) {
+        return NextResponse.json(
+          { error: `Order limit exceeded: maximum allowed quantity is ${maxQty} unit(s) per item.` },
+          { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+        );
+      }
+    }
   }
 
   // Fetch and validate each product
@@ -280,7 +332,16 @@ export async function POST(
     shippingFee = 0;
   }
 
-  const totalPrice = Math.max(0, subtotal - discountAmount) + shippingFee;
+  // Task 27: Tipping Calculation
+  let tipAmount = 0;
+  if (checkoutConfig?.tipping_enabled && rawTipAmount) {
+    const parsedTip = Number(rawTipAmount);
+    if (!isNaN(parsedTip) && parsedTip > 0) {
+      tipAmount = Math.round(parsedTip * 100) / 100;
+    }
+  }
+
+  const totalPrice = Math.max(0, subtotal - discountAmount) + shippingFee + tipAmount;
 
   // Calculate next sequential order number for this store
   const { data: lastOrder } = await supabase
@@ -296,11 +357,33 @@ export async function POST(
   const suffix = (store as any).order_id_suffix ?? "";
   const orderCode = `${prefix}${nextOrderNumber}${suffix}`;
 
-  // Evaluate order processing fulfillment rules
+  // Tasks 34, 35, 36: Payment Capture & Manual Payment Semantics
+  const isManualPayment = ["cod", "bank_deposit", "bank_transfer", "money_order", "custom"].includes(
+    paymentMethod.toLowerCase()
+  );
+
   const autoFulfill = (store as any).auto_fulfill_mode || "none";
   let initialFulfillment = "unfulfilled";
-  if (paymentMethod !== "cod" && autoFulfill === "all") {
-    initialFulfillment = "fulfilled";
+  let paymentStatus: string = "unpaid";
+  let requiresApproval = false;
+
+  if (isManualPayment) {
+    // Payment occurs outside online store; requires manual approval before fulfillment
+    paymentStatus = "unpaid";
+    requiresApproval = true;
+    initialFulfillment = "unfulfilled"; // Manual payment CANNOT be auto-fulfilled
+  } else {
+    // Online electronic gateway
+    const captureMethod = (store as any).payment_capture_method || "automatic";
+    if (captureMethod === "manual") {
+      paymentStatus = "authorized";
+    } else {
+      paymentStatus = "paid";
+    }
+    requiresApproval = false;
+    if (autoFulfill === "all") {
+      initialFulfillment = "fulfilled";
+    }
   }
 
   // Insert Order
@@ -311,7 +394,7 @@ export async function POST(
       order_number: nextOrderNumber,
       order_code: orderCode,
       customer_name: customerName.trim(),
-      customer_phone: customerPhone.trim(),
+      customer_phone: customerPhone ? customerPhone.trim() : null,
       customer_email: customerEmail?.trim() || null,
       shipping_address: shippingAddress.trim(),
       city: city.trim(),
@@ -321,15 +404,19 @@ export async function POST(
       subtotal,
       shipping_fee: shippingFee,
       discount_amount: discountAmount,
+      tip_amount: tipAmount,
       total_price: totalPrice,
       payment_method: paymentMethod,
-      payment_status: paymentMethod === "cod" ? "unpaid" : "paid",
+      payment_status: paymentStatus,
       fulfillment_status: initialFulfillment,
       coupon_code: appliedCouponCode,
       customer_profile_id: customerProfileId || null,
+      requires_approval_before_fulfillment: requiresApproval,
+      manual_payment_approved: false,
     })
     .select()
     .single();
+
 
   if (orderInsertErr || !newOrder) {
     console.error("Order insert error:", orderInsertErr);
