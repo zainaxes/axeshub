@@ -44,7 +44,7 @@ export async function POST(
 
   const { data: store } = await supabase
     .from("stores")
-    .select("id, name")
+    .select("id, name, customer_accounts_self_serve_returns, customer_accounts_store_credit_visible")
     .eq("slug", storeSlug)
     .single();
 
@@ -304,6 +304,14 @@ export async function POST(
       );
     }
 
+    // Task 41: Enforce self-service cancellation setting
+    if (store.customer_accounts_self_serve_returns === false) {
+      return NextResponse.json(
+        { error: "Self-service order cancellation is disabled for this store. Please contact customer care directly." },
+        { status: 403, headers: { "Access-Control-Allow-Origin": "*" } }
+      );
+    }
+
     // Verify order belongs to this customer and is still unfulfilled
     const { data: order } = await supabase
       .from("orders")
@@ -376,7 +384,7 @@ export async function GET(
 
   const { data: store } = await supabase
     .from("stores")
-    .select("id")
+    .select("id, customer_accounts_self_serve_returns, customer_accounts_store_credit_visible")
     .eq("slug", storeSlug)
     .single();
 
@@ -389,7 +397,7 @@ export async function GET(
 
   const { data: customer } = await supabase
     .from("customer_profiles")
-    .select("id, name, email, phone, shipping_address, avatar_url, cart_items, created_at")
+    .select("id, name, email, phone, shipping_address, avatar_url, cart_items, store_credit_balance, created_at")
     .eq("store_id", store.id)
     .eq("session_token", token)
     .maybeSingle();
@@ -410,6 +418,10 @@ export async function GET(
     .or(`customer_email.eq.${customer.email},customer_phone.ilike.%${phonePattern}%,customer_profile_id.eq.${customer.id}`)
     .order("created_at", { ascending: false });
 
+  // Task 42: Return store credit visibility and balance according to merchant setting
+  const isCreditVisible = store.customer_accounts_store_credit_visible ?? true;
+  const storeCreditBalance = isCreditVisible ? Number(customer.store_credit_balance || 0) : 0;
+
   return NextResponse.json(
     {
       data: {
@@ -420,6 +432,9 @@ export async function GET(
         shippingAddress: customer.shipping_address,
         avatarUrl: customer.avatar_url,
         cartItems: customer.cart_items || [],
+        storeCreditBalance,
+        storeCreditVisible: isCreditVisible,
+        selfServeReturnsEnabled: store.customer_accounts_self_serve_returns ?? true,
         createdAt: customer.created_at,
         orders: orders || [],
       },

@@ -30,11 +30,20 @@ export async function submitCustomerReturn(
 
     const { data: store } = await supabase
       .from("stores")
-      .select("id")
+      .select("id, customer_accounts_self_serve_returns")
       .eq("slug", storeSlug)
       .single();
 
     if (!store) return { success: false, error: "Store not found." };
+
+    // Task 41: Enforce customer-account self-service return setting
+    if (store.customer_accounts_self_serve_returns === false) {
+      return {
+        success: false,
+        error:
+          "Self-service returns and cancellations are disabled for this store. Please contact customer care directly.",
+      };
+    }
 
     // Clean phone number
     const rawPhone = input.customerPhone.replace(/\D/g, "");
@@ -42,13 +51,27 @@ export async function submitCustomerReturn(
     // Find the corresponding order
     const { data: order } = await supabase
       .from("orders")
-      .select("id, order_code, customer_name, customer_phone")
+      .select("id, order_code, customer_name, customer_phone, fulfillment_status, created_at")
       .eq("store_id", store.id)
       .eq("order_code", input.orderCode.trim().toUpperCase())
       .single();
 
     if (!order) {
       return { success: false, error: "No matching order found with this order code." };
+    }
+
+    if (order.fulfillment_status === "cancelled") {
+      return { success: false, error: "This order was cancelled and cannot be returned." };
+    }
+
+    // Check 30-day return eligibility window
+    const orderAgeDays =
+      (Date.now() - new Date(order.created_at).getTime()) / (1000 * 60 * 60 * 24);
+    if (orderAgeDays > 30) {
+      return {
+        success: false,
+        error: "Return window has expired. Returns must be requested within 30 days of purchase.",
+      };
     }
 
     // Verify phone matches (allow last 7 digits check for formatting discrepancies)

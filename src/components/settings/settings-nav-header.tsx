@@ -12,6 +12,7 @@ import {
   ShoppingCart,
   Wallet,
   UserCheck,
+  Bell,
 } from "lucide-react";
 
 interface SettingsNavHeaderProps {
@@ -48,6 +49,11 @@ export function SettingsNavHeader({
       label: "Customer Accounts",
       href: "/dashboard/settings/customer-accounts",
       icon: <UserCheck className="w-4 h-4" />,
+    },
+    {
+      label: "Notifications",
+      href: "/dashboard/settings/notifications",
+      icon: <Bell className="w-4 h-4" />,
     },
     {
       label: "Plan & Billing",
