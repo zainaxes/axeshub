@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import type { ActionResult } from "@/lib/types";
 import { getStoreAndClient } from "@/lib/current-store";
 import { canAddStaffAccount, getPlanEntitlements } from "@/lib/settings/entitlements";
-import { logUserActivity } from "@/lib/settings/rbac";
+import { logUserActivity, enforcePermission } from "@/lib/settings/rbac";
 import {
   AutoFulfillMode,
   PlanTier,
@@ -70,6 +70,9 @@ export async function updateGeneralSettings(
     }
 
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_receipt_settings");
 
     // Fetch existing theme_config to preserve other custom domain or settings
     const { data: storeData } = await supabase
@@ -239,6 +242,9 @@ export async function inviteStaffUser(data: {
 
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.switch_device_location");
+
     // 1. Check current plan limits for Admin users
     const { data: store } = await supabase
       .from("stores")
@@ -320,6 +326,9 @@ export async function removeStaffUser(staffId: string): Promise<ActionResult> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.switch_device_location");
+
     const { data: staff } = await supabase
       .from("store_staff")
       .select("email, user_type")
@@ -385,6 +394,9 @@ export async function createStoreRole(data: {
     }
 
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.switch_device_location");
 
     // 1. Insert Role
     const { data: role, error: roleError } = await supabase
@@ -456,6 +468,9 @@ export async function updateStoreRole(
 
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.switch_device_location");
+
     const { error: roleError } = await supabase
       .from("store_roles")
       .update({
@@ -506,6 +521,9 @@ export async function updateStoreRole(
 export async function deleteStoreRole(roleId: string): Promise<ActionResult> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.switch_device_location");
 
     const { data: role } = await supabase
       .from("store_roles")

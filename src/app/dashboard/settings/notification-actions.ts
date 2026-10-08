@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import type { ActionResult } from "@/lib/types";
 import { getStoreAndClient } from "@/lib/current-store";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { logUserActivity } from "@/lib/settings/rbac";
+import { logUserActivity, enforcePermission } from "@/lib/settings/rbac";
+import { validateTemplateSyntax } from "@/lib/notifications/template-compiler";
 import crypto from "crypto";
 import {
   StoreNotificationSettings,
@@ -117,6 +118,9 @@ export async function updateSenderEmailSettings(data: {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_receipt_settings");
+
     const email = data.senderEmail.trim().toLowerCase();
     if (!email || !email.includes("@")) {
       return { success: false, error: "Please enter a valid sender email address." };
@@ -182,6 +186,9 @@ export async function toggleNotificationTemplate(
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_receipt_settings");
+
     const { data: tpl, error } = await supabase
       .from("store_notification_templates")
       .update({
@@ -223,11 +230,31 @@ export async function updateNotificationTemplate(
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_receipt_settings");
+
     if (!data.emailSubject.trim()) {
       return { success: false, error: "Email subject line is required." };
     }
     if (!data.emailBodyTemplate.trim()) {
       return { success: false, error: "Email template content cannot be empty." };
+    }
+
+    // Task 92: Notification editor safety - validate bracket syntax and placeholder health
+    const subjectVal = validateTemplateSyntax(data.emailSubject);
+    if (!subjectVal.valid) {
+      return {
+        success: false,
+        error: `Syntax error in subject line: ${subjectVal.errors.join("; ")}`,
+      };
+    }
+
+    const bodyVal = validateTemplateSyntax(data.emailBodyTemplate);
+    if (!bodyVal.valid) {
+      return {
+        success: false,
+        error: `Syntax error in body template: ${bodyVal.errors.join("; ")}`,
+      };
     }
 
     const { data: tpl, error } = await supabase
@@ -314,6 +341,9 @@ export async function saveStaffRecipient(data: {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_receipt_settings");
+
     if (!data.recipientTarget.trim()) {
       return { success: false, error: "Recipient destination (email, phone, or device) is required." };
     }
@@ -371,6 +401,9 @@ export async function deleteStaffRecipient(id: string): Promise<ActionResult> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_receipt_settings");
+
     const { error } = await supabase
       .from("store_staff_notification_recipients")
       .delete()
@@ -408,6 +441,9 @@ export async function saveWebhook(data: {
 }): Promise<ActionResult<{ secretKey: string }>> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_receipt_settings");
 
     const url = data.address.trim();
     if (!url || (!url.startsWith("http://") && !url.startsWith("https://"))) {
@@ -471,6 +507,9 @@ export async function saveWebhook(data: {
 export async function deleteWebhook(id: string): Promise<ActionResult> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_receipt_settings");
 
     const { error } = await supabase
       .from("store_webhooks")

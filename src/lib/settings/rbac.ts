@@ -33,6 +33,12 @@ export async function authorizePermission(
     return { authorized: true, roleName: "Owner", scope: "Organization" };
   }
 
+  // SuperAdmin check
+  const { data: authUser } = await supabase.auth.admin.getUserById(userId).catch(() => ({ data: null }));
+  if (authUser?.user?.email === "admin@zedwix.com") {
+    return { authorized: true, roleName: "SuperAdmin", scope: "Organization" };
+  }
+
   // 2. Query store_staff membership
   const { data: staff } = await supabase
     .from("store_staff")
@@ -103,6 +109,22 @@ export async function authorizePermission(
   }
 
   return { authorized: true, roleName: role.name, scope: role.scope };
+}
+
+/**
+ * Enforces a required permission or throws an error with a clear message.
+ */
+export async function enforcePermission(
+  storeId: string,
+  userId: string,
+  permissionKey: string,
+  options?: { managerApproved?: boolean }
+): Promise<AuthorizationResult> {
+  const result = await authorizePermission(storeId, userId, permissionKey, options);
+  if (!result.authorized) {
+    throw new Error(result.error || `Permission denied: required "${permissionKey}".`);
+  }
+  return result;
 }
 
 /**

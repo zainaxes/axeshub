@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { resolvePublicImageUrl } from "@/lib/storage";
 import { OrderNotificationService } from "@/lib/notifications/order-notifier";
+import { dispatchDomainEvent } from "@/lib/events/domain-events";
 
 export const dynamic = "force-dynamic";
 
@@ -240,6 +241,27 @@ export async function POST(
       stockTrackingEnabled: product.stock_tracking_enabled,
       currentStock: product.stock_quantity,
     });
+  }
+
+  // Task 31 & Task 89: Evaluate Checkout Rules Framework
+  if (Array.isArray(checkoutConfig?.checkout_rules)) {
+    for (const rule of checkoutConfig.checkout_rules as any[]) {
+      if (rule.type === "min_order_amount" && rule.value && subtotal < Number(rule.value)) {
+        return NextResponse.json(
+          { error: `Order does not meet the store minimum checkout amount of Rs. ${Number(rule.value).toLocaleString()}` },
+          { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+        );
+      }
+      if (rule.type === "product_limit" && rule.productId && rule.maxQuantity) {
+        const matchingItem = items.find((it: any) => it.productId === rule.productId);
+        if (matchingItem && matchingItem.quantity > Number(rule.maxQuantity)) {
+          return NextResponse.json(
+            { error: `Purchasing limit of ${rule.maxQuantity} unit(s) exceeded for selected promotional item.` },
+            { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
+          );
+        }
+      }
+    }
   }
 
   // Coupon Processing
@@ -568,6 +590,32 @@ ${itemsSummaryText}`;
   if (customerEmail?.trim()) {
     OrderNotificationService.sendEmailReceipt(notificationPayload).catch(() => {});
   }
+
+  // 3. Dispatch universal domain event to notification pipeline, staff recipients & webhooks (Tasks 83, 84, 85, 86, 93)
+  dispatchDomainEvent({
+    storeId: store.id,
+    topic: "orders.created",
+    orderNumber: String(newOrder.order_number),
+    orderCode: String(newOrder.order_code),
+    customerName: customerName.trim(),
+    customerEmail: customerEmail?.trim() || undefined,
+    customerPhone: customerPhone ? customerPhone.trim() : undefined,
+    shippingAddress: shippingAddress.trim(),
+    city: city.trim(),
+    totalPrice,
+    subtotal,
+    shippingFee,
+    discountAmount,
+    paymentMethod,
+    storeName: store.name,
+    trackingUrl: `/orders/track?code=${newOrder.order_code}`,
+    metadata: {
+      channel: "online",
+      itemsCount: validatedItems.length,
+      autoFulfill,
+      paymentStatus,
+    },
+  }).catch((err) => console.warn("[DomainEvents] Order creation dispatch error:", err));
 
   // 3. Optional WhatsApp helper link (for voluntary customer support, NOT forced merchant chat clutter)
   const whatsappHelpUrl = OrderNotificationService.generateWhatsAppReceiptUrl(notificationPayload);

@@ -5,6 +5,8 @@ import { revalidatePath } from "next/cache";
 import type { FulfillmentStatus, PaymentStatus } from "@/lib/types";
 import { CourierLogisticsService } from "@/lib/couriers/courier-service";
 import type { CourierProvider } from "@/lib/couriers/types";
+import { enforcePermission } from "@/lib/settings/rbac";
+import { dispatchDomainEvent } from "@/lib/events/domain-events";
 
 export async function updateFulfillmentStatus(
   orderId: string,
@@ -15,6 +17,9 @@ export async function updateFulfillmentStatus(
   const ctx = await getCurrentStoreContext();
   if (!ctx) throw new Error("Unauthorized");
 
+  // Task 81: Enforce RBAC permission server-side
+  await enforcePermission(ctx.storeId, ctx.userId, "orders.fulfill_orders");
+
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
   const updates: Record<string, any> = {
@@ -24,7 +29,7 @@ export async function updateFulfillmentStatus(
   if (courierName !== undefined) updates.courier_name = courierName.trim() || null;
   if (trackingNumber !== undefined) updates.tracking_number = trackingNumber.trim() || null;
 
-  // Apply Task 06: Auto-archive order if fulfillment is completed and store enables auto-archive
+  // Apply Task 06 & Task 88: Auto-archive order if fulfillment is completed and store enables auto-archive
   if (fulfillmentStatus === "fulfilled") {
     const { data: store } = await supabase
       .from("stores")
@@ -46,6 +51,30 @@ export async function updateFulfillmentStatus(
   if (error) {
     console.error("Error updating fulfillment status:", error);
     return { success: false, error: error.message };
+  }
+
+  // Task 83: Dispatch orders.fulfilled event
+  if (fulfillmentStatus === "fulfilled" || fulfillmentStatus === "shipped") {
+    const { data: o } = await supabase
+      .from("orders")
+      .select("order_number, order_code, customer_name, customer_email, customer_phone, total_price")
+      .eq("id", orderId)
+      .maybeSingle();
+
+    if (o) {
+      dispatchDomainEvent({
+        storeId: ctx.storeId,
+        topic: "orders.fulfilled",
+        orderNumber: String(o.order_number),
+        orderCode: o.order_code,
+        customerName: o.customer_name,
+        customerEmail: o.customer_email || undefined,
+        customerPhone: o.customer_phone || undefined,
+        totalPrice: Number(o.total_price),
+        trackingNumber: trackingNumber || undefined,
+        courierName: courierName || undefined,
+      }).catch(() => {});
+    }
   }
 
   revalidatePath("/dashboard/orders");
@@ -73,6 +102,28 @@ export async function updatePaymentStatus(
     return { success: false, error: error.message };
   }
 
+  // Task 83: Dispatch payments.confirmed event
+  if (paymentStatus === "paid") {
+    const { data: o } = await supabase
+      .from("orders")
+      .select("order_number, order_code, customer_name, customer_email, customer_phone, total_price")
+      .eq("id", orderId)
+      .maybeSingle();
+
+    if (o) {
+      dispatchDomainEvent({
+        storeId: ctx.storeId,
+        topic: "payments.confirmed",
+        orderNumber: String(o.order_number),
+        orderCode: o.order_code,
+        customerName: o.customer_name,
+        customerEmail: o.customer_email || undefined,
+        customerPhone: o.customer_phone || undefined,
+        totalPrice: Number(o.total_price),
+      }).catch(() => {});
+    }
+  }
+
   revalidatePath("/dashboard/orders");
   revalidatePath(`/dashboard/orders/${orderId}`);
   return { success: true };
@@ -84,6 +135,9 @@ export async function cancelAndRestockOrder(
 ) {
   const ctx = await getCurrentStoreContext();
   if (!ctx) throw new Error("Unauthorized");
+
+  // Task 81: Enforce RBAC permission server-side
+  await enforcePermission(ctx.storeId, ctx.userId, "orders.cancel");
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
@@ -124,6 +178,26 @@ export async function cancelAndRestockOrder(
     return { success: false, error: error.message };
   }
 
+  // Task 83: Dispatch orders.cancelled event
+  const { data: o } = await supabase
+    .from("orders")
+    .select("order_number, order_code, customer_name, customer_email, customer_phone, total_price")
+    .eq("id", orderId)
+    .maybeSingle();
+
+  if (o) {
+    dispatchDomainEvent({
+      storeId: ctx.storeId,
+      topic: "orders.cancelled",
+      orderNumber: String(o.order_number),
+      orderCode: o.order_code,
+      customerName: o.customer_name,
+      customerEmail: o.customer_email || undefined,
+      customerPhone: o.customer_phone || undefined,
+      totalPrice: Number(o.total_price),
+    }).catch(() => {});
+  }
+
   revalidatePath("/dashboard/orders");
   revalidatePath(`/dashboard/orders/${orderId}`);
   return { success: true };
@@ -156,6 +230,9 @@ export async function dispatchOrderWithCourier(
 ) {
   const ctx = await getCurrentStoreContext();
   if (!ctx) throw new Error("Unauthorized");
+
+  // Task 81: Enforce RBAC permission server-side
+  await enforcePermission(ctx.storeId, ctx.userId, "orders.fulfill_orders");
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
@@ -213,6 +290,21 @@ export async function dispatchOrderWithCourier(
   if (updateErr) {
     return { success: false, error: updateErr.message };
   }
+
+  // Task 83: Dispatch orders.fulfilled event
+  dispatchDomainEvent({
+    storeId: ctx.storeId,
+    topic: "orders.fulfilled",
+    orderNumber: String(order.order_number),
+    orderCode: order.order_code,
+    customerName: order.customer_name,
+    customerEmail: order.customer_email || undefined,
+    customerPhone: order.customer_phone || undefined,
+    totalPrice: Number(order.total_price),
+    trackingNumber: trackingNumber,
+    courierName: provider.toUpperCase(),
+    trackingUrl: trackingUrl,
+  }).catch(() => {});
 
   const storeName = order.stores?.name || "ZEDOT Store";
   const whatsappUrl = CourierLogisticsService.generateDispatchedWhatsAppUrl({

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import type { ActionResult } from "@/lib/types";
 import { getStoreAndClient } from "@/lib/current-store";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { logUserActivity } from "@/lib/settings/rbac";
+import { logUserActivity, enforcePermission } from "@/lib/settings/rbac";
 import {
   CheckoutConfiguration,
   CustomerAccountSettings,
@@ -235,6 +235,9 @@ export async function updateCheckoutConfiguration(
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_required_checkout_info");
+
     const updatePayload: Record<string, any> = {
       updated_at: new Date().toISOString(),
     };
@@ -299,6 +302,9 @@ export async function updatePaymentCaptureMethod(
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_other_payments");
+
     const { error } = await supabase
       .from("stores")
       .update({
@@ -333,6 +339,9 @@ export async function togglePaymentGateway(
 ): Promise<ActionResult> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_other_payments");
 
     const updatePayload: Record<string, any> = {
       is_enabled: isEnabled,
@@ -375,6 +384,9 @@ export async function saveManualPaymentMethod(data: {
 }): Promise<ActionResult> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_other_payments");
 
     if (!data.name || data.name.trim().length === 0) {
       return { success: false, error: "Payment method name is required." };
@@ -432,6 +444,9 @@ export async function saveManualPaymentMethod(data: {
 export async function deleteManualPaymentMethod(id: string): Promise<ActionResult> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_other_payments");
 
     const { error } = await supabase
       .from("store_manual_payment_methods")
@@ -537,6 +552,9 @@ export async function updateCustomerAccountSettings(
 ): Promise<ActionResult> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(storeId, userId, "settings.manage_required_checkout_info");
 
     const updatePayload: Record<string, any> = {
       updated_at: new Date().toISOString(),

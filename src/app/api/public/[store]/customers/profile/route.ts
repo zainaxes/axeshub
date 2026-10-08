@@ -2,6 +2,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import crypto from "crypto";
+import { dispatchDomainEvent } from "@/lib/events/domain-events";
 
 export const dynamic = "force-dynamic";
 
@@ -292,7 +293,7 @@ export async function POST(
 
     const { data: customer } = await supabase
       .from("customer_profiles")
-      .select("id, name")
+      .select("id, name, email, phone")
       .eq("store_id", store.id)
       .eq("session_token", token)
       .maybeSingle();
@@ -348,6 +349,17 @@ export async function POST(
       link: order.id,
       is_read: false,
     });
+
+    // Task 83: Dispatch orders.cancelled domain event
+    dispatchDomainEvent({
+      storeId: store.id,
+      topic: "orders.cancelled",
+      orderNumber: String(order.order_number),
+      customerEmail: customer.email || undefined,
+      customerName: customer.name,
+      customerPhone: customer.phone || undefined,
+      metadata: { cancelledBy: "customer" },
+    }).catch(() => {});
 
     return NextResponse.json(
       { success: true, message: `Order #${order.order_number} has been cancelled.` },

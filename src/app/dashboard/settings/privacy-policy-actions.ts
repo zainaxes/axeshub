@@ -2,6 +2,8 @@
 
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { revalidatePath } from "next/cache";
+import { enforcePermission } from "@/lib/settings/rbac";
+import { dispatchDomainEvent } from "@/lib/events/domain-events";
 import {
   StorePrivacySettings,
   StorePolicy,
@@ -111,6 +113,9 @@ export async function updateStorePrivacySettings(
     const ctx = await getCurrentStoreContext();
     if (!ctx) return { success: false, error: "Unauthorized access" };
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(ctx.storeId, ctx.userId, "settings.manage_receipt_settings");
+
     const supabase = await getScopedClient(ctx.isSuperAdmin);
 
     const payload = {
@@ -206,6 +211,9 @@ export async function saveStorePolicy(payload: {
     const ctx = await getCurrentStoreContext();
     if (!ctx) return { success: false, error: "Unauthorized access" };
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(ctx.storeId, ctx.userId, "settings.manage_receipt_settings");
+
     if (!payload.title?.trim()) {
       return { success: false, error: "Policy title cannot be empty" };
     }
@@ -230,6 +238,18 @@ export async function saveStorePolicy(payload: {
       );
 
     if (error) throw error;
+
+    // Task 83: Dispatch policies.published event if published
+    if (payload.status === "published") {
+      dispatchDomainEvent({
+        storeId: ctx.storeId,
+        topic: "policies.published",
+        metadata: {
+          policyType: payload.policy_type,
+          title: payload.title,
+        },
+      }).catch(() => {});
+    }
 
     // Audit log (Task 79)
     await logAuditActivity(
@@ -581,6 +601,9 @@ export async function generateCollaboratorCode(): Promise<{
     const ctx = await getCurrentStoreContext();
     if (!ctx) return { success: false, error: "Unauthorized access" };
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(ctx.storeId, ctx.userId, "settings.switch_device_location");
+
     const newCode = Math.floor(1000 + Math.random() * 9000).toString();
 
     const supabase = await getScopedClient(ctx.isSuperAdmin);
@@ -619,6 +642,9 @@ export async function deleteCollaboratorCode(): Promise<{
   try {
     const ctx = await getCurrentStoreContext();
     if (!ctx) return { success: false, error: "Unauthorized access" };
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(ctx.storeId, ctx.userId, "settings.switch_device_location");
 
     const supabase = await getScopedClient(ctx.isSuperAdmin);
 
@@ -680,6 +706,9 @@ export async function reviewCollaboratorRequest(
   try {
     const ctx = await getCurrentStoreContext();
     if (!ctx) return { success: false, error: "Unauthorized access" };
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(ctx.storeId, ctx.userId, "settings.switch_device_location");
 
     const supabase = await getScopedClient(ctx.isSuperAdmin);
 

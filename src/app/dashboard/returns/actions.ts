@@ -3,6 +3,8 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { revalidatePath } from "next/cache";
 import type { ActionResult, ReturnReason, ReturnRequestType, ReturnStatus } from "@/lib/types";
+import { enforcePermission } from "@/lib/settings/rbac";
+import { dispatchDomainEvent } from "@/lib/events/domain-events";
 
 export interface CreateReturnRequestInput {
   orderCode: string;
@@ -100,6 +102,20 @@ export async function submitCustomerReturn(
 
     if (insertError) return { success: false, error: insertError.message };
 
+    // Task 83: Dispatch returns.created domain event
+    dispatchDomainEvent({
+      storeId: store.id,
+      topic: "returns.created",
+      orderCode: order.order_code,
+      customerName: order.customer_name,
+      customerPhone: order.customer_phone,
+      metadata: {
+        requestType: input.requestType,
+        reason: input.reason,
+        itemsCount: (input.items || []).length,
+      },
+    }).catch(() => {});
+
     return { success: true, returnId: newReturn.id };
   } catch (err: any) {
     return { success: false, error: err.message || "Failed to submit return request." };
@@ -115,6 +131,9 @@ export async function updateReturnStatus(
     const ctx = await getCurrentStoreContext();
     if (!ctx) return { success: false, error: "Unauthorized" };
 
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(ctx.storeId, ctx.userId, "orders.return_exchange");
+
     const supabase = await getScopedClient(ctx.isSuperAdmin);
 
     const updates: any = {
@@ -126,6 +145,13 @@ export async function updateReturnStatus(
       updates.merchant_notes = merchantNotes.trim() || null;
     }
 
+    const { data: retData } = await supabase
+      .from("order_returns")
+      .select("order_code, customer_name, customer_phone")
+      .eq("id", returnId)
+      .eq("store_id", ctx.storeId)
+      .maybeSingle();
+
     const { error } = await supabase
       .from("order_returns")
       .update(updates)
@@ -133,6 +159,21 @@ export async function updateReturnStatus(
       .eq("store_id", ctx.storeId);
 
     if (error) return { success: false, error: error.message };
+
+    // Task 83: Dispatch returns.approved or returns.declined
+    if (retData) {
+      const topic = status === "approved" ? "returns.approved" : status === "rejected" ? "returns.declined" : null;
+      if (topic) {
+        dispatchDomainEvent({
+          storeId: ctx.storeId,
+          topic,
+          orderCode: retData.order_code,
+          customerName: retData.customer_name,
+          customerPhone: retData.customer_phone,
+          metadata: { merchantNotes },
+        }).catch(() => {});
+      }
+    }
 
     revalidatePath("/dashboard/returns");
     return { success: true };
@@ -145,6 +186,9 @@ export async function deleteReturnRequest(returnId: string): Promise<ActionResul
   try {
     const ctx = await getCurrentStoreContext();
     if (!ctx) return { success: false, error: "Unauthorized" };
+
+    // Task 81: Enforce RBAC permission server-side
+    await enforcePermission(ctx.storeId, ctx.userId, "orders.complete_returns");
 
     const supabase = await getScopedClient(ctx.isSuperAdmin);
 
