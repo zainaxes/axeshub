@@ -156,9 +156,10 @@ export interface PublicStore {
 }
 
 /** Generic action result for server actions */
-export interface ActionResult {
+export interface ActionResult<T = undefined> {
   success: boolean;
   error?: string;
+  data?: T;
 }
 
 /** Dashboard stats */
@@ -175,7 +176,7 @@ export interface DashboardStats {
 // ==========================================
 
 export type PaymentStatus = "unpaid" | "paid" | "refunded";
-export type FulfillmentStatus = "unfulfilled" | "shipped" | "delivered" | "cancelled";
+export type FulfillmentStatus = "unfulfilled" | "shipped" | "delivered" | "cancelled" | "fulfilled";
 export type PaymentMethod = "cod" | "bank_transfer" | "card" | "custom";
 
 export interface Order {

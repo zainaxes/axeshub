@@ -32,7 +32,7 @@ export async function POST(
   // Resolve store
   const { data: store, error: storeErr } = await supabase
     .from("stores")
-    .select("id, name, slug, whatsapp_number, theme_config")
+    .select("id, name, slug, whatsapp_number, theme_config, order_id_prefix, order_id_suffix, auto_fulfill_mode, auto_archive_orders")
     .eq("slug", storeSlug)
     .single();
 
@@ -292,7 +292,16 @@ export async function POST(
     .maybeSingle();
 
   const nextOrderNumber = (lastOrder?.order_number || 1000) + 1;
-  const orderCode = "#" + nextOrderNumber;
+  const prefix = (store as any).order_id_prefix ?? "#";
+  const suffix = (store as any).order_id_suffix ?? "";
+  const orderCode = `${prefix}${nextOrderNumber}${suffix}`;
+
+  // Evaluate order processing fulfillment rules
+  const autoFulfill = (store as any).auto_fulfill_mode || "none";
+  let initialFulfillment = "unfulfilled";
+  if (paymentMethod !== "cod" && autoFulfill === "all") {
+    initialFulfillment = "fulfilled";
+  }
 
   // Insert Order
   const { data: newOrder, error: orderInsertErr } = await supabase
@@ -314,8 +323,8 @@ export async function POST(
       discount_amount: discountAmount,
       total_price: totalPrice,
       payment_method: paymentMethod,
-      payment_status: "unpaid",
-      fulfillment_status: "unfulfilled",
+      payment_status: paymentMethod === "cod" ? "unpaid" : "paid",
+      fulfillment_status: initialFulfillment,
       coupon_code: appliedCouponCode,
       customer_profile_id: customerProfileId || null,
     })

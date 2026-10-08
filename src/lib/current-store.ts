@@ -112,5 +112,11 @@ export async function getStoreAndClient() {
     throw new Error("No store associated or selected");
   }
   const client = await getScopedClient(ctx.isSuperAdmin);
-  return { ctx, storeId: ctx.storeId, client };
+  return {
+    ctx,
+    storeId: ctx.storeId,
+    client,
+    userId: ctx.userId,
+    userEmail: ctx.userEmail,
+  };
 }

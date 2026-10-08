@@ -24,6 +24,19 @@ export async function updateFulfillmentStatus(
   if (courierName !== undefined) updates.courier_name = courierName.trim() || null;
   if (trackingNumber !== undefined) updates.tracking_number = trackingNumber.trim() || null;
 
+  // Apply Task 06: Auto-archive order if fulfillment is completed and store enables auto-archive
+  if (fulfillmentStatus === "fulfilled") {
+    const { data: store } = await supabase
+      .from("stores")
+      .select("auto_archive_orders")
+      .eq("id", ctx.storeId)
+      .single();
+
+    if (store?.auto_archive_orders) {
+      updates.status = "archived";
+    }
+  }
+
   const { error } = await supabase
     .from("orders")
     .update(updates)
