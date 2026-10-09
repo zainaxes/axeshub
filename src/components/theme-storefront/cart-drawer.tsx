@@ -95,7 +95,10 @@ export function CartDrawer({
                 Add <strong className="text-neutral-900">PKR {amountRemaining.toLocaleString()}</strong> more for <strong>Free Express Shipping</strong>
               </span>
             ) : (
-              <span className="text-emerald-600 font-bold flex items-center gap-1.5">
+              <span
+                className="font-bold flex items-center gap-1.5"
+                style={{ color: globalSettings.colors.accent }}
+              >
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span>You qualified for Free Express Shipping!</span>
               </span>
@@ -214,7 +217,7 @@ export function CartDrawer({
             </a>
 
             <div className="flex items-center justify-center gap-1.5 text-[10px] text-neutral-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+              <ShieldCheck className="w-3.5 h-3.5 text-neutral-500" />
               <span>Safe Delivery • Cash on Delivery • 7-Day Exchange</span>
             </div>
           </div>

@@ -75,7 +75,10 @@ export function CatalogSection({
         <div className="mb-8 border-b border-neutral-200 dark:border-neutral-800 pb-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-1">
+              <span
+                className="text-xs font-bold uppercase tracking-widest block mb-1"
+                style={{ color: globalSettings.colors.accent }}
+              >
                 COMPLETE CATALOG
               </span>
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
@@ -126,7 +129,7 @@ export function CatalogSection({
                   type="checkbox"
                   checked={inStockOnly}
                   onChange={(e) => setInStockOnly(e.target.checked)}
-                  className="rounded border-neutral-300 text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-neutral-300 text-neutral-900 focus:ring-neutral-900 dark:bg-neutral-800"
                 />
                 <span>In Stock Only</span>
               </label>
@@ -135,7 +138,7 @@ export function CatalogSection({
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="pl-3 pr-8 py-1.5 bg-neutral-100 dark:bg-neutral-800 border-none rounded-lg text-xs font-semibold text-neutral-800 dark:text-neutral-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                  className="pl-3 pr-8 py-1.5 bg-neutral-100 dark:bg-neutral-800 border-none rounded-lg text-xs font-semibold text-neutral-800 dark:text-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-900 cursor-pointer"
                 >
                   <option value="featured">Featured First</option>
                   <option value="price-asc">Price: Low to High</option>

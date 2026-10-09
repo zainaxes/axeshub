@@ -101,7 +101,10 @@ export function CartPageSection({
       >
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-neutral-200 dark:border-neutral-800">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-1">
+            <span
+              className="text-xs font-bold uppercase tracking-widest block mb-1"
+              style={{ color: globalSettings.colors.accent }}
+            >
               CHECKOUT PREVIEW
             </span>
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
@@ -120,7 +123,10 @@ export function CartPageSection({
         {/* Free Shipping Alert Strip */}
         <div className="mb-8 p-4 rounded-xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+              style={{ backgroundColor: `${globalSettings.colors.accent}15`, color: globalSettings.colors.accent }}
+            >
               <Truck className="w-4 h-4" />
             </div>
             <div>
@@ -131,8 +137,11 @@ export function CartPageSection({
               </p>
               <div className="w-48 sm:w-64 h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-full mt-1.5 overflow-hidden">
                 <div
-                  className="h-full bg-emerald-500 rounded-full transition-all duration-300"
-                  style={{ width: `${Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100))}%` }}
+                  className="h-full rounded-full transition-all duration-300"
+                  style={{
+                    width: `${Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100))}%`,
+                    backgroundColor: globalSettings.colors.accent,
+                  }}
                 />
               </div>
             </div>
@@ -228,7 +237,7 @@ export function CartPageSection({
                 value={orderNote}
                 onChange={(e) => setOrderNote(e.target.value)}
                 placeholder="E.g. Call before delivery, ring the back bell, or specify custom sizing requirements..."
-                className="w-full p-2.5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-2.5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-xs focus:ring-2 focus:ring-neutral-900 focus:outline-none"
                 rows={2}
               />
             </div>
@@ -249,7 +258,7 @@ export function CartPageSection({
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                     placeholder="PROMO CODE"
-                    className="flex-1 px-3 py-2 border border-neutral-300 dark:border-neutral-700 rounded-lg text-xs font-mono uppercase bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="flex-1 px-3 py-2 border border-neutral-300 dark:border-neutral-700 rounded-lg text-xs font-mono uppercase bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   />
                   <button
                     onClick={() => {
@@ -261,7 +270,10 @@ export function CartPageSection({
                   </button>
                 </div>
                 {couponApplied && (
-                  <div className="flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                  <div
+                    className="flex items-center justify-between text-xs font-medium"
+                    style={{ color: globalSettings.colors.accent }}
+                  >
                     <span className="flex items-center gap-1">
                       <Tag className="w-3.5 h-3.5" />
                       Promo '{couponCode}' (10% OFF) applied
@@ -281,7 +293,10 @@ export function CartPageSection({
                   </span>
                 </div>
                 {couponApplied && (
-                  <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <div
+                    className="flex justify-between font-semibold"
+                    style={{ color: globalSettings.colors.accent }}
+                  >
                     <span>Discount</span>
                     <span>-PKR {discountAmount.toLocaleString()}</span>
                   </div>
@@ -302,14 +317,15 @@ export function CartPageSection({
                 href={buildWhatsAppOrderUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all"
+                className="w-full py-3.5 px-4 rounded-xl text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all hover:opacity-90"
+                style={{ backgroundColor: globalSettings.colors.primary }}
               >
                 <span>Confirm Order via WhatsApp (COD)</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
               <div className="flex items-center justify-center gap-2 text-[11px] text-neutral-500 text-center">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-neutral-500 shrink-0" />
                 <span>100% Doorstep Cash on Delivery with Safe Inspection</span>
               </div>
             </div>

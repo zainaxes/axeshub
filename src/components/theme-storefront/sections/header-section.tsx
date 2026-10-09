@@ -123,9 +123,12 @@ export function HeaderSection({
               </Link>
               <Link
                 href={`/s/${storeSlug}/new-drops`}
-                className="text-xs font-bold uppercase tracking-wider text-emerald-600 hover:text-emerald-700 transition-colors flex items-center gap-1"
+                className="text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 transition-colors flex items-center gap-1.5"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span
+                  className="w-1.5 h-1.5 rounded-full"
+                  style={{ backgroundColor: globalSettings.colors.accent }}
+                />
                 New Drops
               </Link>
               {commerce.categories.slice(0, 4).map((cat) => (
@@ -270,9 +273,12 @@ export function HeaderSection({
               <Link
                 href={`/s/${storeSlug}/new-drops`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block text-sm font-bold uppercase text-emerald-600 flex items-center gap-2"
+                className="block text-sm font-bold uppercase text-neutral-900 flex items-center gap-2"
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{ backgroundColor: globalSettings.colors.accent }}
+                />
                 New Drops (30 Days)
               </Link>
               <Link
@@ -305,7 +311,8 @@ export function HeaderSection({
                 href={`https://wa.me/${(commerce.store.whatsappNumber || "923215925249").replace(/[^0-9]/g, "")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 block w-full py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white bg-emerald-600 rounded"
+                className="mt-2 block w-full py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white rounded transition-opacity hover:opacity-90"
+                style={{ backgroundColor: globalSettings.colors.primary }}
               >
                 WhatsApp Concierge
               </a>

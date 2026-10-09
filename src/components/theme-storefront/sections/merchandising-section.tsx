@@ -137,8 +137,14 @@ export function MerchandisingSection({
         >
           <div className="flex items-end justify-between mb-8">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase text-emerald-400 mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span
+                className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase mb-1.5"
+                style={{ color: globalSettings.colors.accent }}
+              >
+                <span
+                  className="w-2 h-2 rounded-full animate-pulse"
+                  style={{ backgroundColor: globalSettings.colors.accent }}
+                />
                 Live Drop Calendar
               </span>
               <h2
@@ -197,7 +203,10 @@ export function MerchandisingSection({
           </div>
 
           <div className="space-y-5">
-            <span className="text-xs font-bold tracking-widest uppercase text-emerald-600 flex items-center gap-1.5">
+            <span
+              className="text-xs font-bold tracking-widest uppercase flex items-center gap-1.5"
+              style={{ color: globalSettings.colors.accent }}
+            >
               <Sparkles className="w-3.5 h-3.5" />
               {settings.badge || "FLAGSHIP SELECTION"}
             </span>

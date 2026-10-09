@@ -41,7 +41,7 @@ export function SocialProofSection({
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center shrink-0 shadow-2xs text-neutral-800">
-                <Truck className="w-5 h-5 text-emerald-600" />
+                <Truck className="w-5 h-5" style={{ color: globalSettings.colors.accent }} />
               </div>
               <div>
                 <h4 className="text-xs font-bold text-neutral-900">{f1Title}</h4>
@@ -51,7 +51,7 @@ export function SocialProofSection({
 
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center shrink-0 shadow-2xs text-neutral-800">
-                <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                <ShieldCheck className="w-5 h-5" style={{ color: globalSettings.colors.accent }} />
               </div>
               <div>
                 <h4 className="text-xs font-bold text-neutral-900">{f2Title}</h4>
@@ -61,7 +61,7 @@ export function SocialProofSection({
 
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center shrink-0 shadow-2xs text-neutral-800">
-                <RefreshCw className="w-5 h-5 text-emerald-600" />
+                <RefreshCw className="w-5 h-5" style={{ color: globalSettings.colors.accent }} />
               </div>
               <div>
                 <h4 className="text-xs font-bold text-neutral-900">{f3Title}</h4>
@@ -71,7 +71,7 @@ export function SocialProofSection({
 
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center shrink-0 shadow-2xs text-neutral-800">
-                <Headphones className="w-5 h-5 text-emerald-600" />
+                <Headphones className="w-5 h-5" style={{ color: globalSettings.colors.accent }} />
               </div>
               <div>
                 <h4 className="text-xs font-bold text-neutral-900">{f4Title}</h4>
@@ -137,7 +137,7 @@ export function SocialProofSection({
                   <h4 className="text-xs font-bold text-neutral-900">{rev.name}</h4>
                   <p className="text-[11px] text-neutral-400">{rev.city}</p>
                 </div>
-                <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                <span className="text-[10px] font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded-full border border-neutral-200">
                   Verified Delivery
                 </span>
               </div>

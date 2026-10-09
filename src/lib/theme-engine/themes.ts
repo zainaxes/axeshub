@@ -27,9 +27,9 @@ function createGlobalSettings(overrides: Partial<GlobalThemeSettings>): GlobalTh
       text: "#0f172a",
       mutedText: "#64748b",
       border: "#e2e8f0",
-      accent: "#059669",
+      accent: "#0f172a",
       saleBadge: "#dc2626",
-      success: "#059669",
+      success: "#16a34a",
       ...overrides.colors,
     },
     typography: {
@@ -98,9 +98,9 @@ const HORIZON_PRESET: ThemePreset = {
       text: "#0f172a",
       mutedText: "#64748b",
       border: "#e2e8f0",
-      accent: "#059669",
+      accent: "#0f172a",
       saleBadge: "#dc2626",
-      success: "#059669",
+      success: "#16a34a",
     },
     typography: {
       headingFont: "Plus Jakarta Sans, sans-serif",
@@ -267,7 +267,17 @@ const HORIZON_PRESET: ThemePreset = {
       sections: [
         { id: "sec-ann", type: "announcement-bar", settings: {}, blocks: [] },
         { id: "sec-hdr", type: "main-header", settings: {}, blocks: [] },
-        { id: "sec-drops-hero", type: "collection-hero", settings: { showImage: true }, blocks: [] },
+        {
+          id: "sec-drops-hero",
+          type: "collection-hero",
+          settings: {
+            showImage: true,
+            eyebrow: "EXCLUSIVE RELEASES",
+            title: "New Drops & Arrivals",
+            subtitle: "The newest capsule releases, limited-run pieces, and fresh arrivals from the last 30 days.",
+          },
+          blocks: [],
+        },
         { id: "sec-col-grid", type: "collection-grid", settings: { columns: "4" }, blocks: [] },
         { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
       ],

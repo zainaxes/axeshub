@@ -48,7 +48,10 @@ export function SearchPageSection({
       >
         {/* Search Input Banner */}
         <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-          <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-2">
+          <span
+            className="text-xs font-bold uppercase tracking-widest block mb-2"
+            style={{ color: globalSettings.colors.accent }}
+          >
             INTELLIGENT CATALOG SEARCH
           </span>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-neutral-900 dark:text-white uppercase mb-6">
@@ -62,7 +65,7 @@ export function SearchPageSection({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by silhouette, fabric, color, or article..."
-              className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-neutral-100 dark:bg-neutral-800 border-none text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none shadow-xs text-neutral-900 dark:text-white"
+              className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-neutral-100 dark:bg-neutral-800 border-none text-sm font-medium focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none shadow-xs text-neutral-900 dark:text-white"
             />
             {searchQuery && (
               <button
@@ -97,7 +100,7 @@ export function SearchPageSection({
           </span>
           <Link
             href={`/s/${storeSlug}/products`}
-            className="font-bold text-neutral-900 dark:text-white hover:text-emerald-600 transition-colors"
+            className="font-bold text-neutral-900 dark:text-white hover:opacity-75 transition-opacity"
           >
             Browse All Products →
           </Link>

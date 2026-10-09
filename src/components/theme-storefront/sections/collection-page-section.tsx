@@ -41,11 +41,17 @@ export function CollectionPageSection({
     const bgImage = cat.imageUrl || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop";
     const overlayStrength = settings.overlayStrength ?? 40;
 
+    const eyebrow = settings.eyebrow || "CATALOGUE TAXONOMY";
+    const heroTitle = settings.title || cat.name;
+    const heroSubtitle =
+      settings.subtitle ||
+      "Architectural silhouettes designed for permanence. Every piece available with cash on delivery nationwide.";
+
     return (
       <section className="relative w-full py-16 sm:py-24 bg-neutral-900 text-white overflow-hidden">
         {showImage && (
           <>
-            <img src={bgImage} alt={cat.name} className="absolute inset-0 w-full h-full object-cover object-center" />
+            <img src={bgImage} alt={heroTitle} className="absolute inset-0 w-full h-full object-cover object-center" />
             <div className="absolute inset-0" style={{ backgroundColor: `rgba(0,0,0, ${overlayStrength / 100})` }} />
           </>
         )}
@@ -54,17 +60,20 @@ export function CollectionPageSection({
           className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-2xl"
           style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
         >
-          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 block mb-2">
-            CATALOGUE TAXONOMY
+          <span
+            className="text-xs font-bold uppercase tracking-widest block mb-2"
+            style={{ color: globalSettings.colors.accent }}
+          >
+            {eyebrow}
           </span>
           <h1
-            className="text-3xl sm:text-5xl font-black text-white tracking-tight"
+            className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase"
             style={{ fontFamily: globalSettings.typography.headingFont }}
           >
-            {cat.name}
+            {heroTitle}
           </h1>
           <p className="mt-3 text-sm text-neutral-200 max-w-lg mx-auto">
-            Architectural silhouettes designed for permanence. Every piece available with cash on delivery nationwide.
+            {heroSubtitle}
           </p>
         </div>
       </section>

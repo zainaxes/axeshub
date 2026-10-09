@@ -67,7 +67,7 @@ export function HeroSection({
         >
           <div className={`flex flex-col ${alignClass} space-y-5 text-white`}>
             {eyebrow && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase px-3 py-1 bg-white/15 backdrop-blur-md rounded-full border border-white/20 text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase px-3 py-1 bg-white/15 backdrop-blur-md rounded-full border border-white/20 text-white/90">
                 <Sparkles className="w-3 h-3" />
                 {eyebrow}
               </span>

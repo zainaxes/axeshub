@@ -286,15 +286,15 @@ export function SectionRenderer({
       }}
       className={`relative group transition-all duration-150 cursor-pointer ${
         isSelected
-          ? "ring-2 ring-emerald-500 ring-offset-2 z-20"
-          : "hover:ring-1 hover:ring-emerald-400/50"
+          ? "ring-2 ring-neutral-900 ring-offset-2 z-20"
+          : "hover:ring-1 hover:ring-neutral-400/50"
       }`}
     >
       {/* Editor Badge Handle */}
       <div
         className={`absolute top-2 left-2 z-30 px-2 py-0.5 text-[10px] font-mono font-bold tracking-wider rounded uppercase transition-opacity ${
           isSelected
-            ? "bg-emerald-600 text-white opacity-100 shadow-md"
+            ? "bg-neutral-900 text-white opacity-100 shadow-md"
             : "bg-black/75 text-white/90 opacity-0 group-hover:opacity-100 backdrop-blur-xs"
         }`}
       >

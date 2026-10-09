@@ -40,7 +40,13 @@ export function ShopSection({
           style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
         >
           {showCampaignBanner && (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 mb-4">
+            <div
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-4"
+              style={{
+                backgroundColor: `${globalSettings.colors.accent}15`,
+                color: globalSettings.colors.accent,
+              }}
+            >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{bannerText}</span>
             </div>
@@ -85,7 +91,10 @@ export function ShopSection({
       >
         <div className="flex items-center justify-between mb-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-1">
+            <span
+              className="text-xs font-bold uppercase tracking-widest block mb-1"
+              style={{ color: globalSettings.colors.accent }}
+            >
               CURATED SELECTIONS
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white">
@@ -109,7 +118,8 @@ export function ShopSection({
             </p>
             <Link
               href={`/s/${storeSlug}/products`}
-              className="mt-3 inline-block text-xs font-bold text-emerald-600 hover:underline"
+              className="mt-3 inline-block text-xs font-bold hover:underline"
+              style={{ color: globalSettings.colors.accent }}
             >
               Explore all products →
             </Link>
@@ -134,7 +144,7 @@ export function ShopSection({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
                 <div className="relative z-10 text-white">
-                  <h3 className="text-lg font-bold tracking-tight uppercase group-hover:text-emerald-400 transition-colors">
+                  <h3 className="text-lg font-bold tracking-tight uppercase group-hover:text-neutral-200 transition-colors">
                     {cat.name}
                   </h3>
                   <p className="text-xs text-neutral-300 mt-1 flex items-center gap-1 opacity-90 group-hover:opacity-100">

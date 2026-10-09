@@ -319,7 +319,7 @@ export function ProductPageSection({
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center gap-2 rounded-lg transition-colors"
+                className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-neutral-900 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 flex items-center justify-center gap-2 rounded-lg transition-colors"
               >
                 Instant Order via WhatsApp Concierge
               </a>
@@ -328,15 +328,24 @@ export function ProductPageSection({
             {/* Guarantee Strips */}
             <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200/80 space-y-2.5 text-xs text-neutral-600">
               <div className="flex items-center gap-2.5 font-medium">
-                <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <Truck
+                  className="w-4 h-4 shrink-0"
+                  style={{ color: globalSettings.colors.accent }}
+                />
                 <span>Express courier dispatch in 24-48 hours across Pakistan</span>
               </div>
               <div className="flex items-center gap-2.5 font-medium">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <ShieldCheck
+                  className="w-4 h-4 shrink-0"
+                  style={{ color: globalSettings.colors.accent }}
+                />
                 <span>100% Cash on Delivery available at your doorstep</span>
               </div>
               <div className="flex items-center gap-2.5 font-medium">
-                <RefreshCw className="w-4 h-4 text-emerald-600 shrink-0" />
+                <RefreshCw
+                  className="w-4 h-4 shrink-0"
+                  style={{ color: globalSettings.colors.accent }}
+                />
                 <span>Hassle-free 7-day doorstep size replacement guaranteed</span>
               </div>
             </div>

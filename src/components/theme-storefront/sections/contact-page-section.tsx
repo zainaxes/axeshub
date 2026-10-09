@@ -48,7 +48,10 @@ export function ContactPageSection({
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
       >
         <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-2">
+          <span
+            className="text-xs font-bold uppercase tracking-widest block mb-2"
+            style={{ color: globalSettings.colors.accent }}
+          >
             CLIENT CONCIERGE & CARE
           </span>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
@@ -72,13 +75,19 @@ export function ContactPageSection({
                   href={`https://wa.me/${storeWhatsapp.replace(/[^0-9]/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3.5 group text-neutral-700 dark:text-neutral-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                  className="flex items-start gap-3.5 group text-neutral-700 dark:text-neutral-300 hover:opacity-80 transition-opacity"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <div
+                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                    style={{
+                      backgroundColor: `${globalSettings.colors.accent}15`,
+                      color: globalSettings.colors.accent,
+                    }}
+                  >
                     <MessageSquare className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-bold text-neutral-900 dark:text-white group-hover:text-emerald-600 transition-colors">
+                    <div className="font-bold text-neutral-900 dark:text-white group-hover:opacity-80 transition-opacity">
                       WhatsApp Priority Concierge
                     </div>
                     <div className="text-neutral-500 font-mono mt-0.5">+{storeWhatsapp}</div>
@@ -117,7 +126,7 @@ export function ContactPageSection({
               </div>
 
               <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center gap-2 text-xs text-neutral-500">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-neutral-500 shrink-0" />
                 <span>Response guarantee within 3 business hours.</span>
               </div>
             </div>
@@ -128,7 +137,13 @@ export function ContactPageSection({
             <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center mx-auto">
+                  <div
+                    className="w-14 h-14 rounded-full flex items-center justify-center mx-auto"
+                    style={{
+                      backgroundColor: `${globalSettings.colors.accent}15`,
+                      color: globalSettings.colors.accent,
+                    }}
+                  >
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="text-xl font-bold text-neutral-900 dark:text-white">
@@ -167,7 +182,7 @@ export function ContactPageSection({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="E.g. Hamza Malik"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none"
                       />
                     </div>
                     <div>
@@ -180,7 +195,7 @@ export function ContactPageSection({
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         placeholder="0300-1234567 or email@domain.com"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none"
                       />
                     </div>
                   </div>
@@ -193,7 +208,7 @@ export function ContactPageSection({
                       <select
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none cursor-pointer"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none cursor-pointer"
                       >
                         <option value="general">General Styling Advice</option>
                         <option value="order">Order Tracking & Dispatch</option>
@@ -210,7 +225,7 @@ export function ContactPageSection({
                         value={orderRef}
                         onChange={(e) => setOrderRef(e.target.value)}
                         placeholder="E.g. ZH-1001"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs font-mono focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none"
                       />
                     </div>
                   </div>
@@ -225,7 +240,7 @@ export function ContactPageSection({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Please detail your question or requirements..."
-                      className="w-full p-3 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                      className="w-full p-3 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none"
                     />
                   </div>
 

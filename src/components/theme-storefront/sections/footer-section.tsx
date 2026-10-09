@@ -43,8 +43,8 @@ export function FooterSection({
               {aboutText}
             </p>
             <div className="pt-2 flex items-center gap-4 text-neutral-500">
-              <span className="flex items-center gap-1.5"><Truck className="w-4 h-4 text-emerald-400" /> Express Dispatch</span>
-              <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> Cash on Delivery</span>
+              <span className="flex items-center gap-1.5"><Truck className="w-4 h-4 text-neutral-400" /> Express Dispatch</span>
+              <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-neutral-400" /> Cash on Delivery</span>
             </div>
           </div>
 
@@ -63,7 +63,7 @@ export function FooterSection({
                 </Link>
               </li>
               <li>
-                <Link href={`/s/${storeSlug}/new-drops`} className="hover:text-white transition-colors text-emerald-400 font-semibold">
+                <Link href={`/s/${storeSlug}/new-drops`} className="hover:text-white transition-colors font-medium">
                   New Drops (30 Days)
                 </Link>
               </li>

@@ -56,7 +56,10 @@ If a size does not fit you impeccably, our concierge team coordinates seamless 7
         </Link>
 
         <header className="mb-10 pb-6 border-b border-neutral-200 dark:border-neutral-800">
-          <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-2">
+          <span
+            className="text-xs font-bold uppercase tracking-widest block mb-2"
+            style={{ color: globalSettings.colors.accent }}
+          >
             OFFICIAL INFORMATION & POLICY
           </span>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
@@ -89,12 +92,13 @@ If a size does not fit you impeccably, our concierge team coordinates seamless 7
 
         <div className="mt-14 pt-8 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs text-neutral-500">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <ShieldCheck className="w-4 h-4 text-neutral-500" />
             <span>Verified Official Store Document</span>
           </div>
           <Link
             href={`/s/${storeSlug}/contact`}
-            className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 hover:underline"
+            className="text-xs font-bold uppercase tracking-wider hover:underline"
+            style={{ color: globalSettings.colors.accent }}
           >
             Have Questions? Contact Us →
           </Link>

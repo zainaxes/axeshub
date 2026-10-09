@@ -106,8 +106,15 @@ export function ContentSection({
           </p>
 
           {subscribed ? (
-            <div className="p-4 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
-              ✓ You are now subscribed to private releases. Welcome to the circle.
+            <div
+              className="p-4 rounded-lg border text-xs font-bold"
+              style={{
+                backgroundColor: `${globalSettings.colors.accent}15`,
+                borderColor: `${globalSettings.colors.accent}40`,
+                color: globalSettings.colors.accent,
+              }}
+            >
+              You are now subscribed to private releases. Welcome to the circle.
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex gap-2 max-w-md mx-auto pt-2">
@@ -139,13 +146,16 @@ export function ContentSection({
   const promoCode = settings.promoCode || "ZEDOT40";
 
   return (
-    <section className="w-full py-12 bg-emerald-950 text-white border-b border-emerald-900 overflow-hidden">
+    <section className="w-full py-12 bg-neutral-900 text-white border-b border-neutral-800 overflow-hidden">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
       >
         <div className="space-y-1.5 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2 text-emerald-400 text-xs font-bold uppercase tracking-widest">
+          <div
+            className="flex items-center justify-center md:justify-start gap-2 text-xs font-bold uppercase tracking-widest"
+            style={{ color: globalSettings.colors.accent }}
+          >
             <Clock className="w-3.5 h-3.5" /> {heading}
           </div>
           <h3 className="text-xl sm:text-2xl font-black text-white">{discountText}</h3>
@@ -154,7 +164,10 @@ export function ContentSection({
         <div className="flex items-center gap-4">
           {promoCode && (
             <div className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 border border-white/20 text-xs font-mono font-bold text-white">
-              <Tag className="w-3.5 h-3.5 text-emerald-400" />
+              <Tag
+                className="w-3.5 h-3.5"
+                style={{ color: globalSettings.colors.accent }}
+              />
               <span>CODE: {promoCode}</span>
             </div>
           )}
