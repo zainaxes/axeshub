@@ -1,9 +1,8 @@
-import { AVAILABLE_THEMES, ZEDOT_COMMERCE_PRO_THEME } from "../../src/lib/theme-engine/themes";
+import { AVAILABLE_THEMES } from "../../src/lib/theme-engine/themes";
 import { SECTION_REGISTRY } from "../../src/lib/theme-engine/registry";
-import type { TemplateType } from "../../src/lib/theme-engine/types";
 
 async function runThemeEngineVerification() {
-  console.log("=== zedot THEME ENGINE & STOREFRONT BUILDER VERIFICATION ===\n");
+  console.log("=== ZEDOT THEME ENGINE & STOREFRONT BUILDER VERIFICATION ===\n");
   let passed = 0;
   let total = 0;
 
@@ -17,29 +16,37 @@ async function runThemeEngineVerification() {
     }
   }
 
-  // 1. Theme Presets Breadth & Completeness (Section 3 & 19)
+  // 1. Verify 5 Flagship Standalone Themes
   assert(
-    AVAILABLE_THEMES.length >= 1 && ZEDOT_COMMERCE_PRO_THEME.presets.length >= 5,
-    `Theme Engine exposes 5 complete design presets (found ${ZEDOT_COMMERCE_PRO_THEME.presets.length})`
+    AVAILABLE_THEMES.length === 5,
+    `Theme Engine exposes 5 standalone Shopify-grade themes (found ${AVAILABLE_THEMES.length})`
   );
 
-  const expectedPresetIds = ["editorial", "modern", "luxury", "catalog", "haven"];
-  for (const pid of expectedPresetIds) {
-    const preset = ZEDOT_COMMERCE_PRO_THEME.presets.find((p) => p.id === pid);
-    assert(Boolean(preset), `Preset '${pid}' is registered with name '${preset?.name}'`);
+  const expectedThemeIds = [
+    "theme_horizon",
+    "theme_prestige",
+    "theme_velocity",
+    "theme_maison",
+    "theme_cybercraft",
+  ];
 
-    if (preset) {
+  for (const tid of expectedThemeIds) {
+    const theme = AVAILABLE_THEMES.find((t) => t.id === tid);
+    assert(Boolean(theme), `Theme '${tid}' is registered: '${theme?.name}'`);
+
+    if (theme) {
+      const preset = theme.presets[0];
       assert(
-        Boolean(preset.globalSettings?.colors?.primary && preset.globalSettings?.typography?.headingFont),
-        `Preset '${pid}' has valid design tokens (colors and typography)`
+        Boolean(preset?.globalSettings?.colors?.primary && preset?.globalSettings?.typography?.headingFont),
+        `Theme '${tid}' has valid design tokens (colors and typography)`
       );
 
-      // Verify mandatory template coverage (Section 5)
-      const mandatoryTemplates = ["home", "product-default", "collection-default", "new-drops"];
+      // Verify template coverage
+      const mandatoryTemplates = ["home", "shop", "products", "cart", "contact", "search", "page", "new-drops"];
       for (const tId of mandatoryTemplates) {
         assert(
-          Boolean(preset.templates[tId]),
-          `Preset '${pid}' contains template '${tId}' with ${preset.templates[tId]?.sections?.length || 0} sections`
+          Boolean(preset?.templates[tId]),
+          `Theme '${tid}' contains template '${tId}' with ${preset?.templates[tId]?.sections?.length || 0} sections`
         );
       }
     }
@@ -94,7 +101,7 @@ async function runThemeEngineVerification() {
   }
 
   // 3. Theme Capabilities Manifest
-  const caps = ZEDOT_COMMERCE_PRO_THEME.capabilities;
+  const caps = AVAILABLE_THEMES[0].capabilities;
   assert(
     Boolean(caps.cartDrawer && caps.predictiveSearch && caps.quickAdd && caps.productFilters),
     "Theme capabilities declare support for Cart Drawer, Search, Quick Add, and Filters"

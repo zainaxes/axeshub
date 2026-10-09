@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createStorefrontClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
@@ -13,7 +13,7 @@ interface ContactPageRouteProps {
 
 export async function generateMetadata({ params }: ContactPageRouteProps): Promise<Metadata> {
   const { storeSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   const { data: store } = await supabase
     .from("stores")
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: ContactPageRouteProps): Promi
 
 export default async function LiveContactPage({ params }: ContactPageRouteProps) {
   const { storeSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   const { data: store } = await supabase
     .from("stores")

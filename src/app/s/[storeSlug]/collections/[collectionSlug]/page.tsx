@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createStorefrontClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
@@ -16,7 +16,7 @@ interface CollectionPageProps {
 
 export async function generateMetadata({ params }: CollectionPageProps): Promise<Metadata> {
   const { storeSlug, collectionSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   const { data: store } = await supabase
     .from("stores")
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
 
 export default async function CollectionDetailPage({ params }: CollectionPageProps) {
   const { storeSlug, collectionSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   // 1. Resolve store
   const { data: store } = await supabase

@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createStorefrontClient } from "@/lib/supabase/server";
 import { notFound, redirect } from "next/navigation";
 import { Metadata } from "next";
 import { cookies } from "next/headers";
@@ -26,7 +26,7 @@ export default async function CustomerAddressesPage({ params }: AddressesPagePro
   const cookieStore = await cookies();
   const sessionToken = cookieStore.get("zd_customer_session")?.value;
 
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
   const { data: store } = await supabase
     .from("stores")
     .select("id, name, slug")

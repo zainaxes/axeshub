@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { createAdminClient } from "./admin";
 
 export async function createClient() {
   const cookieStore = await cookies();
@@ -25,4 +26,13 @@ export async function createClient() {
       },
     }
   );
+}
+
+/**
+ * Public storefront client (Server-side only).
+ * Used by public store routes (/s/[storeSlug]/*) to read store details,
+ * published themes, and commerce context without RLS blocking unauthenticated shoppers.
+ */
+export async function createStorefrontClient() {
+  return createAdminClient();
 }

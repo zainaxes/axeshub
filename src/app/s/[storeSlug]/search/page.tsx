@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createStorefrontClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
@@ -14,7 +14,7 @@ interface SearchPageRouteProps {
 
 export async function generateMetadata({ params }: SearchPageRouteProps): Promise<Metadata> {
   const { storeSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   const { data: store } = await supabase
     .from("stores")
@@ -35,7 +35,7 @@ export default async function LiveSearchPage({ params, searchParams }: SearchPag
   const sParams = searchParams ? await searchParams : {};
   const query = sParams.q || "";
 
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   const { data: store } = await supabase
     .from("stores")

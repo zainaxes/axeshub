@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createStorefrontClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
@@ -15,7 +15,7 @@ interface NewDropsPageProps {
 
 export async function generateMetadata({ params }: NewDropsPageProps): Promise<Metadata> {
   const { storeSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   const { data: store } = await supabase
     .from("stores")
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: NewDropsPageProps): Promise<M
 
 export default async function NewDropsPage({ params }: NewDropsPageProps) {
   const { storeSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   // 1. Resolve store
   const { data: store } = await supabase

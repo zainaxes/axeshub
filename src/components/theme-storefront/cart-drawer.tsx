@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { X, Trash2, ArrowRight, ShieldCheck, ShoppingBag } from "lucide-react";
+import { X, Trash2, ArrowRight, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
 import { PublicProduct } from "@/lib/types";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 

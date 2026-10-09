@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createStorefrontClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
@@ -13,7 +13,7 @@ interface LoginPageProps {
 
 export async function generateMetadata({ params }: LoginPageProps): Promise<Metadata> {
   const { storeSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   const { data: store } = await supabase
     .from("stores")
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: LoginPageProps): Promise<Meta
 export default async function CustomerLoginPage({ params, searchParams }: LoginPageProps) {
   const { storeSlug } = await params;
   const { redirect: redirectUrl } = await searchParams;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   const { data: store } = await supabase
     .from("stores")

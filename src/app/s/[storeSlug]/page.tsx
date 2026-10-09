@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createStorefrontClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
@@ -13,7 +13,7 @@ interface StorefrontProps {
 
 export async function generateMetadata({ params }: StorefrontProps): Promise<Metadata> {
   const { storeSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   const { data: store } = await supabase
     .from("stores")
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: StorefrontProps): Promise<Met
 
 export default async function LiveStorefrontPage({ params }: StorefrontProps) {
   const { storeSlug } = await params;
-  const supabase = await createClient();
+  const supabase = await createStorefrontClient();
 
   // 1. Resolve Store Slug or Custom Domain to Store ID
   let store: { id: string; name: string; slug: string } | null = null;
