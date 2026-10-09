@@ -21,7 +21,18 @@ async function inspect() {
   console.log('store_reviews exists:', !!revs);
 
   // Check stores
-  const { data: stores } = await supabase.from('stores').select('id, name, slug').limit(3);
-  console.log('stores:', stores);
+  const { data: stores } = await supabase.from('stores').select('id, name, slug, theme_config');
+  stores?.forEach(s => {
+    console.log(`Store: ${s.name} (${s.slug}) -> theme_config type:`, typeof s.theme_config, 'has activeDraft:', !!s.theme_config?.activeDraft, 'has published:', !!s.theme_config?.published, 'keys:', s.theme_config ? Object.keys(s.theme_config) : null);
+  });
+
+  const { data: prods, error: prodErr } = await supabase.from('products').select('*').limit(1);
+  console.log('products columns:', prods ? Object.keys(prods[0] || {}) : prodErr);
+
+  const { data: vars, error: varErr } = await supabase.from('product_variants').select('*').limit(1);
+  console.log('product_variants columns:', vars ? Object.keys(vars[0] || {}) : varErr);
+
+  const { data: imgs, error: imgErr } = await supabase.from('product_images').select('*').limit(1);
+  console.log('product_images columns:', imgs ? Object.keys(imgs[0] || {}) : imgErr);
 }
 inspect();

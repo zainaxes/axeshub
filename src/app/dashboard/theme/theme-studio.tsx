@@ -43,6 +43,7 @@ import {
   saveThemeDraftAction, 
   publishThemeAction, 
   applyPresetAction, 
+  activateThemeAction,
   rollbackRevisionAction 
 } from "./actions";
 import { PublicProduct, PublicCategory } from "@/lib/types";
@@ -384,6 +385,25 @@ export function ThemeStudio({
     });
   };
 
+  const handleActivateTheme = (themeId: string) => {
+    setPublishStatus("publishing");
+    setStatusMessage(null);
+    startTransition(async () => {
+      const res = await activateThemeAction(themeId);
+      if (res.success) {
+        setPublishStatus("published");
+        setStatusMessage("Theme activated and published live!");
+        setTimeout(() => {
+          setPublishStatus("idle");
+          window.location.reload();
+        }, 1200);
+      } else {
+        setPublishStatus("error");
+        setStatusMessage(res.error || "Failed to activate theme.");
+      }
+    });
+  };
+
   const handleRollback = (revId: string) => {
     startTransition(async () => {
       const res = await rollbackRevisionAction(revId);
@@ -587,7 +607,7 @@ export function ThemeStudio({
                 sidebarTab === "presets" ? "bg-neutral-800 text-white shadow-2xs" : "text-neutral-400 hover:text-white"
               }`}
             >
-              <Palette className="w-3.5 h-3.5" /> Presets
+              <Palette className="w-3.5 h-3.5" /> Themes
             </button>
             <button
               onClick={() => setSidebarTab("history")}
@@ -858,46 +878,100 @@ export function ThemeStudio({
             </div>
           )}
 
-          {/* TAB 3: PRESETS GALLERY */}
+          {/* TAB 3: FLAGSHIP THEMES GALLERY */}
           {sidebarTab === "presets" && (
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
-              <div className="text-xs text-neutral-400 leading-relaxed mb-2">
-                Switching presets updates visual styling and section ordering. <strong>Your products, inventory, and collections are never changed.</strong>
+              <div className="text-xs text-neutral-400 leading-relaxed mb-1">
+                Select from 5 Shopify-benchmark standalone themes. Switching themes updates storefront templates, palettes, and typography while <strong className="text-white">your products, catalog, and collections are never changed.</strong>
               </div>
 
-              {AVAILABLE_THEMES[0].presets.map((preset) => {
-                const isActive = draft.presetId === preset.id;
+              {AVAILABLE_THEMES.map((theme) => {
+                const preset = theme.presets[0];
+                const isDraftActive = draft.themeId === theme.id || draft.presetId === preset.id;
+                const isLivePublished = initialDoc.published?.themeId === theme.id || initialDoc.published?.presetId === preset.id;
+
                 return (
                   <div
-                    key={preset.id}
+                    key={theme.id}
                     className={`rounded-xl border overflow-hidden transition-all ${
-                      isActive
+                      isDraftActive
                         ? "border-emerald-500 bg-neutral-900 shadow-md ring-1 ring-emerald-500"
                         : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-700"
                     }`}
                   >
                     <div className="aspect-video relative overflow-hidden bg-neutral-800">
-                      <img src={preset.thumbnail} alt={preset.name} className="w-full h-full object-cover" />
-                      {isActive && (
-                        <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-emerald-500 text-neutral-950 font-bold text-[10px] uppercase tracking-wider">
-                          Active Preset
-                        </div>
-                      )}
+                      <img src={theme.thumbnail} alt={theme.name} className="w-full h-full object-cover" />
+                      <div className="absolute top-2 right-2 flex items-center gap-1.5">
+                        {isLivePublished && (
+                          <div className="px-2 py-0.5 rounded bg-emerald-500 text-neutral-950 font-bold text-[9px] uppercase tracking-wider shadow-xs">
+                            Active Live
+                          </div>
+                        )}
+                        {isDraftActive && !isLivePublished && (
+                          <div className="px-2 py-0.5 rounded bg-amber-500 text-neutral-950 font-bold text-[9px] uppercase tracking-wider shadow-xs">
+                            In Draft
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <div className="p-3">
-                      <h4 className="text-xs font-bold text-white">{preset.name}</h4>
-                      <p className="text-[11px] text-neutral-400 mt-1 line-clamp-2">{preset.description}</p>
-                      <button
-                        onClick={() => setPresetModal(preset.id)}
-                        disabled={isActive}
-                        className={`mt-3 w-full py-1.5 text-xs font-bold uppercase tracking-wider rounded transition-colors ${
-                          isActive
-                            ? "bg-neutral-800 text-neutral-500 cursor-default"
-                            : "bg-white hover:bg-neutral-200 text-black"
-                        }`}
-                      >
-                        {isActive ? "Currently Applied" : "Apply Preset"}
-                      </button>
+                    <div className="p-3.5 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-xs font-black uppercase tracking-wide text-white">{theme.name}</h4>
+                        <span className="text-[10px] font-mono text-neutral-500">v{theme.version}</span>
+                      </div>
+                      <p className="text-[11px] text-neutral-400 line-clamp-2 leading-relaxed">{theme.description}</p>
+                      
+                      {/* Color Palette & Font Previews */}
+                      <div className="flex items-center gap-2 pt-1 border-t border-neutral-800">
+                        <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Palette:</span>
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className="w-3.5 h-3.5 rounded-full border border-neutral-700 shrink-0"
+                            style={{ backgroundColor: preset.globalSettings.colors.primary }}
+                            title="Primary"
+                          />
+                          <span
+                            className="w-3.5 h-3.5 rounded-full border border-neutral-700 shrink-0"
+                            style={{ backgroundColor: preset.globalSettings.colors.accent }}
+                            title="Accent"
+                          />
+                          <span
+                            className="w-3.5 h-3.5 rounded-full border border-neutral-700 shrink-0"
+                            style={{ backgroundColor: preset.globalSettings.colors.background }}
+                            title="Background"
+                          />
+                        </div>
+                        <span className="text-[10px] text-neutral-400 ml-auto font-medium">
+                          {preset.globalSettings.typography.headingFont.split(",")[0]}
+                        </span>
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="grid grid-cols-2 gap-2 pt-1">
+                        <button
+                          onClick={() => handleApplyPreset(preset.id)}
+                          disabled={isDraftActive}
+                          className={`py-1.5 text-[11px] font-bold uppercase tracking-wider rounded transition-colors ${
+                            isDraftActive
+                              ? "bg-neutral-800 text-neutral-500 cursor-default"
+                              : "bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700"
+                          }`}
+                        >
+                          {isDraftActive ? "In Editor" : "Load Draft"}
+                        </button>
+                        <button
+                          onClick={() => handleActivateTheme(theme.id)}
+                          disabled={isLivePublished || publishStatus === "publishing"}
+                          className={`py-1.5 text-[11px] font-bold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-1 ${
+                            isLivePublished
+                              ? "bg-emerald-950/60 text-emerald-400 border border-emerald-800 cursor-default"
+                              : "bg-emerald-500 hover:bg-emerald-400 text-neutral-950 shadow-xs"
+                          }`}
+                        >
+                          <Sparkles className="w-3 h-3" />
+                          <span>{isLivePublished ? "Active Live" : "Publish Live"}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );

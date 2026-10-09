@@ -7,6 +7,7 @@ import {
   saveThemeDraft, 
   publishTheme, 
   applyPresetToDraft,
+  activateAndPublishTheme,
   rollbackThemeRevision
 } from "@/lib/theme-engine/storage";
 import { loadStoreCommerceContext, CommerceContext } from "@/lib/theme-engine/bindings";
@@ -95,6 +96,28 @@ export async function applyPresetAction(
     const { storeId, client } = await getStoreAndClient();
     const res = await applyPresetToDraft(storeId, presetId, client);
     revalidatePath("/dashboard/theme");
+    return res;
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * 1-Click Activates and publishes any of the 5 flagship themes live to storefront
+ */
+export async function activateThemeAction(
+  themeId: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { storeId, client, ctx } = await getStoreAndClient();
+    const res = await activateAndPublishTheme(storeId, themeId, client);
+    if (res.success && ctx?.storeSlug) {
+      revalidatePath(`/s/${ctx.storeSlug}`);
+      revalidatePath(`/s/${ctx.storeSlug}/products`);
+      revalidatePath(`/s/${ctx.storeSlug}/shop`);
+      revalidatePath(`/s/${ctx.storeSlug}/new-drops`);
+      revalidatePath("/dashboard/theme");
+    }
     return res;
   } catch (err: any) {
     return { success: false, error: err.message };

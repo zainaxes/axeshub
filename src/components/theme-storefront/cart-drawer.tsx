@@ -95,8 +95,9 @@ export function CartDrawer({
                 Add <strong className="text-neutral-900">PKR {amountRemaining.toLocaleString()}</strong> more for <strong>Free Express Shipping</strong>
               </span>
             ) : (
-              <span className="text-emerald-600 font-bold flex items-center gap-1">
-                🎉 You qualified for Free Express Shipping!
+              <span className="text-emerald-600 font-bold flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span>You qualified for Free Express Shipping!</span>
               </span>
             )}
             <span className="font-semibold text-neutral-500">{progressPercent}%</span>

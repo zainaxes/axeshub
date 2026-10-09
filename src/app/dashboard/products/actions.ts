@@ -16,6 +16,22 @@ async function getStoreId(): Promise<string> {
   return storeId;
 }
 
+function revalidateProductPaths(storeSlug?: string, productId?: string) {
+  revalidatePath("/dashboard/products");
+  revalidatePath("/dashboard");
+  if (productId) {
+    revalidatePath(`/dashboard/products/${productId}/edit`);
+  }
+  if (storeSlug) {
+    revalidatePath(`/s/${storeSlug}`);
+    revalidatePath(`/s/${storeSlug}/products`);
+    revalidatePath(`/s/${storeSlug}/shop`);
+    revalidatePath(`/s/${storeSlug}/new-drops`);
+    revalidatePath(`/s/${storeSlug}/cart`);
+    revalidatePath(`/s/${storeSlug}/search`);
+  }
+}
+
 /** Generate a unique slug within the store */
 async function generateUniqueSlug(
   supabase: Awaited<ReturnType<typeof getStoreAndClient>>["client"],
@@ -110,7 +126,7 @@ export async function createProduct(
   data: ProductFormData
 ): Promise<ActionResult & { productId?: string }> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { storeId, client: supabase, ctx } = await getStoreAndClient();
     const error = validateProduct(data);
     if (error) return { success: false, error };
     const slug = await generateUniqueSlug(supabase, data.name, storeId);
@@ -130,7 +146,7 @@ export async function createProduct(
     const totalVariantStock = data.variants.reduce((sum, v) => sum + (Number(v.stockQuantity) || 0), 0);
     const finalStockQuantity = data.variants.length > 0 ? totalVariantStock : data.stockQuantity;
 
-    // Insert product
+    // Insert product (only schema-verified columns)
     const { data: product, error: insertError } = await supabase
       .from("products")
       .insert({
@@ -143,25 +159,10 @@ export async function createProduct(
         product_care: data.productCare?.trim() || null,
         price: data.price,
         sale_price: data.salePrice,
-        cost_per_item: data.costPerItem || null,
-        sku: data.sku?.trim() || null,
-        barcode: data.barcode?.trim() || null,
         stock_tracking_enabled: data.stockTrackingEnabled,
         stock_quantity: finalStockQuantity,
         status: data.status,
         is_hero_featured: Boolean(data.isHeroFeatured),
-        product_type: data.productType || null,
-        vendor: data.vendor || "My Store",
-        publishing_channels: data.publishingChannels || ["online_store", "pos"],
-        catalogs: data.catalogs || [],
-        shipping_required: data.shippingRequired ?? true,
-        weight: data.weight || null,
-        weight_unit: data.weightUnit || "kg",
-        tags: data.tags || [],
-        collections: data.collections || [],
-        seo_title: data.seoTitle || null,
-        seo_description: data.seoDescription || null,
-        seo_handle: data.seoHandle || null,
       })
       .select("id")
       .single();
@@ -178,9 +179,6 @@ export async function createProduct(
         store_id: storeId,
         name: v.name.trim(),
         stock_quantity: v.stockQuantity,
-        cost_per_item: v.costPerItem || null,
-        sku: v.sku?.trim() || null,
-        barcode: v.barcode?.trim() || null,
       }));
 
       const { error: variantError } = await supabase
@@ -192,8 +190,7 @@ export async function createProduct(
       }
     }
 
-    revalidatePath("/dashboard/products");
-    revalidatePath("/dashboard");
+    revalidateProductPaths(ctx?.storeSlug, product.id);
     return { success: true, productId: product.id };
   } catch (err) {
     console.error("createProduct error:", err);
@@ -206,7 +203,7 @@ export async function updateProduct(
   data: ProductFormData
 ): Promise<ActionResult> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { storeId, client: supabase, ctx } = await getStoreAndClient();
     const error = validateProduct(data);
     if (error) return { success: false, error };
 
@@ -240,25 +237,10 @@ export async function updateProduct(
         product_care: data.productCare?.trim() || null,
         price: data.price,
         sale_price: data.salePrice,
-        cost_per_item: data.costPerItem || null,
-        sku: data.sku?.trim() || null,
-        barcode: data.barcode?.trim() || null,
         stock_tracking_enabled: data.stockTrackingEnabled,
         stock_quantity: totalVariantStock,
         status: data.status,
         is_hero_featured: Boolean(data.isHeroFeatured),
-        product_type: data.productType || null,
-        vendor: data.vendor || "My Store",
-        publishing_channels: data.publishingChannels || ["online_store", "pos"],
-        catalogs: data.catalogs || [],
-        shipping_required: data.shippingRequired ?? true,
-        weight: data.weight || null,
-        weight_unit: data.weightUnit || "kg",
-        tags: data.tags || [],
-        collections: data.collections || [],
-        seo_title: data.seoTitle || null,
-        seo_description: data.seoDescription || null,
-        seo_handle: data.seoHandle || null,
       })
       .eq("id", productId)
       .eq("store_id", storeId);
@@ -281,17 +263,12 @@ export async function updateProduct(
         store_id: storeId,
         name: v.name.trim(),
         stock_quantity: v.stockQuantity,
-        cost_per_item: v.costPerItem || null,
-        sku: v.sku?.trim() || null,
-        barcode: v.barcode?.trim() || null,
       }));
 
       await supabase.from("product_variants").insert(variantRows);
     }
 
-    revalidatePath("/dashboard/products");
-    revalidatePath(`/dashboard/products/${productId}/edit`);
-    revalidatePath("/dashboard");
+    revalidateProductPaths(ctx?.storeSlug, productId);
     return { success: true };
   } catch (err) {
     console.error("updateProduct error:", err);
@@ -301,7 +278,7 @@ export async function updateProduct(
 
 export async function deleteProduct(productId: string): Promise<ActionResult> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { storeId, client: supabase, ctx } = await getStoreAndClient();
 
     // Get image storage paths before deleting
     const { data: images } = await supabase
@@ -341,8 +318,7 @@ export async function deleteProduct(productId: string): Promise<ActionResult> {
       }
     }
 
-    revalidatePath("/dashboard/products");
-    revalidatePath("/dashboard");
+    revalidateProductPaths(ctx?.storeSlug, productId);
     return { success: true };
   } catch (err) {
     console.error("deleteProduct error:", err);
@@ -354,7 +330,7 @@ export async function duplicateProduct(
   productId: string
 ): Promise<ActionResult & { productId?: string }> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { storeId, client: supabase, ctx } = await getStoreAndClient();
 
     // Fetch original product
     const { data: original } = await supabase
@@ -426,8 +402,7 @@ export async function duplicateProduct(
       await supabase.from("product_images").insert(imageRows);
     }
 
-    revalidatePath("/dashboard/products");
-    revalidatePath("/dashboard");
+    revalidateProductPaths(ctx?.storeSlug, newProduct.id);
     return { success: true, productId: newProduct.id };
   } catch (err) {
     console.error("duplicateProduct error:", err);
@@ -440,7 +415,7 @@ export async function toggleProductStatus(
   newStatus: "published" | "draft"
 ): Promise<ActionResult> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { storeId, client: supabase, ctx } = await getStoreAndClient();
 
     const { error } = await supabase
       .from("products")
@@ -453,8 +428,7 @@ export async function toggleProductStatus(
       return { success: false, error: "Failed to update status." };
     }
 
-    revalidatePath("/dashboard/products");
-    revalidatePath("/dashboard");
+    revalidateProductPaths(ctx?.storeSlug, productId);
     return { success: true };
   } catch (err) {
     console.error("toggleProductStatus error:", err);
@@ -466,7 +440,7 @@ export async function toggleProductStock(
   productId: string
 ): Promise<ActionResult & { inStock?: boolean; stockQuantity?: number }> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { storeId, client: supabase, ctx } = await getStoreAndClient();
 
     // Fetch product and its variants
     const { data: product, error: fetchErr } = await supabase
@@ -503,8 +477,7 @@ export async function toggleProductStock(
           .eq("store_id", storeId);
       }
 
-      revalidatePath("/dashboard/products");
-      revalidatePath("/dashboard");
+      revalidateProductPaths(ctx?.storeSlug, productId);
       return { success: true, inStock: false, stockQuantity: 0 };
     } else {
       // Toggle to IN STOCK
@@ -531,8 +504,7 @@ export async function toggleProductStock(
         .eq("id", productId)
         .eq("store_id", storeId);
 
-      revalidatePath("/dashboard/products");
-      revalidatePath("/dashboard");
+      revalidateProductPaths(ctx?.storeSlug, productId);
       return { success: true, inStock: true, stockQuantity: newStock };
     }
   } catch (err) {

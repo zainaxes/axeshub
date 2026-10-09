@@ -1,7 +1,7 @@
 /**
  * ZEDOT THEME STORAGE & PERSISTENCE ENGINE
  * 
- * Manages active drafts, atomic publishing, revisions history, preset switching,
+ * Manages active drafts, atomic publishing, revisions history, theme switching,
  * and safe backward-compatible migration from legacy theme_config objects.
  */
 
@@ -11,20 +11,20 @@ import {
   PublishedThemeState, 
   ThemeRevision 
 } from "./types";
-import { ZEDOT_COMMERCE_PRO_THEME } from "./themes";
+import { findThemeAndPreset, AVAILABLE_THEMES, THEME_HORIZON } from "./themes";
 
 /**
- * Creates initial default state from theme preset
+ * Creates initial default state from theme or preset
  */
-export function createInitialThemeState(presetId: string = "editorial"): PublishedThemeState {
-  const preset = ZEDOT_COMMERCE_PRO_THEME.presets.find(p => p.id === presetId) || ZEDOT_COMMERCE_PRO_THEME.presets[0];
-  
+export function createInitialThemeState(themeOrPresetId: string = "theme_horizon"): PublishedThemeState {
+  const { theme, preset } = findThemeAndPreset(themeOrPresetId);
+
   return {
-    themeId: ZEDOT_COMMERCE_PRO_THEME.id,
+    themeId: theme.id,
     presetId: preset.id,
     version: 1,
     publishedAt: new Date().toISOString(),
-    globalSettings: preset.globalSettings,
+    globalSettings: JSON.parse(JSON.stringify(preset.globalSettings)),
     templates: JSON.parse(JSON.stringify(preset.templates)),
     templateAssignments: {
       products: {},
@@ -37,7 +37,7 @@ export function createInitialThemeState(presetId: string = "editorial"): Publish
  * Upgrades legacy theme_config to modern StoreThemeDocument without losing merchant content
  */
 export function migrateLegacyThemeConfig(legacyConfig: any, storeName: string): StoreThemeDocument {
-  const baseState = createInitialThemeState("editorial");
+  const baseState = createInitialThemeState("theme_horizon");
 
   if (legacyConfig && typeof legacyConfig === "object") {
     // 1. Preserve brand name & accent color
@@ -55,8 +55,8 @@ export function migrateLegacyThemeConfig(legacyConfig: any, storeName: string): 
       if (legacyConfig.hero.headingLine1 || legacyConfig.hero.headingLine2) {
         heroSec.settings.heading = [legacyConfig.hero.headingLine1, legacyConfig.hero.headingLine2].filter(Boolean).join(" ");
       }
-      if (legacyConfig.hero.description) heroSec.settings.bodyText = legacyConfig.hero.description;
-      if (legacyConfig.hero.primaryBtnText) heroSec.settings.ctaText = legacyConfig.hero.primaryBtnText;
+      if (legacyConfig.hero.description) heroSec.settings.subheading = legacyConfig.hero.description;
+      if (legacyConfig.hero.primaryBtnText) heroSec.settings.primaryCtaText = legacyConfig.hero.primaryBtnText;
     }
 
     // 3. Preserve announcement text
@@ -114,6 +114,20 @@ export async function getStoreThemeDocument(
 
     // Migrate from legacy or null
     const migrated = migrateLegacyThemeConfig(rawTc, store.name);
+
+    // Auto-persist migrated config to DB so live store is permanently modernized
+    try {
+      await client
+        .from("stores")
+        .update({
+          theme_config: migrated,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", storeId);
+    } catch (persistErr) {
+      console.warn("Theme migration auto-save notice:", persistErr);
+    }
+
     return { doc: migrated };
   } catch (err: any) {
     console.error("getStoreThemeDocument error:", err);
@@ -213,21 +227,20 @@ export async function rollbackThemeRevision(
 }
 
 /**
- * Applies a new theme preset to draft state
+ * Applies a theme or preset to the draft state
  */
 export async function applyPresetToDraft(
   storeId: string,
-  presetId: string,
+  themeOrPresetId: string,
   client: SupabaseClient
 ): Promise<{ success: boolean; draft?: PublishedThemeState; error?: string }> {
   try {
-    const preset = ZEDOT_COMMERCE_PRO_THEME.presets.find(p => p.id === presetId);
-    if (!preset) return { success: false, error: "Preset not found." };
-
+    const { theme, preset } = findThemeAndPreset(themeOrPresetId);
     const { doc } = await getStoreThemeDocument(storeId, client);
 
     const newDraft: PublishedThemeState = {
       ...doc.activeDraft,
+      themeId: theme.id,
       presetId: preset.id,
       globalSettings: JSON.parse(JSON.stringify(preset.globalSettings)),
       templates: JSON.parse(JSON.stringify(preset.templates)),
@@ -245,6 +258,42 @@ export async function applyPresetToDraft(
 
     if (error) return { success: false, error: error.message };
     return { success: true, draft: newDraft };
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * 1-Click Activate & Publish Theme live to storefront
+ */
+export async function activateAndPublishTheme(
+  storeId: string,
+  themeId: string,
+  client: SupabaseClient
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { theme, preset } = findThemeAndPreset(themeId);
+    const { doc } = await getStoreThemeDocument(storeId, client);
+
+    const nextState: PublishedThemeState = {
+      themeId: theme.id,
+      presetId: preset.id,
+      version: (doc.published?.version || 1) + 1,
+      publishedAt: new Date().toISOString(),
+      globalSettings: JSON.parse(JSON.stringify(preset.globalSettings)),
+      templates: JSON.parse(JSON.stringify(preset.templates)),
+      templateAssignments: doc.published?.templateAssignments || {
+        products: {},
+        collections: {},
+      },
+    };
+
+    return await publishTheme(
+      storeId,
+      nextState,
+      client,
+      `Activated Flagship Theme: ${theme.name}`
+    );
   } catch (err: any) {
     return { success: false, error: err.message };
   }

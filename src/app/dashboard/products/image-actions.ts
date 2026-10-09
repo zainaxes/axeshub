@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { validateImageFile, processImage } from "@/lib/images";
 import { uploadOptimizedImage, deleteStorageFile } from "@/lib/storage";
@@ -12,7 +12,7 @@ export async function uploadProductImages(
   formData: FormData
 ): Promise<ActionResult & { uploadedCount?: number }> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { storeId, client: supabase, ctx } = await getStoreAndClient();
 
     // Check how many images the product already has
     const { count: existingCount } = await supabase
@@ -98,6 +98,14 @@ export async function uploadProductImages(
     }
 
     revalidatePath(`/dashboard/products/${productId}/edit`);
+    revalidatePath("/dashboard/products");
+    revalidatePath("/dashboard");
+    if (ctx?.storeSlug) {
+      revalidatePath(`/s/${ctx.storeSlug}`);
+      revalidatePath(`/s/${ctx.storeSlug}/products`);
+      revalidatePath(`/s/${ctx.storeSlug}/shop`);
+      revalidatePath(`/s/${ctx.storeSlug}/new-drops`);
+    }
     return { success: true, uploadedCount };
   } catch (err) {
     console.error("uploadProductImages error:", err);
@@ -112,7 +120,7 @@ export async function deleteProductImage(
   imageId: string
 ): Promise<ActionResult> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { storeId, client: supabase, ctx } = await getStoreAndClient();
 
     // Get image record
     const { data: image } = await supabase
@@ -149,6 +157,14 @@ export async function deleteProductImage(
     }
 
     revalidatePath(`/dashboard/products/${image.product_id}/edit`);
+    revalidatePath("/dashboard/products");
+    revalidatePath("/dashboard");
+    if (ctx?.storeSlug) {
+      revalidatePath(`/s/${ctx.storeSlug}`);
+      revalidatePath(`/s/${ctx.storeSlug}/products`);
+      revalidatePath(`/s/${ctx.storeSlug}/shop`);
+      revalidatePath(`/s/${ctx.storeSlug}/new-drops`);
+    }
     return { success: true };
   } catch (err) {
     console.error("deleteProductImage error:", err);
@@ -161,7 +177,7 @@ export async function reorderProductImages(
   imageIds: string[]
 ): Promise<ActionResult> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { storeId, client: supabase, ctx } = await getStoreAndClient();
 
     // Update sort_order for all images in parallel
     const results = await Promise.all(
@@ -180,6 +196,10 @@ export async function reorderProductImages(
     }
 
     revalidatePath(`/dashboard/products/${productId}/edit`);
+    if (ctx?.storeSlug) {
+      revalidatePath(`/s/${ctx.storeSlug}`);
+      revalidatePath(`/s/${ctx.storeSlug}/products`);
+    }
     return { success: true };
   } catch (err) {
     console.error("reorderProductImages error:", err);
