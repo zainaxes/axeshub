@@ -123,8 +123,8 @@ async function run() {
   }
   console.log(`[OTA Deploy] APKs uploaded successfully (HTTP 200).`);
 
-  const versionCode = 9;
-  const versionName = "1.6.2";
+  const versionCode = 10;
+  const versionName = "1.6.3";
 
   const versionConfig = {
     versionCode,
@@ -136,7 +136,7 @@ async function run() {
     apkUrl: `${PUBLIC_BASE_URL}/updates/zedot-manager.apk`,
     legacyApkUrl: `${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`,
     fileSizeMb: parseFloat(apkSizeMb),
-    releaseNotes: "• ZEDOT v1.6.2 — Cloud Backend Engine Integration & Storefront Sync\n• Direct connection to cloud backend (zedwix-engine.vercel.app)\n• Dynamic multi-tenant store routing and live Theme Studio preview\n• Customer Account Engine: Single-use OTP auth, address book & cross-device cart sync\n• 5 Shopify-benchmarked themes & 27 dynamic sections\n• Server URL switcher in Settings / About",
+    releaseNotes: "• ZEDOT v1.6.3 — Professional Official App Icon & Brand Identity\n• High-resolution vector-aligned adaptive launcher icons for all Android OEM masks\n• Direct connection to cloud backend (zedwix-engine.vercel.app)\n• Dynamic multi-tenant store routing and live Theme Studio preview\n• Customer Account Engine: Single-use OTP auth, address book & cross-device cart sync\n• 5 Shopify-benchmarked themes & 27 dynamic sections\n• Server URL switcher in Settings / About",
     forceUpdate: true,
     updatedAt: new Date().toISOString()
   };
