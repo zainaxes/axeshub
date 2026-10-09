@@ -72,7 +72,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
       }
     } else {
       alert(
-        "To enable mobile notifications on your device:\n1. Open your phone Settings\n2. Navigate to Apps > ZedHub\n3. Select Notifications and toggle to Allowed."
+        "To enable mobile notifications on your device:\n1. Open your phone Settings\n2. Navigate to Apps > zedot\n3. Select Notifications and toggle to Allowed."
       );
     }
   };
@@ -144,7 +144,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
           </div>
           <div className="space-y-1">
             <p className="text-xs text-foreground font-medium leading-relaxed">
-              To allow notifications from ZedHub, configure your device or browser notification permissions.
+              To allow notifications from zedot, configure your device or browser notification permissions.
             </p>
             <p className="text-[11px] text-muted-foreground">
               Current system state:{" "}
@@ -249,7 +249,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <h3 className="text-xs font-semibold text-foreground">
-              Missing sounds like the ZedHub Cha-ching?
+              Missing sounds like the zedot Cha-ching?
             </h3>
             <p className="text-[11px] text-muted-foreground">
               Install custom notification tones for order events, receipts, and returns.
@@ -275,7 +275,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
           }}
           className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline block"
         >
-          {prefs.sounds_installed ? "Reinstall ZedHub sounds" : "Install ZedHub sounds"}
+          {prefs.sounds_installed ? "Reinstall zedot sounds" : "Install zedot sounds"}
         </button>
       </div>
 

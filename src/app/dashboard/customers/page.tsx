@@ -121,7 +121,12 @@ export default async function CustomersDashboardPage() {
                             {c.name.slice(0, 2).toUpperCase()}
                           </div>
                           <div>
-                            <div className="font-semibold text-foreground">{c.name}</div>
+                            <Link
+                              href={`/dashboard/customers/${c.id}`}
+                              className="font-semibold text-foreground hover:underline"
+                            >
+                              {c.name}
+                            </Link>
                             <div className="text-[11px] text-muted-foreground">{c.email}</div>
                           </div>
                         </div>

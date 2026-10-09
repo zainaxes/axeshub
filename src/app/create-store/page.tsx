@@ -208,7 +208,7 @@ export default function CreateStorePage() {
                 </label>
                 <div className="flex rounded-xl border border-white/10 bg-black/60 overflow-hidden focus-within:border-white transition-colors">
                   <span className="bg-white/5 px-3.5 py-3 text-xs text-white/40 font-mono flex items-center border-r border-white/10">
-                    zedhub.store/s/
+                    zedot.store/s/
                   </span>
                   <input
                     type="text"

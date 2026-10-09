@@ -21,7 +21,7 @@ export default async function PushNotificationsPage() {
     setup_tips_enabled: true,
     timeline_mentions_enabled: true,
     sounds_installed: true,
-    sound_package_name: "zedhub_chime",
+    sound_package_name: "zedot_chime",
     security_updates_enabled: true,
     mfa_notifications_enabled: true,
   };

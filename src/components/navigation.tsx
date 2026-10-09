@@ -230,11 +230,11 @@ export function DashboardTopBar({
           <button
             type="button"
             onClick={() => setIsSidekickOpen(true)}
-            title="Ask Sidekick AI"
+            title="Open Zed Store Agent"
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition-colors shadow-xs"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span className="hidden lg:inline">Sidekick</span>
+            <span className="hidden lg:inline">Zed</span>
           </button>
 
           {/* Prominent "View Store ↗" Button */}

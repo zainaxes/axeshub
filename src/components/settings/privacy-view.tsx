@@ -195,7 +195,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-foreground">ZedHub Network Intelligence</h3>
+              <h3 className="text-sm font-semibold text-foreground">zedot Network Intelligence</h3>
               <div className="pt-0.5">
                 {settings.network_intelligence_enabled ? (
                   <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
@@ -233,7 +233,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
         </div>
 
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Your customer data is securely used with other ZedHub data to improve products, ad targeting, and personalization for your store as described in the{" "}
+          Your customer data is securely used with other zedot data to improve products, ad targeting, and personalization for your store as described in the{" "}
           <Link href="/dashboard/settings/policies" className="underline hover:text-foreground">
             Additional Services Terms
           </Link>

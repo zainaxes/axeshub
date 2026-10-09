@@ -383,7 +383,7 @@ export function NotificationsView({
           <div>
             <h3 className="text-sm font-semibold text-foreground">Mobile Push Notifications & Sounds</h3>
             <p className="text-xs text-muted-foreground">
-              Configure device OS permissions, critical alerts, setup tips, and the ZedHub Cha-ching tone.
+              Configure device OS permissions, critical alerts, setup tips, and the zedot Cha-ching tone.
             </p>
           </div>
         </div>
@@ -448,7 +448,7 @@ export function NotificationsView({
               <div className="space-y-1">
                 <span className="font-semibold block">Deliverability Notice: Free Webmail Address Detected</span>
                 <p className="leading-relaxed">
-                  Email providers (Gmail, Yahoo, Hotmail) publish strict DMARC policies preventing third-party servers from sending from their domains. ZedHub will automatically deliver your customer notifications using our verified fallback identity <span className="font-mono font-semibold">{initialSettings.fallback_sending_identity}</span> while displaying your address as the reply-to destination.
+                  Email providers (Gmail, Yahoo, Hotmail) publish strict DMARC policies preventing third-party servers from sending from their domains. zedot will automatically deliver your customer notifications using our verified fallback identity <span className="font-mono font-semibold">{initialSettings.fallback_sending_identity}</span> while displaying your address as the reply-to destination.
                 </p>
               </div>
             </div>
@@ -1084,7 +1084,7 @@ export function NotificationsView({
                   required
                   value={webhookAddress}
                   onChange={(e) => setWebhookAddress(e.target.value)}
-                  placeholder="https://api.yourbackend.com/webhooks/zedhub"
+                  placeholder="https://api.yourbackend.com/webhooks/zedot"
                   className="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:ring-2 focus:ring-primary"
                 />
               </div>

@@ -309,7 +309,7 @@ export function CustomerAccountsView({
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <div className="flex-1 flex items-center rounded-lg border border-border bg-background overflow-hidden focus-within:ring-2 focus-within:ring-primary">
               <span className="px-3.5 py-2 text-xs text-muted-foreground bg-muted/30 border-r border-border select-none">
-                https://zedhub.com/store/{storeSlug}
+                https://zedot.com/store/{storeSlug}
               </span>
               <input
                 type="text"

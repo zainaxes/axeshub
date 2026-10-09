@@ -123,8 +123,8 @@ async function run() {
   }
   console.log(`[OTA Deploy] APKs uploaded successfully (HTTP 200).`);
 
-  const versionCode = 7;
-  const versionName = "1.6.0";
+  const versionCode = 9;
+  const versionName = "1.6.2";
 
   const versionConfig = {
     versionCode,
@@ -136,7 +136,7 @@ async function run() {
     apkUrl: `${PUBLIC_BASE_URL}/updates/zedot-manager.apk`,
     legacyApkUrl: `${PUBLIC_BASE_URL}/updates/zedwix-engine-manager.apk`,
     fileSizeMb: parseFloat(apkSizeMb),
-    releaseNotes: "• ZEDOT v1.6.0 — Commerce, Built In.\n• Draft Orders Engine with custom items, line-item tax (16% GST / exempt), payment terms (due on receipt, Net 15/30/60), and atomic conversion to active order\n• Inventory Transfers with transactional multi-location stock movement & carrier tracking\n• B2B Wholesale Companies with legal entities, locations, contacts, and wholesale terms\n• Sessions by Location Analytics Report matching Video 2\n• Agent Zed AI Copilot in header & navigation with natural language store intelligence",
+    releaseNotes: "• ZEDOT v1.6.2 — Cloud Backend Engine Integration & Storefront Sync\n• Direct connection to cloud backend (zedwix-engine.vercel.app)\n• Dynamic multi-tenant store routing and live Theme Studio preview\n• Customer Account Engine: Single-use OTP auth, address book & cross-device cart sync\n• 5 Shopify-benchmarked themes & 27 dynamic sections\n• Server URL switcher in Settings / About",
     forceUpdate: true,
     updatedAt: new Date().toISOString()
   };

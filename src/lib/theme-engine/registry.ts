@@ -344,4 +344,108 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
       { id: "enablePriceFilter", type: "toggle", label: "Enable Price Range Filter", default: true },
     ],
   },
+
+  // ─────────────────────────────────────────────────────────────
+  // 12. SHOP HUB TEMPLATE SECTIONS
+  // ─────────────────────────────────────────────────────────────
+  "shop-hub-header": {
+    type: "shop-hub-header",
+    name: "Shop Hub Banner & Intro",
+    category: "header",
+    allowedTemplates: ["shop"],
+    description: "Curated shopping hub intro banner with campaign badge and navigation destinations.",
+    settings: [
+      { id: "title", type: "text", label: "Hub Title", default: "Curated Shopping Hub" },
+      { id: "subtitle", type: "textarea", label: "Description", default: "Browse departments, capsule drops, and seasonal collections." },
+      { id: "showCampaignBanner", type: "toggle", label: "Show Campaign Badge", default: true },
+      { id: "bannerText", type: "text", label: "Campaign Pill Text", default: "SPRING / SUMMER 2026 CAPSULE AVAILABLE NOW" },
+    ],
+  },
+
+  "shop-departments": {
+    type: "shop-departments",
+    name: "Department Cards Grid",
+    category: "collections",
+    allowedTemplates: ["shop"],
+    description: "Visual navigation tiles for curated shopping departments.",
+    settings: [
+      { id: "heading", type: "text", label: "Heading", default: "Featured Departments" },
+      { id: "columns", type: "select", label: "Columns", default: "4", options: [{ label: "3 Columns", value: "3" }, { label: "4 Columns", value: "4" }] },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  // 13. ALL-PRODUCTS CATALOG SECTIONS
+  // ─────────────────────────────────────────────────────────────
+  "catalog-browse": {
+    type: "catalog-browse",
+    name: "All Products Filterable Grid",
+    category: "merchandising",
+    allowedTemplates: ["products"],
+    description: "Complete store catalog with category pills, in-stock toggle, price sorting, and quick add.",
+    settings: [
+      { id: "title", type: "text", label: "Catalog Title", default: "All Products Catalog" },
+      { id: "subtitle", type: "text", label: "Subtitle", default: "Explore our complete selection of apparel, accessories, and essentials." },
+      { id: "columns", type: "select", label: "Columns", default: "4", options: [{ label: "3 Columns", value: "3" }, { label: "4 Columns", value: "4" }] },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  // 14. CART REVIEW TEMPLATE
+  // ─────────────────────────────────────────────────────────────
+  "cart-page-main": {
+    type: "cart-page-main",
+    name: "Full Cart Review & Checkout",
+    category: "merchandising",
+    allowedTemplates: ["cart"],
+    description: "Authoritative order line item review, free-delivery indicator, promo voucher, and WhatsApp/COD checkout.",
+    settings: [
+      { id: "showShippingThreshold", type: "toggle", label: "Show Free Shipping Progress", default: true },
+      { id: "showOrderNotes", type: "toggle", label: "Enable Delivery Instructions Box", default: true },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  // 15. CONTACT & CONCIERGE TEMPLATE
+  // ─────────────────────────────────────────────────────────────
+  "contact-form-main": {
+    type: "contact-form-main",
+    name: "Contact Concierge & Inquiry Form",
+    category: "content",
+    allowedTemplates: ["contact"],
+    description: "Validated client inquiry form, WhatsApp priority helpline, operating hours, and atelier address.",
+    settings: [
+      { id: "showLocation", type: "toggle", label: "Show Physical Address", default: true },
+      { id: "showHours", type: "toggle", label: "Show Operating Schedule", default: true },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  // 16. SEARCH CATALOG TEMPLATE
+  // ─────────────────────────────────────────────────────────────
+  "search-page-main": {
+    type: "search-page-main",
+    name: "Instant Catalog Search & Results",
+    category: "merchandising",
+    allowedTemplates: ["search"],
+    description: "Debounced live search input, query trending pills, and responsive matching product grid.",
+    settings: [
+      { id: "showTrending", type: "toggle", label: "Show Trending Search Tags", default: true },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  // 17. CMS & EDITORIAL POLICY TEMPLATE
+  // ─────────────────────────────────────────────────────────────
+  "rich-text-page": {
+    type: "rich-text-page",
+    name: "Editorial Story & Policy Page",
+    category: "content",
+    allowedTemplates: ["page"],
+    description: "Single-column readable article format for About Us, Shipping Terms, Exchanges, and Privacy.",
+    settings: [
+      { id: "title", type: "text", label: "Document Title", default: "About Our Atelier" },
+      { id: "content", type: "textarea", label: "Article Body (Markdown / Plain Text)", default: "" },
+    ],
+  },
 };

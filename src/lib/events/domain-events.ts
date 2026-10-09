@@ -18,7 +18,15 @@ export type DomainEventTopic =
   | "customers.welcome"
   | "customers.password_reset"
   | "store_credit.issued"
-  | "policies.published";
+  | "policies.published"
+  | "customer.otp_requested"
+  | "customer.created"
+  | "customer.email_verified"
+  | "customer.profile.updated"
+  | "cart.merged"
+  | "checkout.abandoned"
+  | "customer.consent.granted"
+  | "customer.consent.withdrawn";
 
 export interface DomainEventPayload {
   storeId: string;
@@ -160,10 +168,58 @@ const TOPIC_MAPPINGS: Record<
     defaultSubject: "Store policy updated - {{store_name}}",
     defaultBody: "Store policies have been published or revised.",
   },
+  "customer.otp_requested": {
+    templateKey: "customers.welcome",
+    webhookTopic: "customers/otp",
+    defaultSubject: "Your login code - {{store_name}}",
+    defaultBody: "Here is your 6-digit login code.",
+  },
+  "customer.created": {
+    templateKey: "customers.welcome",
+    webhookTopic: "customers/create",
+    defaultSubject: "Welcome to {{store_name}}",
+    defaultBody: "Your account is created.",
+  },
+  "customer.email_verified": {
+    templateKey: "customers.welcome",
+    webhookTopic: "customers/verified",
+    defaultSubject: "Email verified - {{store_name}}",
+    defaultBody: "Your email has been verified.",
+  },
+  "customer.profile.updated": {
+    templateKey: "customers.welcome",
+    webhookTopic: "customers/update",
+    defaultSubject: "Profile updated - {{store_name}}",
+    defaultBody: "Your profile details were updated.",
+  },
+  "cart.merged": {
+    templateKey: "orders.confirmation",
+    webhookTopic: "carts/merge",
+    defaultSubject: "Cart updated - {{store_name}}",
+    defaultBody: "Your cart items have been merged.",
+  },
+  "checkout.abandoned": {
+    templateKey: "orders.confirmation",
+    webhookTopic: "checkouts/abandoned",
+    defaultSubject: "Items waiting in your cart - {{store_name}}",
+    defaultBody: "You left items in your cart. Complete your purchase now.",
+  },
+  "customer.consent.granted": {
+    templateKey: "customers.welcome",
+    webhookTopic: "customers/consent",
+    defaultSubject: "Consent updated - {{store_name}}",
+    defaultBody: "Your marketing consent was updated.",
+  },
+  "customer.consent.withdrawn": {
+    templateKey: "customers.welcome",
+    webhookTopic: "customers/consent",
+    defaultSubject: "Consent withdrawn - {{store_name}}",
+    defaultBody: "You have unsubscribed from marketing.",
+  },
 };
 
 /**
- * Universal Event Dispatcher for ZedHub (Tasks 83, 84, 85, 86, 93).
+ * Universal Event Dispatcher for zedot (Tasks 83, 84, 85, 86, 93).
  * Connects business events to:
  * 1. Customer notification templates (respecting suppression toggles)
  * 2. Staff notification recipients (respecting channel & scope rules)
@@ -194,7 +250,7 @@ export async function dispatchDomainEvent(
 
   // Common data dictionary for template compilation
   const templateVars: Record<string, any> = {
-    store_name: payload.storeName || "ZedHub Store",
+    store_name: payload.storeName || "zedot Store",
     order_number: payload.orderNumber || "",
     order_code: payload.orderCode || payload.orderNumber || "",
     customer_name: payload.customerName || "Customer",
@@ -337,7 +393,7 @@ export async function dispatchDomainEvent(
 
         const jsonString = JSON.stringify(deliveryPayload);
         const signature = crypto
-          .createHmac("sha256", wh.secret_key || "zedhub_default_secret")
+          .createHmac("sha256", wh.secret_key || "zedot_default_secret")
           .update(jsonString)
           .digest("hex");
 
@@ -354,9 +410,9 @@ export async function dispatchDomainEvent(
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "X-ZedHub-Topic": mapping.webhookTopic,
-              "X-ZedHub-Hmac-Sha256": signature,
-              "X-ZedHub-Delivery-Id": deliveryPayload.id,
+              "X-zedot-Topic": mapping.webhookTopic,
+              "X-zedot-Hmac-Sha256": signature,
+              "X-zedot-Delivery-Id": deliveryPayload.id,
             },
             body: jsonString,
             signal: controller.signal,
@@ -390,8 +446,8 @@ export async function dispatchDomainEvent(
           latency_ms: latencyMs,
           request_headers: {
             "Content-Type": "application/json",
-            "X-ZedHub-Topic": mapping.webhookTopic,
-            "X-ZedHub-Hmac-Sha256": signature,
+            "X-zedot-Topic": mapping.webhookTopic,
+            "X-zedot-Hmac-Sha256": signature,
           },
           request_payload: deliveryPayload,
           response_body: responseText.slice(0, 500),

@@ -16,6 +16,7 @@ import {
   Lock,
   FileText,
   Shield,
+  Zap,
 } from "lucide-react";
 
 interface SettingsNavHeaderProps {
@@ -88,6 +89,11 @@ export function SettingsNavHeader({
       label: "Roles & Permissions",
       href: "/dashboard/settings/roles",
       icon: <Shield className="w-4 h-4" />,
+    },
+    {
+      label: "Zed Agent & AI",
+      href: "/dashboard/settings/zed",
+      icon: <Zap className="w-4 h-4 text-emerald-600" />,
     },
     {
       label: "Activity Log",

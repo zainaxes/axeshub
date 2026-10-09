@@ -613,6 +613,114 @@ const CATALOG_PRESET: ThemePreset = {
 };
 
 // ─────────────────────────────────────────────────────────────
+// PRESET 5: HAVEN (Home, Living, Earthy & Calm Lifestyle)
+// ─────────────────────────────────────────────────────────────
+const HAVEN_PRESET: ThemePreset = {
+  id: "haven",
+  name: "Haven Living",
+  description: "Warm organic palette, rounded surfaces, lifestyle storytelling, and peaceful commerce.",
+  thumbnail: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=600&auto=format&fit=crop",
+  globalSettings: createGlobalSettings({
+    colors: {
+      primary: "#78350f",
+      background: "#fefcf8",
+      surface: "#f7f2ea",
+      text: "#292524",
+      mutedText: "#78716c",
+      border: "#e7e0d3",
+      accent: "#b45309",
+      saleBadge: "#b91c1c",
+      success: "#047857",
+    },
+    typography: {
+      headingFont: "Playfair Display, serif",
+      bodyFont: "Inter, sans-serif",
+      headingScale: 1.1,
+      bodyScale: 1.0,
+      letterSpacing: "0.02em",
+    },
+    buttons: {
+      borderRadius: 16,
+      style: "filled",
+      textTransform: "none",
+    },
+    productCards: {
+      aspectRatio: "4:5",
+      showSecondImageOnHover: true,
+      showQuickAdd: true,
+      showBadges: true,
+      showSwatches: false,
+      titleLines: 2,
+    },
+  }),
+  templates: {
+    home: {
+      id: "home",
+      name: "Home — Haven Living",
+      type: "home",
+      sections: [
+        { id: "sec-announce", type: "announcement-bar", settings: { bgColor: "#78350f", textColor: "#fefcf8" }, blocks: [] },
+        { id: "sec-header", type: "main-header", settings: { isSticky: true }, blocks: [] },
+        {
+          id: "sec-hero",
+          type: "hero-split",
+          settings: {
+            eyebrow: "ORGANIC ESSENTIALS",
+            heading: "Crafted for Everyday Living",
+            bodyText: "Rooted in slow living and natural fibers. Thoughtfully proportioned objects and apparel created to endure.",
+            imageUrl: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop",
+            ctaText: "Explore Living Collection",
+          },
+          blocks: [],
+        },
+        { id: "sec-trust-strip", type: "trust-features-strip", settings: {}, blocks: [] },
+        { id: "sec-categories", type: "collection-list", settings: { columns: "3" }, blocks: [] },
+        { id: "sec-featured", type: "featured-collection", settings: { columnsDesktop: "3", productLimit: 6 }, blocks: [] },
+        { id: "sec-quote", type: "quote-banner", settings: { quote: "“Your space should be a haven of simplicity and calm.”", author: "Haven Living Ethos", themeMode: "muted" }, blocks: [] },
+        { id: "sec-reviews", type: "testimonials-grid", settings: {}, blocks: [] },
+        { id: "sec-newsletter", type: "newsletter-signup", settings: {}, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    "product-default": {
+      id: "product-default",
+      name: "Product — Haven",
+      type: "product",
+      sections: [
+        { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
+        { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
+        { id: "sec-prod-main", type: "product-main", settings: { galleryLayout: "stacked" }, blocks: [] },
+        { id: "sec-recs", type: "product-recommendations", settings: { limit: 4 }, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    "collection-default": {
+      id: "collection-default",
+      name: "Collection — Haven",
+      type: "collection",
+      sections: [
+        { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
+        { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
+        { id: "sec-col-hero", type: "collection-hero", settings: { showImage: true }, blocks: [] },
+        { id: "sec-col-grid", type: "collection-grid", settings: { columns: "3" }, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    "new-drops": {
+      id: "new-drops",
+      name: "New Drops — Haven",
+      type: "new-drops",
+      sections: [
+        { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
+        { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
+        { id: "sec-col-grid", type: "collection-grid", settings: { columns: "3" }, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+  },
+};
+
+// ─────────────────────────────────────────────────────────────
 // MASTER THEME DEFINITION: ZEDOT COMMERCE PRO
 // ─────────────────────────────────────────────────────────────
 export const ZEDOT_COMMERCE_PRO_THEME: ThemeDefinition = {
@@ -638,7 +746,7 @@ export const ZEDOT_COMMERCE_PRO_THEME: ThemeDefinition = {
     productTabs: true,
     newDropsEngine: true,
   },
-  presets: [EDITORIAL_PRESET, MODERN_PRESET, LUXURY_PRESET, CATALOG_PRESET],
+  presets: [EDITORIAL_PRESET, MODERN_PRESET, LUXURY_PRESET, CATALOG_PRESET, HAVEN_PRESET],
   defaultPresetId: "editorial",
 };
 

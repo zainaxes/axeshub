@@ -484,7 +484,7 @@ VALUES
 ON CONFLICT DO NOTHING;
 -- ==============================================================================
 -- MIGRATION 023: PHASE 1 — CORE STORE SETTINGS, PLANS, USERS, ROLES & ACCESS
--- Fully compliant with zedhub_shopify_screenshot_function_spec.md
+-- Fully compliant with zedot_shopify_screenshot_function_spec.md
 -- ==============================================================================
 
 -- 1. STORES EXTENSIONS: GENERAL SETTINGS, DEFAULTS, ORDER PROCESSING, PLAN & ASSETS
@@ -827,7 +827,7 @@ END;
 $$;
 -- ==============================================================================
 -- MIGRATION 024: PHASE 2 — CHECKOUT, PAYMENTS, CUSTOMER ACCOUNTS & MANUAL FLOWS
--- Fully compliant with zedhub_shopify_screenshot_function_spec.md (Tasks 21 - 40)
+-- Fully compliant with zedot_shopify_screenshot_function_spec.md (Tasks 21 - 40)
 -- ==============================================================================
 
 -- 1. CHECKOUT CONFIGURATIONS TABLE (Task 21 - 31)

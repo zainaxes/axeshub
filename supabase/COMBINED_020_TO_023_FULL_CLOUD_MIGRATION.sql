@@ -484,7 +484,7 @@ VALUES
 ON CONFLICT DO NOTHING;
 -- ==============================================================================
 -- MIGRATION 023: PHASE 1 — CORE STORE SETTINGS, PLANS, USERS, ROLES & ACCESS
--- Fully compliant with zedhub_shopify_screenshot_function_spec.md
+-- Fully compliant with zedot_shopify_screenshot_function_spec.md
 -- ==============================================================================
 
 -- 1. STORES EXTENSIONS: GENERAL SETTINGS, DEFAULTS, ORDER PROCESSING, PLAN & ASSETS

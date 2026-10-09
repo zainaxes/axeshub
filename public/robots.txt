@@ -1,4 +1,4 @@
-# ZedHub Robots.txt
+# zedot Robots.txt
 # Canonical: https://zedwix-engine.vercel.app
 
 User-agent: *

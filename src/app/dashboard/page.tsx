@@ -211,7 +211,7 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      {/* Sidekick AI Prompt Assistant Widget */}
+      {/* Zed Store-Operation Agent Widget */}
       <div className="rounded-xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950 via-[#0a231c] to-zinc-900 p-4 text-white shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -220,13 +220,13 @@ export default async function DashboardPage() {
             </div>
             <div>
               <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
-                Sidekick AI Assistant
+                Zed Store-Operation Agent
                 <span className="text-[10px] bg-emerald-500/30 text-emerald-300 px-1.5 py-0.2 rounded font-mono">
-                  Online
+                  Mode A Active
                 </span>
               </h3>
               <p className="text-[11px] text-white/70">
-                Ask questions about your sales, generate high-converting discounts, or inspect POS cash drawers.
+                Execute verified store operations without an AI key: check stock, fulfill orders, create promo codes, or inspect sales.
               </p>
             </div>
           </div>

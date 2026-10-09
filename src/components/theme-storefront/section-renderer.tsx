@@ -12,6 +12,13 @@ import { ContentSection } from "./sections/content-section";
 import { FooterSection } from "./sections/footer-section";
 import { ProductPageSection } from "./sections/product-page-section";
 import { CollectionPageSection } from "./sections/collection-page-section";
+import { ShopSection } from "./sections/shop-section";
+import { CatalogSection } from "./sections/catalog-section";
+import { CartPageSection } from "./sections/cart-page-section";
+import { ContactPageSection } from "./sections/contact-page-section";
+import { SearchPageSection } from "./sections/search-page-section";
+import { CmsPageSection } from "./sections/cms-page-section";
+import { CartItem } from "./cart-drawer";
 import { PublicProduct, PublicCategory } from "@/lib/types";
 
 interface SectionRendererProps {
@@ -26,6 +33,9 @@ interface SectionRendererProps {
   onAddToCart?: (product: PublicProduct, variantId?: string, quantity?: number) => void;
   onOpenCart?: () => void;
   cartCount?: number;
+  items?: CartItem[];
+  onUpdateQuantity?: (productId: string, delta: number, variantId?: string) => void;
+  onRemoveItem?: (productId: string, variantId?: string) => void;
 }
 
 export function SectionRenderer({
@@ -40,6 +50,9 @@ export function SectionRenderer({
   onAddToCart,
   onOpenCart,
   cartCount = 0,
+  items = [],
+  onUpdateQuantity,
+  onRemoveItem,
 }: SectionRendererProps) {
   if (section.disabled) return null;
 
@@ -175,6 +188,83 @@ export function SectionRenderer({
         commerce={commerce}
         category={category}
         onAddToCart={onAddToCart}
+      />
+    );
+  }
+  // 10. Shop Hub Sections
+  else if (type === "shop-hub-header" || type === "shop-departments") {
+    content = (
+      <ShopSection
+        sectionId={section.id}
+        type={type}
+        settings={settings}
+        globalSettings={globalSettings}
+        commerce={commerce}
+      />
+    );
+  }
+  // 11. All-Products Catalog Sections
+  else if (type === "catalog-browse" || type === "catalog-filter-bar") {
+    content = (
+      <CatalogSection
+        sectionId={section.id}
+        type={type}
+        settings={settings}
+        globalSettings={globalSettings}
+        commerce={commerce}
+        onAddToCart={onAddToCart}
+      />
+    );
+  }
+  // 12. Cart Page Template
+  else if (type === "cart-page-main") {
+    content = (
+      <CartPageSection
+        sectionId={section.id}
+        type={type}
+        settings={settings}
+        globalSettings={globalSettings}
+        commerce={commerce}
+        items={items}
+        onUpdateQuantity={onUpdateQuantity}
+        onRemoveItem={onRemoveItem}
+      />
+    );
+  }
+  // 13. Contact Page Template
+  else if (type === "contact-form-main") {
+    content = (
+      <ContactPageSection
+        sectionId={section.id}
+        type={type}
+        settings={settings}
+        globalSettings={globalSettings}
+        commerce={commerce}
+      />
+    );
+  }
+  // 14. Search Page Template
+  else if (type === "search-page-main") {
+    content = (
+      <SearchPageSection
+        sectionId={section.id}
+        type={type}
+        settings={settings}
+        globalSettings={globalSettings}
+        commerce={commerce}
+        onAddToCart={onAddToCart}
+      />
+    );
+  }
+  // 15. CMS & Policy Page Template
+  else if (type === "rich-text-page") {
+    content = (
+      <CmsPageSection
+        sectionId={section.id}
+        type={type}
+        settings={settings}
+        globalSettings={globalSettings}
+        commerce={commerce}
       />
     );
   } else {

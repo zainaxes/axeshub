@@ -1,6 +1,6 @@
 -- ==============================================================================
 -- MIGRATION 026: PHASE 4 - PRIVACY, POLICIES, PUSH NOTIFICATIONS & SECURITY
--- Implements Tasks 61 through 80 for ZedHub
+-- Implements Tasks 61 through 80 for zedot
 -- ==============================================================================
 
 -- 1. EXTEND STORES TABLE FOR COLLABORATOR ACCESS & SECURITY CODES (Tasks 76, 77)
@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS public.store_push_preferences (
     setup_tips_enabled BOOLEAN NOT NULL DEFAULT true,
     timeline_mentions_enabled BOOLEAN NOT NULL DEFAULT true,
     sounds_installed BOOLEAN NOT NULL DEFAULT true,
-    sound_package_name TEXT NOT NULL DEFAULT 'zedhub_chime',
+    sound_package_name TEXT NOT NULL DEFAULT 'zedot_chime',
     security_updates_enabled BOOLEAN NOT NULL DEFAULT true,
     mfa_notifications_enabled BOOLEAN NOT NULL DEFAULT true,
     web_push_subscription JSONB DEFAULT NULL,

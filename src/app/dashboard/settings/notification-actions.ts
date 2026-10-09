@@ -58,8 +58,8 @@ export async function getNotificationsData(storeId: string): Promise<{
       .from("store_notification_settings")
       .insert({
         store_id: storeId,
-        sender_email: "notifications@zedhub.com",
-        fallback_sending_identity: "store-mailer@notifications.zedhub.com",
+        sender_email: "notifications@zedot.com",
+        fallback_sending_identity: "store-mailer@notifications.zedot.com",
       })
       .select("*")
       .single();
@@ -581,9 +581,9 @@ export async function testWebhookPing(
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-ZedHub-Topic": wh.topic,
-          "X-ZedHub-Hmac-SHA256": signature,
-          "User-Agent": "ZedHub-Webhook-Delivery/1.0",
+          "X-zedot-Topic": wh.topic,
+          "X-zedot-Hmac-SHA256": signature,
+          "User-Agent": "zedot-Webhook-Delivery/1.0",
         },
         body: payloadString,
         signal: AbortSignal.timeout(8000),

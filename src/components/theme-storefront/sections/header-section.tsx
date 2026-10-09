@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Search, ShoppingBag, Menu, X, ArrowRight } from "lucide-react";
+import { Search, ShoppingBag, Menu, X, ArrowRight, User } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 
@@ -140,8 +140,8 @@ export function HeaderSection({
             </nav>
           )}
 
-          {/* Right Header Controls (Search & Cart) */}
-          <div className="flex items-center gap-3">
+          {/* Right Header Controls (Search, Account & Cart) */}
+          <div className="flex items-center gap-2 sm:gap-3">
             {settings.enableSearch !== false && (
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
@@ -151,6 +151,15 @@ export function HeaderSection({
                 <Search className="w-4 h-4" />
               </button>
             )}
+
+            {/* Customer Account Button (Section 4.1 Requirement) */}
+            <Link
+              href={`/s/${storeSlug}/account`}
+              aria-label="Customer Account"
+              className="p-2 text-neutral-700 hover:text-neutral-950 rounded-full hover:bg-neutral-100 transition-colors"
+            >
+              <User className="w-4.5 h-4.5" />
+            </Link>
 
             <button
               onClick={onOpenCart}
@@ -265,6 +274,14 @@ export function HeaderSection({
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 New Drops (30 Days)
+              </Link>
+              <Link
+                href={`/s/${storeSlug}/account`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-sm font-bold uppercase text-neutral-900 flex items-center gap-2"
+              >
+                <User className="w-4 h-4 text-neutral-500" />
+                My Account
               </Link>
 
               <div className="pt-4 border-t border-neutral-100">

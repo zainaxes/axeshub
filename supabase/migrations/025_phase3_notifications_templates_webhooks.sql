@@ -1,15 +1,15 @@
 -- ==============================================================================
 -- MIGRATION 025: PHASE 3 — NOTIFICATIONS, EVENT TEMPLATES, WEBHOOKS & ROUTING
--- Fully compliant with zedhub_shopify_screenshot_function_spec.md (Tasks 41 - 60)
+-- Fully compliant with zedot_shopify_screenshot_function_spec.md (Tasks 41 - 60)
 -- ==============================================================================
 
 -- 1. STORE NOTIFICATION SETTINGS (Tasks 43, 44, 55, 57)
 CREATE TABLE IF NOT EXISTS public.store_notification_settings (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
-    sender_email TEXT NOT NULL DEFAULT 'notifications@zedhub.com',
+    sender_email TEXT NOT NULL DEFAULT 'notifications@zedot.com',
     sender_name TEXT,
-    fallback_sending_identity TEXT NOT NULL DEFAULT 'store-mailer@notifications.zedhub.com',
+    fallback_sending_identity TEXT NOT NULL DEFAULT 'store-mailer@notifications.zedot.com',
     custom_domain_verified BOOLEAN NOT NULL DEFAULT FALSE,
     custom_domain TEXT,
     double_opt_in_enabled BOOLEAN NOT NULL DEFAULT FALSE,
@@ -127,16 +127,16 @@ AS $$
 BEGIN
     -- 1. Seed store_notification_settings if not present
     INSERT INTO public.store_notification_settings (store_id, sender_email, fallback_sending_identity)
-    VALUES (p_store_id, 'notifications@zedhub.com', 'store-mailer@notifications.zedhub.com')
+    VALUES (p_store_id, 'notifications@zedot.com', 'store-mailer@notifications.zedot.com')
     ON CONFLICT (store_id) DO NOTHING;
 
     -- 2. Seed Default Staff Recipients if none exist
     IF NOT EXISTS (SELECT 1 FROM public.store_staff_notification_recipients WHERE store_id = p_store_id) THEN
         INSERT INTO public.store_staff_notification_recipients (store_id, event_type, recipient_type, recipient_target, recipient_name, order_scope, is_enabled)
         VALUES
-        (p_store_id, 'new_order', 'email', 'owner@zedhub.com', 'Store Manager', 'all_orders', TRUE),
+        (p_store_id, 'new_order', 'email', 'owner@zedot.com', 'Store Manager', 'all_orders', TRUE),
         (p_store_id, 'new_order', 'sms', '+923001234567', 'SMS Dispatcher', 'all_orders', TRUE),
-        (p_store_id, 'order_summary', 'email', 'owner@zedhub.com', 'Store Manager', 'all_orders', TRUE);
+        (p_store_id, 'order_summary', 'email', 'owner@zedot.com', 'Store Manager', 'all_orders', TRUE);
     END IF;
 
     -- 3. Seed Default Notification Event Templates (50+ Exact Spec Events)

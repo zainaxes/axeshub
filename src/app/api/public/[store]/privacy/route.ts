@@ -95,7 +95,7 @@ export async function POST(
     }
 
     // Hash client IP for privacy preservation
-    const ipHash = crypto.createHash("sha256").update(ip + "zedhub_salt").digest("hex").slice(0, 16);
+    const ipHash = crypto.createHash("sha256").update(ip + "zedot_salt").digest("hex").slice(0, 16);
     const userAgent = req.headers.get("user-agent") || "";
 
     const { error: insertErr } = await supabase

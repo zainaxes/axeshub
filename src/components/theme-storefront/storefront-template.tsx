@@ -102,6 +102,9 @@ export function StorefrontTemplate({
             onAddToCart={handleAddToCart}
             onOpenCart={() => setIsCartOpen(true)}
             cartCount={totalCartCount}
+            items={cartItems}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
           />
         ))}
       </main>

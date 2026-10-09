@@ -108,15 +108,93 @@ export function ThemeStudio({
     setDraft(next);
   };
 
-  // Resolve current active template
+  // Resolve current active template with type-aware defaults
+  const getDefaultTemplateForType = (typeId: string): TemplateDefinition => {
+    switch (typeId) {
+      case "shop":
+        return {
+          id: "shop",
+          name: "Shop Hub",
+          type: "shop",
+          sections: [
+            { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
+            { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
+            { id: "sec-shop-hdr", type: "shop-hub-header", settings: {}, blocks: [] },
+            { id: "sec-departments", type: "shop-departments", settings: {}, blocks: [] },
+            { id: "sec-features", type: "trust-features-strip", settings: {}, blocks: [] },
+            { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+          ],
+        };
+      case "products":
+        return {
+          id: "products",
+          name: "All Products",
+          type: "products",
+          sections: [
+            { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
+            { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
+            { id: "sec-catalog", type: "catalog-browse", settings: {}, blocks: [] },
+            { id: "sec-trust-strip", type: "trust-features-strip", settings: {}, blocks: [] },
+            { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+          ],
+        };
+      case "cart":
+        return {
+          id: "cart",
+          name: "Shopping Cart",
+          type: "cart",
+          sections: [
+            { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
+            { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
+            { id: "sec-cart-page", type: "cart-page-main", settings: {}, blocks: [] },
+            { id: "sec-features", type: "trust-features-strip", settings: {}, blocks: [] },
+            { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+          ],
+        };
+      case "contact":
+        return {
+          id: "contact",
+          name: "Contact & Concierge",
+          type: "contact",
+          sections: [
+            { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
+            { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
+            { id: "sec-contact-main", type: "contact-form-main", settings: {}, blocks: [] },
+            { id: "sec-faq", type: "faq-accordion", settings: {}, blocks: [] },
+            { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+          ],
+        };
+      case "search":
+        return {
+          id: "search",
+          name: "Search Catalog",
+          type: "search",
+          sections: [
+            { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
+            { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
+            { id: "sec-search-main", type: "search-page-main", settings: {}, blocks: [] },
+            { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+          ],
+        };
+      case "page":
+        return {
+          id: "page",
+          name: "CMS Content Page",
+          type: "page",
+          sections: [
+            { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
+            { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
+            { id: "sec-content-main", type: "rich-text-page", settings: {}, blocks: [] },
+            { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+          ],
+        };
+      default:
+        return draft.templates.home || { id: "home", name: "Home", type: "home", sections: [] };
+    }
+  };
+
   const currentTemplate: TemplateDefinition =
-    draft.templates[activeTemplateId] ||
-    draft.templates.home || {
-      id: "home",
-      name: "Home",
-      type: "home",
-      sections: [],
-    };
+    draft.templates[activeTemplateId] || getDefaultTemplateForType(activeTemplateId);
 
   // Find selected section
   const selectedSection =
@@ -352,8 +430,14 @@ export function ThemeStudio({
               className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer"
             >
               <option value="home" className="bg-neutral-900">Homepage</option>
-              <option value="product-default" className="bg-neutral-900">Product: Default</option>
-              <option value="collection-default" className="bg-neutral-900">Collection: Default</option>
+              <option value="shop" className="bg-neutral-900">Shop Hub (Departments)</option>
+              <option value="products" className="bg-neutral-900">All Products (Catalog)</option>
+              <option value="product-default" className="bg-neutral-900">Product: Detail</option>
+              <option value="collection-default" className="bg-neutral-900">Collection: Category</option>
+              <option value="cart" className="bg-neutral-900">Shopping Cart (Review)</option>
+              <option value="contact" className="bg-neutral-900">Contact & Concierge</option>
+              <option value="search" className="bg-neutral-900">Search Catalog</option>
+              <option value="page" className="bg-neutral-900">CMS Content / Policy</option>
               <option value="new-drops" className="bg-neutral-900">New Drops (30 Days)</option>
             </select>
           </div>

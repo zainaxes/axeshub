@@ -104,9 +104,9 @@ export function NotificationTemplateModal({
       .replace(/{{total_price}}/g, "4,500")
       .replace(/{{tracking_number}}/g, "TRAX-994218")
       .replace(/{{courier_name}}/g, "Trax Express")
-      .replace(/{{tracking_url}}/g, "https://zedhub.com/orders/track/1042")
+      .replace(/{{tracking_url}}/g, "https://zedot.com/orders/track/1042")
       .replace(/{{shipping_address}}/g, "House 14, Street 9, F-7/2, Islamabad")
-      .replace(/{{checkout_url}}/g, "https://zedhub.com/checkout/pay/1042");
+      .replace(/{{checkout_url}}/g, "https://zedot.com/checkout/pay/1042");
 
     return (
       <div className="space-y-4 p-4 rounded-xl border border-border bg-muted/10">

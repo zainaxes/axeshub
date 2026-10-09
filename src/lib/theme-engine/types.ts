@@ -7,14 +7,18 @@
 
 export type TemplateType =
   | "home"
-  | "product"
+  | "shop"
+  | "products"
   | "collection"
-  | "new-drops"
+  | "category"
+  | "product"
+  | "contact"
   | "cart"
+  | "search"
   | "page"
+  | "new-drops"
   | "blog"
-  | "article"
-  | "search";
+  | "article";
 
 export type SectionCategory =
   | "header"

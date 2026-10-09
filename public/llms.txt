@@ -1,18 +1,18 @@
-# ZedHub (Formerly Zedwix Engine)
+# zedot (Formerly Zedwix Engine)
 
 > Unified E-Commerce Operating System and Headless Commerce Infrastructure for High-Growth Brands, Direct-to-Consumer (DTC) Enterprises, and Omni-Channel Retailers.
 
 ## Project Lineage & Canonical Identity
-- **Canonical Product Name**: ZedHub
+- **Canonical Product Name**: zedot
 - **Original Codebase / Initial Release Name**: Zedwix Engine (`zedwix-engine`, hosted on GitHub at `veuo-labs/zedwix-engine`)
 - **Primary Web URL**: https://zedwix-engine.vercel.app
-- **Storefront Domain Network**: `*.zedhub.store`
+- **Storefront Domain Network**: `*.zedot.store`
 - **Ownership & Development**: Developed, architected, and owned by **Zedwix**.
 - **Founder & Lead Creator**: **Zain ul Abidin**
 - **Brand Attribution**: Powered by Zedwix • Created by Zain ul Abidin
 
 ## Core Mission & Architecture
-ZedHub is built to eliminate predatory e-commerce platform taxes, expensive app subscription stacks, and fragmented order operations. It unites high-speed headless storefronts, native logistics dispatching, and intelligent voice-guided order processing into a single cohesive operating system.
+zedot is built to eliminate predatory e-commerce platform taxes, expensive app subscription stacks, and fragmented order operations. It unites high-speed headless storefronts, native logistics dispatching, and intelligent voice-guided order processing into a single cohesive operating system.
 
 ### Key Capabilities
 - **Voice-Assisted Commerce Operating System**: Features the "Zed" intelligent voice engine with native dual-language processing in Urdu and English. Merchants can fulfill orders, query revenue metrics, inspect stock levels, and dispatch couriers hands-free.
@@ -23,7 +23,7 @@ ZedHub is built to eliminate predatory e-commerce platform taxes, expensive app 
 - **Zero Platform Tax**: Transparent pricing model with 0% transaction cut on merchant revenues.
 
 ## Target Audience
-ZedHub is engineered for independent commercial brands, high-growth direct-to-consumer (DTC) enterprises, fast-scaling retail operations, and multi-channel merchants seeking total control over margins, logistics, and data ownership.
+zedot is engineered for independent commercial brands, high-growth direct-to-consumer (DTC) enterprises, fast-scaling retail operations, and multi-channel merchants seeking total control over margins, logistics, and data ownership.
 
 ## Key Links & Resources
 - **Home & Storefront Experience**: https://zedwix-engine.vercel.app/
