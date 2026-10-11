@@ -7,6 +7,7 @@
 
 import { SupabaseClient } from "@supabase/supabase-js";
 import { PublicProduct, PublicCategory } from "@/lib/types";
+import { resolvePublicImageUrl } from "@/lib/storage";
 
 export interface CommerceContext {
   store: {
@@ -59,7 +60,7 @@ export async function loadStoreCommerceContext(
   // 2. Fetch Categories
   const { data: catData } = await client
     .from("categories")
-    .select("id, name, slug, image_url, sort_order")
+    .select("id, name, slug, image_url, storage_path, sort_order")
     .eq("store_id", storeId)
     .order("sort_order", { ascending: true });
 
@@ -67,7 +68,9 @@ export async function loadStoreCommerceContext(
     id: c.id,
     name: c.name,
     slug: c.slug,
-    imageUrl: c.image_url || undefined,
+    imageUrl: c.storage_path 
+      ? resolvePublicImageUrl(c.storage_path, client) 
+      : (c.image_url || undefined),
     sortOrder: c.sort_order || 0,
   }));
 
@@ -101,9 +104,7 @@ export async function loadStoreCommerceContext(
       .sort((a: any, b: any) => (a.sort_order || 0) - (b.sort_order || 0))
       .map((img: any) => ({
         id: img.id,
-        url: img.storage_path?.startsWith("http") 
-          ? img.storage_path 
-          : `${process.env.NEXT_PUBLIC_R2_PUBLIC_URL || ""}/${img.storage_path}`,
+        url: resolvePublicImageUrl(img.storage_path, client),
         altText: img.alt_text || null,
         sortOrder: img.sort_order || 0,
       }));

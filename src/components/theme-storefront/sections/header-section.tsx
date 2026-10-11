@@ -226,7 +226,7 @@ export function HeaderSection({
                         className="flex items-center gap-3 p-2.5 hover:bg-neutral-50 transition-colors rounded"
                       >
                         <img
-                          src={prod.images[0]?.url || ""}
+                          src={prod.images[0]?.url || "https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=200&auto=format&fit=crop"}
                           alt={prod.name}
                           className="w-10 h-12 object-cover rounded bg-neutral-100"
                         />

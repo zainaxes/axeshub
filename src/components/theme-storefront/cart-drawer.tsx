@@ -132,7 +132,7 @@ export function CartDrawer({
             </div>
           ) : (
             items.map((item) => {
-              const img = item.product.images[0]?.url || "";
+              const img = item.product.images[0]?.url || "https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=200&auto=format&fit=crop";
               const price = item.product.salePrice || item.product.price;
               return (
                 <div

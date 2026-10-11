@@ -24,6 +24,8 @@ import {
 
 type ViewMode = "Circle" | "ROW -" | "Grid" | "Store";
 
+const FALLBACK_PRODUCT_IMAGE = "https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=600&auto=format&fit=crop";
+
 interface ZedProEngineProps {
   sectionId?: string;
   settings?: Record<string, any>;
@@ -381,8 +383,8 @@ export function ZedProEngine({
               const isHovered = hoveredProductId === prod.id;
               const isFront = !isHovered;
 
-              const frontImg = prod.images[0]?.url || "";
-              const backImg = prod.images[1]?.url || prod.images[0]?.url || "";
+              const frontImg = prod.images[0]?.url || FALLBACK_PRODUCT_IMAGE;
+              const backImg = prod.images[1]?.url || prod.images[0]?.url || FALLBACK_PRODUCT_IMAGE;
 
               return (
                 <div
@@ -465,7 +467,7 @@ export function ZedProEngine({
                 <div className="relative flex items-center gap-3 shrink-0">
                   <div className="relative w-16 h-16 rounded-xl bg-neutral-200/90 p-1 flex items-center justify-center overflow-hidden shadow-inner">
                     <img
-                      src={focusedProduct.images[0]?.url}
+                      src={focusedProduct.images[0]?.url || FALLBACK_PRODUCT_IMAGE}
                       alt={focusedProduct.name}
                       className="w-full h-full object-contain drop-shadow-sm"
                     />
@@ -530,7 +532,7 @@ export function ZedProEngine({
                         src={
                           hoveredProductId === prod.id && prod.images[1]
                             ? prod.images[1].url
-                            : prod.images[0]?.url
+                            : prod.images[0]?.url || FALLBACK_PRODUCT_IMAGE
                         }
                         alt={prod.name}
                         className="w-full h-full object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110"
@@ -606,7 +608,7 @@ export function ZedProEngine({
                 >
                   <div className="aspect-square relative w-full flex items-center justify-center overflow-hidden mb-3">
                     <img
-                      src={prod.images[0]?.url}
+                      src={prod.images[0]?.url || FALLBACK_PRODUCT_IMAGE}
                       alt={prod.name}
                       className={`absolute w-full h-full object-contain transition-opacity duration-300 ${
                         isHovered && prod.images[1] ? "opacity-0" : "opacity-100"
@@ -735,7 +737,8 @@ export function ZedProEngine({
               <img
                 src={
                   selectedProduct.images[detailImageIndex]?.url ||
-                  selectedProduct.images[0]?.url
+                  selectedProduct.images[0]?.url ||
+                  FALLBACK_PRODUCT_IMAGE
                 }
                 alt={selectedProduct.name}
                 className="w-full h-full object-contain filter drop-shadow-xl"

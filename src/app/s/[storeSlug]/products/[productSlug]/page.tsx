@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
 import { loadStoreCommerceContext } from "@/lib/theme-engine/bindings";
 import { StorefrontTemplate } from "@/components/theme-storefront/storefront-template";
+import { resolvePublicImageUrl } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   const { data: product } = await supabase
     .from("products")
-    .select("name, description, images, price")
+    .select("name, description, price, product_images(storage_path, sort_order)")
     .eq("store_id", store.id)
     .eq("slug", productSlug)
     .maybeSingle();
@@ -38,7 +39,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   const title = `${product.name} — ${store.name}`;
   const description = product.description?.slice(0, 160) || `Buy ${product.name} at ${store.name}`;
-  const image = product.images?.[0] || "";
+  const rawImages = (product as any).product_images || [];
+  const sorted = [...rawImages].sort((a: any, b: any) => (a.sort_order || 0) - (b.sort_order || 0));
+  const image = sorted[0]?.storage_path ? resolvePublicImageUrl(sorted[0].storage_path, supabase) : "";
 
   return {
     title,

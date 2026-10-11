@@ -196,7 +196,7 @@ export function MerchandisingSection({
         <div className="bg-white p-6 sm:p-10 rounded-2xl border border-neutral-200 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="aspect-[4/5] bg-neutral-100 rounded-xl overflow-hidden">
             <img
-              src={spotlightProd.images[0]?.url || ""}
+              src={spotlightProd.images[0]?.url || "https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=600&auto=format&fit=crop"}
               alt={spotlightProd.name}
               className="w-full h-full object-cover"
             />
