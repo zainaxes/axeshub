@@ -431,9 +431,9 @@ export interface CustomerProfile {
   shipping_address?: string | null;
   avatar_url?: string | null;
   cart_items: CustomerCartItem[];
-  loyalty_points: number;
-  vip_tier: "Bronze" | "Silver" | "Gold" | "VIP";
-  total_spent: number;
+  loyalty_points?: number;
+  vip_tier?: "Bronze" | "Silver" | "Gold" | "VIP";
+  total_spent?: number;
   last_active_at?: string;
   created_at: string;
   updated_at: string;

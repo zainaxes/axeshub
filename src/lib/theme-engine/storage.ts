@@ -82,10 +82,48 @@ export function migrateLegacyThemeConfig(legacyConfig: any, storeName: string): 
   }
 
   return {
+    ...(legacyConfig && typeof legacyConfig === "object" ? legacyConfig : {}),
     activeDraft: JSON.parse(JSON.stringify(baseState)),
     published: JSON.parse(JSON.stringify(baseState)),
     history: [],
   };
+}
+
+/**
+ * Safely persists theme document to stores.theme_config while preserving any
+ * non-theme keys (general_settings, checkout_config, policies, etc.)
+ */
+async function persistThemeDocument(
+  storeId: string,
+  doc: StoreThemeDocument,
+  client: SupabaseClient
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { data: store } = await client
+      .from("stores")
+      .select("theme_config")
+      .eq("id", storeId)
+      .single();
+
+    const existingTc = (store?.theme_config && typeof store.theme_config === "object") ? store.theme_config : {};
+    const mergedConfig = {
+      ...existingTc,
+      ...doc,
+    };
+
+    const { error } = await client
+      .from("stores")
+      .update({
+        theme_config: mergedConfig,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", storeId);
+
+    if (error) return { success: false, error: error.message };
+    return { success: true };
+  } catch (err: any) {
+    return { success: false, error: err.message };
+  }
 }
 
 /**
@@ -117,13 +155,7 @@ export async function getStoreThemeDocument(
 
     // Auto-persist migrated config to DB so live store is permanently modernized
     try {
-      await client
-        .from("stores")
-        .update({
-          theme_config: migrated,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", storeId);
+      await persistThemeDocument(storeId, migrated, client);
     } catch (persistErr) {
       console.warn("Theme migration auto-save notice:", persistErr);
     }
@@ -147,16 +179,7 @@ export async function saveThemeDraft(
     const { doc } = await getStoreThemeDocument(storeId, client);
     doc.activeDraft = draftState;
 
-    const { error } = await client
-      .from("stores")
-      .update({
-        theme_config: doc,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", storeId);
-
-    if (error) return { success: false, error: error.message };
-    return { success: true };
+    return await persistThemeDocument(storeId, doc, client);
   } catch (err: any) {
     return { success: false, error: err.message };
   }
@@ -192,16 +215,7 @@ export async function publishTheme(
     doc.activeDraft = JSON.parse(JSON.stringify(nextPublished));
     doc.history = [revision, ...(doc.history || [])].slice(0, 10); // keep last 10 revisions
 
-    const { error } = await client
-      .from("stores")
-      .update({
-        theme_config: doc,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", storeId);
-
-    if (error) return { success: false, error: error.message };
-    return { success: true };
+    return await persistThemeDocument(storeId, doc, client);
   } catch (err: any) {
     return { success: false, error: err.message };
   }
@@ -248,15 +262,8 @@ export async function applyPresetToDraft(
 
     doc.activeDraft = newDraft;
 
-    const { error } = await client
-      .from("stores")
-      .update({
-        theme_config: doc,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", storeId);
-
-    if (error) return { success: false, error: error.message };
+    const res = await persistThemeDocument(storeId, doc, client);
+    if (!res.success) return res;
     return { success: true, draft: newDraft };
   } catch (err: any) {
     return { success: false, error: err.message };

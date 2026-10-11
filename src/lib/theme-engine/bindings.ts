@@ -171,11 +171,7 @@ export async function loadStoreCommerceContext(
     products,
     categories,
     newDrops,
-    reviews: reviews.length > 0 ? reviews : [
-      { name: "Hamza K.", city: "Lahore", rating: 5, comment: "Heavyweight calibrated fabric and pristine finishing." },
-      { name: "Bilal M.", city: "Islamabad", rating: 5, comment: "Trax courier arrived in 48 hours. Exceptional packaging." },
-      { name: "Daniyal S.", city: "Karachi", rating: 5, comment: "True to size and responsive WhatsApp styling team." },
-    ],
+    reviews,
     activeProduct: activeProduct || products[0] || null,
     activeCategory: activeCategory || categories[0] || null,
   };

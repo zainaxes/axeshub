@@ -18,7 +18,7 @@ const DEFAULT_CONFIG: ZedStoreConfig = {
   mode: "mode_a_local",
   providerId: "local",
   hasKeyConfigured: false,
-  modelId: "gemini-2.5-flash",
+  modelId: "gemini-3.8-flash",
   requireHighRiskConfirmation: true,
   voiceEnabled: true,
 };
@@ -28,14 +28,14 @@ export async function getZedStoreConfig(): Promise<ZedStoreConfig> {
     const { storeId, client } = await getStoreAndClient();
     const { data: store } = await client
       .from("stores")
-      .select("metafields_config")
+      .select("theme_config")
       .eq("id", storeId)
       .maybeSingle();
 
-    if (!store?.metafields_config) return DEFAULT_CONFIG;
+    if (!store?.theme_config) return DEFAULT_CONFIG;
 
-    const raw = store.metafields_config;
-    const zedData = typeof raw === "object" && !Array.isArray(raw) ? raw.zed_config : null;
+    const raw = store.theme_config;
+    const zedData = (typeof raw === "object" && !Array.isArray(raw)) ? (raw.zed_config || (raw as any).metafields_config?.zed_config) : null;
 
     if (!zedData) return DEFAULT_CONFIG;
 
@@ -47,7 +47,7 @@ export async function getZedStoreConfig(): Promise<ZedStoreConfig> {
       providerId: zedData.providerId || "local",
       hasKeyConfigured: Boolean(key),
       maskedKey: masked,
-      modelId: zedData.modelId || "gemini-2.5-flash",
+      modelId: zedData.modelId === "gemini-2.5-flash" ? "gemini-3.8-flash" : (zedData.modelId || "gemini-3.8-flash"),
       requireHighRiskConfirmation: zedData.requireHighRiskConfirmation ?? true,
       voiceEnabled: zedData.voiceEnabled ?? true,
     };
@@ -69,15 +69,15 @@ export async function saveZedStoreConfig(payload: {
 
     const { data: store } = await client
       .from("stores")
-      .select("metafields_config")
+      .select("theme_config")
       .eq("id", storeId)
       .maybeSingle();
 
-    const currentMeta = (typeof store?.metafields_config === "object" && !Array.isArray(store?.metafields_config))
-      ? { ...store?.metafields_config }
+    const currentTheme = (typeof store?.theme_config === "object" && !Array.isArray(store?.theme_config))
+      ? { ...store?.theme_config }
       : {};
 
-    const existingZed = currentMeta.zed_config || {};
+    const existingZed = currentTheme.zed_config || {};
 
     const newKey = payload.apiKey !== undefined && payload.apiKey.trim() !== ""
       ? payload.apiKey.trim()
@@ -87,17 +87,17 @@ export async function saveZedStoreConfig(payload: {
       mode: payload.mode,
       providerId: payload.providerId,
       apiKey: payload.mode === "mode_a_local" ? "" : newKey,
-      modelId: payload.modelId || "gemini-2.5-flash",
+      modelId: payload.modelId === "gemini-2.5-flash" ? "gemini-3.8-flash" : (payload.modelId || "gemini-3.8-flash"),
       requireHighRiskConfirmation: payload.requireHighRiskConfirmation ?? true,
       voiceEnabled: payload.voiceEnabled ?? true,
       updated_at: new Date().toISOString(),
     };
 
-    currentMeta.zed_config = updatedZed;
+    currentTheme.zed_config = updatedZed;
 
     const { error } = await client
       .from("stores")
-      .update({ metafields_config: currentMeta, updated_at: new Date().toISOString() })
+      .update({ theme_config: currentTheme, updated_at: new Date().toISOString() })
       .eq("id", storeId);
 
     if (error) {
@@ -129,23 +129,36 @@ export async function testProviderApiKey(
   const start = Date.now();
   try {
     if (providerId === "gemini") {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: "ping" }] }],
-            generationConfig: { maxOutputTokens: 2 },
-          }),
+      // Test with gemini-3.8-flash, with automatic fallback to gemini-2.0-flash / gemini-1.5-flash
+      const candidateModels = ["gemini-3.8-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+      let lastErrText = "";
+      let matchedModel = "";
+
+      for (const model of candidateModels) {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: "ping" }] }],
+              generationConfig: { maxOutputTokens: 2 },
+            }),
+          }
+        );
+
+        if (res.ok) {
+          matchedModel = model;
+          break;
+        } else {
+          lastErrText = await res.text();
         }
-      );
+      }
 
       const latencyMs = Date.now() - start;
 
-      if (!res.ok) {
-        const errText = await res.text();
-        return { success: false, latencyMs, message: `Provider error (${res.status}): ${errText}` };
+      if (!matchedModel) {
+        return { success: false, latencyMs, message: `Provider error: ${lastErrText}` };
       }
 
       return {

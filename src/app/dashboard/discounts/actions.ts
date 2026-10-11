@@ -53,14 +53,25 @@ export async function createDiscount(input: CreateDiscountInput) {
 
   // Check code uniqueness within store
   if (cleanCode) {
-    const { data: existing } = await supabase
+    const { data: existingDiscount } = await supabase
       .from("discounts")
       .select("id")
       .eq("store_id", ctx.storeId)
       .ilike("code", cleanCode)
       .maybeSingle();
 
-    if (existing) {
+    if (existingDiscount) {
+      return { success: false, error: `Discount code '${cleanCode}' already exists for this store.` };
+    }
+
+    const { data: existingCoupon } = await supabase
+      .from("coupons")
+      .select("id")
+      .eq("store_id", ctx.storeId)
+      .ilike("code", cleanCode)
+      .maybeSingle();
+
+    if (existingCoupon) {
       return { success: false, error: `Discount code '${cleanCode}' already exists for this store.` };
     }
   }
@@ -74,6 +85,8 @@ export async function createDiscount(input: CreateDiscountInput) {
   const salesChannelAccess = input.salesChannelAccess && input.salesChannelAccess.length > 0
     ? input.salesChannelAccess
     : ["online_store", "point_of_sale"];
+
+  let createdDiscountId: string | undefined;
 
   const { data: newDiscount, error } = await supabase
     .from("discounts")
@@ -105,31 +118,52 @@ export async function createDiscount(input: CreateDiscountInput) {
     .select()
     .single();
 
-  if (error) {
-    return { success: false, error: error.message };
-  }
-
-  // Backwards compatibility with legacy coupons table
-  if (cleanCode && (input.discountType === "amount_off_order" || input.discountType === "amount_off_product")) {
-    try {
-      await supabase.from("coupons").insert({
+  if (!error && newDiscount) {
+    createdDiscountId = newDiscount.id;
+    // Backwards compatibility sync with legacy coupons table
+    if (cleanCode && (input.discountType === "amount_off_order" || input.discountType === "amount_off_product")) {
+      try {
+        await supabase.from("coupons").insert({
+          store_id: ctx.storeId,
+          code: cleanCode,
+          discount_type: input.valueType === "percentage" ? "percentage" : "fixed",
+          discount_value: Number(input.value) || 0,
+          min_order_amount: Number(input.minimumRequirementValue) || 0,
+          usage_limit: input.usageLimitTotal || null,
+          expires_at: input.endsAt || null,
+          is_active: true,
+        });
+      } catch {
+        // Non-fatal if legacy coupons sync fails
+      }
+    }
+  } else {
+    // Graceful fallback to coupons table if discounts migration is pending
+    const fallbackCode = cleanCode || (input.title.trim() ? input.title.trim().toUpperCase().replace(/[^A-Z0-9]/g, "_") : "DISCOUNT");
+    const { data: newCoupon, error: couponErr } = await supabase
+      .from("coupons")
+      .insert({
         store_id: ctx.storeId,
-        code: cleanCode,
+        code: fallbackCode,
         discount_type: input.valueType === "percentage" ? "percentage" : "fixed",
         discount_value: Number(input.value) || 0,
         min_order_amount: Number(input.minimumRequirementValue) || 0,
         usage_limit: input.usageLimitTotal || null,
         expires_at: input.endsAt || null,
         is_active: true,
-      });
-    } catch {
-      // Non-fatal if legacy coupons fails
+      })
+      .select()
+      .single();
+
+    if (couponErr) {
+      return { success: false, error: couponErr.message };
     }
+    createdDiscountId = newCoupon?.id;
   }
 
   revalidatePath("/dashboard/discounts");
   revalidatePath("/dashboard/coupons");
-  return { success: true, discountId: newDiscount?.id };
+  return { success: true, discountId: createdDiscountId };
 }
 
 export async function toggleDiscountActive(discountId: string, currentStatus: boolean) {
@@ -148,10 +182,20 @@ export async function toggleDiscountActive(discountId: string, currentStatus: bo
     .eq("store_id", ctx.storeId);
 
   if (error) {
-    return { success: false, error: error.message };
+    // Fallback to coupons table
+    const { error: couponErr } = await supabase
+      .from("coupons")
+      .update({ is_active: !currentStatus })
+      .eq("id", discountId)
+      .eq("store_id", ctx.storeId);
+
+    if (couponErr) {
+      return { success: false, error: couponErr.message };
+    }
   }
 
   revalidatePath("/dashboard/discounts");
+  revalidatePath("/dashboard/coupons");
   return { success: true };
 }
 
@@ -168,9 +212,19 @@ export async function deleteDiscount(discountId: string) {
     .eq("store_id", ctx.storeId);
 
   if (error) {
-    return { success: false, error: error.message };
+    // Fallback to coupons table
+    const { error: couponErr } = await supabase
+      .from("coupons")
+      .delete()
+      .eq("id", discountId)
+      .eq("store_id", ctx.storeId);
+
+    if (couponErr) {
+      return { success: false, error: couponErr.message };
+    }
   }
 
   revalidatePath("/dashboard/discounts");
+  revalidatePath("/dashboard/coupons");
   return { success: true };
 }

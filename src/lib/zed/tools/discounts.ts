@@ -41,13 +41,44 @@ export const discountSearchCommand: ZedCommand = {
       query = query.eq("is_active", true);
     }
 
+    let discountsList: any[] = [];
     const { data: discounts, error } = await query.limit(10);
 
-    if (error) {
-      return { success: false, message: "Failed to search discounts.", error: error.message };
+    if (!error && discounts && discounts.length > 0) {
+      discountsList = discounts;
+    } else {
+      // Fallback to coupons table if discounts migration is pending
+      let couponQuery = ctx.client
+        .from("coupons")
+        .select("id, code, discount_type, discount_value, is_active, times_used, created_at, expires_at")
+        .eq("store_id", ctx.storeId)
+        .order("created_at", { ascending: false });
+
+      if (params.query) {
+        couponQuery = couponQuery.ilike("code", `%${params.query}%`);
+      }
+      if (params.activeOnly) {
+        couponQuery = couponQuery.eq("is_active", true);
+      }
+
+      const { data: coupons } = await couponQuery.limit(10);
+      if (coupons && coupons.length > 0) {
+        discountsList = coupons.map((c) => ({
+          id: c.id,
+          title: c.code,
+          code: c.code,
+          discount_type: "amount_off_order",
+          value_type: c.discount_type === "percentage" ? "percentage" : "fixed_amount",
+          value: Number(c.discount_value) || 0,
+          is_active: c.is_active,
+          total_usage_count: Number(c.times_used) || 0,
+          starts_at: c.created_at,
+          ends_at: c.expires_at || null,
+        }));
+      }
     }
 
-    if (!discounts || discounts.length === 0) {
+    if (!discountsList || discountsList.length === 0) {
       return {
         success: true,
         data: [],
@@ -57,17 +88,17 @@ export const discountSearchCommand: ZedCommand = {
       };
     }
 
-    const lines = discounts.map((d) => {
+    const lines = discountsList.map((d) => {
       const codeBadge = d.code ? `Code: \`${d.code}\`` : "Automatic";
       const val = d.value_type === "percentage" ? `${d.value}%` : `Rs. ${Number(d.value).toLocaleString()}`;
-      const statusBadge = d.is_active ? "🟢 Active" : "⚪ Inactive";
+      const statusBadge = d.is_active ? "● Active" : "○ Inactive";
       return `• **${d.title}** (${codeBadge}) — ${val} off | ${statusBadge} | ${d.total_usage_count} uses`;
     });
 
     return {
       success: true,
-      data: discounts,
-      message: `Found ${discounts.length} discount${discounts.length > 1 ? "s" : ""}:\n${lines.join("\n")}`,
+      data: discountsList,
+      message: `Found ${discountsList.length} discount${discountsList.length > 1 ? "s" : ""}:\n${lines.join("\n")}`,
     };
   },
 };

@@ -103,7 +103,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                 <span
                   className={`inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${
                     isFulfilled
-                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                      ? "bg-neutral-100 text-neutral-800 border border-neutral-300"
                       : "bg-amber-50 text-amber-700 border border-amber-200"
                   }`}
                 >
@@ -135,7 +135,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                     href={order.tracking_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 mt-1"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-neutral-900 hover:text-neutral-800 mt-1"
                   >
                     Track Shipment <ExternalLink className="w-3 h-3" />
                   </a>
@@ -150,17 +150,17 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
               Order Timeline
             </div>
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
-              <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-emerald-800">
-                <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-emerald-600" />
+              <div className="p-3 bg-neutral-100 rounded-lg border border-neutral-300 text-neutral-900">
+                <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-neutral-900" />
                 <span className="font-bold block">Confirmed</span>
-                <span className="text-[10px] text-emerald-600">Order Received</span>
+                <span className="text-[10px] text-neutral-900">Order Received</span>
               </div>
-              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-neutral-50 border-neutral-200 text-neutral-600"}`}>
+              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-neutral-100 border-neutral-300 text-neutral-900" : "bg-neutral-50 border-neutral-200 text-neutral-600"}`}>
                 <Package className="w-4 h-4 mx-auto mb-1 text-neutral-500" />
                 <span className="font-bold block">Packed</span>
                 <span className="text-[10px] text-neutral-500">Quality Verified</span>
               </div>
-              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-neutral-50 border-neutral-200 text-neutral-600"}`}>
+              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-neutral-100 border-neutral-300 text-neutral-900" : "bg-neutral-50 border-neutral-200 text-neutral-600"}`}>
                 <Truck className="w-4 h-4 mx-auto mb-1 text-neutral-500" />
                 <span className="font-bold block">{isFulfilled ? "Dispatched" : "In Transit"}</span>
                 <span className="text-[10px] text-neutral-500">{order.courier_name || "Courier Assigned"}</span>
@@ -217,7 +217,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
               <span className="font-mono">Rs {Number(order.subtotal || order.total_price).toLocaleString()} PKR</span>
             </div>
             {Number(order.discount_amount) > 0 && (
-              <div className="flex justify-between text-emerald-600">
+              <div className="flex justify-between text-neutral-900">
                 <span>Discounts</span>
                 <span className="font-mono">-Rs {Number(order.discount_amount).toLocaleString()} PKR</span>
               </div>
@@ -230,7 +230,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
             </div>
             <div className="flex justify-between text-base font-bold text-neutral-900 pt-3 border-t border-neutral-100">
               <span>Total Paid / Due</span>
-              <span className="font-mono text-emerald-600">
+              <span className="font-mono text-neutral-900">
                 Rs {Number(order.total_price).toLocaleString()} PKR
               </span>
             </div>

@@ -23,6 +23,7 @@ import {
   ArrowDown, 
   ExternalLink, 
   Sparkles, 
+  Star,
   Check, 
   AlertCircle,
   X,
@@ -431,7 +432,7 @@ export function ThemeStudio({
           <div className="h-4 w-px bg-neutral-800" />
           <div className="flex items-center gap-2">
             <span className="font-black text-sm tracking-wider uppercase text-white">ZEDOT</span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase tracking-widest">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-neutral-800 text-neutral-200 border border-neutral-700 uppercase tracking-widest">
               Theme Studio
             </span>
           </div>
@@ -484,7 +485,7 @@ export function ThemeStudio({
                   href={`/dashboard/products/${previewProduct.id}`}
                   target="_blank"
                   title="Edit product price, images, or variants in backend"
-                  className="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 pl-1 border-l border-neutral-800"
+                  className="text-[10px] font-bold text-neutral-200 hover:text-white flex items-center gap-1 pl-1 border-l border-neutral-800"
                 >
                   <Package className="w-3 h-3" /> Edit Product
                 </Link>
@@ -569,7 +570,7 @@ export function ThemeStudio({
           <button
             onClick={handlePublish}
             disabled={isPending || publishStatus === "publishing"}
-            className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded bg-emerald-500 hover:bg-emerald-400 text-neutral-950 transition-colors shadow-xs flex items-center gap-1.5"
+            className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded bg-[#e9e9e0] hover:bg-white text-neutral-950 transition-colors shadow-xs flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5" />
             {publishStatus === "publishing" ? "Deploying..." : publishStatus === "published" ? "Live!" : "Publish Live"}
@@ -629,7 +630,7 @@ export function ThemeStudio({
                 </span>
                 <button
                   onClick={() => setIsAddSectionModalOpen(true)}
-                  className="flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-bold transition-colors"
+                  className="flex items-center gap-1 text-neutral-200 hover:text-white font-bold transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Section
                 </button>
@@ -647,12 +648,12 @@ export function ThemeStudio({
                       onClick={() => setSelectedSectionId(sec.id)}
                       className={`group p-2.5 rounded-lg border text-xs flex items-center justify-between transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-neutral-800/90 border-emerald-500/70 text-white shadow-xs"
+                          ? "bg-neutral-800/90 border-neutral-500 text-white shadow-xs"
                           : "bg-neutral-900/50 border-neutral-800 text-neutral-300 hover:bg-neutral-800/50 hover:text-white"
                       } ${sec.disabled ? "opacity-50" : ""}`}
                     >
                       <div className="flex items-center gap-2 truncate flex-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" />
                         <span className="font-semibold truncate">
                           {secDef?.name || sec.type}
                         </span>
@@ -830,7 +831,7 @@ export function ThemeStudio({
                     step="2"
                     value={draft.globalSettings.buttons.borderRadius}
                     onChange={(e) => updateGlobalSettings("buttons.borderRadius", Number(e.target.value))}
-                    className="w-full accent-emerald-500"
+                    className="w-full accent-neutral-200"
                   />
                 </div>
               </div>
@@ -859,7 +860,7 @@ export function ThemeStudio({
                       type="checkbox"
                       checked={draft.globalSettings.productCards.showSecondImageOnHover}
                       onChange={(e) => updateGlobalSettings("productCards.showSecondImageOnHover", e.target.checked)}
-                      className="rounded accent-emerald-500"
+                      className="rounded accent-neutral-200"
                     />
                     <span className="text-neutral-300">Show second image on hover</span>
                   </label>
@@ -869,7 +870,7 @@ export function ThemeStudio({
                       type="checkbox"
                       checked={draft.globalSettings.productCards.showQuickAdd}
                       onChange={(e) => updateGlobalSettings("productCards.showQuickAdd", e.target.checked)}
-                      className="rounded accent-emerald-500"
+                      className="rounded accent-neutral-200"
                     />
                     <span className="text-neutral-300">Enable 1-Click Quick Add</span>
                   </label>
@@ -882,7 +883,7 @@ export function ThemeStudio({
           {sidebarTab === "presets" && (
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               <div className="text-xs text-neutral-400 leading-relaxed mb-1">
-                Select from 5 Shopify-benchmark standalone themes. Switching themes updates storefront templates, palettes, and typography while <strong className="text-white">your products, catalog, and collections are never changed.</strong>
+                Select from {AVAILABLE_THEMES.length} flagship standalone themes, including our premier <strong className="text-amber-400">Star Pro</strong> interactive engine. Switching themes updates storefront templates, palettes, and typography while <strong className="text-white">your products, catalog, and collections are never changed.</strong>
               </div>
 
               {AVAILABLE_THEMES.map((theme) => {
@@ -895,15 +896,26 @@ export function ThemeStudio({
                     key={theme.id}
                     className={`rounded-xl border overflow-hidden transition-all ${
                       isDraftActive
-                        ? "border-emerald-500 bg-neutral-900 shadow-md ring-1 ring-emerald-500"
+                        ? "border-neutral-500 bg-neutral-900 shadow-md ring-1 ring-white"
+                        : theme.isPro
+                        ? "border-amber-500/40 bg-neutral-900/80 hover:border-amber-500/70"
                         : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-700"
                     }`}
                   >
                     <div className="aspect-video relative overflow-hidden bg-neutral-800">
                       <img src={theme.thumbnail} alt={theme.name} className="w-full h-full object-cover" />
+                      
+                      {/* Top Left: STAR PRO Badge */}
+                      {theme.badge && (
+                        <div className="absolute top-2 left-2 z-10 flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-neutral-950 font-black text-[9px] uppercase tracking-wider shadow-lg">
+                          <Star className="w-2.5 h-2.5 fill-neutral-950" />
+                          {theme.badge}
+                        </div>
+                      )}
+
                       <div className="absolute top-2 right-2 flex items-center gap-1.5">
                         {isLivePublished && (
-                          <div className="px-2 py-0.5 rounded bg-emerald-500 text-neutral-950 font-bold text-[9px] uppercase tracking-wider shadow-xs">
+                          <div className="px-2 py-0.5 rounded bg-white text-neutral-950 font-bold text-[9px] uppercase tracking-wider shadow-xs">
                             Active Live
                           </div>
                         )}
@@ -916,7 +928,12 @@ export function ThemeStudio({
                     </div>
                     <div className="p-3.5 space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-xs font-black uppercase tracking-wide text-white">{theme.name}</h4>
+                        <div className="flex items-center gap-1.5">
+                          <h4 className="text-xs font-black uppercase tracking-wide text-white">{theme.name}</h4>
+                          {theme.isStar && (
+                            <span className="text-amber-400 text-xs" title="Star Pro Tier">★</span>
+                          )}
+                        </div>
                         <span className="text-[10px] font-mono text-neutral-500">v{theme.version}</span>
                       </div>
                       <p className="text-[11px] text-neutral-400 line-clamp-2 leading-relaxed">{theme.description}</p>
@@ -964,8 +981,8 @@ export function ThemeStudio({
                           disabled={isLivePublished || publishStatus === "publishing"}
                           className={`py-1.5 text-[11px] font-bold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-1 ${
                             isLivePublished
-                              ? "bg-emerald-950/60 text-emerald-400 border border-emerald-800 cursor-default"
-                              : "bg-emerald-500 hover:bg-emerald-400 text-neutral-950 shadow-xs"
+                              ? "bg-neutral-800 text-neutral-400 border border-neutral-700 cursor-default"
+                              : "bg-[#e9e9e0] hover:bg-white text-neutral-950 shadow-xs"
                           }`}
                         >
                           <Sparkles className="w-3 h-3" />
@@ -1052,7 +1069,7 @@ export function ThemeStudio({
               {/* Header */}
               <div className="p-3 border-b border-neutral-800 bg-neutral-900 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">
+                  <span className="text-[10px] font-bold text-neutral-200 uppercase tracking-wider block">
                     Inspecting Section
                   </span>
                   <h3 className="text-xs font-bold text-white">
@@ -1084,7 +1101,7 @@ export function ThemeStudio({
                           type="text"
                           value={val || ""}
                           onChange={(e) => updateSectionSettings(selectedSection.id, { [field.id]: e.target.value })}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-500 text-xs"
+                          className="w-full bg-neutral-900 border border-neutral-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-neutral-500 text-xs"
                         />
                       )}
 
@@ -1094,7 +1111,7 @@ export function ThemeStudio({
                           rows={3}
                           value={val || ""}
                           onChange={(e) => updateSectionSettings(selectedSection.id, { [field.id]: e.target.value })}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-500 text-xs resize-none"
+                          className="w-full bg-neutral-900 border border-neutral-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-neutral-500 text-xs resize-none"
                         />
                       )}
 
@@ -1112,7 +1129,7 @@ export function ThemeStudio({
                             step={field.step ?? 1}
                             value={val}
                             onChange={(e) => updateSectionSettings(selectedSection.id, { [field.id]: Number(e.target.value) })}
-                            className="w-full accent-emerald-500"
+                            className="w-full accent-neutral-200"
                           />
                         </div>
                       )}
@@ -1122,7 +1139,7 @@ export function ThemeStudio({
                         <select
                           value={val}
                           onChange={(e) => updateSectionSettings(selectedSection.id, { [field.id]: e.target.value })}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-500 text-xs"
+                          className="w-full bg-neutral-900 border border-neutral-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-neutral-500 text-xs"
                         >
                           {field.options?.map((opt) => (
                             <option key={opt.value} value={opt.value} className="bg-neutral-900">
@@ -1139,7 +1156,7 @@ export function ThemeStudio({
                             type="checkbox"
                             checked={Boolean(val)}
                             onChange={(e) => updateSectionSettings(selectedSection.id, { [field.id]: e.target.checked })}
-                            className="rounded accent-emerald-500"
+                            className="rounded accent-neutral-200"
                           />
                           <span className="text-neutral-300 text-xs">{field.label}</span>
                         </label>
@@ -1229,11 +1246,11 @@ export function ThemeStudio({
                   <button
                     key={sec.type}
                     onClick={() => addSection(sec.type)}
-                    className="p-3.5 rounded-xl border border-neutral-800 bg-neutral-950/60 hover:bg-neutral-800/80 hover:border-emerald-500/50 text-left transition-all group flex flex-col justify-between"
+                    className="p-3.5 rounded-xl border border-neutral-800 bg-neutral-950/60 hover:bg-neutral-800/80 hover:border-neutral-500 text-left transition-all group flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-bold text-xs text-white group-hover:text-emerald-400 transition-colors">
+                        <span className="font-bold text-xs text-white group-hover:text-neutral-200 transition-colors">
                           {sec.name}
                         </span>
                         <span className="text-[10px] font-mono uppercase text-neutral-500">
@@ -1244,7 +1261,7 @@ export function ThemeStudio({
                         {sec.description}
                       </p>
                     </div>
-                    <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider mt-2 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span className="text-[10px] font-bold text-neutral-200 uppercase tracking-wider mt-2 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                       + Insert Section
                     </span>
                   </button>
@@ -1261,13 +1278,13 @@ export function ThemeStudio({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
           <div className="w-full max-w-md bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl p-6 space-y-4">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-400" /> Apply Theme Preset
+              <Sparkles className="w-4 h-4 text-neutral-200" /> Apply Theme Preset
             </h3>
             <div className="text-xs text-neutral-300 space-y-2 leading-relaxed">
               <p>
                 Applying this preset will update the storefront layout, section order, fonts, and colors to match the chosen aesthetic.
               </p>
-              <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold">
+              <div className="p-3 rounded-lg bg-neutral-800/80 border border-neutral-700 text-neutral-200 font-semibold">
                 ✓ Your commerce data (products, prices, categories, inventory) will remain completely untouched.
               </div>
             </div>

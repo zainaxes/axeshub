@@ -144,7 +144,7 @@ CREATE INDEX IF NOT EXISTS idx_b2b_catalogs ON public.b2b_catalogs (company_id, 
 CREATE TABLE IF NOT EXISTS public.metaobject_definitions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
-    type TEXT NOT NULL,
+    -- type TEXT NOT NULL,
     name TEXT NOT NULL,
     field_definitions JSONB NOT NULL DEFAULT '[]'::jsonb,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),

@@ -29,7 +29,7 @@ export function StockBadge({ quantity, trackingEnabled }: StockBadgeProps) {
   }
 
   return (
-    <span className="text-xs px-2 py-0.5 rounded-full bg-green-50 text-green-700 font-medium">
+    <span className="text-xs px-2 py-0.5 rounded-full bg-[#e9e9e0] text-black font-semibold">
       In stock ({quantity})
     </span>
   );

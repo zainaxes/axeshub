@@ -93,7 +93,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#091A17] px-4 py-2 text-xs font-semibold text-white hover:bg-[#13362f] transition-colors shadow-xs"
+          className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 transition-colors shadow-xs"
         >
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="12" y1="5" x2="12" y2="19" />
@@ -199,7 +199,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                           onClick={() => handleToggle(offer)}
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
                             offer.is_active
-                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              ? "bg-[#e9e9e0] text-neutral-900 border border-[#d6d6cb]"
                               : "bg-gray-100 text-gray-600 border border-gray-200"
                           }`}
                         >
@@ -256,7 +256,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                   placeholder="e.g. Add matching belt for 20% off"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none"
+                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none"
                 />
               </div>
 
@@ -267,7 +267,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                   placeholder="e.g. Frequently bought together with this product"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none"
+                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none"
                 />
               </div>
 
@@ -277,7 +277,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                   <select
                     value={offerType}
                     onChange={(e) => setOfferType(e.target.value as UpsellOfferType)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none bg-white"
+                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
                   >
                     <option value="product_addon">Product Page Add-on</option>
                     <option value="checkout_bump">Checkout Bump</option>
@@ -290,7 +290,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                   <select
                     value={triggerProductId}
                     onChange={(e) => setTriggerProductId(e.target.value)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none bg-white"
+                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
                   >
                     <option value="">Any Product (Global)</option>
                     {products.map((p) => (
@@ -308,7 +308,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                   required
                   value={offerProductId}
                   onChange={(e) => setOfferProductId(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none bg-white"
+                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
                 >
                   <option value="">Select a product...</option>
                   {products.map((p) => (
@@ -325,7 +325,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                   <select
                     value={discountType}
                     onChange={(e) => setDiscountType(e.target.value as UpsellDiscountType)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none bg-white"
+                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
                   >
                     <option value="percentage">Percentage Off (%)</option>
                     <option value="fixed">Fixed Amount Off</option>
@@ -341,7 +341,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                       min="1"
                       value={discountValue}
                       onChange={(e) => setDiscountValue(Number(e.target.value))}
-                      className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none"
+                      className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none"
                     />
                   </div>
                 )}
@@ -358,7 +358,7 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-[#091A17] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#13362f] disabled:opacity-50"
+                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-neutral-800 disabled:opacity-50"
                 >
                   {loading ? "Creating..." : "Save Offer"}
                 </button>

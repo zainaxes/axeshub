@@ -9,9 +9,7 @@ import {
   MapPin, 
   Receipt, 
   Banknote, 
-  Globe, 
-  Sparkles,
-  ExternalLink
+  Sparkles
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -22,11 +20,24 @@ export default async function PosSettingsPage() {
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  const { data: settings } = await supabase
+  const { data: settingsRow, error: setErr } = await supabase
     .from("pos_settings")
     .select("*")
     .eq("store_id", ctx.storeId)
-    .single();
+    .maybeSingle();
+
+  let settings = settingsRow;
+
+  if (setErr || !settingsRow) {
+    const { data: storeRow } = await supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single();
+
+    const tc = (storeRow?.theme_config as any) || {};
+    settings = tc.pos_settings || { reason_codes_enabled: false };
+  }
 
   return (
     <div className="min-h-screen bg-[#F6F6F7] text-[#1A1A1A]">
@@ -51,7 +62,7 @@ export default async function PosSettingsPage() {
         <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs overflow-hidden">
           <div className="p-5 flex items-start justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#008060] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] flex items-center justify-center shrink-0">
                 <Users className="w-4 h-4" />
               </div>
               <div>
@@ -74,7 +85,7 @@ export default async function PosSettingsPage() {
         <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs overflow-hidden">
           <div className="p-5 flex items-start justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#008060] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] flex items-center justify-center shrink-0">
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
@@ -104,14 +115,14 @@ export default async function PosSettingsPage() {
               className="p-5 flex items-center justify-between hover:bg-zinc-50/80 transition-colors group"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#008060] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] flex items-center justify-center shrink-0">
                   <Banknote className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-zinc-900 group-hover:text-[#008060] transition-colors flex items-center gap-2">
+                  <div className="text-sm font-semibold text-zinc-900 group-hover:text-black transition-colors flex items-center gap-2">
                     Cash management
                     {settings?.reason_codes_enabled && (
-                      <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-medium">
+                      <span className="text-[10px] bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] px-2 py-0.5 rounded-full font-medium">
                         Reason codes enabled
                       </span>
                     )}
@@ -150,7 +161,7 @@ export default async function PosSettingsPage() {
             <div>
               <div className="text-sm font-bold flex items-center gap-2">
                 ZEDOT POS Pro Enabled
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-medium border border-emerald-400/30">
+                <span className="text-[10px] bg-white/10 text-white px-2 py-0.5 rounded-full font-medium border border-white/20">
                   Active
                 </span>
               </div>

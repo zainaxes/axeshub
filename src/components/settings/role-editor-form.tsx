@@ -241,7 +241,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-lg">
+        <div className="flex items-center gap-2 p-3 text-sm text-[#111111] dark:text-neutral-200 bg-[#e9e9e0] dark:bg-neutral-800/40 border border-[#d6d6cb] dark:border-neutral-700 rounded-lg">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{success}</span>
         </div>
@@ -272,7 +272,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Senior Merchandiser"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400"
             />
           </div>
 
@@ -290,7 +290,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Summarize the staff responsibilities and operational boundaries..."
-              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400"
             />
           </div>
 
@@ -310,7 +310,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                 {
                   id: "store" as RoleScope,
                   label: "Store",
-                  icon: <Store className="w-4 h-4 text-emerald-600" />,
+                  icon: <Store className="w-4 h-4 text-neutral-900 dark:text-neutral-100" />,
                   desc: "Online store products, discounts, and orders.",
                 },
                 {
@@ -324,7 +324,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                   key={item.id}
                   className={`p-3 rounded-lg border cursor-pointer flex flex-col justify-between transition-colors ${
                     scope === item.id
-                      ? "border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 font-medium"
+                      ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-[#111111] dark:text-neutral-200 dark:text-neutral-300 font-medium"
                       : "border-border bg-background hover:bg-muted/40"
                   }`}
                 >
@@ -338,7 +338,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                       name="role_scope"
                       checked={scope === item.id}
                       onChange={() => setScope(item.id)}
-                      className="text-emerald-600 focus:ring-emerald-500"
+                      className="text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                     />
                   </div>
                   <span className="text-[11px] text-muted-foreground">{item.desc}</span>
@@ -361,7 +361,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
               type="checkbox"
               checked={grantManagerApproval}
               onChange={(e) => setGrantManagerApproval(e.target.checked)}
-              className="mt-1 rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer"
+              className="mt-1 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400 w-4 h-4 cursor-pointer"
             />
           </div>
         </div>
@@ -373,7 +373,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-base font-semibold text-foreground">Permissions</h2>
-              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#e9e9e0] dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]">
                 {totalSelected} selected
               </span>
             </div>
@@ -424,7 +424,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search permissions by keyword..."
-            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-border bg-background focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-border bg-background focus:outline-none focus:ring-1 focus:ring-neutral-400"
           />
         </div>
 
@@ -471,7 +471,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                   <button
                     type="button"
                     onClick={() => toggleGroupSelectAll(group.id)}
-                    className="text-[11px] font-medium text-emerald-600 hover:underline"
+                    className="text-[11px] font-medium text-neutral-900 dark:text-neutral-100 hover:underline"
                   >
                     {allInGroupSelected ? "Deselect group" : "Select all"}
                   </button>
@@ -495,7 +495,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                               type="checkbox"
                               checked={isSelected}
                               onChange={() => togglePermission(perm.key)}
-                              className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4"
+                              className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400 w-4 h-4"
                             />
                             <div>
                               <span className="text-xs font-semibold text-foreground block">
@@ -557,7 +557,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors disabled:opacity-50 shadow-xs"
+            className="px-5 py-2 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 transition-colors disabled:opacity-50 shadow-xs"
           >
             {saving
               ? "Saving role..."

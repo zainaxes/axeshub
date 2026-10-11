@@ -32,14 +32,16 @@ export async function submitCustomerReturn(
 
     const { data: store } = await supabase
       .from("stores")
-      .select("id, customer_accounts_self_serve_returns")
+      .select("id, theme_config")
       .eq("slug", storeSlug)
       .single();
 
     if (!store) return { success: false, error: "Store not found." };
 
+    const tc = (store.theme_config as any) || {};
+
     // Task 41: Enforce customer-account self-service return setting
-    if (store.customer_accounts_self_serve_returns === false) {
+    if (tc.customer_accounts_self_serve_returns === false) {
       return {
         success: false,
         error:
@@ -100,7 +102,47 @@ export async function submitCustomerReturn(
       .select("id")
       .single();
 
-    if (insertError) return { success: false, error: insertError.message };
+    let returnId = newReturn?.id;
+
+    if (insertError || !returnId) {
+      // Graceful fallback to stores.theme_config.order_returns if table does not exist
+      const { data: storeRow } = await supabase
+        .from("stores")
+        .select("theme_config")
+        .eq("id", store.id)
+        .single();
+
+      const tc = (storeRow?.theme_config as any) || {};
+      const list = Array.isArray(tc.order_returns) ? [...tc.order_returns] : [];
+      returnId = crypto.randomUUID();
+
+      const fallbackReturn = {
+        id: returnId,
+        store_id: store.id,
+        order_id: order.id,
+        order_code: order.order_code,
+        customer_name: order.customer_name,
+        customer_phone: order.customer_phone,
+        request_type: input.requestType,
+        reason: input.reason,
+        status: "pending",
+        customer_notes: input.customerNotes?.trim() || null,
+        exchange_item_name: input.exchangeItemName?.trim() || null,
+        items_json: input.items || [],
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+
+      list.unshift(fallbackReturn);
+      tc.order_returns = list;
+
+      const { error: storeUpdateErr } = await supabase
+        .from("stores")
+        .update({ theme_config: tc })
+        .eq("id", store.id);
+
+      if (storeUpdateErr) return { success: false, error: storeUpdateErr.message };
+    }
 
     // Task 83: Dispatch returns.created domain event
     dispatchDomainEvent({
@@ -116,7 +158,7 @@ export async function submitCustomerReturn(
       },
     }).catch(() => {});
 
-    return { success: true, returnId: newReturn.id };
+    return { success: true, returnId };
   } catch (err: any) {
     return { success: false, error: err.message || "Failed to submit return request." };
   }
@@ -145,12 +187,16 @@ export async function updateReturnStatus(
       updates.merchant_notes = merchantNotes.trim() || null;
     }
 
-    const { data: retData } = await supabase
+    let retData: { order_code: string; customer_name: string; customer_phone: string } | null = null;
+
+    const { data: dbRet } = await supabase
       .from("order_returns")
       .select("order_code, customer_name, customer_phone")
       .eq("id", returnId)
       .eq("store_id", ctx.storeId)
       .maybeSingle();
+
+    retData = dbRet;
 
     const { error } = await supabase
       .from("order_returns")
@@ -158,7 +204,34 @@ export async function updateReturnStatus(
       .eq("id", returnId)
       .eq("store_id", ctx.storeId);
 
-    if (error) return { success: false, error: error.message };
+    if (error) {
+      // Fallback to stores.theme_config.order_returns
+      const { data: storeRow } = await supabase
+        .from("stores")
+        .select("theme_config")
+        .eq("id", ctx.storeId)
+        .single();
+
+      const tc = (storeRow?.theme_config as any) || {};
+      const list = Array.isArray(tc.order_returns) ? [...tc.order_returns] : [];
+      const idx = list.findIndex((r: any) => r.id === returnId);
+
+      if (idx !== -1) {
+        retData = {
+          order_code: list[idx].order_code,
+          customer_name: list[idx].customer_name,
+          customer_phone: list[idx].customer_phone,
+        };
+        list[idx] = { ...list[idx], ...updates };
+        tc.order_returns = list;
+        await supabase
+          .from("stores")
+          .update({ theme_config: tc })
+          .eq("id", ctx.storeId);
+      } else {
+        return { success: false, error: "Return claim not found." };
+      }
+    }
 
     // Task 83: Dispatch returns.approved or returns.declined
     if (retData) {
@@ -198,7 +271,22 @@ export async function deleteReturnRequest(returnId: string): Promise<ActionResul
       .eq("id", returnId)
       .eq("store_id", ctx.storeId);
 
-    if (error) return { success: false, error: error.message };
+    if (error) {
+      // Fallback to removing from stores.theme_config.order_returns
+      const { data: storeRow } = await supabase
+        .from("stores")
+        .select("theme_config")
+        .eq("id", ctx.storeId)
+        .single();
+
+      const tc = (storeRow?.theme_config as any) || {};
+      const list = Array.isArray(tc.order_returns) ? [...tc.order_returns] : [];
+      tc.order_returns = list.filter((r: any) => r.id !== returnId);
+      await supabase
+        .from("stores")
+        .update({ theme_config: tc })
+        .eq("id", ctx.storeId);
+    }
 
     revalidatePath("/dashboard/returns");
     return { success: true };

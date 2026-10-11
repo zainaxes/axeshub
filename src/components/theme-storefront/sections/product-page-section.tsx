@@ -17,6 +17,7 @@ import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 import { PublicProduct } from "@/lib/types";
 import { ProductCard } from "../product-card";
+import { LiveTryOnModal } from "../virtual-try-on/live-try-on-modal";
 
 interface ProductPageSectionProps {
   sectionId: string;
@@ -45,6 +46,7 @@ export function ProductPageSection({
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [activeTab, setActiveTab] = useState<"desc" | "care" | "shipping">("desc");
+  const [tryOnOpen, setTryOnOpen] = useState(false);
 
   if (!p) {
     return (
@@ -312,6 +314,16 @@ export function ProductPageSection({
                 </button>
               </div>
 
+              {/* Minimalist Virtual Try-On Action (Zero AI fluff, pure clean design) */}
+              <button
+                type="button"
+                onClick={() => setTryOnOpen(true)}
+                className="w-full py-3.5 px-4 text-xs font-bold uppercase tracking-widest text-neutral-900 bg-white hover:bg-neutral-50 border border-neutral-300 hover:border-neutral-900 transition-colors flex items-center justify-center gap-2"
+                style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
+              >
+                Virtual Try-On
+              </button>
+
               {/* Direct WhatsApp Ordering */}
               <a
                 href={`https://wa.me/${(commerce.store.whatsappNumber || "923215925249").replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
@@ -398,6 +410,17 @@ export function ProductPageSection({
           </div>
         </div>
       </div>
+
+      {/* Real-time in-browser Virtual Try-on Modal */}
+      <LiveTryOnModal
+        isOpen={tryOnOpen}
+        onClose={() => setTryOnOpen(false)}
+        product={p}
+        selectedVariantId={selectedVariantId}
+        onSelectVariant={(varId) => setSelectedVariantId(varId)}
+        onAddToCart={onAddToCart}
+        currency="PKR"
+      />
     </section>
   );
 }

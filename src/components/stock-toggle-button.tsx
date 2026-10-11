@@ -56,14 +56,13 @@ export function StockToggleButton({
         onClick={handleToggle}
         disabled={isPending}
         title="Click to mark this item Out of Stock"
-        className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100/90 border border-emerald-200/70 transition-all cursor-pointer shadow-xs disabled:opacity-60 disabled:cursor-not-allowed select-none"
+        className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#e9e9e0] text-black hover:bg-[#e9e9e0]/80 border border-border transition-all cursor-pointer shadow-xs disabled:opacity-60 disabled:cursor-not-allowed select-none"
       >
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-black"></span>
         </span>
         <span className="font-medium">In stock ({currentQty})</span>
-        <span className="hidden group-hover:inline text-[10px] text-emerald-800/80 underline font-normal ml-0.5">
+        <span className="hidden group-hover:inline text-[10px] text-zinc-700 underline font-normal ml-0.5">
           {isPending ? "Updating..." : "Mark Out"}
         </span>
       </button>

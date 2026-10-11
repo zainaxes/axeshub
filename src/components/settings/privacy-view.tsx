@@ -86,12 +86,12 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
         <div
           className={`flex items-center gap-2.5 p-3.5 rounded-xl text-xs font-medium border ${
             feedback.type === "success"
-              ? "bg-emerald-50/80 border-emerald-200 text-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-800/50 dark:text-emerald-300"
+              ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-300"
               : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-300"
           }`}
         >
           {feedback.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
           )}
@@ -120,8 +120,8 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   : "No policy set"}
               </p>
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#e9e9e0]0" />
                   Automated
                 </span>
               </div>
@@ -148,8 +148,8 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   : "Not required for regions you're selling in"}
               </p>
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#e9e9e0]0" />
                   Automated
                 </span>
               </div>
@@ -176,8 +176,8 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   : "Not required for regions you're selling in"}
               </p>
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#e9e9e0]0" />
                   Automated
                 </span>
               </div>
@@ -191,15 +191,15 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
       <div className="rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-sm space-y-3.5">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+            <div className="p-2 rounded-xl bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 shrink-0">
               <Shield className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-foreground">zedot Network Intelligence</h3>
               <div className="pt-0.5">
                 {settings.network_intelligence_enabled ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-900 dark:text-neutral-100 dark:text-neutral-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e9e9e0]0" />
                     Enabled
                   </span>
                 ) : (
@@ -219,7 +219,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-all ${
               settings.network_intelligence_enabled
                 ? "border-border text-foreground hover:bg-muted"
-                : "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
+                : "bg-neutral-900 dark:bg-neutral-100 border-neutral-900 dark:border-neutral-100 text-white hover:bg-neutral-800"
             }`}
           >
             {isSaving ? (
@@ -301,7 +301,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                 disabled={isSaving}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+              <div className="w-9 h-5 bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neutral-900 dark:bg-neutral-100"></div>
             </label>
           </div>
         </div>
@@ -315,7 +315,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
           <div className="bg-card border border-border rounded-2xl w-full max-w-md shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2">
-                <Cookie className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                <Cookie className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
                 <h3 className="text-base font-semibold text-foreground">Cookie Banner Configuration</h3>
               </div>
               <button
@@ -336,7 +336,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   onChange={(e) =>
                     setSettings((p) => ({ ...p, cookie_banner_enabled: e.target.checked }))
                   }
-                  className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                 />
               </div>
 
@@ -350,7 +350,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                       cookie_banner_position: e.target.value as any,
                     }))
                   }
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400"
                 >
                   <option value="bottom">Bottom Floating Bar</option>
                   <option value="top">Top Notice Strip</option>
@@ -378,7 +378,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                             : settings.cookie_banner_regions.filter((r) => r !== region);
                           setSettings((p) => ({ ...p, cookie_banner_regions: updated }));
                         }}
-                        className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                        className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                       />
                       <span>{region}</span>
                     </label>
@@ -405,7 +405,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   })
                 }
                 disabled={isSaving}
-                className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1.5"
+                className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-neutral-900 dark:bg-neutral-100 text-white hover:bg-neutral-800 flex items-center gap-1.5"
               >
                 {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 Save Changes
@@ -423,7 +423,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
           <div className="bg-card border border-border rounded-2xl w-full max-w-md shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2">
-                <UserX className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                <UserX className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
                 <h3 className="text-base font-semibold text-foreground">Data Sharing Opt-Out Page</h3>
               </div>
               <button
@@ -446,7 +446,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   onChange={(e) =>
                     setSettings((p) => ({ ...p, data_sharing_opt_out_enabled: e.target.checked }))
                   }
-                  className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                 />
               </div>
 
@@ -470,7 +470,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                             : settings.data_sharing_opt_out_regions.filter((r) => r !== region);
                           setSettings((p) => ({ ...p, data_sharing_opt_out_regions: updated }));
                         }}
-                        className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                        className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                       />
                       <span>{region}</span>
                     </label>
@@ -496,7 +496,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   })
                 }
                 disabled={isSaving}
-                className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1.5"
+                className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-neutral-900 dark:bg-neutral-100 text-white hover:bg-neutral-800 flex items-center gap-1.5"
               >
                 {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 Save Changes
@@ -514,7 +514,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
           <div className="bg-card border border-border rounded-2xl w-full max-w-md shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2">
-                <Mail className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                <Mail className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
                 <h3 className="text-base font-semibold text-foreground">Marketing at Checkout</h3>
               </div>
               <button
@@ -543,7 +543,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                       marketing_email_checkout_enabled: e.target.checked,
                     }))
                   }
-                  className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                 />
               </label>
 
@@ -563,7 +563,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                       marketing_sms_checkout_enabled: e.target.checked,
                     }))
                   }
-                  className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                 />
               </label>
             </div>
@@ -585,7 +585,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   })
                 }
                 disabled={isSaving}
-                className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1.5"
+                className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-neutral-900 dark:bg-neutral-100 text-white hover:bg-neutral-800 flex items-center gap-1.5"
               >
                 {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 Save Changes

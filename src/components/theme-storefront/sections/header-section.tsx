@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Search, ShoppingBag, Menu, X, ArrowRight, User } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
+import { resolveStoreHref } from "@/lib/theme-engine/utils";
 
 interface HeaderSectionProps {
   sectionId: string;
@@ -33,7 +34,7 @@ export function HeaderSection({
   // 1. Announcement Bar
   if (type === "announcement-bar") {
     const text = settings.text || "COMPLIMENTARY EXPRESS DELIVERY ON ORDERS OVER PKR 3,000";
-    const linkUrl = settings.linkUrl || `/s/${storeSlug}#catalog`;
+    const linkUrl = resolveStoreHref(settings.linkUrl, storeSlug, `/s/${storeSlug}#catalog`);
     const bgColor = settings.bgColor || globalSettings.colors.primary;
     const textColor = settings.textColor || "#ffffff";
 

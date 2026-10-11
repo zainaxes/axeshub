@@ -254,7 +254,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                       <span className="text-sm font-medium truncate">
                         {category.name}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground shrink-0">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e9e9e0] text-black shrink-0">
                         {category.productCount ?? 0} {(category.productCount ?? 0) === 1 ? "product" : "products"}
                       </span>
                     </div>

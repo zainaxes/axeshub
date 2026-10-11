@@ -85,7 +85,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
           </Link>
           <button
             onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#091A17] px-4 py-2 text-xs font-semibold text-white hover:bg-[#13362f] transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#222222] transition-colors shadow-xs"
           >
             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="12" y1="5" x2="12" y2="19" />
@@ -169,7 +169,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                         onClick={() => handleToggle(rule)}
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
                           rule.is_active
-                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                            ? "bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb]"
                             : "bg-gray-100 text-gray-600 border border-gray-200"
                         }`}
                       >
@@ -223,7 +223,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                   <select
                     value={triggerEvent}
                     onChange={(e) => setTriggerEvent(e.target.value as AutomationTriggerEvent)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none bg-white"
+                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none bg-white"
                   >
                     <option value="abandoned_checkout">Abandoned Checkout</option>
                     <option value="order_created">Order Placed</option>
@@ -238,7 +238,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                   <select
                     value={channel}
                     onChange={(e) => setChannel(e.target.value as AutomationChannel)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none bg-white"
+                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none bg-white"
                   >
                     <option value="whatsapp_link">1-Click WhatsApp Direct</option>
                     <option value="email">Email Notification</option>
@@ -254,7 +254,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                   min="0"
                   value={delayMinutes}
                   onChange={(e) => setDelayMinutes(Number(e.target.value))}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none"
+                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none"
                 />
                 <span className="text-[11px] text-[#666660] mt-0.5 block">
                   Set to 0 for instant dispatch, or 30-60 min for abandoned checkout recovery.
@@ -269,7 +269,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                     placeholder="Did you forget something?"
                     value={templateSubject}
                     onChange={(e) => setTemplateSubject(e.target.value)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none"
+                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none"
                   />
                 </div>
               )}
@@ -281,7 +281,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                   required
                   value={templateBody}
                   onChange={(e) => setTemplateBody(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] p-3 text-xs focus:border-[#091A17] outline-none font-mono"
+                  className="w-full rounded-lg border border-[#d8d8cc] p-3 text-xs focus:border-[#111111] outline-none font-mono"
                 />
                 <span className="text-[11px] text-[#666660] mt-0.5 block">
                   Available tags: <code>{"{{customer_name}}"}</code>, <code>{"{{store_name}}"}</code>, <code>{"{{order_code}}"}</code>, <code>{"{{total_amount}}"}</code>
@@ -299,7 +299,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-[#091A17] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#13362f] disabled:opacity-50"
+                  className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#222222] disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Save Flow"}
                 </button>

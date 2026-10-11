@@ -59,16 +59,16 @@ export default async function PointOfSalePage() {
         </div>
       </div>
 
-      {/* Dark QR Code Banner matching Screenshot (156) */}
-      <div className="rounded-2xl bg-[#091A17] text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-emerald-950 shadow-md">
+      {/* Sleek Dark QR Code Banner complying with strict green ban */}
+      <div className="rounded-2xl bg-[#111111] text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-neutral-800 shadow-md">
         <div className="text-center md:text-left space-y-2">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-xl mx-auto md:mx-0">
+          <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-xl mx-auto md:mx-0">
             📱
           </div>
           <h2 className="text-xl font-bold text-white tracking-tight">
             Sign in and start selling with ZEDOT POS
           </h2>
-          <p className="text-xs text-emerald-200/70 max-w-md">
+          <p className="text-xs text-neutral-300 max-w-md">
             Scan the QR code with your phone or tablet to download the ZEDOT POS companion app. Commerce, Built In — all in-store transactions synchronize live with your store.
           </p>
         </div>
@@ -91,7 +91,7 @@ export default async function PointOfSalePage() {
               </div>
             </div>
             <div className="flex items-center justify-center">
-              <span className="text-[9px] font-bold text-emerald-400 font-mono">ZEDOT</span>
+              <span className="text-[9px] font-bold text-[#e9e9e0] font-mono">ZEDOT</span>
             </div>
             <div className="flex justify-between">
               <div className="w-7 h-7 bg-white rounded-xs p-1 flex items-center justify-center">

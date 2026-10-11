@@ -16,46 +16,68 @@ export default async function AnalyticsPage() {
   const storeId = ctx.storeId;
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch orders, order items with product cost, and products
-  const [ordersRes, itemsRes, productsRes] = await Promise.all([
+  // Fetch orders, order items, products, and store settings
+  const [ordersRes, itemsRes, productsRes, storeRes] = await Promise.all([
     supabase
       .from("orders")
-      .select("id, total_price, subtotal, discount_amount, fulfillment_status, payment_status, created_at")
+      .select("id, total_price, subtotal, shipping_fee, discount_amount, fulfillment_status, payment_status, customer_phone, customer_email, created_at")
       .eq("store_id", storeId)
       .order("created_at", { ascending: true }),
     supabase
       .from("order_items")
-      .select("product_id, product_name, quantity, price, line_total")
+      .select("order_id, product_id, product_name, quantity, price, line_total")
       .eq("store_id", storeId),
     supabase
       .from("products")
-      .select("id, cost_per_item")
+      .select("id, price, sale_price")
       .eq("store_id", storeId),
+    supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", storeId)
+      .single(),
   ]);
 
   const orders = ordersRes.data || [];
   const items = itemsRes.data || [];
   const products = productsRes.data || [];
+  const tc = (storeRes.data?.theme_config as any) || {};
+  const productCosts: Record<string, number> = tc.product_costs || {};
 
   const productCostMap = new Map<string, number>();
   products.forEach((p) => {
-    if (p.cost_per_item !== null && p.cost_per_item !== undefined) {
-      productCostMap.set(p.id, Number(p.cost_per_item));
+    if (productCosts[p.id] !== undefined) {
+      productCostMap.set(p.id, Number(productCosts[p.id]));
     }
   });
 
   const nonCancelledOrders = orders.filter((o) => o.fulfillment_status !== "cancelled");
   const completedOrders = orders.filter((o) => o.fulfillment_status === "delivered");
+  const nonCancelledOrderIds = new Set(nonCancelledOrders.map((o) => o.id));
+  const validItems = items.filter((it) => nonCancelledOrderIds.has(it.order_id));
+
   const netSales = nonCancelledOrders.reduce((sum, o) => sum + Number(o.total_price), 0);
   const totalDiscountAmount = nonCancelledOrders.reduce((sum, o) => sum + (Number(o.discount_amount) || 0), 0);
+  const shippingCharges = nonCancelledOrders.reduce((sum, o) => sum + (Number(o.shipping_fee) || 0), 0);
   const grossSales = netSales + totalDiscountAmount;
   const totalOrdersCount = nonCancelledOrders.length;
   const averageOrderValue = totalOrdersCount > 0 ? Math.round(netSales / totalOrdersCount) : 0;
-  const returningCustomerRate = 0; // Deterministic initial baseline
+
+  // Calculate real returning customer rate
+  const customerOrderCounts: Record<string, number> = {};
+  for (const o of nonCancelledOrders) {
+    const key = o.customer_phone?.replace(/[^0-9]/g, "") || o.customer_email?.trim().toLowerCase();
+    if (key) {
+      customerOrderCounts[key] = (customerOrderCounts[key] || 0) + 1;
+    }
+  }
+  const distinctCustomers = Object.keys(customerOrderCounts).length;
+  const repeatCustomers = Object.values(customerOrderCounts).filter((cnt) => cnt > 1).length;
+  const returningCustomerRate = distinctCustomers > 0 ? Math.round((repeatCustomers / distinctCustomers) * 100) : 0;
 
   // Calculate COGS and Gross Profit
   let totalCogs = 0;
-  items.forEach((it) => {
+  validItems.forEach((it) => {
     if (it.product_id && productCostMap.has(it.product_id)) {
       totalCogs += (productCostMap.get(it.product_id)! * (it.quantity || 1));
     }
@@ -65,7 +87,7 @@ export default async function AnalyticsPage() {
 
   // Top products calculation
   const productAgg: Record<string, { units: number; revenue: number }> = {};
-  items.forEach((it) => {
+  validItems.forEach((it) => {
     const name = it.product_name || "Unknown Piece";
     if (!productAgg[name]) productAgg[name] = { units: 0, revenue: 0 };
     productAgg[name].units += it.quantity || 1;
@@ -83,7 +105,7 @@ export default async function AnalyticsPage() {
       grossSales={grossSales}
       totalDiscountAmount={totalDiscountAmount}
       totalRefundsAmount={0}
-      shippingCharges={0}
+      shippingCharges={shippingCharges}
       taxesAmount={0}
       totalOrdersCount={totalOrdersCount}
       completedOrdersCount={completedOrders.length}

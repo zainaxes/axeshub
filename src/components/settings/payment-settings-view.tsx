@@ -311,12 +311,12 @@ export function PaymentSettingsView({
         <div
           className={`p-4 rounded-xl flex items-center gap-3 border text-sm transition-all duration-300 ${
             statusMessage.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200"
+              ? "bg-[#e9e9e0] border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/40 dark:border-neutral-700 dark:text-neutral-200"
               : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
           ) : (
             <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-600 dark:text-rose-400" />
           )}
@@ -362,7 +362,7 @@ export function PaymentSettingsView({
                         {gw.display_name}
                       </span>
                       {gw.is_enabled && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/60 dark:text-neutral-200">
                           Active
                         </span>
                       )}
@@ -376,7 +376,7 @@ export function PaymentSettingsView({
                     </p>
                     <p className="text-xs text-muted-foreground flex items-center gap-1.5 pt-1">
                       {isConfigured ? (
-                        <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                        <span className="text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> API Keys Connected
                         </span>
                       ) : (
@@ -581,7 +581,7 @@ export function PaymentSettingsView({
                       {method.type.replace("_", " ")}
                     </span>
                     {method.is_enabled ? (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800 dark:text-neutral-300">
                         Enabled
                       </span>
                     ) : (
@@ -611,7 +611,7 @@ export function PaymentSettingsView({
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                       method.is_enabled
                         ? "bg-muted text-foreground border-border hover:bg-muted/80"
-                        : "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900"
+                        : "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 border-[#d6d6cb] hover:bg-[#e9e9e0] dark:bg-neutral-800/40 dark:text-neutral-300 dark:border-neutral-700"
                     }`}
                   >
                     {method.is_enabled ? "Deactivate" : "Activate"}

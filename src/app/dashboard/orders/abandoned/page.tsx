@@ -1,4 +1,5 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
+import { enforcePermission } from "@/lib/settings/rbac";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -14,6 +15,10 @@ export default async function AbandonedOrdersPage() {
   }
 
   const storeId = ctx.storeId;
+
+  // Stage D: Enforce permission for viewing abandoned checkouts
+  await enforcePermission(storeId, ctx.userId, "customers.view_abandoned_checkouts");
+
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
   const { data: abandonedLeads } = await supabase
@@ -139,7 +144,7 @@ export default async function AbandonedOrdersPage() {
                           href={getRecoveryWhatsAppUrl(lead)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] px-3 py-1.5 text-xs font-semibold text-black hover:opacity-80 transition-colors shadow-sm"
                         >
                           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />

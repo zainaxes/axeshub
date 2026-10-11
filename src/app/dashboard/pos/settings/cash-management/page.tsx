@@ -11,11 +11,24 @@ export default async function CashManagementPage() {
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  const { data: settings } = await supabase
+  const { data: settingsRow, error: setErr } = await supabase
     .from("pos_settings")
     .select("*")
     .eq("store_id", ctx.storeId)
-    .single();
+    .maybeSingle();
+
+  let settings = settingsRow;
+
+  if (setErr || !settingsRow) {
+    const { data: storeRow } = await supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single();
+
+    const tc = (storeRow?.theme_config as any) || {};
+    settings = tc.pos_settings || { reason_codes_enabled: false };
+  }
 
   return (
     <CashManagementClient 

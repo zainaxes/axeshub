@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
+import { resolveStoreHref } from "@/lib/theme-engine/utils";
 
 interface EditorialSectionProps {
   sectionId: string;
@@ -148,7 +149,7 @@ export function EditorialSection({
             </p>
             {settings.ctaLabel && (
               <Link
-                href={settings.ctaLink || `/s/${storeSlug}#catalog`}
+                href={resolveStoreHref(settings.ctaLink, storeSlug, `/s/${storeSlug}#catalog`)}
                 className="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white"
                 style={{
                   backgroundColor: globalSettings.colors.primary,

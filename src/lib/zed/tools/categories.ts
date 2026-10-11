@@ -13,7 +13,7 @@ export const categoriesListCommand: ZedCommand = {
   handler: async (ctx) => {
     const { data: categories, error } = await ctx.client
       .from("categories")
-      .select("id, name, slug, description, sort_order, created_at")
+      .select("id, name, slug, sort_order, created_at, image_url")
       .eq("store_id", ctx.storeId)
       .order("sort_order", { ascending: true });
 
@@ -30,7 +30,7 @@ export const categoriesListCommand: ZedCommand = {
     }
 
     const lines = categories.map((c: any) => {
-      return `• **${c.name}** (slug: \`${c.slug}\`)${c.description ? ` — _${c.description}_` : ""}`;
+      return `• **${c.name}** (slug: \`${c.slug}\`)`;
     });
 
     return {
@@ -55,12 +55,6 @@ export const categoryCreateCommand: ZedCommand = {
       description: "Name of the new category",
       required: true,
     },
-    {
-      name: "description",
-      type: "string",
-      description: "Optional description of the category",
-      required: false,
-    },
   ],
   riskLevel: "low",
   handler: async (ctx, params) => {
@@ -69,7 +63,10 @@ export const categoryCreateCommand: ZedCommand = {
       return { success: false, message: "Category name is required." };
     }
 
-    const slug = slugify(name);
+    let slug = slugify(name);
+    if (!slug) {
+      slug = `category-${Date.now().toString(36)}`;
+    }
 
     // Check duplicate
     const { data: existing } = await ctx.client
@@ -103,7 +100,6 @@ export const categoryCreateCommand: ZedCommand = {
         store_id: ctx.storeId,
         name,
         slug,
-        description: params.description ? String(params.description) : null,
         sort_order: sortOrder,
       })
       .select()

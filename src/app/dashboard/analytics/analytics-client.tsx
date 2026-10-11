@@ -66,7 +66,7 @@ export function AnalyticsClient({
       <div className="bg-white border border-[#E1E3E5] rounded-xl p-4 shadow-2xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-emerald-50 text-[#008060] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] flex items-center justify-center">
               <BarChart3 className="w-5 h-5" />
             </div>
             <div>
@@ -107,7 +107,7 @@ export function AnalyticsClient({
               onClick={() => setShowAnimation(!showAnimation)}
               className="px-3 py-1.5 border border-[#D2D5D8] hover:bg-zinc-50 rounded-lg text-xs font-semibold text-zinc-700 flex items-center gap-1.5 transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <Sparkles className="w-3.5 h-3.5 text-zinc-900" />
               {showAnimation ? "Hide animation" : "Show animation"}
             </button>
           </div>
@@ -125,7 +125,7 @@ export function AnalyticsClient({
           <div className="text-2xl font-bold text-zinc-900 mt-2 font-mono">
             {currencySymbol} {grossSales.toLocaleString()}
           </div>
-          <div className="flex items-center gap-1.5 mt-2 text-xs font-medium text-emerald-600">
+          <div className="flex items-center gap-1.5 mt-2 text-xs font-medium text-zinc-900">
             <ArrowUpRight className="w-3.5 h-3.5" />
             <span>+12.4% vs previous period</span>
           </div>
@@ -149,12 +149,12 @@ export function AnalyticsClient({
         <div className="bg-white p-5 rounded-xl border border-[#E1E3E5] shadow-2xs">
           <div className="flex items-center justify-between text-zinc-500 text-xs font-medium">
             <span>Orders fulfilled</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-zinc-900" />
           </div>
           <div className="text-2xl font-bold text-zinc-900 mt-2 font-mono">
             {completedOrdersCount}
           </div>
-          <div className="flex items-center gap-1.5 mt-2 text-xs font-medium text-emerald-600">
+          <div className="flex items-center gap-1.5 mt-2 text-xs font-medium text-zinc-900">
             <span>{totalOrdersCount > 0 ? Math.round((completedOrdersCount / totalOrdersCount) * 100) : 100}% fulfillment rate</span>
           </div>
         </div>
@@ -185,7 +185,7 @@ export function AnalyticsClient({
           </div>
           <div className="flex items-center gap-4 text-xs font-medium">
             <div className="flex items-center gap-1.5">
-              <span className="w-3 h-1 bg-[#008060] rounded-full"></span>
+              <span className="w-3 h-1 bg-[#111111] rounded-full"></span>
               <span className="text-zinc-700">Today</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -245,7 +245,7 @@ export function AnalyticsClient({
               <span>Taxes calculated</span>
               <span className="font-mono font-semibold">{currencySymbol} {taxesAmount.toLocaleString()}</span>
             </div>
-            <div className="flex items-center justify-between text-emerald-800 bg-emerald-50/60 p-2.5 rounded-lg font-bold text-sm border border-emerald-200 mt-2">
+            <div className="flex items-center justify-between text-[#111111] bg-[#e9e9e0] p-2.5 rounded-lg font-bold text-sm border border-[#d6d6cb] mt-2">
               <span>Total sales</span>
               <span className="font-mono">{currencySymbol} {totalSales.toLocaleString()}</span>
             </div>

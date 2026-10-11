@@ -166,7 +166,7 @@ export function UsersManager({
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-lg">
+        <div className="flex items-center gap-2 p-3 text-sm text-[#111111] dark:text-neutral-200 bg-[#e9e9e0] dark:bg-neutral-800/40 border border-[#d6d6cb] dark:border-neutral-700 rounded-lg">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{success}</span>
         </div>
@@ -176,7 +176,7 @@ export function UsersManager({
       <div className="rounded-xl border border-border bg-card p-6 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center shrink-0">
               <Users className="w-5 h-5" />
             </div>
             <div>
@@ -199,7 +199,7 @@ export function UsersManager({
                 handleUserTypeChange("admin");
                 setIsAddModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 transition-colors shadow-xs"
             >
               <UserPlus className="w-4 h-4" />
               <span>Add staff user</span>
@@ -248,7 +248,7 @@ export function UsersManager({
                         <span
                           className={`text-[10px] font-semibold px-2 py-0.5 rounded uppercase ${
                             member.status === "active"
-                              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 border border-emerald-500/20"
+                              ? "bg-[#e9e9e0] dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 border border-[#d6d6cb]"
                               : "bg-amber-50 dark:bg-amber-950/40 text-amber-600 border border-amber-500/20"
                           }`}
                         >
@@ -262,7 +262,7 @@ export function UsersManager({
                         {member.secure_signin_required && (
                           <>
                             <span>•</span>
-                            <span className="flex items-center gap-1 text-emerald-600 text-[11px]">
+                            <span className="flex items-center gap-1 text-neutral-900 dark:text-neutral-100 text-[11px]">
                               <ShieldCheck className="w-3 h-3" /> 2FA Mandated
                             </span>
                           </>
@@ -292,7 +292,7 @@ export function UsersManager({
       <div className="rounded-xl border border-border bg-card p-6 shadow-xs space-y-4">
         <div className="flex items-start justify-between">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center shrink-0">
               <KeyRound className="w-5 h-5" />
             </div>
             <div>
@@ -326,7 +326,7 @@ export function UsersManager({
                   className="p-2 rounded-lg border border-border hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
                   title="Copy access code"
                 >
-                  {copiedCode ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                  {copiedCode ? <Check className="w-4 h-4 text-neutral-900 dark:text-neutral-100" /> : <Copy className="w-4 h-4" />}
                 </button>
                 <button
                   type="button"
@@ -352,7 +352,7 @@ export function UsersManager({
                 type="button"
                 disabled={loading}
                 onClick={handleGenerateCode}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 transition-colors"
               >
                 Generate collaborator code
               </button>
@@ -386,7 +386,7 @@ export function UsersManager({
                   <label
                     className={`p-3 rounded-lg border cursor-pointer flex flex-col justify-between transition-colors ${
                       userType === "admin"
-                        ? "border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 font-medium"
+                        ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-[#111111] dark:text-neutral-200 dark:text-neutral-300 font-medium"
                         : "border-border bg-background hover:bg-muted/40"
                     }`}
                   >
@@ -397,7 +397,7 @@ export function UsersManager({
                         name="user_type"
                         checked={userType === "admin"}
                         onChange={() => handleUserTypeChange("admin")}
-                        className="text-emerald-600 focus:ring-emerald-500"
+                        className="text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                       />
                     </div>
                     <span className="text-[11px] text-muted-foreground">
@@ -408,7 +408,7 @@ export function UsersManager({
                   <label
                     className={`p-3 rounded-lg border cursor-pointer flex flex-col justify-between transition-colors ${
                       userType === "pos"
-                        ? "border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 font-medium"
+                        ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-[#111111] dark:text-neutral-200 dark:text-neutral-300 font-medium"
                         : "border-border bg-background hover:bg-muted/40"
                     }`}
                   >
@@ -419,7 +419,7 @@ export function UsersManager({
                         name="user_type"
                         checked={userType === "pos"}
                         onChange={() => handleUserTypeChange("pos")}
-                        className="text-emerald-600 focus:ring-emerald-500"
+                        className="text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                       />
                     </div>
                     <span className="text-[11px] text-muted-foreground">
@@ -440,7 +440,7 @@ export function UsersManager({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="colleague@yourstore.com"
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400"
                 />
               </div>
 
@@ -452,7 +452,7 @@ export function UsersManager({
                   </label>
                   <Link
                     href="/dashboard/settings/roles"
-                    className="text-[11px] text-emerald-600 hover:underline"
+                    className="text-[11px] text-neutral-900 dark:text-neutral-100 hover:underline"
                   >
                     Manage roles
                   </Link>
@@ -477,7 +477,7 @@ export function UsersManager({
                     type="checkbox"
                     checked={secureSigninRequired}
                     onChange={(e) => setSecureSigninRequired(e.target.checked)}
-                    className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+                    className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                   />
                   <div>
                     <span className="text-xs font-semibold text-foreground block">
@@ -502,7 +502,7 @@ export function UsersManager({
                 <button
                   type="submit"
                   disabled={loading || (userType === "admin" && !staffLimitCheck.allowed)}
-                  className="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors disabled:opacity-50 shadow-xs"
+                  className="px-4 py-2 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 transition-colors disabled:opacity-50 shadow-xs"
                 >
                   {loading ? "Inviting..." : "Send invitation"}
                 </button>

@@ -148,6 +148,15 @@ const mainNavItems = [
       </svg>
     ),
   },
+  {
+    label: "ZED Studio",
+    href: "/dashboard/zed",
+    icon: (
+      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      </svg>
+    ),
+  },
 ];
 
 export function DashboardTopBar({
@@ -169,14 +178,14 @@ export function DashboardTopBar({
 
   return (
     <>
-      <header className="h-[52px] w-full bg-[#091A17] border-b border-[#13362f] px-4 flex items-center justify-between text-white shrink-0 z-40 select-none">
+      <header className="h-[52px] w-full bg-[#111111] border-b border-[#222222] px-4 flex items-center justify-between text-white shrink-0 z-40 select-none">
         {/* Left: Logo & Store Switcher */}
         <div className="flex items-center gap-3 min-w-[200px]">
           <Link
             href={isSuperAdmin && !isManagingStore ? "/dashboard/admin/stores" : "/dashboard"}
             className="flex items-center gap-2"
           >
-            <div className="w-7 h-7 rounded-full overflow-hidden border border-emerald-500/30 flex items-center justify-center shadow-xs">
+            <div className="w-7 h-7 rounded-full overflow-hidden border border-white/20 flex items-center justify-center shadow-xs">
               <img src="/zedot-logo.png" alt="ZEDOT" className="w-full h-full object-cover" />
             </div>
             <span className="font-semibold text-sm tracking-tight text-white/95 hidden sm:inline">
@@ -186,7 +195,7 @@ export function DashboardTopBar({
 
           {/* Store Identifier Pill */}
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-white/90 text-xs font-medium cursor-pointer transition-colors max-w-[160px]">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" />
             <span className="truncate">{storeName}</span>
             <svg className="w-3 h-3 text-white/60 ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <polyline points="6 9 12 15 18 9" />
@@ -194,7 +203,7 @@ export function DashboardTopBar({
           </div>
 
           {isSuperAdmin && (
-            <span className="hidden lg:inline-flex items-center rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300 border border-emerald-500/30">
+            <span className="hidden lg:inline-flex items-center rounded bg-white/10 px-2 py-0.5 text-[10px] font-bold text-white border border-white/20">
               SUPER ADMIN
             </span>
           )}
@@ -213,7 +222,7 @@ export function DashboardTopBar({
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
             </div>
-            <div className="w-full h-8 pl-8 pr-16 text-xs text-white/60 group-hover:text-white/90 bg-white/[0.08] hover:bg-white/[0.12] border border-white/10 focus:border-emerald-500/50 rounded-lg flex items-center transition-all shadow-inner">
+            <div className="w-full h-8 pl-8 pr-16 text-xs text-white/60 group-hover:text-white/90 bg-white/[0.08] hover:bg-white/[0.12] border border-white/10 focus:border-white/40 rounded-lg flex items-center transition-all shadow-inner">
               Search orders, products, customers...
             </div>
             <div className="absolute right-2 flex items-center pointer-events-none">
@@ -231,7 +240,7 @@ export function DashboardTopBar({
             type="button"
             onClick={() => setIsSidekickOpen(true)}
             title="Open Zed Store Agent"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition-colors shadow-xs"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[#e9e9e0] text-xs font-semibold transition-colors shadow-xs"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span className="hidden lg:inline">Zed</span>
@@ -244,14 +253,14 @@ export function DashboardTopBar({
               target="_blank"
               rel="noopener noreferrer"
               title="Open customer storefront in new tab"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium transition-colors shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[#e9e9e0] text-xs font-medium transition-colors shadow-xs"
             >
-              <svg className="w-3.5 h-3.5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg className="w-3.5 h-3.5 text-[#e9e9e0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
               <span className="hidden sm:inline">View store</span>
-              <svg className="w-3 h-3 text-emerald-300/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg className="w-3 h-3 text-white/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="7" y1="17" x2="17" y2="7" />
                 <polyline points="7 7 17 7 17 17" />
               </svg>
@@ -276,7 +285,7 @@ export function DashboardTopBar({
           <div className="flex items-center gap-2 pl-1 border-l border-white/10">
             <div
               title={storeName}
-              className="w-7 h-7 rounded-full bg-emerald-700 border border-emerald-500/40 text-white font-bold text-[11px] flex items-center justify-center shadow-xs"
+              className="w-7 h-7 rounded-full bg-neutral-800 border border-neutral-700 text-white font-bold text-[11px] flex items-center justify-center shadow-xs"
             >
               {initials}
             </div>
@@ -482,7 +491,7 @@ export function MobileNav({
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t border-[#13362f] bg-[#091A17] text-white">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t border-[#262626] bg-[#111111] text-white">
       {mainNavItems.slice(0, 5).map((item) => {
         const isActive =
           item.href === "/dashboard"
@@ -494,7 +503,7 @@ export function MobileNav({
             key={item.href}
             href={item.href}
             className={`flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium transition-colors ${
-              isActive ? "text-emerald-400" : "text-white/60"
+              isActive ? "text-white font-semibold" : "text-white/60 hover:text-white"
             }`}
           >
             {item.icon}
@@ -507,7 +516,7 @@ export function MobileNav({
           href={`/s/${storeSlug}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium text-emerald-400"
+          className="flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium text-white/90 hover:text-white"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />

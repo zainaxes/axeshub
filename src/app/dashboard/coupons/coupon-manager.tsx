@@ -232,8 +232,8 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                     </td>
                     <td className="py-3.5 px-4">
                       {c.is_active ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-500">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] border border-[#d6d6cb] px-2 py-0.5 text-[11px] font-semibold text-neutral-900">
+                          <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" />
                           Active
                         </span>
                       ) : (

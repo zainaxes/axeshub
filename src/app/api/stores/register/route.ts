@@ -13,7 +13,6 @@ export async function POST(req: NextRequest) {
       password,
       whatsappNumber,
       currency = "PKR Rs.",
-      seedStarterData = true,
       category = "General"
     } = body;
 
@@ -158,77 +157,7 @@ export async function POST(req: NextRequest) {
       console.warn("[Register] Profile link notice:", profileError.message);
     }
 
-    // 6. Seed starter catalog (if enabled)
-    if (seedStarterData) {
-      try {
-        // Create 2 default categories
-        const { data: cat1 } = await admin
-          .from("categories")
-          .insert({
-            store_id: newStore.id,
-            name: "New Arrivals",
-            slug: "new-arrivals",
-            sort_order: 0
-          })
-          .select("id")
-          .single();
-
-        const { data: cat2 } = await admin
-          .from("categories")
-          .insert({
-            store_id: newStore.id,
-            name: "Best Sellers",
-            slug: "best-sellers",
-            sort_order: 1
-          })
-          .select("id")
-          .single();
-
-        // Create 3 demo starter products
-        const sampleProducts = [
-          {
-            store_id: newStore.id,
-            category_id: cat1?.id || null,
-            name: "Classic Minimal Oversized Tee",
-            slug: "classic-minimal-oversized-tee",
-            description: "High-density 240 GSM combed cotton with drop-shoulder tailoring and ribbed collar. Built for daily luxury wear.",
-            price: 2450.00,
-            sale_price: 1950.00,
-            stock_quantity: 40,
-            stock_tracking_enabled: true,
-            status: "published"
-          },
-          {
-            store_id: newStore.id,
-            category_id: cat2?.id || null,
-            name: "Signature Heavyweight Fleece Hoodie",
-            slug: "signature-heavyweight-fleece-hoodie",
-            description: "450 GSM ultra-soft brushed fleece with double-layered hood and clean seamless pocket.",
-            price: 4950.00,
-            sale_price: 4200.00,
-            stock_quantity: 25,
-            stock_tracking_enabled: true,
-            status: "published"
-          },
-          {
-            store_id: newStore.id,
-            category_id: cat2?.id || null,
-            name: "Everyday Relaxed Utility Pant",
-            slug: "everyday-relaxed-utility-pant",
-            description: "Technical stretch twill with deep cargo pockets and elasticated waistband with tonal drawstrings.",
-            price: 3600.00,
-            sale_price: null,
-            stock_quantity: 18,
-            stock_tracking_enabled: true,
-            status: "published"
-          }
-        ];
-
-        await admin.from("products").insert(sampleProducts);
-      } catch (seedErr: any) {
-        console.warn("[Register] Catalog seed error (non-fatal):", seedErr.message);
-      }
-    }
+    // 6. Complete registration without sample or demo data
 
     return NextResponse.json({
       success: true,

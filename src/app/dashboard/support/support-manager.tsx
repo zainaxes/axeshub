@@ -95,7 +95,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
             onClick={() => handleFilter(st)}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg capitalize transition-colors ${
               currentStatus === st
-                ? "bg-[#091A17] text-white"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#55554e] hover:bg-[#f1f1eb] border border-[#d8d8cc]"
             }`}
           >
@@ -180,7 +180,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                         href={getWhatsAppSupportUrl(t)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700"
+                        className="inline-flex items-center gap-1 rounded bg-[#e9e9e0] px-2.5 py-1 text-[11px] font-semibold text-[#111111] border border-[#d6d6cb] hover:bg-[#deded4] transition-colors"
                       >
                         WhatsApp
                       </a>
@@ -230,7 +230,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                   value={merchantNotes}
                   onChange={(e) => setMerchantNotes(e.target.value)}
                   placeholder="Record internal customer history or return authorization details..."
-                  className="w-full rounded-lg border border-[#d8d8cc] p-3 text-xs focus:border-[#091A17] outline-none"
+                  className="w-full rounded-lg border border-[#d8d8cc] p-3 text-xs focus:border-[#111111] outline-none"
                 />
               </div>
 
@@ -245,7 +245,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-[#091A17] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#13362f]"
+                  className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#222222] transition-colors"
                 >
                   {loading ? "Saving..." : "Save Notes"}
                 </button>

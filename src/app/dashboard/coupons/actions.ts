@@ -20,6 +20,31 @@ export async function createCoupon(input: CreateCouponInput) {
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
   const cleanCode = input.code.trim().toUpperCase();
+  if (!cleanCode) {
+    return { success: false, error: "Coupon code is required" };
+  }
+
+  if (input.discountType === "percentage") {
+    if (input.discountValue <= 0 || input.discountValue > 100) {
+      return { success: false, error: "Percentage discount must be between 1 and 100" };
+    }
+  } else if (input.discountType === "fixed") {
+    if (input.discountValue <= 0) {
+      return { success: false, error: "Fixed discount amount must be greater than 0" };
+    }
+  }
+
+  // Check code uniqueness within store
+  const { data: existing } = await supabase
+    .from("coupons")
+    .select("id")
+    .eq("store_id", ctx.storeId)
+    .ilike("code", cleanCode)
+    .maybeSingle();
+
+  if (existing) {
+    return { success: false, error: `Coupon code '${cleanCode}' already exists.` };
+  }
 
   const { error } = await supabase.from("coupons").insert({
     store_id: ctx.storeId,

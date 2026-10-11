@@ -11,28 +11,16 @@ export default async function CategoriesPage() {
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
+  // Fetch categories with product counts in a single PostgREST join query
   const { data: categories } = await supabase
     .from("categories")
-    .select("*")
+    .select("*, products(count)")
     .eq("store_id", ctx.storeId)
     .order("sort_order");
 
-  // Fetch product counts for each category
-  const { data: allStoreProducts } = await supabase
-    .from("products")
-    .select("category_id")
-    .eq("store_id", ctx.storeId);
-
-  const countMap = (allStoreProducts ?? []).reduce<Record<string, number>>((acc, p) => {
-    if (p.category_id) {
-      acc[p.category_id] = (acc[p.category_id] || 0) + 1;
-    }
-    return acc;
-  }, {});
-
-  const categoriesWithCount = (categories ?? []).map((cat) => ({
+  const categoriesWithCount = (categories ?? []).map((cat: any) => ({
     ...cat,
-    productCount: countMap[cat.id] ?? 0,
+    productCount: (cat.products as { count: number }[] | undefined)?.[0]?.count ?? 0,
   }));
 
   return (

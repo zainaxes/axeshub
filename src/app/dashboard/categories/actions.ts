@@ -9,25 +9,43 @@ import { getStoreAndClient } from "@/lib/current-store";
 import { validateImageFile, processImage } from "@/lib/images";
 import { uploadOptimizedImage, deleteStorageFile, resolvePublicImageUrl } from "@/lib/storage";
 
+function revalidateCategoryPaths(storeSlug?: string, collectionSlug?: string) {
+  revalidatePath("/dashboard/categories");
+  revalidatePath("/dashboard/products");
+  revalidatePath("/dashboard");
+  if (storeSlug) {
+    revalidatePath(`/s/${storeSlug}`);
+    revalidatePath(`/s/${storeSlug}/shop`);
+    revalidatePath(`/s/${storeSlug}/products`);
+    if (collectionSlug) {
+      revalidatePath(`/s/${storeSlug}/collections/${collectionSlug}`);
+    }
+  }
+}
+
 export async function createCategory(
   name: string,
   formData?: FormData
 ): Promise<ActionResult & { category?: Category }> {
   try {
-    if (!name || name.trim().length === 0) {
+    const trimmedName = (name || "").trim();
+    if (!trimmedName) {
       return { success: false, error: "Category name is required." };
     }
-    if (name.length > MAX_CATEGORY_NAME_LENGTH) {
+    if (trimmedName.length > MAX_CATEGORY_NAME_LENGTH) {
       return {
         success: false,
         error: `Category name must be under ${MAX_CATEGORY_NAME_LENGTH} characters.`,
       };
     }
 
-    const { storeId, client: supabase } = await getStoreAndClient();
-    const slug = slugify(name);
+    const { ctx, storeId, client: supabase } = await getStoreAndClient();
+    let slug = slugify(trimmedName);
+    if (!slug) {
+      slug = `category-${Date.now().toString(36)}`;
+    }
 
-    // Check for duplicate slug
+    // Check for duplicate slug within store
     const { data: existing } = await supabase
       .from("categories")
       .select("id")
@@ -46,7 +64,7 @@ export async function createCategory(
       .eq("store_id", storeId)
       .order("sort_order", { ascending: false })
       .limit(1)
-      .single();
+      .maybeSingle();
 
     const sortOrder = (lastCategory?.sort_order ?? -1) + 1;
 
@@ -57,20 +75,21 @@ export async function createCategory(
       const file = formData.get("image") as File | null;
       if (file && file.size > 0) {
         const valErr = validateImageFile(file);
-        if (!valErr) {
-          const processed = await processImage(file);
-          const fileName = `cat_${crypto.randomUUID()}.webp`;
-          const uploadRes = await uploadOptimizedImage(
-            supabase,
-            processed,
-            storeId,
-            "categories",
-            fileName
-          );
-          if (uploadRes.success) {
-            storagePath = uploadRes.storagePath;
-            imageUrl = uploadRes.url || resolvePublicImageUrl(uploadRes.storagePath, supabase);
-          }
+        if (valErr) {
+          return { success: false, error: valErr };
+        }
+        const processed = await processImage(file);
+        const fileName = `cat_${crypto.randomUUID()}.webp`;
+        const uploadRes = await uploadOptimizedImage(
+          supabase,
+          processed,
+          storeId,
+          "categories",
+          fileName
+        );
+        if (uploadRes.success) {
+          storagePath = uploadRes.storagePath;
+          imageUrl = uploadRes.url || resolvePublicImageUrl(uploadRes.storagePath, supabase);
         }
       }
     }
@@ -79,7 +98,7 @@ export async function createCategory(
       .from("categories")
       .insert({
         store_id: storeId,
-        name: name.trim(),
+        name: trimmedName,
         slug,
         sort_order: sortOrder,
         image_url: imageUrl,
@@ -93,9 +112,7 @@ export async function createCategory(
       return { success: false, error: "Failed to create category. Please try again." };
     }
 
-    revalidatePath("/dashboard/categories");
-    revalidatePath("/dashboard/products");
-    revalidatePath("/dashboard");
+    revalidateCategoryPaths(ctx.storeSlug, slug);
     return { success: true, category: newCategory as Category };
   } catch (err) {
     console.error("createCategory error:", err);
@@ -109,17 +126,40 @@ export async function updateCategory(
   formData?: FormData
 ): Promise<ActionResult> {
   try {
-    if (!name || name.trim().length === 0) {
+    const trimmedName = (name || "").trim();
+    if (!trimmedName) {
       return { success: false, error: "Category name is required." };
     }
+    if (trimmedName.length > MAX_CATEGORY_NAME_LENGTH) {
+      return {
+        success: false,
+        error: `Category name must be under ${MAX_CATEGORY_NAME_LENGTH} characters.`,
+      };
+    }
 
-    const { storeId, client: supabase } = await getStoreAndClient();
-    const slug = slugify(name);
+    const { ctx, storeId, client: supabase } = await getStoreAndClient();
+
+    // Verify existing category belongs to this store
+    const { data: currentCat } = await supabase
+      .from("categories")
+      .select("id, slug, storage_path")
+      .eq("id", categoryId)
+      .eq("store_id", storeId)
+      .maybeSingle();
+
+    if (!currentCat) {
+      return { success: false, error: "Category not found." };
+    }
+
+    let slug = slugify(trimmedName);
+    if (!slug) {
+      slug = `category-${Date.now().toString(36)}`;
+    }
 
     // Check for duplicate slug (excluding current)
     const { data: existing } = await supabase
       .from("categories")
-      .select("id, storage_path")
+      .select("id")
       .eq("store_id", storeId)
       .eq("slug", slug)
       .neq("id", categoryId)
@@ -130,8 +170,9 @@ export async function updateCategory(
     }
 
     const updates: Record<string, any> = {
-      name: name.trim(),
+      name: trimmedName,
       slug,
+      updated_at: new Date().toISOString(),
     };
 
     if (formData) {
@@ -139,33 +180,32 @@ export async function updateCategory(
       const file = formData.get("image") as File | null;
 
       if (removeImage) {
-        const { data: currentCat } = await supabase
-          .from("categories")
-          .select("storage_path")
-          .eq("id", categoryId)
-          .eq("store_id", storeId)
-          .single();
-        if (currentCat?.storage_path) {
+        if (currentCat.storage_path) {
           await deleteStorageFile(currentCat.storage_path, supabase);
         }
         updates.image_url = null;
         updates.storage_path = null;
       } else if (file && file.size > 0) {
         const valErr = validateImageFile(file);
-        if (!valErr) {
-          const processed = await processImage(file);
-          const fileName = `cat_${crypto.randomUUID()}.webp`;
-          const uploadRes = await uploadOptimizedImage(
-            supabase,
-            processed,
-            storeId,
-            "categories",
-            fileName
-          );
-          if (uploadRes.success) {
-            updates.storage_path = uploadRes.storagePath;
-            updates.image_url = uploadRes.url || resolvePublicImageUrl(uploadRes.storagePath, supabase);
+        if (valErr) {
+          return { success: false, error: valErr };
+        }
+        const processed = await processImage(file);
+        const fileName = `cat_${crypto.randomUUID()}.webp`;
+        const uploadRes = await uploadOptimizedImage(
+          supabase,
+          processed,
+          storeId,
+          "categories",
+          fileName
+        );
+        if (uploadRes.success) {
+          // Delete old storage file if replaced
+          if (currentCat.storage_path && currentCat.storage_path !== uploadRes.storagePath) {
+            await deleteStorageFile(currentCat.storage_path, supabase);
           }
+          updates.storage_path = uploadRes.storagePath;
+          updates.image_url = uploadRes.url || resolvePublicImageUrl(uploadRes.storagePath, supabase);
         }
       }
     }
@@ -181,7 +221,7 @@ export async function updateCategory(
       return { success: false, error: "Failed to update category." };
     }
 
-    revalidatePath("/dashboard/categories");
+    revalidateCategoryPaths(ctx.storeSlug, slug);
     return { success: true };
   } catch (err) {
     console.error("updateCategory error:", err);
@@ -193,7 +233,19 @@ export async function deleteCategory(
   categoryId: string
 ): Promise<ActionResult> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    const { ctx, storeId, client: supabase } = await getStoreAndClient();
+
+    // Verify category exists and belongs to this store
+    const { data: category } = await supabase
+      .from("categories")
+      .select("id, slug, storage_path")
+      .eq("id", categoryId)
+      .eq("store_id", storeId)
+      .maybeSingle();
+
+    if (!category) {
+      return { success: false, error: "Category not found." };
+    }
 
     // Check for products in this category
     const { count } = await supabase
@@ -209,6 +261,11 @@ export async function deleteCategory(
       };
     }
 
+    // Clean up associated storage file if present
+    if (category.storage_path) {
+      await deleteStorageFile(category.storage_path, supabase);
+    }
+
     const { error } = await supabase
       .from("categories")
       .delete()
@@ -220,8 +277,7 @@ export async function deleteCategory(
       return { success: false, error: "Failed to delete category." };
     }
 
-    revalidatePath("/dashboard/categories");
-    revalidatePath("/dashboard");
+    revalidateCategoryPaths(ctx.storeSlug, category.slug);
     return { success: true };
   } catch (err) {
     console.error("deleteCategory error:", err);
@@ -233,13 +289,17 @@ export async function reorderCategories(
   categoryIds: string[]
 ): Promise<ActionResult> {
   try {
-    const { storeId, client: supabase } = await getStoreAndClient();
+    if (!Array.isArray(categoryIds) || categoryIds.length === 0) {
+      return { success: true };
+    }
+
+    const { ctx, storeId, client: supabase } = await getStoreAndClient();
 
     const results = await Promise.all(
       categoryIds.map((id, index) =>
         supabase
           .from("categories")
-          .update({ sort_order: index })
+          .update({ sort_order: index, updated_at: new Date().toISOString() })
           .eq("id", id)
           .eq("store_id", storeId)
       )
@@ -250,10 +310,11 @@ export async function reorderCategories(
       return { success: false, error: "Failed to reorder some categories." };
     }
 
-    revalidatePath("/dashboard/categories");
+    revalidateCategoryPaths(ctx.storeSlug);
     return { success: true };
   } catch (err) {
     console.error("reorderCategories error:", err);
     return { success: false, error: "Something went wrong." };
   }
 }
+

@@ -32,7 +32,7 @@ export async function GET(
 
   const { data: store } = await supabase
     .from("stores")
-    .select("id")
+    .select("id, theme_config")
     .eq("slug", storeSlug)
     .single();
 
@@ -52,18 +52,31 @@ export async function GET(
     if (customer) currentCustomerId = customer.id;
   }
 
-  // Fetch reviews (only published, pinned first, then newest)
-  const { data: reviews, error } = await supabase
+  const tc = (store.theme_config as any) || {};
+  const moderationMap: Record<string, any> = tc.review_moderation || {};
+
+  // Fetch reviews with verified schema columns only
+  const { data: rawReviews, error } = await supabase
     .from("store_reviews")
-    .select("id, customer_name, customer_city, subject, comment, rating, agree_count, disagree_count, created_at, product_id, is_verified_buyer, is_pinned, merchant_reply")
+    .select("id, customer_name, customer_city, subject, comment, rating, agree_count, disagree_count, created_at, product_id")
     .eq("store_id", store.id)
-    .neq("status", "rejected")
-    .order("is_pinned", { ascending: false })
     .order("created_at", { ascending: false });
 
   if (error) {
     return NextResponse.json({ error: "Failed to fetch reviews" }, { status: 500 });
   }
+
+  // Filter out rejected reviews and sort pinned first
+  const reviews = (rawReviews || [])
+    .filter((r) => {
+      const mod = moderationMap[r.id];
+      return mod ? mod.status !== "rejected" : true;
+    })
+    .sort((a, b) => {
+      const pinA = moderationMap[a.id]?.is_pinned ? 1 : 0;
+      const pinB = moderationMap[b.id]?.is_pinned ? 1 : 0;
+      return pinB - pinA;
+    });
 
   // If user is authenticated, look up their votes
   let userVotesMap: Record<string, string> = {};

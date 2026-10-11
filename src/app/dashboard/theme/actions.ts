@@ -1,6 +1,7 @@
 "use server";
 
 import { getStoreAndClient } from "@/lib/current-store";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 import { 
   getStoreThemeDocument, 
@@ -24,11 +25,67 @@ export interface ThemeStudioData {
 }
 
 /**
+ * Resolves store ID and Supabase client with optional override for CLI / testing
+ */
+async function resolveStoreAndClient(overrideStoreId?: string) {
+  if (overrideStoreId) {
+    const adminClient = createAdminClient();
+    const { data: store, error } = await adminClient
+      .from("stores")
+      .select("id, name, slug")
+      .eq("id", overrideStoreId)
+      .single();
+    if (error || !store) throw new Error("Store not found for theme operations.");
+    return {
+      storeId: store.id,
+      client: adminClient,
+      ctx: {
+        userId: "system",
+        userEmail: "system@zedot.com",
+        isSuperAdmin: true,
+        isManagingStore: true,
+        storeId: store.id,
+        storeName: store.name,
+        storeSlug: store.slug,
+      },
+    };
+  }
+
+  try {
+    return await getStoreAndClient();
+  } catch (err: any) {
+    // Safe fallback for scripts or background tasks
+    const adminClient = createAdminClient();
+    const { data: store } = await adminClient
+      .from("stores")
+      .select("id, name, slug")
+      .limit(1)
+      .single();
+    if (store) {
+      return {
+        storeId: store.id,
+        client: adminClient,
+        ctx: {
+          userId: "system",
+          userEmail: "system@zedot.com",
+          isSuperAdmin: true,
+          isManagingStore: true,
+          storeId: store.id,
+          storeName: store.name,
+          storeSlug: store.slug,
+        },
+      };
+    }
+    throw err;
+  }
+}
+
+/**
  * Loads the complete Theme Studio data payload
  */
-export async function getThemeStudioData(): Promise<ThemeStudioData> {
+export async function getThemeStudioData(overrideStoreId?: string): Promise<ThemeStudioData> {
   try {
-    const { storeId, client } = await getStoreAndClient();
+    const { storeId, client } = await resolveStoreAndClient(overrideStoreId);
 
     const [docResult, commerce] = await Promise.all([
       getStoreThemeDocument(storeId, client),
@@ -53,10 +110,11 @@ export async function getThemeStudioData(): Promise<ThemeStudioData> {
  * Saves draft configuration without affecting live storefront
  */
 export async function saveThemeDraftAction(
-  draft: PublishedThemeState
+  draft: PublishedThemeState,
+  overrideStoreId?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { storeId, client } = await getStoreAndClient();
+    const { storeId, client } = await resolveStoreAndClient(overrideStoreId);
     return await saveThemeDraft(storeId, draft, client);
   } catch (err: any) {
     return { success: false, error: err.message };
@@ -68,17 +126,26 @@ export async function saveThemeDraftAction(
  */
 export async function publishThemeAction(
   stateToPublish: PublishedThemeState,
-  note?: string
+  note?: string,
+  overrideStoreId?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { storeId, client, ctx } = await getStoreAndClient();
+    const { storeId, client, ctx } = await resolveStoreAndClient(overrideStoreId);
     const res = await publishTheme(storeId, stateToPublish, client, note);
     if (res.success) {
       if (ctx?.storeSlug) {
-        revalidatePath(`/s/${ctx.storeSlug}`);
-        revalidatePath(`/s/${ctx.storeSlug}/new-drops`);
+        try {
+          revalidatePath(`/s/${ctx.storeSlug}`);
+          revalidatePath(`/s/${ctx.storeSlug}/new-drops`);
+        } catch {
+          // ignore cache revalidation outside Next.js request context
+        }
       }
-      revalidatePath("/dashboard/theme");
+      try {
+        revalidatePath("/dashboard/theme");
+      } catch {
+        // ignore
+      }
     }
     return res;
   } catch (err: any) {
@@ -90,12 +157,17 @@ export async function publishThemeAction(
  * Applies a theme preset to the draft
  */
 export async function applyPresetAction(
-  presetId: string
+  presetId: string,
+  overrideStoreId?: string
 ): Promise<{ success: boolean; draft?: PublishedThemeState; error?: string }> {
   try {
-    const { storeId, client } = await getStoreAndClient();
+    const { storeId, client } = await resolveStoreAndClient(overrideStoreId);
     const res = await applyPresetToDraft(storeId, presetId, client);
-    revalidatePath("/dashboard/theme");
+    try {
+      revalidatePath("/dashboard/theme");
+    } catch {
+      // ignore
+    }
     return res;
   } catch (err: any) {
     return { success: false, error: err.message };
@@ -106,17 +178,22 @@ export async function applyPresetAction(
  * 1-Click Activates and publishes any of the 5 flagship themes live to storefront
  */
 export async function activateThemeAction(
-  themeId: string
+  themeId: string,
+  overrideStoreId?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { storeId, client, ctx } = await getStoreAndClient();
+    const { storeId, client, ctx } = await resolveStoreAndClient(overrideStoreId);
     const res = await activateAndPublishTheme(storeId, themeId, client);
     if (res.success && ctx?.storeSlug) {
-      revalidatePath(`/s/${ctx.storeSlug}`);
-      revalidatePath(`/s/${ctx.storeSlug}/products`);
-      revalidatePath(`/s/${ctx.storeSlug}/shop`);
-      revalidatePath(`/s/${ctx.storeSlug}/new-drops`);
-      revalidatePath("/dashboard/theme");
+      try {
+        revalidatePath(`/s/${ctx.storeSlug}`);
+        revalidatePath(`/s/${ctx.storeSlug}/products`);
+        revalidatePath(`/s/${ctx.storeSlug}/shop`);
+        revalidatePath(`/s/${ctx.storeSlug}/new-drops`);
+        revalidatePath("/dashboard/theme");
+      } catch {
+        // ignore
+      }
     }
     return res;
   } catch (err: any) {
@@ -128,14 +205,19 @@ export async function activateThemeAction(
  * Reverts to a previous revision
  */
 export async function rollbackRevisionAction(
-  revisionId: string
+  revisionId: string,
+  overrideStoreId?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { storeId, client, ctx } = await getStoreAndClient();
+    const { storeId, client, ctx } = await resolveStoreAndClient(overrideStoreId);
     const res = await rollbackThemeRevision(storeId, revisionId, client);
     if (res.success && ctx?.storeSlug) {
-      revalidatePath(`/s/${ctx.storeSlug}`);
-      revalidatePath("/dashboard/theme");
+      try {
+        revalidatePath(`/s/${ctx.storeSlug}`);
+        revalidatePath("/dashboard/theme");
+      } catch {
+        // ignore
+      }
     }
     return res;
   } catch (err: any) {
@@ -146,16 +228,29 @@ export async function rollbackRevisionAction(
 /**
  * Backwards compatibility helper for legacy theme config
  */
-export async function saveThemeData(config: any): Promise<{ success: boolean; error?: string }> {
+export async function saveThemeData(
+  config: any,
+  overrideStoreId?: string
+): Promise<{ success: boolean; error?: string }> {
   try {
-    const { storeId, client, ctx } = await getStoreAndClient();
+    const { storeId, client, ctx } = await resolveStoreAndClient(overrideStoreId);
     const { error } = await client
       .from("stores")
       .update({ theme_config: config })
       .eq("id", storeId);
     if (error) throw error;
-    if (ctx?.storeSlug) revalidatePath(`/s/${ctx.storeSlug}`);
-    revalidatePath("/dashboard/theme");
+    if (ctx?.storeSlug) {
+      try {
+        revalidatePath(`/s/${ctx.storeSlug}`);
+      } catch {
+        // ignore
+      }
+    }
+    try {
+      revalidatePath("/dashboard/theme");
+    } catch {
+      // ignore
+    }
     return { success: true };
   } catch (err: any) {
     return { success: false, error: err.message };

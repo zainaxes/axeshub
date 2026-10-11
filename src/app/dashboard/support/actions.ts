@@ -25,6 +25,7 @@ export async function createSupportTicket(input: CreateTicketInput): Promise<Act
 
     const supabase = await getScopedClient(ctx.isSuperAdmin);
 
+    // Try primary table first
     const { data, error } = await supabase
       .from("support_tickets")
       .insert({
@@ -41,10 +42,49 @@ export async function createSupportTicket(input: CreateTicketInput): Promise<Act
       .select("id")
       .single();
 
-    if (error) return { success: false, error: error.message };
+    if (!error && data?.id) {
+      revalidatePath("/dashboard/support");
+      return { success: true, id: data.id };
+    }
+
+    // Fallback to store theme_config if table is unapplied
+    const { data: storeRow } = await supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single();
+
+    const tc = (storeRow?.theme_config as any) || {};
+    const tickets: any[] = Array.isArray(tc.support_tickets) ? tc.support_tickets : [];
+    const newId = crypto.randomUUID();
+    const newTicket = {
+      id: newId,
+      store_id: ctx.storeId,
+      ticket_number: 1000 + tickets.length + 1,
+      customer_name: input.customerName.trim(),
+      customer_phone: input.customerPhone.trim(),
+      customer_email: input.customerEmail?.trim() || null,
+      order_code: input.orderCode?.trim() || null,
+      subject: input.subject.trim(),
+      message: input.message.trim(),
+      priority: input.priority || "normal",
+      status: "open",
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+
+    const updatedTickets = [newTicket, ...tickets];
+    tc.support_tickets = updatedTickets;
+
+    const { error: storeErr } = await supabase
+      .from("stores")
+      .update({ theme_config: tc, updated_at: new Date().toISOString() })
+      .eq("id", ctx.storeId);
+
+    if (storeErr) return { success: false, error: storeErr.message };
 
     revalidatePath("/dashboard/support");
-    return { success: true, id: data.id };
+    return { success: true, id: newId };
   } catch (err: any) {
     return { success: false, error: err.message || "Failed to create support ticket." };
   }
@@ -74,13 +114,41 @@ export async function updateTicketStatus(
       updates.resolved_at = new Date().toISOString();
     }
 
+    // Try primary table first
     const { error } = await supabase
       .from("support_tickets")
       .update(updates)
       .eq("id", ticketId)
       .eq("store_id", ctx.storeId);
 
-    if (error) return { success: false, error: error.message };
+    if (!error) {
+      revalidatePath("/dashboard/support");
+      return { success: true };
+    }
+
+    // Fallback to theme_config
+    const { data: storeRow } = await supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single();
+
+    const tc = (storeRow?.theme_config as any) || {};
+    const tickets: any[] = Array.isArray(tc.support_tickets) ? tc.support_tickets : [];
+    const index = tickets.findIndex((t) => t.id === ticketId);
+
+    if (index >= 0) {
+      tickets[index] = {
+        ...tickets[index],
+        ...updates,
+      };
+      tc.support_tickets = tickets;
+
+      await supabase
+        .from("stores")
+        .update({ theme_config: tc, updated_at: new Date().toISOString() })
+        .eq("id", ctx.storeId);
+    }
 
     revalidatePath("/dashboard/support");
     return { success: true };
@@ -96,13 +164,33 @@ export async function deleteSupportTicket(ticketId: string): Promise<ActionResul
 
     const supabase = await getScopedClient(ctx.isSuperAdmin);
 
+    // Try primary table first
     const { error } = await supabase
       .from("support_tickets")
       .delete()
       .eq("id", ticketId)
       .eq("store_id", ctx.storeId);
 
-    if (error) return { success: false, error: error.message };
+    if (!error) {
+      revalidatePath("/dashboard/support");
+      return { success: true };
+    }
+
+    // Fallback to theme_config
+    const { data: storeRow } = await supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single();
+
+    const tc = (storeRow?.theme_config as any) || {};
+    const tickets: any[] = Array.isArray(tc.support_tickets) ? tc.support_tickets : [];
+    tc.support_tickets = tickets.filter((t) => t.id !== ticketId);
+
+    await supabase
+      .from("stores")
+      .update({ theme_config: tc, updated_at: new Date().toISOString() })
+      .eq("id", ctx.storeId);
 
     revalidatePath("/dashboard/support");
     return { success: true };

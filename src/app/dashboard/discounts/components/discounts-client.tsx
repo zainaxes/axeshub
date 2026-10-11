@@ -231,7 +231,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                             Expired
                           </span>
                         ) : discount.is_active ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#e9e9e0] text-neutral-900 border border-[#d6d6cb]">
                             Active
                           </span>
                         ) : (

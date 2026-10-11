@@ -23,7 +23,6 @@ export default function CreateStorePage() {
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [seedStarterData, setSeedStarterData] = useState(true);
 
   // Submission State
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -86,8 +85,7 @@ export default function CreateStorePage() {
           password,
           currency,
           whatsappNumber,
-          category,
-          seedStarterData
+          category
         })
       });
 
@@ -322,23 +320,7 @@ export default function CreateStorePage() {
                 </p>
               </div>
 
-              {/* Starter Products Option */}
-              <div className="rounded-xl border border-white/10 bg-black/40 p-4">
-                <label className="flex items-start gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={seedStarterData}
-                    onChange={(e) => setSeedStarterData(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-white/20 bg-black text-white focus:ring-white"
-                  />
-                  <div>
-                    <span className="text-sm font-semibold text-white">Seed with starter catalog & categories</span>
-                    <p className="text-xs text-white/50 mt-0.5">
-                      Pre-populates your store with starter categories and sample products so your storefront is ready immediately.
-                    </p>
-                  </div>
-                </label>
-              </div>
+
 
               <div className="pt-4 flex items-center justify-between">
                 <button

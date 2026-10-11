@@ -154,7 +154,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#e9e9e0] px-3.5 py-1.5 text-xs font-semibold text-black hover:opacity-80 transition-colors shadow-sm"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -206,8 +206,8 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     </span>
                   )}
                   {order.fulfillment_status === "delivered" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-500">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] px-2.5 py-1 text-xs font-bold text-black">
+                      <span className="w-1.5 h-1.5 rounded-full bg-black" />
                       Delivered & Completed
                     </span>
                   )}
@@ -219,8 +219,8 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   )}
 
                   {order.payment_status === "paid" ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-500">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] px-2.5 py-1 text-xs font-bold text-black">
+                      <span className="w-1.5 h-1.5 rounded-full bg-black" />
                       Cash Paid
                     </span>
                   ) : (
@@ -263,7 +263,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#e9e9e0] px-3.5 py-2 text-xs font-bold text-black hover:opacity-80 transition-colors shadow-sm"
                   >
                     <span>📲 Send WhatsApp Tracking</span>
                   </a>
@@ -273,7 +273,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   <button
                     disabled={loading}
                     onClick={handleMarkDelivered}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#e9e9e0] px-3.5 py-2 text-xs font-bold text-black hover:opacity-80 transition-colors shadow-sm"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -298,7 +298,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
               <form onSubmit={handleMarkShipped} className="rounded-lg border border-blue-500/20 bg-blue-500/5 p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="text-xs font-bold text-foreground">Select Courier & Consignment ID:</div>
-                  <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">⚡ 1-Click Auto Dispatch Ready</span>
+                  <span className="text-[11px] font-semibold text-black bg-[#e9e9e0] px-1.5 py-0.5 rounded">⚡ 1-Click Auto Dispatch Ready</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
@@ -342,7 +342,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                       type="button"
                       disabled={loading}
                       onClick={() => handleAutoDispatchCourier()}
-                      className="rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-1.5 text-xs font-bold text-white hover:opacity-90 shadow-sm transition-opacity"
+                      className="rounded-md bg-[#e9e9e0] px-3 py-1.5 text-xs font-bold text-black hover:opacity-90 shadow-sm transition-opacity"
                     >
                       ⚡ 1-Click Auto AWB & Dispatch
                     </button>
@@ -416,8 +416,8 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                 <span>{CURRENCY_SYMBOL} {Number(order.subtotal || order.total_price).toLocaleString()}</span>
               </div>
               {order.discount_amount > 0 && (
-                <div className="flex items-center justify-between text-emerald-500 font-medium">
-                  <span>Promo Discount ({order.coupon_code || "COUPON"})</span>
+                <div className="flex items-center justify-between font-medium">
+                  <span className="text-black bg-[#e9e9e0] px-1.5 py-0.5 rounded font-bold text-[10px]">Promo Discount ({order.coupon_code || "COUPON"})</span>
                   <span>- {CURRENCY_SYMBOL} {Number(order.discount_amount).toLocaleString()}</span>
                 </div>
               )}
@@ -461,7 +461,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                 Customer Intelligence
               </h2>
               {intelligence.isVip ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-500">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#e9e9e0] px-2 py-0.5 text-[10px] font-bold text-black">
                   VIP Buyer
                 </span>
               ) : intelligence.isHighRisk ? (

@@ -1,4 +1,4 @@
-﻿import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
+import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import { StockToggleButton } from "@/components/stock-toggle-button";
 import { ProductActions } from "@/components/product-actions";
@@ -34,39 +34,40 @@ export default async function ProductsPage(props: {
   const storeId = ctx.storeId;
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch categories for pills and filter dropdown
-  const { data: categories } = await supabase
+  // Fetch categories with product counts in a single query
+  const { data: categoriesData } = await supabase
     .from("categories")
-    .select("id, name")
+    .select("id, name, products(count)")
     .eq("store_id", storeId)
     .order("sort_order");
 
-  // Optimized: count products using index-backed HEAD queries in parallel instead of fetching all rows into memory
-  const { count: totalStoreProductsCount } = await supabase
-    .from("products")
-    .select("id", { count: "exact", head: true })
-    .eq("store_id", storeId);
+  const categories = categoriesData ?? [];
 
-  const totalStoreProducts = totalStoreProductsCount ?? 0;
-
-  const categoryCountEntries = await Promise.all([
-    ...(categories ?? []).map(async (cat) => {
-      const { count } = await supabase
-        .from("products")
-        .select("id", { count: "exact", head: true })
-        .eq("store_id", storeId)
-        .eq("category_id", cat.id);
-      return [cat.id, count ?? 0] as const;
-    }),
+  // Total store products and uncategorized products counts
+  const [
+    { count: totalStoreProductsCount },
+    { count: uncategorizedCount }
+  ] = await Promise.all([
+    supabase
+      .from("products")
+      .select("id", { count: "exact", head: true })
+      .eq("store_id", storeId),
     supabase
       .from("products")
       .select("id", { count: "exact", head: true })
       .eq("store_id", storeId)
-      .is("category_id", null)
-      .then(({ count }) => ["uncategorized", count ?? 0] as const),
+      .is("category_id", null),
   ]);
 
-  const countsByCategory = Object.fromEntries(categoryCountEntries);
+  const totalStoreProducts = totalStoreProductsCount ?? 0;
+
+  const countsByCategory: Record<string, number> = {
+    uncategorized: uncategorizedCount ?? 0,
+  };
+  for (const cat of categories) {
+    const pCount = (cat.products as unknown as { count: number }[])?.[0]?.count ?? 0;
+    countsByCategory[cat.id] = pCount;
+  }
 
   // Server-side pagination calculation
   const page = Math.max(1, parseInt(searchParams.page || "1", 10) || 1);
@@ -375,7 +376,7 @@ export default async function ProductsPage(props: {
                   <span
                     className={`text-xs px-2 py-0.5 rounded-full ${
                       product.status === "published"
-                        ? "bg-green-50 text-green-700"
+                        ? "bg-[#e9e9e0] text-black font-semibold"
                         : "bg-gray-100 text-gray-600"
                     }`}
                   >

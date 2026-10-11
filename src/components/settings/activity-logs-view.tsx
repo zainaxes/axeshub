@@ -85,7 +85,7 @@ export function ActivityLogsView({ logs, timeZone }: ActivityLogsViewProps) {
               onClick={() => setScopeFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 scopeFilter === tab.id
-                  ? "bg-emerald-600 text-white font-semibold"
+                  ? "bg-neutral-900 dark:bg-neutral-100 text-white font-semibold"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
               }`}
             >
@@ -101,7 +101,7 @@ export function ActivityLogsView({ logs, timeZone }: ActivityLogsViewProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search activity records..."
-            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-border bg-background focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-border bg-background focus:outline-none focus:ring-1 focus:ring-neutral-400"
           />
         </div>
       </div>
@@ -122,7 +122,7 @@ export function ActivityLogsView({ logs, timeZone }: ActivityLogsViewProps) {
                 className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-muted/30 transition-colors"
               >
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-full bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center shrink-0 mt-0.5">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>

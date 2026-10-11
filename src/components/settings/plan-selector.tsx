@@ -90,7 +90,7 @@ export function PlanSelector({
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-lg">
+        <div className="flex items-center gap-2 p-3 text-sm text-[#111111] dark:text-neutral-200 bg-[#e9e9e0] dark:bg-neutral-800/40 border border-[#d6d6cb] dark:border-neutral-700 rounded-lg">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{success}</span>
         </div>
@@ -100,7 +100,7 @@ export function PlanSelector({
       <div className="rounded-xl border border-border bg-card p-6 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
@@ -113,7 +113,7 @@ export function PlanSelector({
                     trialStatus === "active"
                       ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30"
                       : trialStatus === "converted"
-                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                      ? "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]"
                       : "bg-muted text-muted-foreground border border-border"
                   }`}
                 >
@@ -180,7 +180,7 @@ export function PlanSelector({
                 key={tierKey}
                 className={`rounded-xl border p-5 flex flex-col justify-between transition-all ${
                   isCurrent
-                    ? "border-emerald-600 ring-2 ring-emerald-600/20 bg-card shadow-sm"
+                    ? "border-neutral-900 dark:border-neutral-100 ring-2 ring-neutral-900/10 bg-card shadow-sm"
                     : "border-border bg-card hover:border-border/80 shadow-2xs"
                 }`}
               >
@@ -190,7 +190,7 @@ export function PlanSelector({
                     <div className="flex items-center justify-between mb-1">
                       <h3 className="text-base font-bold text-foreground">{plan.name}</h3>
                       {isCurrent && (
-                        <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/30 uppercase">
+                        <span className="text-[10px] font-bold text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 bg-[#e9e9e0] dark:bg-neutral-800/40 px-2 py-0.5 rounded border border-[#d6d6cb] uppercase">
                           Current
                         </span>
                       )}
@@ -214,7 +214,7 @@ export function PlanSelector({
                   {/* Feature Checklist */}
                   <div className="pt-3 border-t border-border/70 space-y-2 text-xs">
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
                       <span>
                         <strong>
                           {plan.staffAccountsLimit >= 999
@@ -225,46 +225,46 @@ export function PlanSelector({
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
                       <span>
                         AI Assistant ({(plan.aiTokensPerMonth / 1000).toLocaleString()}k tokens/mo)
                       </span>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
                       <span>Support tier: <strong>{plan.supportTier}</strong></span>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
                       <span>Marketing: {plan.marketingChannels}</span>
                     </div>
 
                     {plan.thirdPartyShippingRates && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
                         <span>Live third-party shipping rates</span>
                       </div>
                     )}
 
                     {plan.regionTailoring && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
                         <span>Region-specific store tailoring</span>
                       </div>
                     )}
 
                     {plan.scheduledLaunchesAndDiscounts && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
                         <span>Schedule launches and discounts</span>
                       </div>
                     )}
 
                     {plan.b2bCatalogsLimit > 0 && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
                         <span>
                           {plan.b2bCatalogsLimit >= 999
                             ? "Unlimited B2B catalogs"
@@ -275,7 +275,7 @@ export function PlanSelector({
 
                     {plan.customizableCheckout && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
                         <span>Fully customizable checkout</span>
                       </div>
                     )}
@@ -291,7 +291,7 @@ export function PlanSelector({
                     className={`w-full py-2 px-3 text-xs font-semibold rounded-lg transition-colors shadow-xs ${
                       isCurrent
                         ? "bg-muted text-muted-foreground cursor-default"
-                        : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                        : "bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900"
                     }`}
                   >
                     {isCurrent ? "Current Plan" : "Choose plan"}

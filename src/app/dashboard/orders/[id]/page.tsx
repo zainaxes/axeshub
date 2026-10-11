@@ -1,4 +1,5 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
+import { enforcePermission } from "@/lib/settings/rbac";
 import { notFound, redirect } from "next/navigation";
 import { OrderDetailView } from "./order-detail-view";
 import type { CustomerIntelligence } from "@/lib/types";
@@ -19,6 +20,10 @@ export default async function OrderPage({ params }: OrderPageProps) {
   }
 
   const storeId = ctx.storeId;
+
+  // Stage D: Enforce permission for reading PII (viewing order details)
+  await enforcePermission(storeId, ctx.userId, "orders.manage_all_locations");
+
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
   // Fetch order
@@ -33,27 +38,34 @@ export default async function OrderPage({ params }: OrderPageProps) {
     notFound();
   }
 
-  // Fetch order items
-  const { data: items } = await supabase
-    .from("order_items")
-    .select("*")
-    .eq("order_id", id)
-    .eq("store_id", storeId)
-    .order("created_at", { ascending: true });
+  // Parallelize secondary data fetching: items, store branding, and bounded customer intelligence
+  const sanitizedPhone = order.customer_phone ? order.customer_phone.trim() : "";
 
-  // Fetch store info for branding & WhatsApp contact
-  const { data: store } = await supabase
-    .from("stores")
-    .select("name, whatsapp_number")
-    .eq("id", storeId)
-    .single();
-
-  // Query Customer Intelligence History
-  const { data: customerHistory } = await supabase
-    .from("orders")
-    .select("id, total_price, fulfillment_status, payment_status, created_at")
-    .eq("store_id", storeId)
-    .eq("customer_phone", order.customer_phone);
+  const [
+    { data: items },
+    { data: store },
+    { data: customerHistory }
+  ] = await Promise.all([
+    supabase
+      .from("order_items")
+      .select("*")
+      .eq("order_id", id)
+      .eq("store_id", storeId)
+      .order("created_at", { ascending: true }),
+    supabase
+      .from("stores")
+      .select("name, whatsapp_number")
+      .eq("id", storeId)
+      .single(),
+    sanitizedPhone
+      ? supabase
+          .from("orders")
+          .select("id, total_price, fulfillment_status, payment_status, created_at")
+          .eq("store_id", storeId)
+          .eq("customer_phone", sanitizedPhone)
+          .limit(100)
+      : Promise.resolve({ data: [] }),
+  ]);
 
   const totalOrders = customerHistory?.length || 1;
   const completedOrders = customerHistory?.filter((o) => o.fulfillment_status === "delivered").length || 0;

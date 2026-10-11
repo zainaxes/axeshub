@@ -1,4 +1,5 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
+import { enforcePermission } from "@/lib/settings/rbac";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -26,6 +27,10 @@ export default async function OrdersPage(props: {
   }
 
   const storeId = ctx.storeId;
+
+  // Stage D: Enforce permission for reading PII (viewing orders)
+  await enforcePermission(storeId, ctx.userId, "orders.manage_all_locations");
+
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
   // Status counts
@@ -44,13 +49,16 @@ export default async function OrdersPage(props: {
   ]);
 
   // Query construction
-  const page = Math.max(1, parseInt(searchParams.page || "1", 10) || 1);
+  const page = Math.min(Math.max(1, parseInt(searchParams.page || "1", 10) || 1), 1000);
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
   let query = supabase
     .from("orders")
-    .select("*, order_items(id, product_name, quantity, price, image_url)", { count: "exact" })
+    .select(
+      "id, order_number, order_code, created_at, customer_name, customer_phone, city, total_price, discount_amount, fulfillment_status, payment_status, courier_name, order_items(id, product_name, quantity, price, image_url)",
+      { count: "exact" }
+    )
     .eq("store_id", storeId)
     .order("created_at", { ascending: false });
 
@@ -59,12 +67,18 @@ export default async function OrdersPage(props: {
   }
 
   if (searchParams.q) {
-    const q = searchParams.q.trim().slice(0, 100);
-    const cleanNum = parseInt(q.replace("#", ""), 10);
-    if (!isNaN(cleanNum)) {
-      query = query.or(`order_number.eq.${cleanNum},customer_name.ilike.%${q}%,customer_phone.ilike.%${q}%`);
-    } else {
-      query = query.or(`customer_name.ilike.%${q}%,customer_phone.ilike.%${q}%,city.ilike.%${q}%`);
+    const rawQ = searchParams.q.trim().slice(0, 100);
+    // Sanitize PostgREST special syntax characters to avoid filter errors
+    const q = rawQ.replace(/[,()]/g, " ").trim();
+    if (q) {
+      const digitsOnly = q.replace("#", "").trim();
+      const isPureNum = /^\d+$/.test(digitsOnly);
+      if (isPureNum) {
+        const cleanNum = parseInt(digitsOnly, 10);
+        query = query.or(`order_number.eq.${cleanNum},customer_name.ilike.%${q}%,customer_phone.ilike.%${q}%`);
+      } else {
+        query = query.or(`customer_name.ilike.%${q}%,customer_phone.ilike.%${q}%,city.ilike.%${q}%`);
+      }
     }
   }
 
@@ -141,13 +155,13 @@ export default async function OrdersPage(props: {
           </div>
         </div>
 
-        <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 flex items-center justify-between">
+        <div className="rounded-xl border border-[#e9e9e0] bg-[#e9e9e0]/20 p-4 flex items-center justify-between">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-emerald-500">Delivered & Paid</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-black">Delivered & Paid</div>
             <div className="text-2xl font-bold text-foreground mt-1">{deliveredCount ?? 0}</div>
             <div className="text-xs text-muted-foreground mt-0.5">Completed orders</div>
           </div>
-          <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+          <div className="h-10 w-10 rounded-lg bg-[#e9e9e0] flex items-center justify-center text-black">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
@@ -199,8 +213,19 @@ export default async function OrdersPage(props: {
             name="q"
             defaultValue={searchParams.q || ""}
             placeholder="Search order #, customer, or phone..."
-            className="w-full rounded-lg border border-input bg-background px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+            className={`w-full rounded-lg border border-input bg-background py-1.5 pl-3 ${
+              searchParams.q ? "pr-8" : "pr-3"
+            } text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary`}
           />
+          {searchParams.q && (
+            <Link
+              href={`/dashboard/orders${searchParams.status && searchParams.status !== "all" ? `?status=${searchParams.status}` : ""}`}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground text-xs p-0.5 rounded transition-colors"
+              title="Clear search"
+            >
+              ✕
+            </Link>
+          )}
           {searchParams.status && (
             <input type="hidden" name="status" value={searchParams.status} />
           )}
@@ -266,7 +291,7 @@ export default async function OrdersPage(props: {
                       <td className="py-3.5 px-4 font-bold text-foreground whitespace-nowrap">
                         {CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}
                         {order.discount_amount > 0 && (
-                          <span className="block text-[10px] text-emerald-500 font-normal">
+                          <span className="block text-[10px] font-semibold text-black bg-[#e9e9e0] inline-block px-1 rounded mt-0.5">
                             Saved {CURRENCY_SYMBOL}{order.discount_amount}
                           </span>
                         )}
@@ -285,8 +310,8 @@ export default async function OrdersPage(props: {
                           </span>
                         )}
                         {order.fulfillment_status === "delivered" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-500">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] px-2 py-0.5 text-[11px] font-bold text-black">
+                            <span className="w-1.5 h-1.5 rounded-full bg-black" />
                             Delivered
                           </span>
                         )}
@@ -299,7 +324,7 @@ export default async function OrdersPage(props: {
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {order.payment_status === "paid" ? (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-500">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-[#e9e9e0] px-2 py-0.5 text-[11px] font-bold text-black">
                             Paid
                           </span>
                         ) : (
@@ -324,6 +349,45 @@ export default async function OrdersPage(props: {
           </div>
         )}
       </div>
+
+      {/* Pagination Controls */}
+      {filteredCount !== null && filteredCount > PAGE_SIZE && (
+        <div className="flex items-center justify-between px-2">
+          <div className="text-xs text-muted-foreground">
+            Showing {Math.min(from + 1, filteredCount)} to {Math.min(to + 1, filteredCount)} of {filteredCount} orders
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/dashboard/orders?${new URLSearchParams({
+                ...(searchParams.q ? { q: searchParams.q } : {}),
+                ...(searchParams.status && searchParams.status !== "all" ? { status: searchParams.status } : {}),
+                page: String(Math.max(1, page - 1)),
+              }).toString()}`}
+              className={`inline-flex items-center justify-center rounded-lg border border-input bg-background px-3 py-1.5 text-xs font-semibold transition-colors ${
+                page <= 1
+                  ? "pointer-events-none opacity-50 text-muted-foreground"
+                  : "text-foreground hover:bg-muted"
+              }`}
+            >
+              Previous
+            </Link>
+            <Link
+              href={`/dashboard/orders?${new URLSearchParams({
+                ...(searchParams.q ? { q: searchParams.q } : {}),
+                ...(searchParams.status && searchParams.status !== "all" ? { status: searchParams.status } : {}),
+                page: String(page + 1),
+              }).toString()}`}
+              className={`inline-flex items-center justify-center rounded-lg border border-input bg-background px-3 py-1.5 text-xs font-semibold transition-colors ${
+                to + 1 >= filteredCount
+                  ? "pointer-events-none opacity-50 text-muted-foreground"
+                  : "text-foreground hover:bg-muted"
+              }`}
+            >
+              Next
+            </Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

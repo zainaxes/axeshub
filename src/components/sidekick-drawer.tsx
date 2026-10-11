@@ -229,13 +229,13 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
         {/* Header */}
         <div className="px-5 py-3.5 border-b border-[#E1E3E5] flex items-center justify-between bg-zinc-950 text-white">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
-              <Zap className="w-4 h-4 fill-emerald-400" />
+            <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white">
+              <Zap className="w-4 h-4 fill-white" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-bold tracking-tight">Zed</h2>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 rounded font-mono font-medium">
+                <span className="text-[10px] bg-white/10 text-white/90 border border-white/20 px-1.5 py-0.5 rounded font-mono font-medium">
                   Deterministic Mode A
                 </span>
               </div>
@@ -251,9 +251,9 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
         </div>
 
         {/* Console info banner */}
-        <div className="px-4 py-1.5 bg-emerald-950/40 border-b border-emerald-900/40 flex items-center justify-between text-[11px] text-emerald-300 font-mono">
+        <div className="px-4 py-1.5 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between text-[11px] text-neutral-300 font-mono">
           <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
             <span>Store: {storeName}</span>
           </div>
           <span className="text-zinc-400">Zero AI Key Required</span>
@@ -269,7 +269,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
               <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-xs ${
                 m.role === "user" 
                   ? "bg-zinc-800 text-white" 
-                  : "bg-emerald-600 text-white shadow-xs"
+                  : "bg-neutral-900 text-white shadow-xs"
               }`}>
                 {m.role === "user" ? <Terminal className="w-3.5 h-3.5" /> : <Zap className="w-3.5 h-3.5 fill-white" />}
               </div>
@@ -297,7 +297,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
                         <button
                           key={match.id}
                           onClick={() => executeInput("", false, idx + 1)}
-                          className="w-full text-left px-2.5 py-1.5 rounded-md bg-zinc-50 hover:bg-emerald-50 hover:border-emerald-300 border border-zinc-200 flex items-center justify-between text-xs transition-colors"
+                          className="w-full text-left px-2.5 py-1.5 rounded-md bg-zinc-50 hover:bg-neutral-200 hover:border-neutral-400 border border-zinc-200 flex items-center justify-between text-xs transition-colors"
                         >
                           <span className="font-medium text-zinc-900">
                             {idx + 1}. {match.name}
@@ -318,7 +318,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
                       <button
                         key={i}
                         onClick={() => executeInput(s.example)}
-                        className="px-2 py-1 rounded bg-zinc-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 border border-zinc-200 text-[11px] text-zinc-700 font-medium transition-colors"
+                        className="px-2 py-1 rounded bg-zinc-100 hover:bg-neutral-200 hover:text-black hover:border-neutral-400 border border-zinc-200 text-[11px] text-zinc-700 font-medium transition-colors"
                       >
                         {s.label}
                       </button>
@@ -364,7 +364,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
 
           {isProcessing && (
             <div className="flex items-center gap-2 text-zinc-400 text-xs italic pl-2">
-              <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
+              <Loader2 className="w-4 h-4 animate-spin text-neutral-900" />
               <span>Zed is validating & executing store operation...</span>
             </div>
           )}
@@ -407,7 +407,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
               key={idx}
               onClick={() => executeInput(item.cmd)}
               disabled={isProcessing}
-              className="px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-emerald-50 hover:text-emerald-700 border border-zinc-200 text-[11px] text-zinc-600 font-medium whitespace-nowrap transition-colors"
+              className="px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-neutral-200 hover:text-black border border-zinc-200 text-[11px] text-zinc-600 font-medium whitespace-nowrap transition-colors"
             >
               {item.label}
             </button>
@@ -446,12 +446,12 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type or speak command (e.g. 'Show unpaid orders', 'Check stock')..."
               disabled={isProcessing}
-              className="flex-1 px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="flex-1 px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-neutral-900"
             />
             <button
               type="submit"
               disabled={!input.trim() || isProcessing}
-              className="p-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-lg transition-colors"
+              className="p-2 bg-[#111111] hover:bg-black disabled:opacity-50 text-white rounded-lg transition-colors"
               title="Execute command"
             >
               <Send className="w-4 h-4" />

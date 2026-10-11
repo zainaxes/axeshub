@@ -68,7 +68,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#091A17] px-4 py-2 text-xs font-semibold text-white hover:bg-[#13362f] transition-colors shadow-xs"
+          className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 transition-colors shadow-xs"
         >
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="12" y1="5" x2="12" y2="19" />
@@ -112,12 +112,12 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                     <td className="py-3 px-4 font-bold text-[#111111]">
                       Buy {qb.min_quantity}+ items
                     </td>
-                    <td className="py-3 px-4 font-semibold text-emerald-800">
+                    <td className="py-3 px-4 font-semibold text-neutral-900">
                       {qb.discount_percentage}% off
                     </td>
                     <td className="py-3 px-4">
                       {qb.badge_label ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-[#e9e9e0] text-neutral-900 border border-[#d6d6cb]">
                           {qb.badge_label}
                         </span>
                       ) : (
@@ -132,7 +132,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                         onClick={() => handleToggle(qb)}
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
                           qb.is_active
-                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                            ? "bg-[#e9e9e0] text-neutral-900 border border-[#d6d6cb]"
                             : "bg-gray-100 text-gray-600 border border-gray-200"
                         }`}
                       >
@@ -185,7 +185,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                 <select
                   value={productId}
                   onChange={(e) => setProductId(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none bg-white"
+                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
                 >
                   <option value="">All Catalog Products (Global)</option>
                   {products.map((p) => (
@@ -205,7 +205,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                     required
                     value={minQuantity}
                     onChange={(e) => setMinQuantity(Number(e.target.value))}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none font-mono"
+                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none font-mono"
                   />
                 </div>
 
@@ -218,7 +218,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                     required
                     value={discountPercentage}
                     onChange={(e) => setDiscountPercentage(Number(e.target.value))}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none font-mono"
+                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none font-mono"
                   />
                 </div>
               </div>
@@ -230,7 +230,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                   placeholder="e.g. Most Popular or Best Value"
                   value={badgeLabel}
                   onChange={(e) => setBadgeLabel(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none"
+                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none"
                 />
               </div>
 
@@ -245,7 +245,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-[#091A17] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#13362f] disabled:opacity-50"
+                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-neutral-800 disabled:opacity-50"
                 >
                   {loading ? "Saving..." : "Save Tier"}
                 </button>

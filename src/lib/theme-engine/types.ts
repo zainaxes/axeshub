@@ -191,6 +191,9 @@ export interface ThemeDefinition {
   capabilities: ThemeCapabilities;
   presets: ThemePreset[];
   defaultPresetId: string;
+  badge?: string;
+  isPro?: boolean;
+  isStar?: boolean;
 }
 
 export interface PublishedThemeState {
@@ -217,4 +220,6 @@ export interface StoreThemeDocument {
   activeDraft: PublishedThemeState;
   published: PublishedThemeState;
   history: ThemeRevision[];
+  [key: string]: any;
 }
+

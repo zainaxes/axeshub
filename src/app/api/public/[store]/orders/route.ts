@@ -4,6 +4,7 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { resolvePublicImageUrl } from "@/lib/storage";
 import { OrderNotificationService } from "@/lib/notifications/order-notifier";
 import { dispatchDomainEvent } from "@/lib/events/domain-events";
+import { adjustProductStockAtomic } from "@/lib/inventory";
 
 export const dynamic = "force-dynamic";
 
@@ -467,14 +468,10 @@ export async function POST(
     console.error("Order items insert error:", itemsInsertErr);
   }
 
-  // Decrement Stock
+  // Decrement Stock (Atomic using Optimistic Concurrency Control)
   for (const vi of validatedItems) {
-    if (vi.stockTrackingEnabled) {
-      const newStock = Math.max(0, vi.currentStock - vi.quantity);
-      await supabase
-        .from("products")
-        .update({ stock_quantity: newStock })
-        .eq("id", vi.productId);
+    if (vi.stockTrackingEnabled && vi.productId) {
+      await adjustProductStockAtomic(supabase, vi.productId, -vi.quantity);
     }
   }
 

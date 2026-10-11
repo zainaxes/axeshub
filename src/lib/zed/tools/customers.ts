@@ -34,18 +34,14 @@ export const customerSearchCommand: ZedCommand = {
   handler: async (ctx, params) => {
     let query = ctx.client
       .from("customer_profiles")
-      .select("id, name, email, phone, total_spent, vip_tier, loyalty_points, created_at")
+      .select("id, name, email, phone, shipping_address, created_at")
       .eq("store_id", ctx.storeId)
-      .order("total_spent", { ascending: false });
+      .order("created_at", { ascending: false });
 
     if (params.query) {
       query = query.or(
         `name.ilike.%${params.query}%,email.ilike.%${params.query}%,phone.ilike.%${params.query}%`
       );
-    }
-
-    if (params.vipTier) {
-      query = query.eq("vip_tier", params.vipTier);
     }
 
     const limit = Math.min(params.limit || 5, 15);
@@ -67,7 +63,7 @@ export const customerSearchCommand: ZedCommand = {
 
     const lines = customers.map(
       (c) =>
-        `• **${c.name}** — ${c.phone || c.email} | Tier: **${c.vip_tier}** | Lifetime Spend: Rs. ${Number(c.total_spent || 0).toLocaleString()} (${c.loyalty_points || 0} pts)`
+        `• **${c.name}** — ${c.phone || c.email} | Address: ${c.shipping_address || "None"} | Joined: ${new Date(c.created_at).toLocaleDateString()}`
     );
 
     return {
@@ -140,6 +136,11 @@ export const customerGetProfileCommand: ZedCommand = {
             .join("\n")
         : "\n• No prior orders recorded.";
 
+    const totalSpent = (recentOrders || []).reduce(
+      (sum, o) => sum + (Number(o.total_price) || 0),
+      0
+    );
+
     return {
       success: true,
       data: { customer, recentOrders },
@@ -148,8 +149,7 @@ export const customerGetProfileCommand: ZedCommand = {
         `**${customer.name}**\n` +
         `• Contact: ${customer.phone || "No phone"} | ${customer.email || "No email"}\n` +
         `• Address: ${customer.shipping_address || "None saved"}\n` +
-        `• Lifetime Spend: **Rs. ${Number(customer.total_spent || 0).toLocaleString()}**\n` +
-        `• VIP Tier: **${customer.vip_tier}** (${customer.loyalty_points} loyalty points)` +
+        `• Registered: ${new Date(customer.created_at).toLocaleDateString()}\n` +
         ordersSummary,
     };
   },

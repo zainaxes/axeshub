@@ -175,7 +175,7 @@ export function AddressesClient({
                     {addr.first_name} {addr.last_name}
                   </span>
                   {addr.is_default && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-neutral-100 text-neutral-800 border border-neutral-300">
                       <CheckCircle className="w-3 h-3" /> Default Address
                     </span>
                   )}

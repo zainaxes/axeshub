@@ -88,6 +88,34 @@ export async function updateGeneralSettings(
         : null;
     }
 
+    const generalSettingsObj = {
+      name: data.name.trim(),
+      legal_business_name: data.legalBusinessName?.trim() || null,
+      business_country_region: data.businessCountryRegion?.trim() || "Pakistan",
+      business_tax_id: data.businessTaxId?.trim() || null,
+      contact_email: data.contactEmail?.trim() || null,
+      phone_number: data.phoneNumber?.trim() || null,
+      address_street: data.addressStreet?.trim() || null,
+      address_city: data.addressCity?.trim() || null,
+      address_state: data.addressState?.trim() || null,
+      address_postal_code: data.addressPostalCode?.trim() || null,
+      address_country: data.addressCountry?.trim() || "Pakistan",
+      currency: data.currency?.trim() || "PKR",
+      backup_region: data.backupRegion?.trim() || "Pakistan",
+      unit_system: data.unitSystem || "metric",
+      weight_unit: data.weightUnit || "kg",
+      store_timezone: data.storeTimezone || "Asia/Karachi",
+      order_id_prefix: data.orderIdPrefix !== undefined ? data.orderIdPrefix.trim() : "#",
+      order_id_suffix: data.orderIdSuffix !== undefined ? data.orderIdSuffix.trim() : "",
+      auto_fulfill_mode: data.autoFulfillMode || "none",
+      auto_archive_orders: data.autoArchiveOrders !== undefined ? Boolean(data.autoArchiveOrders) : true,
+      brand_assets: data.brandAssets,
+      metafields_config: data.metafieldsConfig,
+      updated_at: new Date().toISOString(),
+    };
+
+    existingConfig.general_settings = generalSettingsObj;
+
     const updatePayload: Record<string, any> = {
       name: data.name.trim(),
       legal_business_name: data.legalBusinessName?.trim() || null,
@@ -126,8 +154,23 @@ export async function updateGeneralSettings(
       .eq("id", storeId);
 
     if (error) {
-      console.error("General settings update error:", error);
-      return { success: false, error: error.message || "Failed to save settings." };
+      // Graceful fallback: update verified columns and store extended config in theme_config
+      const sanitizedPayload: Record<string, any> = {
+        name: data.name.trim(),
+        contact_number: data.phoneNumber?.trim() || null,
+        theme_config: existingConfig,
+        updated_at: new Date().toISOString(),
+      };
+
+      const { error: fallbackError } = await supabase
+        .from("stores")
+        .update(sanitizedPayload)
+        .eq("id", storeId);
+
+      if (fallbackError) {
+        console.error("General settings fallback update error:", fallbackError);
+        return { success: false, error: fallbackError.message || "Failed to save settings." };
+      }
     }
 
     await logUserActivity({

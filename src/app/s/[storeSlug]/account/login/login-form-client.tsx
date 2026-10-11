@@ -217,12 +217,12 @@ export function LoginFormClient({
             <div
               className={`mb-5 p-3 rounded-lg text-xs flex items-start gap-2.5 ${
                 message.type === "success"
-                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                  ? "bg-neutral-100 text-neutral-900 border border-neutral-300"
                   : "bg-rose-50 text-rose-800 border border-rose-200"
               }`}
             >
               {message.type === "success" ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-900 mt-0.5" />
               ) : (
                 <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
               )}
@@ -397,7 +397,7 @@ export function LoginFormClient({
 
           {/* Security Guarantee Strip */}
           <div className="mt-8 pt-6 border-t border-neutral-100 flex items-center justify-center gap-2 text-[11px] text-neutral-400">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+            <ShieldCheck className="w-3.5 h-3.5 text-neutral-900" />
             <span>Store-scoped secure customer authentication</span>
           </div>
         </div>

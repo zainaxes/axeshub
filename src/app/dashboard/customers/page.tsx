@@ -20,9 +20,25 @@ export default async function CustomersDashboardPage() {
   // Fetch real registered customer profiles
   const { data: customerData, error } = await supabase
     .from("customer_profiles")
-    .select("id, name, email, phone, shipping_address, avatar_url, cart_items, loyalty_points, vip_tier, total_spent, last_active_at, created_at")
+    .select("id, name, email, phone, shipping_address, avatar_url, cart_items, last_active_at, created_at")
     .eq("store_id", storeId)
     .order("created_at", { ascending: false });
+
+  // Fetch real order metrics for this store to compute verified total spent
+  const { data: storeOrders } = await supabase
+    .from("orders")
+    .select("customer_email, total_price")
+    .eq("store_id", storeId);
+
+  const customerOrdersMap = (storeOrders ?? []).reduce<Record<string, { count: number; totalSpent: number }>>((acc, o) => {
+    if (o.customer_email) {
+      const email = o.customer_email.toLowerCase().trim();
+      if (!acc[email]) acc[email] = { count: 0, totalSpent: 0 };
+      acc[email].count += 1;
+      acc[email].totalSpent += Number(o.total_price) || 0;
+    }
+    return acc;
+  }, {});
 
   const customers: CustomerProfile[] = (customerData as any) || [];
 
@@ -100,7 +116,7 @@ export default async function CustomersDashboardPage() {
                 <tr className="border-b border-border bg-muted/40 font-semibold text-muted-foreground">
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Contact</th>
-                  <th className="py-3 px-4">Tier Status</th>
+                  <th className="py-3 px-4">Orders &amp; Spent</th>
                   <th className="py-3 px-4">Address</th>
                   <th className="py-3 px-4">Active Cart Items</th>
                   <th className="py-3 px-4">Joined</th>
@@ -112,6 +128,8 @@ export default async function CustomersDashboardPage() {
                   const cartCount = (c.cart_items || []).reduce((s, it) => s + (it.quantity || 1), 0);
                   const cartSubtotal = (c.cart_items || []).reduce((s, it) => s + (it.price * it.quantity), 0);
                   const waReminderUrl = getCartWhatsAppUrl(c);
+                  const emailKey = (c.email || "").toLowerCase().trim();
+                  const orderMetric = customerOrdersMap[emailKey] || { count: 0, totalSpent: 0 };
 
                   return (
                     <tr key={c.id} className="hover:bg-muted/30 transition-colors">
@@ -135,18 +153,12 @@ export default async function CustomersDashboardPage() {
                         {c.phone || <span className="text-muted-foreground italic">No phone</span>}
                       </td>
                       <td className="py-3.5 px-4">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${
-                            c.vip_tier === "VIP"
-                              ? "bg-purple-100 text-purple-800 border border-purple-300"
-                              : c.vip_tier === "Gold"
-                              ? "bg-amber-100 text-amber-800 border border-amber-300"
-                              : c.vip_tier === "Silver"
-                              ? "bg-slate-200 text-slate-800 border border-slate-300"
-                              : "bg-orange-50 text-orange-800 border border-orange-200"
-                          }`}
-                        >
-                          {c.vip_tier || "Bronze"} ({c.loyalty_points || 0} pts)
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-[#e9e9e0] text-black border border-black/10">
+                          {orderMetric.count > 0 ? (
+                            <>{orderMetric.count} {orderMetric.count === 1 ? "order" : "orders"} · Rs. {orderMetric.totalSpent.toLocaleString()}</>
+                          ) : (
+                            <>0 orders</>
+                          )}
                         </span>
                       </td>
                       <td className="py-3.5 px-4 max-w-[200px] truncate text-muted-foreground">
@@ -155,7 +167,7 @@ export default async function CustomersDashboardPage() {
                       <td className="py-3.5 px-4">
                         {cartCount > 0 ? (
                           <div className="space-y-1">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-800 border border-amber-300">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#e9e9e0] text-black border border-black/10">
                               {cartCount} item{cartCount > 1 ? "s" : ""} (Rs. {cartSubtotal.toLocaleString()})
                             </span>
                             <div className="text-[11px] text-muted-foreground max-w-[220px] truncate">
@@ -175,7 +187,7 @@ export default async function CustomersDashboardPage() {
                             href={waReminderUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 text-xs font-semibold shadow-xs transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] hover:bg-[#deded4] text-black px-3 py-1.5 text-xs font-semibold shadow-xs border border-black/10 transition-colors"
                           >
                             <span>💬 Quick WhatsApp</span>
                           </a>

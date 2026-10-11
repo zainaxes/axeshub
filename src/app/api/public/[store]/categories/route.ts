@@ -22,7 +22,7 @@ export async function GET(
     .from("stores")
     .select("id")
     .eq("slug", storeSlug)
-    .single();
+    .maybeSingle();
 
   if (!store) {
     return NextResponse.json({ error: "Store not found" }, { status: 404 });

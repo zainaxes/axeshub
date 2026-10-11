@@ -8,13 +8,9 @@ import {
   MapPin, 
   Plus, 
   Search, 
-  DollarSign, 
   CheckCircle2, 
-  Clock, 
   AlertCircle,
-  X,
-  CreditCard,
-  Building2
+  X
 } from "lucide-react";
 import type { PosRegisterSession } from "@/lib/types";
 import { openRegisterSession, closeRegisterSession } from "../actions";
@@ -26,8 +22,8 @@ interface RegisterSessionsClientProps {
 export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClientProps) {
   const [sessions, setSessions] = useState<PosRegisterSession[]>(initialSessions);
   const [activeTab, setActiveTab] = useState<"all" | "open" | "closed">("all");
-  const [dateFilter, setDateFilter] = useState("Today");
-  const [locationFilter, setLocationFilter] = useState("All locations");
+  const [dateFilter] = useState("Today");
+  const [locationFilter] = useState("All locations");
 
   // Modal states
   const [isOpenModalOpen, setIsOpenModalOpen] = useState(false);
@@ -114,7 +110,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsOpenModalOpen(true)}
-              className="px-4 py-2 bg-[#008060] hover:bg-[#004C3F] text-white rounded-lg text-sm font-semibold flex items-center gap-2 shadow-sm transition-colors"
+              className="px-4 py-2 bg-[#111111] hover:bg-black text-white rounded-lg text-sm font-semibold flex items-center gap-2 shadow-2xs transition-colors"
             >
               <Plus className="w-4 h-4" />
               Open session
@@ -161,7 +157,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
           </div>
           <div className="bg-white p-4 rounded-xl border border-[#E1E3E5] shadow-2xs">
             <div className="text-xs text-zinc-500 font-medium">Discrepancies</div>
-            <div className={`text-xl font-bold mt-1 ${totalDiscrepancy < 0 ? "text-rose-600" : totalDiscrepancy > 0 ? "text-emerald-600" : "text-zinc-900"}`}>
+            <div className={`text-xl font-bold mt-1 ${totalDiscrepancy < 0 ? "text-rose-600" : "text-zinc-900"}`}>
               Rs {totalDiscrepancy.toFixed(2)}
             </div>
           </div>
@@ -175,7 +171,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
               onClick={() => setActiveTab("all")}
               className={`py-3.5 text-xs font-semibold border-b-2 transition-colors ${
                 activeTab === "all"
-                  ? "border-[#008060] text-[#008060]"
+                  ? "border-neutral-900 text-neutral-900"
                   : "border-transparent text-zinc-500 hover:text-zinc-800"
               }`}
             >
@@ -185,7 +181,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
               onClick={() => setActiveTab("open")}
               className={`py-3.5 text-xs font-semibold border-b-2 transition-colors ${
                 activeTab === "open"
-                  ? "border-[#008060] text-[#008060]"
+                  ? "border-neutral-900 text-neutral-900"
                   : "border-transparent text-zinc-500 hover:text-zinc-800"
               }`}
             >
@@ -195,7 +191,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
               onClick={() => setActiveTab("closed")}
               className={`py-3.5 text-xs font-semibold border-b-2 transition-colors ${
                 activeTab === "closed"
-                  ? "border-[#008060] text-[#008060]"
+                  ? "border-neutral-900 text-neutral-900"
                   : "border-transparent text-zinc-500 hover:text-zinc-800"
               }`}
             >
@@ -214,7 +210,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
               </p>
               <button
                 onClick={() => setIsOpenModalOpen(true)}
-                className="px-4 py-2 bg-[#008060] hover:bg-[#004C3F] text-white rounded-lg text-xs font-semibold transition-colors"
+                className="px-4 py-2 bg-[#111111] hover:bg-black text-white rounded-lg text-xs font-semibold transition-colors"
               >
                 Open register session
               </button>
@@ -255,14 +251,14 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                         {s.cash_at_close !== undefined && s.cash_at_close !== null ? `Rs ${Number(s.cash_at_close).toFixed(2)}` : "—"}
                       </td>
                       <td className={`py-3.5 px-4 text-right font-mono font-medium ${
-                        Number(s.discrepancy) < 0 ? "text-rose-600" : Number(s.discrepancy) > 0 ? "text-emerald-600" : "text-zinc-500"
+                        Number(s.discrepancy) < 0 ? "text-rose-600" : "text-zinc-700"
                       }`}>
                         {s.discrepancy ? `Rs ${Number(s.discrepancy).toFixed(2)}` : "—"}
                       </td>
                       <td className="py-3.5 px-4 text-center">
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium capitalize ${
                           s.status === "open"
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            ? "bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb]"
                             : "bg-zinc-100 text-zinc-600"
                         }`}>
                           {s.status}
@@ -322,7 +318,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                   type="text"
                   value={registerName}
                   onChange={(e) => setRegisterName(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#008060]"
+                  className="w-full px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   required
                 />
               </div>
@@ -337,7 +333,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                   value={openingFloat}
                   onChange={(e) => setOpeningFloat(e.target.value)}
                   placeholder="0.00"
-                  className="w-full px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#008060]"
+                  className="w-full px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   required
                 />
                 <p className="text-[11px] text-zinc-500 mt-1">Starting cash present in drawer before sales</p>
@@ -354,7 +350,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-4 py-1.5 bg-[#008060] hover:bg-[#004C3F] text-white rounded-lg text-xs font-semibold disabled:opacity-50"
+                  className="px-4 py-1.5 bg-[#111111] hover:bg-black text-white rounded-lg text-xs font-semibold disabled:opacity-50"
                 >
                   {isPending ? "Opening..." : "Confirm & Open"}
                 </button>
@@ -413,14 +409,14 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                   value={closingCash}
                   onChange={(e) => setClosingCash(e.target.value)}
                   placeholder="0.00"
-                  className="w-full px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#008060]"
+                  className="w-full px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   required
                   autoFocus
                 />
                 {closingCash && (
                   <p className="text-[11px] mt-1 font-medium">
                     {parseFloat(closingCash) === (Number(closingSession.cash_at_open) + Number(closingSession.cash_activity)) ? (
-                      <span className="text-emerald-600 flex items-center gap-1">
+                      <span className="text-zinc-700 flex items-center gap-1 font-semibold">
                         <CheckCircle2 className="w-3.5 h-3.5" /> Drawer balanced perfectly
                       </span>
                     ) : (

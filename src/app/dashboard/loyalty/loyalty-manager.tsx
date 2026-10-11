@@ -176,7 +176,7 @@ export function LoyaltyManager({ customers, transactions }: LoyaltyManagerProps)
                 <div className="flex items-center gap-3">
                   <span
                     className={`font-mono font-bold ${
-                      tx.points > 0 ? "text-emerald-700" : "text-red-700"
+                      tx.points > 0 ? "text-[#111111]" : "text-red-700"
                     }`}
                   >
                     {tx.points > 0 ? `+${tx.points}` : tx.points} pts
@@ -220,7 +220,7 @@ export function LoyaltyManager({ customers, transactions }: LoyaltyManagerProps)
                   value={pointsDelta}
                   onChange={(e) => setPointsDelta(Number(e.target.value))}
                   placeholder="e.g. 200 or -50"
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none font-mono"
+                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none font-mono"
                 />
               </div>
 
@@ -232,7 +232,7 @@ export function LoyaltyManager({ customers, transactions }: LoyaltyManagerProps)
                   placeholder="e.g. Purchase reward bonus or Goodwill credit"
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#091A17] outline-none"
+                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none"
                 />
               </div>
 
@@ -247,7 +247,7 @@ export function LoyaltyManager({ customers, transactions }: LoyaltyManagerProps)
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-[#091A17] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#13362f] disabled:opacity-50"
+                  className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#222222] disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Apply Adjustment"}
                 </button>

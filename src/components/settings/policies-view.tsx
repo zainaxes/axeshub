@@ -59,8 +59,8 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
   const getStatusBadge = (policy: StorePolicy) => {
     if (policy.status === "published") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#e9e9e0]0" />
           Published
         </span>
       );
@@ -126,7 +126,7 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
           }}
           className="w-full flex items-center gap-2 p-3.5 rounded-2xl border border-border bg-card hover:bg-muted/40 transition-colors text-foreground font-semibold text-xs shadow-sm"
         >
-          <div className="p-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+          <div className="p-1 rounded-lg bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300">
             <Plus className="w-4 h-4" />
           </div>
           <span>Add rule</span>

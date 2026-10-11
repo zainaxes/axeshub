@@ -211,7 +211,7 @@ export class ZedEntityResolver {
     if (UUID_REGEX.test(trimmed)) {
       const { data } = await this.client
         .from("customer_profiles")
-        .select("id, name, email, phone, total_spent, vip_tier")
+        .select("id, name, email, phone")
         .eq("store_id", this.storeId)
         .eq("id", trimmed)
         .maybeSingle();
@@ -222,7 +222,7 @@ export class ZedEntityResolver {
           entity: {
             id: data.id,
             name: data.name,
-            details: `${data.phone || data.email} | Tier: ${data.vip_tier} | Spent: Rs. ${Number(data.total_spent || 0).toLocaleString()}`,
+            details: `${data.phone || data.email || "No contact info"}`,
             raw: data,
           },
         };
@@ -231,7 +231,7 @@ export class ZedEntityResolver {
 
     const { data: matches } = await this.client
       .from("customer_profiles")
-      .select("id, name, email, phone, total_spent, vip_tier")
+      .select("id, name, email, phone")
       .eq("store_id", this.storeId)
       .or(`name.ilike.%${trimmed}%,email.ilike.%${trimmed}%,phone.ilike.%${trimmed}%`)
       .limit(5);
@@ -247,7 +247,7 @@ export class ZedEntityResolver {
         entity: {
           id: c.id,
           name: c.name,
-          details: `${c.phone || c.email} | Tier: ${c.vip_tier} | Rs. ${Number(c.total_spent || 0).toLocaleString()} spent`,
+          details: `${c.phone || c.email || "No contact info"}`,
           raw: c,
         },
       };
@@ -261,7 +261,7 @@ export class ZedEntityResolver {
         matches: matches.map((c) => ({
           id: c.id,
           name: c.name,
-          details: `${c.phone || c.email} (${c.vip_tier})`,
+          details: `${c.phone || c.email || "No contact info"}`,
         })),
       },
     };
@@ -274,6 +274,8 @@ export class ZedEntityResolver {
     const trimmed = identifier.trim().toUpperCase();
     if (!trimmed) return { status: "not_found" };
 
+    let matches: { id: string; name: string; details: string; raw: any }[] = [];
+
     const { data: discounts } = await this.client
       .from("discounts")
       .select("id, title, code, discount_type, value, is_active")
@@ -281,20 +283,40 @@ export class ZedEntityResolver {
       .or(`code.ilike.%${trimmed}%,title.ilike.%${trimmed}%`)
       .limit(4);
 
-    if (!discounts || discounts.length === 0) {
+    if (discounts && discounts.length > 0) {
+      matches = discounts.map((d) => ({
+        id: d.id,
+        name: d.title || d.code || "Discount",
+        details: `Code: ${d.code || "Automatic"} | Value: ${d.value} | Active: ${d.is_active}`,
+        raw: d,
+      }));
+    } else {
+      // Fallback to coupons table if discounts migration is pending
+      const { data: coupons } = await this.client
+        .from("coupons")
+        .select("id, code, discount_type, discount_value, is_active")
+        .eq("store_id", this.storeId)
+        .ilike("code", `%${trimmed}%`)
+        .limit(4);
+
+      if (coupons && coupons.length > 0) {
+        matches = coupons.map((c) => ({
+          id: c.id,
+          name: c.code,
+          details: `Code: ${c.code} | Value: ${c.discount_value} (${c.discount_type}) | Active: ${c.is_active}`,
+          raw: c,
+        }));
+      }
+    }
+
+    if (matches.length === 0) {
       return { status: "not_found" };
     }
 
-    if (discounts.length === 1) {
-      const d = discounts[0];
+    if (matches.length === 1) {
       return {
         status: "found",
-        entity: {
-          id: d.id,
-          name: d.title || d.code || "Discount",
-          details: `Code: ${d.code || "Automatic"} | Value: ${d.value} | Active: ${d.is_active}`,
-          raw: d,
-        },
+        entity: matches[0],
       };
     }
 
@@ -303,10 +325,10 @@ export class ZedEntityResolver {
       ambiguous: {
         entityType: "discount",
         searchTerm: identifier,
-        matches: discounts.map((d) => ({
-          id: d.id,
-          name: d.title || d.code || "Discount",
-          details: `Code: ${d.code || "None"} (${d.discount_type})`,
+        matches: matches.map((m) => ({
+          id: m.id,
+          name: m.name,
+          details: m.details,
         })),
       },
     };

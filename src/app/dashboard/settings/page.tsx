@@ -15,41 +15,15 @@ export default async function SettingsPage() {
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
   // Proactively seed default system roles if this is a fresh store
-  await ensureStoreRolesSeeded(ctx.storeId);
+  try {
+    await ensureStoreRolesSeeded(ctx.storeId);
+  } catch {
+    // Non-fatal if table is unapplied
+  }
 
   const { data: store, error } = await supabase
     .from("stores")
-    .select(`
-      id,
-      name,
-      slug,
-      legal_business_name,
-      business_country_region,
-      business_tax_id,
-      contact_email,
-      phone_number,
-      address_street,
-      address_city,
-      address_state,
-      address_postal_code,
-      address_country,
-      currency,
-      backup_region,
-      unit_system,
-      weight_unit,
-      store_timezone,
-      order_id_prefix,
-      order_id_suffix,
-      auto_fulfill_mode,
-      auto_archive_orders,
-      brand_assets,
-      metafields_config,
-      plan_tier,
-      trial_status,
-      trial_ends_at,
-      collaborator_code,
-      collaborator_access_enabled
-    `)
+    .select("id, name, slug, whatsapp_number, contact_number, theme_config")
     .eq("id", ctx.storeId)
     .single();
 
@@ -61,42 +35,45 @@ export default async function SettingsPage() {
     );
   }
 
+  const tc = (store.theme_config as any) || {};
+  const gs = (tc.general_settings as any) || {};
+
   const typedStore: StoreGeneralSettings = {
     id: store.id,
-    name: store.name || "",
+    name: store.name || gs.name || "",
     slug: store.slug || "",
-    legal_business_name: store.legal_business_name || null,
-    business_country_region: store.business_country_region || "Pakistan",
-    business_tax_id: store.business_tax_id || null,
-    contact_email: store.contact_email || null,
-    phone_number: store.phone_number || null,
-    address_street: store.address_street || null,
-    address_city: store.address_city || null,
-    address_state: store.address_state || null,
-    address_postal_code: store.address_postal_code || null,
-    address_country: store.address_country || "Pakistan",
-    currency: store.currency || "PKR",
-    backup_region: store.backup_region || "Pakistan",
-    unit_system: (store.unit_system as any) || "metric",
-    weight_unit: (store.weight_unit as any) || "kg",
-    store_timezone: store.store_timezone || "Asia/Karachi",
-    order_id_prefix: store.order_id_prefix ?? "#",
-    order_id_suffix: store.order_id_suffix ?? "",
-    auto_fulfill_mode: (store.auto_fulfill_mode as any) || "none",
-    auto_archive_orders: store.auto_archive_orders ?? true,
-    brand_assets: store.brand_assets || {
+    legal_business_name: gs.legal_business_name || null,
+    business_country_region: gs.business_country_region || "Pakistan",
+    business_tax_id: gs.business_tax_id || null,
+    contact_email: gs.contact_email || null,
+    phone_number: store.contact_number || store.whatsapp_number || gs.phone_number || null,
+    address_street: gs.address_street || null,
+    address_city: gs.address_city || null,
+    address_state: gs.address_state || null,
+    address_postal_code: gs.address_postal_code || null,
+    address_country: gs.address_country || "Pakistan",
+    currency: gs.currency || "PKR",
+    backup_region: gs.backup_region || "Pakistan",
+    unit_system: (gs.unit_system as any) || "metric",
+    weight_unit: (gs.weight_unit as any) || "kg",
+    store_timezone: gs.store_timezone || "Asia/Karachi",
+    order_id_prefix: gs.order_id_prefix ?? "#",
+    order_id_suffix: gs.order_id_suffix ?? "",
+    auto_fulfill_mode: (gs.auto_fulfill_mode as any) || "none",
+    auto_archive_orders: gs.auto_archive_orders ?? true,
+    brand_assets: gs.brand_assets || {
       logo: null,
       cover: null,
       slogan: "",
       short_description: "",
-      colors: { primary: "#10b981", contrast: "#000000" },
+      colors: { primary: "#111111", contrast: "#000000" },
     },
-    metafields_config: store.metafields_config || [],
-    plan_tier: (store.plan_tier as any) || "basic",
-    trial_status: (store.trial_status as any) || "active",
-    trial_ends_at: store.trial_ends_at || new Date(Date.now() + 14 * 86400000).toISOString(),
-    collaborator_code: store.collaborator_code || null,
-    collaborator_access_enabled: store.collaborator_access_enabled ?? true,
+    metafields_config: gs.metafields_config || [],
+    plan_tier: (gs.plan_tier as any) || "basic",
+    trial_status: (gs.trial_status as any) || "active",
+    trial_ends_at: gs.trial_ends_at || new Date(Date.now() + 14 * 86400000).toISOString(),
+    collaborator_code: gs.collaborator_code || null,
+    collaborator_access_enabled: gs.collaborator_access_enabled ?? true,
   };
 
   return (

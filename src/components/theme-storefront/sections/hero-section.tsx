@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
+import { resolveStoreHref } from "@/lib/theme-engine/utils";
 
 interface HeroSectionProps {
   sectionId: string;
@@ -90,7 +91,7 @@ export function HeroSection({
             <div className="pt-3 flex flex-wrap gap-4 items-center justify-center">
               {settings.primaryCtaText && (
                 <Link
-                  href={settings.primaryCtaLink || `/s/${storeSlug}#catalog`}
+                  href={resolveStoreHref(settings.primaryCtaLink, storeSlug, `/s/${storeSlug}#catalog`)}
                   className="px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black bg-white hover:bg-neutral-100 transition-transform active:scale-95 shadow-xl flex items-center gap-2"
                   style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
                 >
@@ -100,7 +101,7 @@ export function HeroSection({
 
               {settings.secondaryCtaText && (
                 <Link
-                  href={settings.secondaryCtaLink || `/s/${storeSlug}/new-drops`}
+                  href={resolveStoreHref(settings.secondaryCtaLink, storeSlug, `/s/${storeSlug}/new-drops`)}
                   className="px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-md transition-transform active:scale-95 flex items-center gap-2"
                   style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
                 >
@@ -151,7 +152,7 @@ export function HeroSection({
 
             <div className="pt-2">
               <Link
-                href={settings.ctaLink || `/s/${storeSlug}#catalog`}
+                href={resolveStoreHref(settings.ctaLink, storeSlug, `/s/${storeSlug}#catalog`)}
                 className="inline-flex items-center gap-2 px-8 py-4 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-transform active:scale-95"
                 style={{
                   backgroundColor: globalSettings.colors.primary,

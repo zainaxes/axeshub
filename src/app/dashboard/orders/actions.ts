@@ -7,6 +7,18 @@ import { CourierLogisticsService } from "@/lib/couriers/courier-service";
 import type { CourierProvider } from "@/lib/couriers/types";
 import { enforcePermission } from "@/lib/settings/rbac";
 import { dispatchDomainEvent } from "@/lib/events/domain-events";
+import { adjustProductStockAtomic } from "@/lib/inventory";
+
+async function logOrderEventSafely(supabase: any, eventData: any) {
+  try {
+    const { error } = await supabase.from("order_events").insert(eventData);
+    if (error && error.code !== "PGRST205") {
+      console.warn("Order event logging warning:", error.message);
+    }
+  } catch {
+    // Gracefully handle unapplied cloud migrations
+  }
+}
 
 export async function updateFulfillmentStatus(
   orderId: string,
@@ -21,6 +33,23 @@ export async function updateFulfillmentStatus(
   await enforcePermission(ctx.storeId, ctx.userId, "orders.fulfill_orders");
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
+
+  // Stage C: Verify state transition
+  const { data: order, error: fetchErr } = await supabase
+    .from("orders")
+    .select("fulfillment_status, order_number, order_code, customer_name, customer_email, customer_phone, total_price")
+    .eq("id", orderId)
+    .eq("store_id", ctx.storeId)
+    .single();
+
+  if (fetchErr || !order) return { success: false, error: "Order not found" };
+
+  if (order.fulfillment_status === "cancelled") {
+    return { success: false, error: "Cannot change fulfillment status of a cancelled order" };
+  }
+  if (order.fulfillment_status === fulfillmentStatus) {
+    return { success: true };
+  }
 
   const updates: Record<string, any> = {
     fulfillment_status: fulfillmentStatus,
@@ -53,28 +82,30 @@ export async function updateFulfillmentStatus(
     return { success: false, error: error.message };
   }
 
+  // Stage C: Record chronological event
+  await logOrderEventSafely(supabase, {
+    order_id: orderId,
+    event_type: "fulfillment_status_updated",
+    actor_type: "STAFF",
+    actor_id: ctx.userId,
+    message: `Fulfillment status changed from ${order.fulfillment_status} to ${fulfillmentStatus}`,
+    metadata: { previous: order.fulfillment_status, current: fulfillmentStatus }
+  });
+
   // Task 83: Dispatch orders.fulfilled event
   if (fulfillmentStatus === "fulfilled" || fulfillmentStatus === "shipped") {
-    const { data: o } = await supabase
-      .from("orders")
-      .select("order_number, order_code, customer_name, customer_email, customer_phone, total_price")
-      .eq("id", orderId)
-      .maybeSingle();
-
-    if (o) {
-      dispatchDomainEvent({
-        storeId: ctx.storeId,
-        topic: "orders.fulfilled",
-        orderNumber: String(o.order_number),
-        orderCode: o.order_code,
-        customerName: o.customer_name,
-        customerEmail: o.customer_email || undefined,
-        customerPhone: o.customer_phone || undefined,
-        totalPrice: Number(o.total_price),
-        trackingNumber: trackingNumber || undefined,
-        courierName: courierName || undefined,
-      }).catch(() => {});
-    }
+    dispatchDomainEvent({
+      storeId: ctx.storeId,
+      topic: "orders.fulfilled",
+      orderNumber: String(order.order_number),
+      orderCode: order.order_code,
+      customerName: order.customer_name,
+      customerEmail: order.customer_email || undefined,
+      customerPhone: order.customer_phone || undefined,
+      totalPrice: Number(order.total_price),
+      trackingNumber: trackingNumber || undefined,
+      courierName: courierName || undefined,
+    }).catch(() => {});
   }
 
   revalidatePath("/dashboard/orders");
@@ -89,7 +120,24 @@ export async function updatePaymentStatus(
   const ctx = await getCurrentStoreContext();
   if (!ctx) throw new Error("Unauthorized");
 
+  // Stage D: Enforce permission for recording payment
+  await enforcePermission(ctx.storeId, ctx.userId, "orders.manage_all_locations");
+
   const supabase = await getScopedClient(ctx.isSuperAdmin);
+
+  // Stage C: Verify state transition
+  const { data: order, error: fetchErr } = await supabase
+    .from("orders")
+    .select("payment_status, order_number, order_code, customer_name, customer_email, customer_phone, total_price")
+    .eq("id", orderId)
+    .eq("store_id", ctx.storeId)
+    .single();
+
+  if (fetchErr || !order) return { success: false, error: "Order not found" };
+
+  if (order.payment_status === paymentStatus) {
+    return { success: true };
+  }
 
   const { error } = await supabase
     .from("orders")
@@ -102,26 +150,28 @@ export async function updatePaymentStatus(
     return { success: false, error: error.message };
   }
 
+  // Stage C: Record chronological event
+  await logOrderEventSafely(supabase, {
+    order_id: orderId,
+    event_type: "payment_status_updated",
+    actor_type: "STAFF",
+    actor_id: ctx.userId,
+    message: `Payment status changed from ${order.payment_status} to ${paymentStatus}`,
+    metadata: { previous: order.payment_status, current: paymentStatus }
+  });
+
   // Task 83: Dispatch payments.confirmed event
   if (paymentStatus === "paid") {
-    const { data: o } = await supabase
-      .from("orders")
-      .select("order_number, order_code, customer_name, customer_email, customer_phone, total_price")
-      .eq("id", orderId)
-      .maybeSingle();
-
-    if (o) {
-      dispatchDomainEvent({
-        storeId: ctx.storeId,
-        topic: "payments.confirmed",
-        orderNumber: String(o.order_number),
-        orderCode: o.order_code,
-        customerName: o.customer_name,
-        customerEmail: o.customer_email || undefined,
-        customerPhone: o.customer_phone || undefined,
-        totalPrice: Number(o.total_price),
-      }).catch(() => {});
-    }
+    dispatchDomainEvent({
+      storeId: ctx.storeId,
+      topic: "payments.confirmed",
+      orderNumber: String(order.order_number),
+      orderCode: order.order_code,
+      customerName: order.customer_name,
+      customerEmail: order.customer_email || undefined,
+      customerPhone: order.customer_phone || undefined,
+      totalPrice: Number(order.total_price),
+    }).catch(() => {});
   }
 
   revalidatePath("/dashboard/orders");
@@ -141,7 +191,23 @@ export async function cancelAndRestockOrder(
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  // If restock requested, query items first
+  // Stage C: Verify state transition
+  const { data: order, error: fetchErr } = await supabase
+    .from("orders")
+    .select("fulfillment_status, order_number, order_code, customer_name, customer_email, customer_phone, total_price")
+    .eq("id", orderId)
+    .eq("store_id", ctx.storeId)
+    .single();
+
+  if (fetchErr || !order) return { success: false, error: "Order not found" };
+
+  if (order.fulfillment_status === "cancelled") {
+    return { success: false, error: "Order is already cancelled" };
+  }
+  if (order.fulfillment_status === "shipped" || order.fulfillment_status === "delivered") {
+    return { success: false, error: "Cannot cancel an order that has already been shipped or delivered" };
+  }
+
   if (shouldRestock) {
     const { data: items } = await supabase
       .from("order_items")
@@ -150,19 +216,27 @@ export async function cancelAndRestockOrder(
       .eq("store_id", ctx.storeId);
 
     if (items && items.length > 0) {
-      for (const item of items) {
-        if (!item.product_id) continue;
-        const { data: prod } = await supabase
+      const productIds = Array.from(new Set(items.map((it) => it.product_id).filter(Boolean)));
+      if (productIds.length > 0) {
+        const { data: products } = await supabase
           .from("products")
-          .select("stock_quantity, stock_tracking_enabled")
-          .eq("id", item.product_id)
-          .single();
+          .select("id, stock_tracking_enabled")
+          .in("id", productIds)
+          .eq("store_id", ctx.storeId);
 
-        if (prod && prod.stock_tracking_enabled) {
-          await supabase
-            .from("products")
-            .update({ stock_quantity: prod.stock_quantity + item.quantity })
-            .eq("id", item.product_id);
+        const trackingEnabledMap = new Map(
+          products?.map((p) => [p.id, Boolean(p.stock_tracking_enabled)]) || []
+        );
+
+        const restockPayload = items
+          .filter((item) => item.product_id && trackingEnabledMap.get(item.product_id))
+          .map((item) => ({
+            product_id: item.product_id,
+            quantity: item.quantity,
+          }));
+
+        for (const item of restockPayload) {
+          await adjustProductStockAtomic(supabase, item.product_id, item.quantity);
         }
       }
     }
@@ -178,25 +252,27 @@ export async function cancelAndRestockOrder(
     return { success: false, error: error.message };
   }
 
-  // Task 83: Dispatch orders.cancelled event
-  const { data: o } = await supabase
-    .from("orders")
-    .select("order_number, order_code, customer_name, customer_email, customer_phone, total_price")
-    .eq("id", orderId)
-    .maybeSingle();
+  // Stage C: Record chronological event
+  await logOrderEventSafely(supabase, {
+    order_id: orderId,
+    event_type: "order_cancelled",
+    actor_type: "STAFF",
+    actor_id: ctx.userId,
+    message: `Order cancelled by staff. Restock requested: ${shouldRestock}`,
+    metadata: { restocked: shouldRestock }
+  });
 
-  if (o) {
-    dispatchDomainEvent({
-      storeId: ctx.storeId,
-      topic: "orders.cancelled",
-      orderNumber: String(o.order_number),
-      orderCode: o.order_code,
-      customerName: o.customer_name,
-      customerEmail: o.customer_email || undefined,
-      customerPhone: o.customer_phone || undefined,
-      totalPrice: Number(o.total_price),
-    }).catch(() => {});
-  }
+  // Task 83: Dispatch orders.cancelled event
+  dispatchDomainEvent({
+    storeId: ctx.storeId,
+    topic: "orders.cancelled",
+    orderNumber: String(order.order_number),
+    orderCode: order.order_code,
+    customerName: order.customer_name,
+    customerEmail: order.customer_email || undefined,
+    customerPhone: order.customer_phone || undefined,
+    totalPrice: Number(order.total_price),
+  }).catch(() => {});
 
   revalidatePath("/dashboard/orders");
   revalidatePath(`/dashboard/orders/${orderId}`);
@@ -206,6 +282,9 @@ export async function cancelAndRestockOrder(
 export async function updateAdminNotes(orderId: string, notes: string) {
   const ctx = await getCurrentStoreContext();
   if (!ctx) throw new Error("Unauthorized");
+
+  // Stage D: Enforce permission for editing admin notes
+  await enforcePermission(ctx.storeId, ctx.userId, "orders.manage_all_locations");
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
@@ -290,6 +369,16 @@ export async function dispatchOrderWithCourier(
   if (updateErr) {
     return { success: false, error: updateErr.message };
   }
+
+  // Stage C: Record chronological event
+  await logOrderEventSafely(supabase, {
+    order_id: orderId,
+    event_type: "fulfillment_status_updated",
+    actor_type: "STAFF",
+    actor_id: ctx.userId,
+    message: `Order shipped via ${provider.toUpperCase()} with tracking number ${trackingNumber}`,
+    metadata: { previous: order.fulfillment_status, current: "shipped", trackingNumber, provider }
+  });
 
   // Task 83: Dispatch orders.fulfilled event
   dispatchDomainEvent({

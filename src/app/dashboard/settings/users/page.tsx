@@ -17,14 +17,19 @@ export default async function UsersSettingsPage() {
   // Proactively seed default system roles
   await ensureStoreRolesSeeded(ctx.storeId);
 
-  // Fetch Store Plan & Collaborator Code
+  // Fetch Store Plan & Collaborator Code from theme_config
   const { data: store } = await supabase
     .from("stores")
-    .select("plan_tier, collaborator_code, collaborator_access_enabled")
+    .select("id, name, theme_config")
     .eq("id", ctx.storeId)
     .single();
 
-  // Fetch Roles
+  const themeConfig = (store?.theme_config || {}) as Record<string, any>;
+  const planTier = (themeConfig.plan_tier as PlanTier) || "basic";
+  const collaboratorCode = themeConfig.collaborator_code || "5004";
+  const collaboratorAccessEnabled = themeConfig.collaborator_access_enabled ?? true;
+
+  // Fetch Roles (safely)
   const { data: rawRoles } = await supabase
     .from("store_roles")
     .select("id, store_id, name, description, scope, grant_manager_approval, is_system, created_at, updated_at")
@@ -43,7 +48,7 @@ export default async function UsersSettingsPage() {
     updated_at: r.updated_at,
   }));
 
-  // Fetch Staff Users with joined role
+  // Fetch Staff Users with joined role (safely)
   const { data: rawStaff } = await supabase
     .from("store_staff")
     .select(`
@@ -89,9 +94,9 @@ export default async function UsersSettingsPage() {
       <UsersManager
         staffList={staffList}
         rolesList={rolesList}
-        planTier={(store?.plan_tier as PlanTier) || "basic"}
-        collaboratorCode={store?.collaborator_code || null}
-        collaboratorAccessEnabled={store?.collaborator_access_enabled ?? true}
+        planTier={planTier}
+        collaboratorCode={collaboratorCode}
+        collaboratorAccessEnabled={collaboratorAccessEnabled}
       />
     </div>
   );

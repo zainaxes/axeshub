@@ -142,7 +142,7 @@ const HORIZON_PRESET: ThemePreset = {
             primaryCtaText: "Shop Collection",
             primaryCtaLink: "#catalog",
             secondaryCtaText: "New Drops →",
-            secondaryCtaLink: "/s/[store]/new-drops",
+            secondaryCtaLink: "/new-drops",
           },
           blocks: [],
         },
@@ -358,7 +358,7 @@ const PRESTIGE_PRESET: ThemePreset = {
             primaryCtaText: "Discover Fragrances",
             primaryCtaLink: "#catalog",
             secondaryCtaText: "Atelier Story →",
-            secondaryCtaLink: "/s/[store]/pages/about",
+            secondaryCtaLink: "/pages/about",
           },
           blocks: [],
         },
@@ -767,7 +767,7 @@ const MAISON_PRESET: ThemePreset = {
             primaryCtaText: "Explore Botanicals",
             primaryCtaLink: "#catalog",
             secondaryCtaText: "Our Philosophy →",
-            secondaryCtaLink: "/s/[store]/pages/about",
+            secondaryCtaLink: "/pages/about",
           },
           blocks: [],
         },
@@ -782,7 +782,7 @@ const MAISON_PRESET: ThemePreset = {
             imageUrl: "https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop",
             imagePosition: "right",
             ctaText: "Read Ingredient Standards",
-            ctaLink: "/s/[store]/pages/ingredients",
+            ctaLink: "/pages/ingredients",
           },
           blocks: [],
         },
@@ -969,7 +969,7 @@ const CYBERCRAFT_PRESET: ThemePreset = {
             primaryCtaText: "Access Drop",
             primaryCtaLink: "#catalog",
             secondaryCtaText: "Archived Releases →",
-            secondaryCtaLink: "/s/[store]/new-drops",
+            secondaryCtaLink: "/new-drops",
           },
           blocks: [],
         },
@@ -1101,9 +1101,178 @@ export const THEME_CYBERCRAFT: ThemeDefinition = {
 };
 
 // ─────────────────────────────────────────────────────────────
+// 6. THEME 6: ZED PRO (STAR PRO - 11Eleven Store Circular Engine)
+// ─────────────────────────────────────────────────────────────
+const ZED_PRO_PRESET: ThemePreset = {
+  id: "zed_pro_default",
+  name: "Zed Pro Studio",
+  description: "High-fashion interactive circular engine inspired by 11Eleven Store. Features dynamic rotational inertia, front/back garment flip, right-anchored preview card, slide-over obsidian drawer, and view switching between Circle, ROW, Grid, and Store modes.",
+  thumbnail: "/img/themes/zed-pro-thumb.jpg",
+  globalSettings: createGlobalSettings({
+    brand: {
+      name: "11Eleven Store",
+      tagline: "Architectural Streetwear & Limited Studio Capsules",
+    },
+    colors: {
+      primary: "#141414",
+      background: "#F4F3F0",
+      surface: "#141414",
+      text: "#000000",
+      mutedText: "#737373",
+      border: "#E5E2DC",
+      accent: "#141414",
+      saleBadge: "#141414",
+      success: "#16a34a",
+    },
+    typography: {
+      headingFont: "Inter, sans-serif",
+      bodyFont: "Inter, sans-serif",
+      headingScale: 1.0,
+      bodyScale: 1.0,
+      letterSpacing: "-0.01em",
+    },
+    layout: {
+      maxContentWidth: 1440,
+      sectionSpacing: 0,
+      cardGap: 24,
+      containerPadding: 32,
+    },
+    buttons: {
+      borderRadius: 9999,
+      style: "pill",
+      textTransform: "none",
+    },
+    productCards: {
+      aspectRatio: "1:1",
+      showSecondImageOnHover: true,
+      showQuickAdd: true,
+      showBadges: true,
+      showSwatches: true,
+      titleLines: 1,
+    },
+  }),
+  templates: {
+    home: {
+      id: "home",
+      name: "Homepage (Interactive Circle)",
+      type: "home",
+      sections: [
+        {
+          id: "sec-zp-engine",
+          type: "zed-pro-engine",
+          settings: {
+            defaultView: "Circle",
+            brandTitle: "11Eleven Store",
+            shippingNotice: "Due to high demand please allow 7 weeks for your order to arrive.",
+          },
+          blocks: [],
+        },
+      ],
+    },
+    shop: {
+      id: "shop",
+      name: "Shop Hub (Editorial Showcase)",
+      type: "shop",
+      sections: [
+        {
+          id: "sec-zp-engine",
+          type: "zed-pro-engine",
+          settings: {
+            defaultView: "Store",
+            brandTitle: "11Eleven Store",
+          },
+          blocks: [],
+        },
+      ],
+    },
+    products: {
+      id: "products",
+      name: "All Products (Minimalist Grid)",
+      type: "products",
+      sections: [
+        {
+          id: "sec-zp-engine",
+          type: "zed-pro-engine",
+          settings: {
+            defaultView: "Grid",
+            brandTitle: "11Eleven Store",
+          },
+          blocks: [],
+        },
+      ],
+    },
+    "product-default": {
+      id: "product-default",
+      name: "Product Detail (Obsidian Drawer)",
+      type: "product",
+      sections: [
+        {
+          id: "sec-zp-engine",
+          type: "zed-pro-engine",
+          settings: {
+            defaultView: "Circle",
+            brandTitle: "11Eleven Store",
+          },
+          blocks: [],
+        },
+      ],
+    },
+    "collection-default": {
+      id: "collection-default",
+      name: "Category / Collection (ROW Arc)",
+      type: "collection",
+      sections: [
+        {
+          id: "sec-zp-engine",
+          type: "zed-pro-engine",
+          settings: {
+            defaultView: "ROW -",
+            brandTitle: "11Eleven Store",
+          },
+          blocks: [],
+        },
+      ],
+    },
+    cart: {
+      id: "cart",
+      name: "Cart Overview",
+      type: "cart",
+      sections: [
+        {
+          id: "sec-zp-engine",
+          type: "zed-pro-engine",
+          settings: {
+            defaultView: "Circle",
+            brandTitle: "11Eleven Store",
+          },
+          blocks: [],
+        },
+      ],
+    },
+  },
+};
+
+export const THEME_ZED_PRO: ThemeDefinition = {
+  id: "theme_zed_pro",
+  slug: "zed-pro",
+  name: "Zed Pro",
+  version: "1.0.0",
+  developer: "Zedot Creative Engineering",
+  description: "Flagship Star Pro high-fashion interactive circular engine inspired by 11Eleven Store. Features dynamic rotational inertia, front/back garment flip, right-anchored preview card, slide-over obsidian drawer, and seamless view switching between Circle, ROW, Grid, and Store modes.",
+  thumbnail: "/img/themes/zed-pro-thumb.jpg",
+  badge: "STAR PRO",
+  isPro: true,
+  isStar: true,
+  capabilities: STANDARD_CAPABILITIES,
+  presets: [ZED_PRO_PRESET],
+  defaultPresetId: "zed_pro_default",
+};
+
+// ─────────────────────────────────────────────────────────────
 // MASTER LIST OF PRODUCTION FLAGSHIP THEMES
 // ─────────────────────────────────────────────────────────────
 export const AVAILABLE_THEMES: ThemeDefinition[] = [
+  THEME_ZED_PRO,
   THEME_HORIZON,
   THEME_PRESTIGE,
   THEME_VELOCITY,

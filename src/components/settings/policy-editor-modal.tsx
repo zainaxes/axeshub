@@ -116,7 +116,7 @@ export function PolicyEditorModal({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-card">
           <div className="flex items-center gap-2.5">
-            <FileText className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <FileText className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
             <div>
               <h2 className="text-base font-semibold text-foreground">{policy.title}</h2>
               <p className="text-xs text-muted-foreground">
@@ -138,12 +138,12 @@ export function PolicyEditorModal({
           <div
             className={`mx-6 mt-4 p-3 rounded-xl text-xs flex items-center gap-2 border ${
               feedback.type === "success"
-                ? "bg-emerald-50/80 border-emerald-200 text-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-800/50 dark:text-emerald-300"
+                ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-300"
                 : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-300"
             }`}
           >
             {feedback.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
             ) : (
               <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
             )}
@@ -160,7 +160,7 @@ export function PolicyEditorModal({
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as PolicyStatus)}
-                className="w-full px-3 py-1.5 text-xs rounded-lg border border-border bg-card text-foreground focus:ring-2 focus:ring-emerald-500 font-medium"
+                className="w-full px-3 py-1.5 text-xs rounded-lg border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400 font-medium"
               >
                 <option value="no_policy_set">No policy set (Draft / Hidden)</option>
                 <option value="automated">Automated (System Default)</option>
@@ -173,13 +173,13 @@ export function PolicyEditorModal({
                 type="button"
                 onClick={handleGenerateTemplate}
                 disabled={isGenerating}
-                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#d6d6cb] bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 hover:bg-neutral-200/40 flex items-center gap-1.5 transition-colors"
                 title="Populate standard legal language"
               >
                 {isGenerating ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                  <Sparkles className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100" />
                 )}
                 Auto-generate Template
               </button>
@@ -206,7 +206,7 @@ export function PolicyEditorModal({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-emerald-500 font-medium"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400 font-medium"
               placeholder="e.g. Return and refund policy"
             />
           </div>
@@ -225,7 +225,7 @@ export function PolicyEditorModal({
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 rows={10}
-                className="w-full p-3.5 text-xs font-mono rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-emerald-500 leading-relaxed resize-y"
+                className="w-full p-3.5 text-xs font-mono rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400 leading-relaxed resize-y"
                 placeholder="Enter statutory policy terms, return periods, refund steps..."
               />
             )}
@@ -238,7 +238,7 @@ export function PolicyEditorModal({
                 type="checkbox"
                 checked={showInFooter}
                 onChange={(e) => setShowInFooter(e.target.checked)}
-                className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
               />
               <span className="font-medium text-foreground">Show in online store footer</span>
             </label>
@@ -248,7 +248,7 @@ export function PolicyEditorModal({
                 type="checkbox"
                 checked={showAtCheckout}
                 onChange={(e) => setShowAtCheckout(e.target.checked)}
-                className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
               />
               <span className="font-medium text-foreground">Show link at checkout</span>
             </label>
@@ -269,7 +269,7 @@ export function PolicyEditorModal({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="px-5 py-2 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-colors flex items-center gap-1.5 shadow-sm"
+            className="px-5 py-2 text-xs font-semibold rounded-xl bg-neutral-900 dark:bg-neutral-100 text-white hover:bg-neutral-800 transition-colors flex items-center gap-1.5 shadow-sm"
           >
             {isSaving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />

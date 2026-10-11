@@ -179,7 +179,7 @@ export class ZedDeterministicParser {
     }
     // Check policies list
     else if (
-      /(?:show\s+policies|list\s+policies|store\s+policies|legal\s+policies|view\s+policies)/i.test(raw)
+      /(?:show|list|view)\s+(?:store\s+|legal\s+)?policies|store\s+policies|legal\s+policies/i.test(raw)
     ) {
       matchedCommand = zedRegistry.getCommand("policies.list");
     }

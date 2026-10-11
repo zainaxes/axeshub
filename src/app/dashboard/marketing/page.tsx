@@ -15,21 +15,34 @@ export default async function MarketingDashboardPage() {
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch automation rules
-  const { data: rulesData } = await supabase
-    .from("automation_rules")
-    .select("*")
-    .eq("store_id", ctx.storeId)
-    .order("created_at", { ascending: false });
+  // Fetch automation rules and store theme config
+  const [rulesRes, abandonedRes, storeRes] = await Promise.all([
+    supabase
+      .from("automation_rules")
+      .select("*")
+      .eq("store_id", ctx.storeId)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("abandoned_checkouts")
+      .select("id", { count: "exact", head: true })
+      .eq("store_id", ctx.storeId)
+      .eq("recovered", false),
+    supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single(),
+  ]);
 
-  // Fetch count of pending abandoned checkouts
-  const { count: abandonedCount } = await supabase
-    .from("abandoned_checkouts")
-    .select("id", { count: "exact", head: true })
-    .eq("store_id", ctx.storeId)
-    .eq("recovered", false);
+  let rules: AutomationRule[] = [];
+  if (!rulesRes.error && rulesRes.data) {
+    rules = rulesRes.data as any;
+  } else {
+    const tc = (storeRes.data?.theme_config as any) || {};
+    rules = Array.isArray(tc.automation_rules) ? tc.automation_rules : [];
+  }
 
-  const rules: AutomationRule[] = (rulesData as any) || [];
+  const abandonedCount = abandonedRes.count || 0;
 
   return (
     <div className="space-y-6">

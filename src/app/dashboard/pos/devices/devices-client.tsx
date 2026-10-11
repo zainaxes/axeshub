@@ -8,16 +8,13 @@ import {
   Tablet, 
   Monitor, 
   Plus, 
-  CheckCircle2, 
   Clock, 
   AlertCircle,
   X,
-  Wifi,
-  KeyRound,
-  ShieldCheck
+  Wifi
 } from "lucide-react";
 import type { PosDevice } from "@/lib/types";
-import { addPosDevice } from "../actions";
+import { addPosDevice, deletePosDevice } from "../actions";
 
 interface DevicesClientProps {
   initialDevices: PosDevice[];
@@ -57,6 +54,13 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
     });
   };
 
+  const handleUnpair = (deviceId: string) => {
+    startTransition(async () => {
+      await deletePosDevice(deviceId);
+      setDevices(devices.filter(d => d.id !== deviceId));
+    });
+  };
+
   return (
     <div className="min-h-screen bg-[#F6F6F7] text-[#1A1A1A]">
       {/* Top Header */}
@@ -76,7 +80,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
           </div>
           <button
             onClick={handleOpenAddModal}
-            className="px-4 py-2 bg-[#008060] hover:bg-[#004C3F] text-white rounded-lg text-sm font-semibold flex items-center gap-2 shadow-sm transition-colors"
+            className="px-4 py-2 bg-[#111111] hover:bg-black text-white rounded-lg text-sm font-semibold flex items-center gap-2 shadow-2xs transition-colors"
           >
             <Plus className="w-4 h-4" />
             Add device
@@ -90,7 +94,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
             {/* Terminal graphic */}
             <div className="w-20 h-20 rounded-2xl bg-zinc-50 border border-zinc-200 flex items-center justify-center mx-auto mb-5 text-zinc-500 shadow-2xs relative">
               <Tablet className="w-10 h-10 text-zinc-700" />
-              <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-[#008060] rounded-full flex items-center justify-center text-white ring-2 ring-white">
+              <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-[#111111] rounded-full flex items-center justify-center text-white ring-2 ring-white">
                 <Wifi className="w-3.5 h-3.5" />
               </div>
             </div>
@@ -102,7 +106,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
 
             <button
               onClick={handleOpenAddModal}
-              className="px-5 py-2.5 bg-[#008060] hover:bg-[#004C3F] text-white rounded-lg text-sm font-semibold transition-colors shadow-2xs inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-[#111111] hover:bg-black text-white rounded-lg text-sm font-semibold transition-colors shadow-2xs inline-flex items-center gap-2"
             >
               <Plus className="w-4 h-4" />
               Add device
@@ -135,12 +139,12 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>
                       {device.status}
                     </span>
                     <button 
-                      onClick={() => setDevices(devices.filter(d => d.id !== device.id))}
+                      onClick={() => handleUnpair(device.id)}
                       className="text-xs text-zinc-400 hover:text-rose-600 font-medium"
                     >
                       Unpair
@@ -176,14 +180,14 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
               )}
 
               {/* Pairing code banner */}
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
-                <div className="text-[11px] font-semibold text-emerald-800 uppercase tracking-wider mb-1">
+              <div className="bg-[#fbfbfa] border border-[#d6d6cb] rounded-xl p-4 text-center">
+                <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider mb-1">
                   One-Time Pairing Passcode
                 </div>
-                <div className="text-2xl font-mono font-bold text-emerald-900 tracking-widest my-1">
+                <div className="text-2xl font-mono font-bold text-[#111111] tracking-widest my-1">
                   {pairingOtp}
                 </div>
-                <div className="text-[11px] text-emerald-700 flex items-center justify-center gap-1">
+                <div className="text-[11px] text-[#777770] flex items-center justify-center gap-1">
                   <Clock className="w-3 h-3" /> Valid for 10 minutes on mobile register
                 </div>
               </div>
@@ -197,7 +201,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                   value={deviceName}
                   onChange={(e) => setDeviceName(e.target.value)}
                   placeholder="e.g. Counter 1 iPad"
-                  className="w-full px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#008060]"
+                  className="w-full px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   required
                 />
               </div>
@@ -212,7 +216,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                     onClick={() => setDeviceType("tablet")}
                     className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-all ${
                       deviceType === "tablet"
-                        ? "border-[#008060] bg-emerald-50/50 text-[#008060] ring-1 ring-[#008060]"
+                        ? "border-[#111111] bg-[#e9e9e0] text-[#111111] ring-1 ring-[#111111]"
                         : "border-[#D2D5D8] text-zinc-600 hover:bg-zinc-50"
                     }`}
                   >
@@ -224,7 +228,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                     onClick={() => setDeviceType("terminal")}
                     className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-all ${
                       deviceType === "terminal"
-                        ? "border-[#008060] bg-emerald-50/50 text-[#008060] ring-1 ring-[#008060]"
+                        ? "border-[#111111] bg-[#e9e9e0] text-[#111111] ring-1 ring-[#111111]"
                         : "border-[#D2D5D8] text-zinc-600 hover:bg-zinc-50"
                     }`}
                   >
@@ -236,7 +240,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                     onClick={() => setDeviceType("phone")}
                     className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-all ${
                       deviceType === "phone"
-                        ? "border-[#008060] bg-emerald-50/50 text-[#008060] ring-1 ring-[#008060]"
+                        ? "border-[#111111] bg-[#e9e9e0] text-[#111111] ring-1 ring-[#111111]"
                         : "border-[#D2D5D8] text-zinc-600 hover:bg-zinc-50"
                     }`}
                   >
@@ -257,7 +261,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-4 py-1.5 bg-[#008060] hover:bg-[#004C3F] text-white rounded-lg text-xs font-semibold disabled:opacity-50"
+                  className="px-4 py-1.5 bg-[#111111] hover:bg-black text-white rounded-lg text-xs font-semibold disabled:opacity-50"
                 >
                   {isPending ? "Pairing..." : "Confirm & Pair"}
                 </button>

@@ -361,12 +361,12 @@ export function NotificationsView({
         <div
           className={`p-4 rounded-xl flex items-center gap-3 border text-sm transition-all duration-300 ${
             statusMessage.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200"
+              ? "bg-[#e9e9e0] border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/40 dark:border-neutral-700 dark:text-neutral-200"
               : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
           ) : (
             <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-600 dark:text-rose-400" />
           )}
@@ -574,7 +574,7 @@ export function NotificationsView({
                             className={`px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors ${
                               tpl.is_enabled
                                 ? "bg-muted text-foreground border-border hover:bg-muted/80"
-                                : "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900"
+                                : "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 border-[#d6d6cb] hover:bg-[#e9e9e0] dark:bg-neutral-800/40 dark:text-neutral-300 dark:border-neutral-700"
                             }`}
                           >
                             {tpl.is_enabled ? "Enabled" : "Disabled"}
@@ -787,7 +787,7 @@ export function NotificationsView({
                     <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-muted text-muted-foreground uppercase">
                       {wh.format}
                     </span>
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800 dark:text-neutral-300">
                       Active
                     </span>
                   </div>
@@ -852,7 +852,7 @@ export function NotificationsView({
                   <div className="flex items-center gap-2">
                     <span
                       className={`inline-block w-2 h-2 rounded-full ${
-                        del.success ? "bg-emerald-500" : "bg-rose-500"
+                        del.success ? "bg-[#e9e9e0]0" : "bg-rose-500"
                       }`}
                     />
                     <span className="text-foreground">{del.event_type}</span>

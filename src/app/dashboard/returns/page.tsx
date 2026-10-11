@@ -37,8 +37,29 @@ export default async function ReturnsDashboardPage(props: {
     query = query.eq("request_type", searchParams.type);
   }
 
-  const { data: returnsData } = await query;
-  const returns: OrderReturn[] = (returnsData as any) || [];
+  const { data: returnsData, error: returnsError } = await query;
+  let returns: OrderReturn[] = (returnsData as any) || [];
+
+  if (returnsError || !returnsData) {
+    const { data: storeRow } = await supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single();
+
+    const tc = (storeRow?.theme_config as any) || {};
+    let fallbackReturns: OrderReturn[] = Array.isArray(tc.order_returns) ? tc.order_returns : [];
+
+    if (searchParams.status && searchParams.status !== "all") {
+      fallbackReturns = fallbackReturns.filter((r) => r.status === searchParams.status);
+    }
+
+    if (searchParams.type && searchParams.type !== "all") {
+      fallbackReturns = fallbackReturns.filter((r) => r.request_type === searchParams.type);
+    }
+
+    returns = fallbackReturns;
+  }
 
   return (
     <div className="space-y-6">

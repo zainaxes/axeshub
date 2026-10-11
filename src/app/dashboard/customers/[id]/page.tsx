@@ -82,8 +82,8 @@ export default async function AdminCustomerDetailPage({ params }: CustomerDetail
               <h1 className="text-2xl font-bold tracking-tight text-foreground">
                 {customer.name}
               </h1>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-bold uppercase bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-                <ShieldCheck className="w-3.5 h-3.5" /> Active &amp; Verified
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-bold uppercase bg-[#e9e9e0] text-black border border-black/10">
+                <ShieldCheck className="w-3.5 h-3.5 text-black" /> Active &amp; Verified
               </span>
             </div>
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-4">
@@ -210,8 +210,8 @@ export default async function AdminCustomerDetailPage({ params }: CustomerDetail
 
             <div className="space-y-4 text-xs">
               <div className="flex items-start gap-3">
-                <div className="w-7 h-7 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <div className="w-7 h-7 rounded-full bg-[#e9e9e0] text-black flex items-center justify-center shrink-0 mt-0.5 border border-black/10">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-black" />
                 </div>
                 <div>
                   <div className="font-bold text-foreground">Customer Account Created &amp; Verified</div>
@@ -272,7 +272,7 @@ export default async function AdminCustomerDetailPage({ params }: CustomerDetail
                         {addr.first_name} {addr.last_name}
                       </span>
                       {addr.is_default && (
-                        <span className="text-[10px] font-bold uppercase bg-emerald-500/10 text-emerald-600 px-1.5 py-0.5 rounded">
+                        <span className="text-[10px] font-bold uppercase bg-[#e9e9e0] text-black px-2 py-0.5 rounded border border-black/10">
                           Default
                         </span>
                       )}
@@ -304,11 +304,11 @@ export default async function AdminCustomerDetailPage({ params }: CustomerDetail
             <div className="space-y-3 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Email Marketing</span>
-                <span className="font-bold text-emerald-600">Subscribed</span>
+                <span className="font-semibold text-foreground">Subscribed</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">SMS / WhatsApp</span>
-                <span className="font-bold text-emerald-600">Transactional Updates</span>
+                <span className="font-semibold text-foreground">Transactional Updates</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Data Subject Export</span>

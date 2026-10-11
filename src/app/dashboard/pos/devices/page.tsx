@@ -12,13 +12,24 @@ export default async function PosDevicesPage() {
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  const { data: deviceRows } = await supabase
+  const { data: deviceRows, error: devErr } = await supabase
     .from("pos_devices")
     .select("*")
     .eq("store_id", ctx.storeId)
     .order("created_at", { ascending: false });
 
-  const devices: PosDevice[] = (deviceRows || []) as PosDevice[];
+  let devices: PosDevice[] = (deviceRows || []) as PosDevice[];
+
+  if (devErr || !deviceRows) {
+    const { data: storeRow } = await supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single();
+
+    const tc = (storeRow?.theme_config as any) || {};
+    devices = (tc.pos_devices || []) as PosDevice[];
+  }
 
   return <DevicesClient initialDevices={devices} />;
 }

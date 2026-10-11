@@ -161,7 +161,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-lg">
+        <div className="flex items-center gap-2 p-3 text-sm text-[#111111] dark:text-neutral-200 bg-[#e9e9e0] dark:bg-neutral-800/40 border border-[#d6d6cb] dark:border-neutral-700 rounded-lg">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{success}</span>
         </div>
@@ -172,7 +172,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <h2 className="text-base font-bold text-foreground">Configurations</h2>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 uppercase">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e9e9e0] dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb] uppercase">
               Active
             </span>
           </div>
@@ -202,7 +202,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
               value="phone_or_email"
               checked={contactMethod === "phone_or_email"}
               onChange={() => setContactMethod("phone_or_email")}
-              className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
             />
             <div>
               <span className="text-xs font-semibold text-foreground block">
@@ -221,7 +221,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
               value="email_only"
               checked={contactMethod === "email_only"}
               onChange={() => setContactMethod("email_only")}
-              className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
             />
             <div>
               <span className="text-xs font-semibold text-foreground block">
@@ -241,7 +241,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
               type="checkbox"
               checked={showShopTrackingLink}
               onChange={(e) => setShowShopTrackingLink(e.target.checked)}
-              className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
             />
             <div>
               <span className="text-xs font-semibold text-foreground block">
@@ -269,7 +269,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
             type="checkbox"
             checked={requireSignin}
             onChange={(e) => setRequireSignin(e.target.checked)}
-            className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+            className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
           />
           <div>
             <span className="text-xs font-semibold text-foreground block">
@@ -374,7 +374,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                 type="checkbox"
                 checked={emailMarketingEnabled}
                 onChange={(e) => setEmailMarketingEnabled(e.target.checked)}
-                className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+                className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
               />
               <span className="text-xs font-semibold text-foreground">
                 Email marketing collection at checkout
@@ -395,7 +395,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                     type="checkbox"
                     checked={emailMarketingPreselect}
                     onChange={(e) => setEmailMarketingPreselect(e.target.checked)}
-                    className="rounded text-emerald-600 focus:ring-emerald-500"
+                    className="rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                   />
                   <span>Preselect the sign-up checkbox</span>
                 </label>
@@ -410,7 +410,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                 type="checkbox"
                 checked={smsMarketingEnabled}
                 onChange={(e) => setSmsMarketingEnabled(e.target.checked)}
-                className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+                className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
               />
               <span className="text-xs font-semibold text-foreground">
                 SMS marketing collection at checkout
@@ -437,7 +437,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                 type="checkbox"
                 checked={whatsappMarketingEnabled}
                 onChange={(e) => setWhatsappMarketingEnabled(e.target.checked)}
-                className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+                className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
               />
               <span className="text-xs font-semibold text-foreground">
                 WhatsApp marketing &amp; dispatch updates
@@ -473,7 +473,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
             type="checkbox"
             checked={tippingEnabled}
             onChange={(e) => setTippingEnabled(e.target.checked)}
-            className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+            className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
           />
           <div>
             <span className="text-xs font-semibold text-foreground block">
@@ -512,7 +512,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
           </div>
           <Link
             href="/dashboard/theme"
-            className="text-xs text-emerald-600 hover:underline flex items-center gap-1"
+            className="text-xs text-neutral-900 dark:text-neutral-100 hover:underline flex items-center gap-1"
           >
             <span>Edit checkout content</span>
             <ExternalLink className="w-3 h-3" />
@@ -545,7 +545,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
               type="checkbox"
               checked={useShippingAsBilling}
               onChange={(e) => setUseShippingAsBilling(e.target.checked)}
-              className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
             />
             <div>
               <span className="text-xs font-semibold text-foreground block">
@@ -567,7 +567,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                   Prevent bot hoarding and restrict bulk purchases to genuine customer quantities.
                 </span>
               </div>
-              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/20">
+              <span className="text-[10px] font-bold text-neutral-900 dark:text-neutral-100 bg-[#e9e9e0] dark:bg-neutral-800/40 px-2 py-0.5 rounded border border-[#d6d6cb]">
                 Recommended
               </span>
             </div>
@@ -577,7 +577,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                 type="checkbox"
                 checked={addToCartLimitEnabled}
                 onChange={(e) => setAddToCartLimitEnabled(e.target.checked)}
-                className="rounded text-emerald-600 focus:ring-emerald-500"
+                className="rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
               />
               <span className="text-xs text-foreground">Maximum quantity per product:</span>
               <input
@@ -616,7 +616,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
         <button
           type="submit"
           disabled={saving}
-          className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors disabled:opacity-50 shadow-xs"
+          className="px-5 py-2.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 text-sm font-semibold transition-colors disabled:opacity-50 shadow-xs"
         >
           {saving ? "Saving settings..." : "Save checkout settings"}
         </button>

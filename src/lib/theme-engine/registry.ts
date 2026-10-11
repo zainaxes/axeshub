@@ -17,7 +17,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
     description: "Top-level promotional or informational message strip.",
     settings: [
       { id: "text", type: "text", label: "Announcement Text", default: "COMPLIMENTARY EXPRESS DELIVERY ON ORDERS OVER PKR 3,000 // CASH ON DELIVERY AVAILABLE" },
-      { id: "linkUrl", type: "text", label: "Link URL", default: "/s/[store]/collections" },
+      { id: "linkUrl", type: "text", label: "Link URL", default: "/collections" },
       { id: "bgColor", type: "color", label: "Background Color", default: "#0f172a" },
       { id: "textColor", type: "color", label: "Text Color", default: "#f8fafc" },
       { id: "showCloseButton", type: "toggle", label: "Dismissable", default: false },
@@ -446,6 +446,33 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
     settings: [
       { id: "title", type: "text", label: "Document Title", default: "About Our Atelier" },
       { id: "content", type: "textarea", label: "Article Body (Markdown / Plain Text)", default: "" },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  // 18. ZED PRO FLAGSHIP INTERACTIVE ENGINE (11ELEVEN STORE)
+  // ─────────────────────────────────────────────────────────────
+  "zed-pro-engine": {
+    type: "zed-pro-engine",
+    name: "Zed Pro Interactive Engine",
+    category: "merchandising",
+    allowedTemplates: ["home", "shop", "products"],
+    description: "Multi-modal luxury streetwear engine featuring 360 circular rotational inertia, hover garment flips, right preview card, and obsidian slide-over detail drawer.",
+    settings: [
+      {
+        id: "defaultView",
+        type: "select",
+        label: "Default View Mode",
+        default: "Circle",
+        options: [
+          { label: "Circle 360 Ring", value: "Circle" },
+          { label: "ROW - Vertical Arc", value: "ROW -" },
+          { label: "Minimalist Grid", value: "Grid" },
+          { label: "Editorial Store", value: "Store" },
+        ],
+      },
+      { id: "brandTitle", type: "text", label: "Brand Logo Text Override", default: "11Eleven Store" },
+      { id: "shippingNotice", type: "text", label: "Demand Notice Callout", default: "Due to high demand please allow 7 weeks for your order to arrive." },
     ],
   },
 };

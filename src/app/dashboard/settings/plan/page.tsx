@@ -15,13 +15,14 @@ export default async function PlanSettingsPage() {
 
   const { data: store } = await supabase
     .from("stores")
-    .select("plan_tier, trial_status, trial_ends_at")
+    .select("id, name, theme_config")
     .eq("id", ctx.storeId)
     .single();
 
-  const planTier = (store?.plan_tier as PlanTier) || "basic";
-  const trialStatus = (store?.trial_status as TrialStatus) || "active";
-  const trialEndsAt = store?.trial_ends_at || new Date(Date.now() + 14 * 86400000).toISOString();
+  const themeConfig = (store?.theme_config || {}) as Record<string, any>;
+  const planTier = (themeConfig.plan_tier as PlanTier) || "basic";
+  const trialStatus = (themeConfig.trial_status as TrialStatus) || "active";
+  const trialEndsAt = themeConfig.trial_ends_at || new Date(Date.now() + 14 * 86400000).toISOString();
 
   return (
     <div className="p-4 sm:p-6 max-w-5xl mx-auto">

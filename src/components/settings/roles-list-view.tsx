@@ -57,7 +57,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
       case "point_of_sale":
         return <Smartphone className="w-3.5 h-3.5 text-blue-600" />;
       case "store":
-        return <Store className="w-3.5 h-3.5 text-emerald-600" />;
+        return <Store className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100" />;
       case "organization":
         return <Building className="w-3.5 h-3.5 text-purple-600" />;
     }
@@ -88,7 +88,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/settings/roles/new"
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-xs"
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 transition-colors shadow-xs"
           >
             <Plus className="w-4 h-4" />
             <span>Add role</span>
@@ -112,7 +112,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
               onClick={() => setScopeFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 scopeFilter === tab.id
-                  ? "bg-emerald-600 text-white font-semibold"
+                  ? "bg-neutral-900 dark:bg-neutral-100 text-white font-semibold"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
               }`}
             >
@@ -130,7 +130,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search roles..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-border bg-background focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-border bg-background focus:outline-none focus:ring-1 focus:ring-neutral-400"
             />
           </div>
 
@@ -164,7 +164,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                    <h3 className="text-sm font-semibold text-foreground group-hover:text-neutral-900 dark:text-neutral-100 dark:group-hover:text-neutral-300 transition-colors">
                       {role.name}
                     </h3>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-muted border border-border text-muted-foreground">
@@ -203,7 +203,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
           href="https://help.shopify.com/manual/your-account/staff-permissions"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-medium text-emerald-600 hover:underline flex items-center gap-1"
+          className="text-xs font-medium text-neutral-900 dark:text-neutral-100 hover:underline flex items-center gap-1"
         >
           <span>Learn more about roles and scopes</span>
           <ExternalLink className="w-3 h-3" />

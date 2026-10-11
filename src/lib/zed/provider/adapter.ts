@@ -105,7 +105,6 @@ export class CloudAIProviderAdapter implements AIProviderAdapter {
     try {
       // If external provider is Gemini
       if (this.providerId === "gemini") {
-        // Structured prompt mapping for Gemini function/tool calling
         const toolDefinitions = availableCommands.map((c) => ({
           name: c.id.replace(/\./g, "_"),
           description: c.description,
@@ -118,24 +117,41 @@ export class CloudAIProviderAdapter implements AIProviderAdapter {
           },
         }));
 
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${this.defaultModel}:generateContent?key=${this.apiKey}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ role: "user", parts: [{ text: input }] }],
-              tools: [{ functionDeclarations: toolDefinitions }],
-              toolConfig: { functionCallingConfig: { mode: "AUTO" } },
-            }),
-          }
+        const requestedModel =
+          this.defaultModel === "gemini-2.5-flash" ? "gemini-3.8-flash" : this.defaultModel;
+        const candidateModels = Array.from(
+          new Set([requestedModel, "gemini-3.8-flash", "gemini-2.0-flash", "gemini-1.5-flash"])
         );
 
-        if (!response.ok) {
-          throw new Error(`Gemini API error ${response.status}: ${await response.text()}`);
+        let data: any = null;
+        let lastErrorText = "";
+
+        for (const model of candidateModels) {
+          const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${this.apiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ role: "user", parts: [{ text: input }] }],
+                tools: [{ functionDeclarations: toolDefinitions }],
+                toolConfig: { functionCallingConfig: { mode: "AUTO" } },
+              }),
+            }
+          );
+
+          if (response.ok) {
+            data = await response.json();
+            break;
+          } else {
+            lastErrorText = await response.text();
+          }
         }
 
-        const data = await response.json();
+        if (!data) {
+          throw new Error(`Gemini API error: ${lastErrorText}`);
+        }
+
         const call = data.candidates?.[0]?.content?.parts?.[0]?.functionCall;
 
         if (call && call.name) {
@@ -204,7 +220,7 @@ export class ZedProviderManager {
     if (clientOrConfig?.apiKey) {
       return new CloudAIProviderAdapter(
         clientOrConfig.providerId || "gemini",
-        clientOrConfig.modelId || "gemini-2.5-flash",
+        clientOrConfig.modelId || "gemini-3.8-flash",
         clientOrConfig.apiKey
       );
     }
@@ -222,7 +238,7 @@ export class ZedProviderManager {
         if (zedConf && zedConf.mode === "mode_b_byok" && zedConf.apiKey) {
           return new CloudAIProviderAdapter(
             zedConf.providerId || "gemini",
-            zedConf.modelId || "gemini-2.5-flash",
+            zedConf.modelId || "gemini-3.8-flash",
             zedConf.apiKey
           );
         }

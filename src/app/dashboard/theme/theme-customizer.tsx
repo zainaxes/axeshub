@@ -12,7 +12,7 @@ interface ThemeCustomizerProps {
 }
 
 const COLOR_PRESETS = [
-  { name: "Emerald Green", hex: "#00e575" },
+  { name: "Platinum Titanium", hex: "#e9e9e0" },
   { name: "Architectural Gold", hex: "#d4af37" },
   { name: "Clean Monochrome", hex: "#ffffff" },
   { name: "High-Fashion Cobalt", hex: "#3b82f6" },
@@ -100,7 +100,7 @@ export function ThemeCustomizer({ initialConfig, products, storeName, storeSlug 
 
         <div className="flex items-center gap-3">
           {savedSuccess && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-500 bg-emerald-500/10 px-3 py-1.5 rounded-md border border-emerald-500/30">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-foreground bg-muted px-3 py-1.5 rounded-md border border-border">
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
@@ -508,7 +508,7 @@ export function ThemeCustomizer({ initialConfig, products, storeName, storeSlug 
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
               Live Storefront Simulator
             </span>
-            <span className="text-[10px] font-mono text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+            <span className="text-[10px] font-mono text-foreground bg-muted px-2 py-0.5 rounded border border-border">
               Interactive Preview
             </span>
           </div>
@@ -520,7 +520,7 @@ export function ThemeCustomizer({ initialConfig, products, storeName, storeSlug 
               <div className="flex gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
                 <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-                <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
+                <div className="w-2.5 h-2.5 rounded-full bg-neutral-400" />
               </div>
               <div className="flex-1 bg-[#1a1a1a] text-[10px] font-mono text-white/50 px-2 py-0.5 rounded text-center truncate">
                 https://{storeSlug}.zedwix.shop

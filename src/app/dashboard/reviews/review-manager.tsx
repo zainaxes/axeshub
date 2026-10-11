@@ -113,7 +113,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
               onClick={() => handleFilter(st, currentRating)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg capitalize transition-colors ${
                 currentStatus === st
-                  ? "bg-[#091A17] text-white"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#55554e] hover:bg-[#f1f1eb] border border-[#d8d8cc]"
               }`}
             >
@@ -164,7 +164,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                       <span className="text-[11px] text-[#666660]">({rev.customer_city})</span>
                     )}
                     {rev.is_verified_buyer && (
-                      <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 rounded bg-[#e9e9e0] px-1.5 py-0.5 text-[10px] font-semibold text-[#111111] border border-[#d6d6cb]">
                         <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                           <polyline points="20 6 9 17 4 12" />
                         </svg>
@@ -302,7 +302,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                   placeholder="Thank you for your feedback! We are thrilled to hear that..."
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] p-3 text-xs focus:border-[#091A17] outline-none"
+                  className="w-full rounded-lg border border-[#d8d8cc] p-3 text-xs focus:border-[#111111] outline-none"
                 />
               </div>
 
@@ -317,7 +317,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-[#091A17] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#13362f] disabled:opacity-50"
+                  className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#222222] disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Publish Reply"}
                 </button>

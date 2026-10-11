@@ -137,12 +137,12 @@ export function SecurityOverviewView({
         <div
           className={`flex items-center gap-2.5 p-3.5 rounded-xl text-xs font-medium border ${
             feedback.type === "success"
-              ? "bg-emerald-50/80 border-emerald-200 text-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-800/50 dark:text-emerald-300"
+              ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-300"
               : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-300"
           }`}
         >
           {feedback.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
           )}
@@ -196,7 +196,7 @@ export function SecurityOverviewView({
                 title="Click to copy code"
               >
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
                 ) : (
                   <Copy className="w-3.5 h-3.5 text-muted-foreground" />
                 )}
@@ -281,7 +281,7 @@ export function SecurityOverviewView({
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${
                         req.status === "approved"
-                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+                          ? "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]"
                           : req.status === "pending"
                           ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20"
                           : req.status === "revoked"
@@ -313,7 +313,7 @@ export function SecurityOverviewView({
                         type="button"
                         onClick={() => handleReviewRequest(req.id, "approved")}
                         disabled={reviewingId === req.id}
-                        className="px-3 py-1 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors flex items-center gap-1.5"
+                        className="px-3 py-1 text-xs font-semibold rounded-lg bg-neutral-900 dark:bg-neutral-100 text-white hover:bg-neutral-800 transition-colors flex items-center gap-1.5"
                       >
                         {reviewingId === req.id ? (
                           <Loader2 className="w-3 h-3 animate-spin" />

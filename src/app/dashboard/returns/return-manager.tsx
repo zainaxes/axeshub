@@ -111,7 +111,7 @@ export function ReturnManager({
           <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">
             Completed / Settled
           </div>
-          <div className="text-lg font-bold text-emerald-700 mt-0.5">{completedCount} Settled</div>
+          <div className="text-lg font-bold text-[#111111] mt-0.5">{completedCount} Settled</div>
         </div>
         <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
           <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">
@@ -131,7 +131,7 @@ export function ReturnManager({
               onClick={() => handleFilter(st, undefined)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg capitalize transition-colors ${
                 currentStatus === st
-                  ? "bg-[#091A17] text-white"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#55554e] hover:bg-[#f1f1eb] border border-[#d8d8cc]"
               }`}
             >
@@ -146,7 +146,7 @@ export function ReturnManager({
           <select
             value={currentType}
             onChange={(e) => handleFilter(undefined, e.target.value)}
-            className="rounded-lg border border-[#d8d8cc] bg-white px-2.5 py-1 text-xs text-[#111111] focus:border-[#091A17] focus:outline-none"
+            className="rounded-lg border border-[#d8d8cc] bg-white px-2.5 py-1 text-xs text-[#111111] focus:border-[#111111] focus:outline-none"
           >
             <option value="all">All Types</option>
             <option value="refund">Refund</option>
@@ -239,7 +239,7 @@ export function ReturnManager({
                       <span
                         className={`inline-block rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                           ret.status === "approved"
-                            ? "bg-emerald-100 text-emerald-800"
+                            ? "bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb]"
                             : ret.status === "rejected"
                             ? "bg-rose-100 text-rose-800"
                             : ret.status === "completed"
@@ -257,7 +257,7 @@ export function ReturnManager({
                           href={getWhatsAppReturnUrl(ret)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded bg-[#25D366] px-2 py-1 text-[11px] font-semibold text-white hover:bg-[#1EBE5D] transition-colors"
+                          className="inline-flex items-center gap-1 rounded bg-[#111111] border border-neutral-700 px-2 py-1 text-[11px] font-semibold text-white hover:bg-[#222222] transition-colors"
                           title="Open WhatsApp chat with prefilled return context"
                         >
                           WhatsApp
@@ -268,7 +268,7 @@ export function ReturnManager({
                           <>
                             <button
                               onClick={() => handleStatusChange(ret.id, "approved")}
-                              className="rounded border border-emerald-300 bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-700 hover:bg-emerald-100"
+                              className="rounded border border-[#d6d6cb] bg-[#e9e9e0] px-2 py-1 text-[11px] font-medium text-[#111111] hover:bg-[#deded5]"
                             >
                               Approve
                             </button>
@@ -343,7 +343,7 @@ export function ReturnManager({
                   onChange={(e) => setMerchantNotes(e.target.value)}
                   placeholder="e.g. Received package back, item verified unworn, dispatched exchange parcel via Trax."
                   rows={4}
-                  className="w-full rounded-lg border border-[#d8d8cc] bg-white p-2.5 text-xs text-[#111111] focus:border-[#091A17] focus:outline-none"
+                  className="w-full rounded-lg border border-[#d8d8cc] bg-white p-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none"
                 />
               </div>
 
@@ -358,7 +358,7 @@ export function ReturnManager({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-[#091A17] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#15342f] disabled:opacity-50"
+                  className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-semibold text-white hover:bg-black disabled:opacity-50"
                 >
                   {loading ? "Saving..." : "Save Notes"}
                 </button>

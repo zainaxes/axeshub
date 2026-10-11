@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1133.0",
+    "@mediapipe/tasks-vision": "^1.1.0",
     "@medusajs/js-sdk": "^2.21.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.116.0",

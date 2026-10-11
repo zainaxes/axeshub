@@ -128,7 +128,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-lg">
+        <div className="flex items-center gap-2 p-3 text-sm text-[#111111] dark:text-neutral-200 bg-[#e9e9e0] dark:bg-neutral-800/40 border border-[#d6d6cb] dark:border-neutral-700 rounded-lg">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{success}</span>
         </div>
@@ -138,7 +138,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
       <div className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center">
               <Building2 className="w-4 h-4" />
             </div>
             <div>
@@ -160,7 +160,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               value={legalBusinessName}
               onChange={(e) => setLegalBusinessName(e.target.value)}
               placeholder="e.g. Zedwix Commerce Pvt Ltd"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-neutral-500"
             />
           </div>
 
@@ -171,7 +171,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
             <select
               value={businessCountryRegion}
               onChange={(e) => setBusinessCountryRegion(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-neutral-500"
             >
               <option value="Pakistan">Pakistan</option>
               <option value="United States">United States</option>
@@ -191,7 +191,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               value={businessTaxId}
               onChange={(e) => setBusinessTaxId(e.target.value)}
               placeholder="e.g. NTN-9842104"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-neutral-500"
             />
           </div>
         </div>
@@ -200,7 +200,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
       {/* SECTION A2: STORE CONTACT DETAILS */}
       <div className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center">
             <Mail className="w-4 h-4" />
           </div>
           <div>
@@ -222,7 +222,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Store name"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-neutral-500"
             />
           </div>
 
@@ -235,7 +235,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
               placeholder="support@yourstore.com"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-neutral-500"
             />
           </div>
 
@@ -248,7 +248,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
               placeholder={phoneNumber ? phoneNumber : "No phone number added"}
-              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-neutral-500"
             />
             {!phoneNumber && (
               <p className="text-[11px] text-amber-600 dark:text-amber-400 mt-1">
@@ -330,7 +330,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
       {/* SECTION A3: STORE DEFAULTS */}
       <div className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center">
             <Globe2 className="w-4 h-4" />
           </div>
           <div>
@@ -346,7 +346,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
           <div className="p-3 rounded-lg border border-border bg-muted/30">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-foreground">Store Currency</span>
-              <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/20">
+              <span className="text-xs font-mono font-bold text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 px-2 py-0.5 rounded bg-[#e9e9e0] dark:bg-neutral-800/40 border border-[#d6d6cb]">
                 {currency}
               </span>
             </div>
@@ -367,7 +367,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               </select>
               <Link
                 href="/dashboard/settings"
-                className="text-xs text-emerald-600 hover:underline flex items-center gap-1"
+                className="text-xs text-neutral-900 dark:text-neutral-100 hover:underline flex items-center gap-1"
                 title="Manage multi-currency in Markets"
               >
                 <span>Markets</span>
@@ -404,7 +404,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
                 onClick={() => setUnitSystem("metric")}
                 className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors ${
                   unitSystem === "metric"
-                    ? "border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 font-semibold"
+                    ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 font-semibold"
                     : "border-border bg-background text-muted-foreground hover:bg-muted"
                 }`}
               >
@@ -415,7 +415,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
                 onClick={() => setUnitSystem("imperial")}
                 className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors ${
                   unitSystem === "imperial"
-                    ? "border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 font-semibold"
+                    ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 font-semibold"
                     : "border-border bg-background text-muted-foreground hover:bg-muted"
                 }`}
               >
@@ -466,7 +466,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
       {/* SECTION A4: ORDER ID FORMAT */}
       <div className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center">
             <Hash className="w-4 h-4" />
           </div>
           <div>
@@ -515,7 +515,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
       {/* SECTION A5: ORDER PROCESSING RULES */}
       <div className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center">
             <PackageCheck className="w-4 h-4" />
           </div>
           <div>
@@ -536,7 +536,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               value="all"
               checked={autoFulfillMode === "all"}
               onChange={() => setAutoFulfillMode("all")}
-              className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
             />
             <div>
               <span className="text-xs font-semibold text-foreground block">
@@ -555,7 +555,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               value="gift_cards"
               checked={autoFulfillMode === "gift_cards"}
               onChange={() => setAutoFulfillMode("gift_cards")}
-              className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
             />
             <div>
               <span className="text-xs font-semibold text-foreground block">
@@ -574,7 +574,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               value="none"
               checked={autoFulfillMode === "none"}
               onChange={() => setAutoFulfillMode("none")}
-              className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
             />
             <div>
               <span className="text-xs font-semibold text-foreground block">
@@ -592,7 +592,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
                 type="checkbox"
                 checked={autoArchiveOrders}
                 onChange={(e) => setAutoArchiveOrders(e.target.checked)}
-                className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+                className="mt-0.5 rounded text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
               />
               <div>
                 <span className="text-xs font-semibold text-foreground block">
@@ -610,7 +610,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
       {/* SECTION A6: STORE ASSETS (BRAND & METAFIELDS) */}
       <div className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center">
             <Palette className="w-4 h-4" />
           </div>
           <div>
@@ -669,7 +669,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
         <button
           type="submit"
           disabled={saving}
-          className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors disabled:opacity-50 shadow-xs"
+          className="px-5 py-2.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 text-sm font-semibold transition-colors disabled:opacity-50 shadow-xs"
         >
           {saving ? "Saving changes..." : "Save general settings"}
         </button>

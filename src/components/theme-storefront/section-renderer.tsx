@@ -18,6 +18,7 @@ import { CartPageSection } from "./sections/cart-page-section";
 import { ContactPageSection } from "./sections/contact-page-section";
 import { SearchPageSection } from "./sections/search-page-section";
 import { CmsPageSection } from "./sections/cms-page-section";
+import { ZedProEngine } from "./sections/zed-pro-engine";
 import { CartItem } from "./cart-drawer";
 import { PublicProduct, PublicCategory } from "@/lib/types";
 
@@ -265,6 +266,20 @@ export function SectionRenderer({
         settings={settings}
         globalSettings={globalSettings}
         commerce={commerce}
+      />
+    );
+  }
+  // 16. Zed Pro Flagship Interactive Engine (11Eleven Store Architecture)
+  else if (type === "zed-pro-engine" || type === "zed-pro-interactive") {
+    content = (
+      <ZedProEngine
+        sectionId={section.id}
+        settings={settings}
+        globalSettings={globalSettings}
+        commerce={commerce}
+        onAddToCart={onAddToCart}
+        onOpenCart={onOpenCart}
+        cartCount={cartCount}
       />
     );
   } else {

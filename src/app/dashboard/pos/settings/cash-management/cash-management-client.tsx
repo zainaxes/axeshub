@@ -5,11 +5,7 @@ import Link from "next/link";
 import { 
   ArrowLeft, 
   Check, 
-  AlertCircle, 
-  Banknote, 
-  ShieldCheck, 
-  Lock,
-  DollarSign
+  ShieldCheck 
 } from "lucide-react";
 import { toggleReasonCodes } from "../../actions";
 
@@ -44,8 +40,8 @@ export function CashManagementClient({ initialReasonCodesEnabled }: CashManageme
     <div className="min-h-screen bg-[#F6F6F7] text-[#1A1A1A]">
       {/* Toast */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 bg-zinc-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2 animate-in fade-in slide-in-from-top-2 duration-200">
-          <Check className="w-4 h-4 text-emerald-400" />
+        <div className="fixed top-5 right-5 z-50 bg-[#111111] text-white text-xs px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2 animate-in fade-in slide-in-from-top-2 duration-200 border border-neutral-700">
+          <Check className="w-4 h-4 text-[#e9e9e0]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -100,8 +96,8 @@ export function CashManagementClient({ initialReasonCodesEnabled }: CashManageme
                 aria-checked={reasonCodesEnabled}
                 onClick={handleToggle}
                 disabled={isPending}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#008060] focus:ring-offset-2 ${
-                  reasonCodesEnabled ? "bg-[#008060]" : "bg-zinc-300"
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-neutral-900 focus:ring-offset-2 ${
+                  reasonCodesEnabled ? "bg-[#111111]" : "bg-zinc-300"
                 } ${isPending ? "opacity-60" : ""}`}
               >
                 <span
@@ -118,7 +114,7 @@ export function CashManagementClient({ initialReasonCodesEnabled }: CashManageme
         {/* Audit policy card */}
         <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs p-5">
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#008060] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>

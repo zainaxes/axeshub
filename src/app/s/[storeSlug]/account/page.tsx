@@ -128,7 +128,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
                   <span
                     className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold uppercase ${
                       recentOrder.fulfillment_status === "fulfilled"
-                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        ? "bg-neutral-100 text-neutral-800 border border-neutral-300"
                         : "bg-blue-50 text-blue-700 border border-blue-200"
                     }`}
                   >
@@ -205,7 +205,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
 
         {/* Security & Multi-Tenant Isolation Guarantee Card */}
         <div className="bg-white rounded-xl border border-neutral-200 p-5 shadow-xs flex items-center gap-3 text-xs text-neutral-500">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+          <CheckCircle2 className="w-5 h-5 text-neutral-900 shrink-0" />
           <span>
             Your customer profile and cart are secured and scoped exclusively to <strong>{store.name}</strong>. Cross-device sync ensures seamless cart recovery when signed in.
           </span>

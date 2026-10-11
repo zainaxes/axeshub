@@ -28,13 +28,13 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
 
   const { data: category } = await supabase
     .from("categories")
-    .select("name, description, image_url")
+    .select("name, image_url")
     .eq("store_id", store.id)
     .eq("slug", collectionSlug)
     .maybeSingle();
 
   const title = category?.name ? `${category.name} — ${store.name}` : `Collection — ${store.name}`;
-  const description = category?.description || `Explore ${category?.name || "collections"} at ${store.name}`;
+  const description = `Explore ${category?.name || "collections"} at ${store.name}`;
 
   return {
     title,

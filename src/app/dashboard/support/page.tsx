@@ -37,8 +37,31 @@ export default async function SupportDashboardPage(props: {
     query = query.eq("priority", searchParams.priority);
   }
 
-  const { data: ticketsData } = await query;
-  const tickets: SupportTicket[] = (ticketsData as any) || [];
+  let tickets: SupportTicket[] = [];
+
+  const { data: ticketsData, error: tableError } = await query;
+  if (!tableError && ticketsData) {
+    tickets = ticketsData as any;
+  } else {
+    // Fallback to store theme_config
+    const { data: storeRow } = await supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single();
+
+    const tc = (storeRow?.theme_config as any) || {};
+    let fallbackTickets: SupportTicket[] = Array.isArray(tc.support_tickets) ? tc.support_tickets : [];
+
+    if (searchParams.status && searchParams.status !== "all") {
+      fallbackTickets = fallbackTickets.filter((t) => t.status === searchParams.status);
+    }
+    if (searchParams.priority && searchParams.priority !== "all") {
+      fallbackTickets = fallbackTickets.filter((t) => t.priority === searchParams.priority);
+    }
+
+    tickets = fallbackTickets;
+  }
 
   return (
     <div className="space-y-6">

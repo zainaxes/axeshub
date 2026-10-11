@@ -114,7 +114,7 @@ export function PolicyRuleModal({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
           <div className="flex items-center gap-2">
-            <Sliders className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <Sliders className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
             <h3 className="text-base font-semibold text-foreground">
               {rule ? "Edit Policy Rule" : "Add Policy Rule"}
             </h3>
@@ -132,12 +132,12 @@ export function PolicyRuleModal({
           <div
             className={`mx-6 mt-4 p-3 rounded-xl text-xs flex items-center gap-2 border ${
               feedback.type === "success"
-                ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                ? "bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 border-[#d6d6cb]"
                 : "bg-red-50 text-red-800 border-red-200"
             }`}
           >
             {feedback.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
             ) : (
               <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
             )}
@@ -153,7 +153,7 @@ export function PolicyRuleModal({
               value={ruleName}
               onChange={(e) => setRuleName(e.target.value)}
               placeholder="e.g. Standard 30-Day Window"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-emerald-500"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400"
             />
           </div>
 
@@ -162,7 +162,7 @@ export function PolicyRuleModal({
             <select
               value={ruleType}
               onChange={(e) => setRuleType(e.target.value as PolicyRuleType)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-emerald-500"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400"
             >
               <option value="return_window">Return Window (Days)</option>
               <option value="restocking_fee">Restocking Fee</option>
@@ -183,7 +183,7 @@ export function PolicyRuleModal({
                 max={365}
                 value={windowDays}
                 onChange={(e) => setWindowDays(Number(e.target.value))}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400"
               />
             </div>
           )}
@@ -226,7 +226,7 @@ export function PolicyRuleModal({
                   type="checkbox"
                   checked={requireReceipt}
                   onChange={(e) => setRequireReceipt(e.target.checked)}
-                  className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                 />
                 <span>Require proof of purchase or order number</span>
               </label>
@@ -236,7 +236,7 @@ export function PolicyRuleModal({
                   type="checkbox"
                   checked={originalPackaging}
                   onChange={(e) => setOriginalPackaging(e.target.checked)}
-                  className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                 />
                 <span>Must be unworn and in original manufacturer packaging</span>
               </label>
@@ -246,9 +246,9 @@ export function PolicyRuleModal({
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="rounded border-border text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                 />
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="font-semibold text-neutral-900 dark:text-neutral-100 dark:text-neutral-300">
                   Rule is active and evaluated during return submissions
                 </span>
               </label>
@@ -284,7 +284,7 @@ export function PolicyRuleModal({
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1.5"
+              className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-neutral-900 dark:bg-neutral-100 text-white hover:bg-neutral-800 flex items-center gap-1.5"
             >
               {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
               Save Rule

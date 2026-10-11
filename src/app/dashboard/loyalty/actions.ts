@@ -19,10 +19,10 @@ export async function adjustCustomerPoints(
 
     const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-    // Fetch current customer
+    // Fetch customer to verify tenant ownership
     const { data: customer, error: fetchErr } = await supabase
       .from("customer_profiles")
-      .select("id, loyalty_points, total_spent")
+      .select("id, name, email, phone")
       .eq("id", customerId)
       .eq("store_id", ctx.storeId)
       .single();
@@ -31,35 +31,65 @@ export async function adjustCustomerPoints(
       return { success: false, error: "Customer profile not found." };
     }
 
-    const newPoints = Math.max(0, (customer.loyalty_points || 0) + pointsDelta);
+    // Read store theme_config for loyalty state
+    const { data: storeRow, error: storeFetchErr } = await supabase
+      .from("stores")
+      .select("theme_config")
+      .eq("id", ctx.storeId)
+      .single();
 
-    // Determine tier based on points or total spend
+    if (storeFetchErr || !storeRow) {
+      return { success: false, error: "Store not found." };
+    }
+
+    const tc = (storeRow.theme_config as any) || {};
+    const loyaltyMap = { ...(tc.customer_loyalty || {}) };
+    const currentPoints = Number(loyaltyMap[customerId]?.points) || 0;
+    const newPoints = Math.max(0, currentPoints + pointsDelta);
+
     let newTier = "Bronze";
-    const spent = Number(customer.total_spent) || 0;
-    if (spent >= 50000 || newPoints >= 5000) newTier = "VIP";
-    else if (spent >= 25000 || newPoints >= 2500) newTier = "Gold";
-    else if (spent >= 10000 || newPoints >= 1000) newTier = "Silver";
+    if (newPoints >= 5000) newTier = "VIP";
+    else if (newPoints >= 2500) newTier = "Gold";
+    else if (newPoints >= 1000) newTier = "Silver";
 
-    // Update customer profile
+    loyaltyMap[customerId] = {
+      points: newPoints,
+      tier: newTier,
+      updated_at: new Date().toISOString(),
+    };
+
+    const newTx = {
+      id: crypto.randomUUID(),
+      customer_id: customerId,
+      customer: { id: customer.id, name: customer.name },
+      points: pointsDelta,
+      reason: reason.trim(),
+      created_at: new Date().toISOString(),
+    };
+
+    const ledger = [newTx, ...(Array.isArray(tc.loyalty_ledger) ? tc.loyalty_ledger : [])].slice(0, 100);
+
+    tc.customer_loyalty = loyaltyMap;
+    tc.loyalty_ledger = ledger;
+
     const { error: updateErr } = await supabase
-      .from("customer_profiles")
-      .update({
-        loyalty_points: newPoints,
-        vip_tier: newTier,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", customerId)
-      .eq("store_id", ctx.storeId);
+      .from("stores")
+      .update({ theme_config: tc, updated_at: new Date().toISOString() })
+      .eq("id", ctx.storeId);
 
     if (updateErr) return { success: false, error: updateErr.message };
 
-    // Record ledger entry
-    await supabase.from("loyalty_transactions").insert({
-      store_id: ctx.storeId,
-      customer_id: customerId,
-      points: pointsDelta,
-      reason: reason.trim(),
-    });
+    // Also attempt write to loyalty_transactions table if available
+    try {
+      await supabase.from("loyalty_transactions").insert({
+        store_id: ctx.storeId,
+        customer_id: customerId,
+        points: pointsDelta,
+        reason: reason.trim(),
+      });
+    } catch {
+      // Ignore if table is unapplied
+    }
 
     revalidatePath("/dashboard/customers");
     revalidatePath("/dashboard/loyalty");

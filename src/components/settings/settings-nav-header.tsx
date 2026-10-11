@@ -93,7 +93,7 @@ export function SettingsNavHeader({
     {
       label: "Zed Agent & AI",
       href: "/dashboard/settings/zed",
-      icon: <Zap className="w-4 h-4 text-emerald-600" />,
+      icon: <Zap className="w-4 h-4 text-neutral-900 dark:text-neutral-100" />,
     },
     {
       label: "Activity Log",
@@ -140,7 +140,7 @@ export function SettingsNavHeader({
               href={tab.href}
               className={`flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-t-md whitespace-nowrap transition-colors border-b-2 -mb-[2px] ${
                 isActive
-                  ? "border-emerald-600 text-emerald-700 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20 font-semibold"
+                  ? "border-neutral-900 dark:border-neutral-100 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 font-semibold"
                   : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/60"
               }`}
             >

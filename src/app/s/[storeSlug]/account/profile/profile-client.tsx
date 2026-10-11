@@ -68,8 +68,8 @@ export function ProfileClient({
         </div>
 
         {saved && (
-          <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="mb-6 p-4 rounded-xl bg-neutral-100 border border-neutral-300 text-neutral-900 text-xs flex items-center gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-neutral-900 shrink-0" />
             <span>Profile details updated successfully!</span>
           </div>
         )}
@@ -169,7 +169,7 @@ export function ProfileClient({
       {/* Security & Account Information Card */}
       <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs">
         <div className="flex items-center gap-2 mb-3 text-neutral-900">
-          <ShieldCheck className="w-5 h-5 text-emerald-600" />
+          <ShieldCheck className="w-5 h-5 text-neutral-900" />
           <h3 className="text-sm font-bold uppercase tracking-wide">
             Security & Session State
           </h3>
