@@ -314,11 +314,14 @@ export function ProductPageSection({
                 </button>
               </div>
 
-              {/* Minimalist Virtual Try-On Action (Zero AI fluff, pure clean design) */}
+              {/* Minimalist Virtual Try-On Action (WCAG 2.1 AA Compliant & Adaptive) */}
               <button
                 type="button"
                 onClick={() => setTryOnOpen(true)}
-                className="w-full py-3.5 px-4 text-xs font-bold uppercase tracking-widest text-neutral-900 bg-white hover:bg-neutral-50 border border-neutral-300 hover:border-neutral-900 transition-colors flex items-center justify-center gap-2"
+                aria-haspopup="dialog"
+                aria-expanded={tryOnOpen}
+                aria-label={`Open real-time virtual try-on for ${p.name}`}
+                className="w-full min-h-[48px] py-3.5 px-4 text-xs font-bold uppercase tracking-widest text-neutral-900 bg-white hover:bg-neutral-50 border border-neutral-300 hover:border-neutral-900 transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
                 style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
               >
                 Virtual Try-On

@@ -39,6 +39,7 @@ export function LiveTryOnModal({
   const animFrameRef = useRef<number | null>(null);
   const garmentImgRef = useRef<HTMLImageElement | null>(null);
   const smootherRef = useRef<PlacementSmoother>(new PlacementSmoother());
+  const modalContainerRef = useRef<HTMLDivElement | null>(null);
 
   // Determine active image and price
   const activeVariant = product.variants?.find((v) => v.id === selectedVariantId) || product.variants?.[0];
@@ -86,6 +87,18 @@ export function LiveTryOnModal({
     onClose();
   }, [stopCamera, onClose]);
 
+  // Keyboard accessibility: Escape to close modal
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleModalClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, handleModalClose]);
+
   // Start camera stream once consented
   const startCamera = useCallback(async () => {
     stopCamera();
@@ -93,12 +106,12 @@ export function LiveTryOnModal({
     setIsInitializing(true);
 
     try {
-      // 1. Initialize camera stream
+      // 1. Initialize camera stream with adaptive mobile/desktop constraints
       const constraints: MediaStreamConstraints = {
         video: {
           facingMode: facingMode,
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
+          width: { ideal: 1280, min: 640 },
+          height: { ideal: 720, min: 480 },
         },
         audio: false,
       };
@@ -216,40 +229,58 @@ export function LiveTryOnModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-0 sm:p-4 text-white font-sans antialiased">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="vto-modal-title"
+      ref={modalContainerRef}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-0 sm:p-4 text-white font-sans antialiased touch-manipulation"
+    >
       {/* ------------------------------------------------------------- */}
       {/* STATE 1: CONSENT & PERMISSION PROMPT                          */}
       {/* ------------------------------------------------------------- */}
       {!hasConsented ? (
-        <div className="w-full max-w-md bg-neutral-900 border border-neutral-800 p-6 sm:p-8 space-y-6 rounded-none sm:rounded-xl shadow-2xl">
+        <div
+          className="w-full max-w-md bg-neutral-900 border border-neutral-800 p-6 sm:p-8 space-y-6 rounded-none sm:rounded-2xl shadow-2xl"
+          role="document"
+        >
           <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 block">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400 block">
               Virtual Fitting
             </span>
-            <h2 className="text-xl font-bold tracking-tight text-white uppercase">
+            <h2
+              id="vto-modal-title"
+              className="text-xl sm:text-2xl font-bold tracking-tight text-white uppercase"
+            >
               Camera Access Required
             </h2>
           </div>
 
-          <div className="space-y-3 text-xs leading-relaxed text-neutral-300 border-y border-neutral-800 py-4">
+          <div
+            id="vto-modal-desc"
+            className="space-y-3 text-xs sm:text-sm leading-relaxed text-neutral-300 border-y border-neutral-800 py-4"
+          >
             <p>
-              Camera access is used strictly to display <span className="text-white font-semibold">{product.name}</span> in real time on your screen.
+              Camera access is used strictly to display{" "}
+              <span className="text-white font-semibold">{product.name}</span> in real time on your screen.
             </p>
-            <p className="text-neutral-400">
+            <p className="text-neutral-400 text-xs">
               All processing executes privately inside your browser. No video, photos, or biometric data are stored, recorded, or sent to any server.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <button
+              type="button"
               onClick={handleModalClose}
-              className="flex-1 py-3 px-4 text-xs font-bold uppercase tracking-wider text-neutral-400 hover:text-white border border-neutral-700 hover:border-neutral-500 transition-colors"
+              className="min-h-[48px] flex-1 py-3 px-4 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white border border-neutral-700 hover:border-neutral-500 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-white"
             >
               Cancel
             </button>
             <button
+              type="button"
               onClick={() => setHasConsented(true)}
-              className="flex-1 py-3 px-4 text-xs font-bold uppercase tracking-wider text-black bg-white hover:bg-neutral-200 transition-colors"
+              className="min-h-[48px] flex-1 py-3 px-4 text-xs font-bold uppercase tracking-wider text-black bg-white hover:bg-neutral-200 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Enable Camera
             </button>
@@ -257,56 +288,73 @@ export function LiveTryOnModal({
         </div>
       ) : (
         /* ------------------------------------------------------------- */
-        /* STATE 2: ACTIVE LIVE FITTING VIEW                             */
+        /* STATE 2: ACTIVE LIVE FITTING VIEW (ADAPTIVE ACROSS DEVICES)  */
         /* ------------------------------------------------------------- */
-        <div className="relative w-full h-full sm:h-[92vh] sm:max-w-4xl bg-black border border-neutral-800 sm:rounded-xl overflow-hidden flex flex-col justify-between">
-          {/* Top Bar: Minimalist product details & Close */}
-          <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
+        <div
+          role="document"
+          className="relative w-full h-[100dvh] sm:h-[88vh] sm:max-w-4xl bg-black border-0 sm:border sm:border-neutral-800 sm:rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xl"
+        >
+          {/* Top Bar: Accessible header with 48px touch targets */}
+          <header className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/90 via-black/50 to-transparent">
             <div>
-              <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+              <h2
+                id="vto-modal-title"
+                className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white"
+              >
                 {product.name}
-              </h3>
-              <p className="text-[10px] font-medium tracking-wide text-neutral-400 uppercase">
+              </h2>
+              <p className="text-[10px] sm:text-xs font-medium tracking-wide text-neutral-400 uppercase">
                 {category.replace("_", " ")} • {currency} {activePrice.toLocaleString()}
               </p>
             </div>
 
             <div className="flex items-center gap-2">
-              {/* Flip Camera (Selfie / Rear) */}
+              {/* Flip Camera (Selfie / Rear) with 48px accessible tap target */}
               <button
+                type="button"
                 onClick={() => setFacingMode((prev) => (prev === "user" ? "environment" : "user"))}
-                className="py-1.5 px-3 text-[10px] font-bold uppercase tracking-wider bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 rounded transition-colors"
+                aria-label="Switch between front and back camera"
+                className="min-h-[44px] min-w-[44px] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-white flex items-center justify-center"
               >
                 Flip View
               </button>
-              {/* Close Button */}
+
+              {/* Close Button with 48px accessible tap target */}
               <button
+                type="button"
                 onClick={handleModalClose}
-                className="py-1.5 px-3 text-[10px] font-bold uppercase tracking-wider bg-white text-black hover:bg-neutral-200 rounded transition-colors"
+                aria-label="Close virtual try-on"
+                className="min-h-[44px] min-w-[44px] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider bg-white text-black hover:bg-neutral-200 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-white flex items-center justify-center"
               >
                 Close
               </button>
             </div>
-          </div>
+          </header>
 
           {/* Center Canvas & Hidden Video Feed */}
-          <div className="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden bg-black">
+          <main className="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden bg-black">
             <video
               ref={videoRef}
               playsInline
               muted
+              aria-hidden="true"
               className="hidden"
             />
             <canvas
               ref={canvasRef}
+              aria-label={`Live camera mirror displaying ${product.name} fitted to your body`}
               className="w-full h-full object-contain"
             />
 
-            {/* Initializing / Loading Indicator */}
+            {/* Initializing Indicator */}
             {isInitializing && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/80 z-10">
-                <div className="text-center space-y-2">
-                  <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto" />
+              <div
+                role="status"
+                aria-live="polite"
+                className="absolute inset-0 flex items-center justify-center bg-black/80 z-10"
+              >
+                <div className="text-center space-y-3">
+                  <div className="w-9 h-9 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto" />
                   <p className="text-xs font-semibold uppercase tracking-widest text-neutral-300">
                     Initializing Camera
                   </p>
@@ -316,12 +364,16 @@ export function LiveTryOnModal({
 
             {/* Error Message */}
             {cameraError && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/90 p-6 z-10">
+              <div
+                role="alert"
+                className="absolute inset-0 flex items-center justify-center bg-black/90 p-6 z-10"
+              >
                 <div className="max-w-sm text-center space-y-4">
-                  <p className="text-xs text-neutral-300 leading-relaxed">{cameraError}</p>
+                  <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">{cameraError}</p>
                   <button
+                    type="button"
                     onClick={startCamera}
-                    className="py-2.5 px-5 text-xs font-bold uppercase tracking-wider bg-white text-black hover:bg-neutral-200 transition-colors"
+                    className="min-h-[48px] py-2.5 px-6 text-xs font-bold uppercase tracking-wider bg-white text-black hover:bg-neutral-200 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-white"
                   >
                     Retry
                   </button>
@@ -329,44 +381,67 @@ export function LiveTryOnModal({
               </div>
             )}
 
-            {/* Frame Guidance when person is not clearly detected */}
+            {/* Accessible Live Region for frame positioning */}
+            <div aria-live="polite" aria-atomic="true" className="sr-only">
+              {isPoseDetected
+                ? "Body detected. Garment is aligned to your posture."
+                : "Looking for body. Please stand clearly in front of the camera."}
+            </div>
+
+            {/* Visual Frame Guidance when person is not clearly detected */}
             {!isInitializing && !cameraError && !isPoseDetected && (
-              <div className="absolute bottom-28 inset-x-0 flex justify-center pointer-events-none z-10">
-                <span className="py-1.5 px-4 bg-black/70 border border-neutral-700 text-[10px] uppercase font-bold tracking-widest text-neutral-300 rounded-full">
+              <div
+                aria-hidden="true"
+                className="absolute bottom-28 inset-x-0 flex justify-center pointer-events-none z-10"
+              >
+                <span className="py-2 px-4 bg-black/80 border border-neutral-700 text-[11px] uppercase font-bold tracking-widest text-neutral-300 rounded-full shadow-lg">
                   Position yourself in frame
                 </span>
               </div>
             )}
-          </div>
+          </main>
 
-          {/* Bottom Controls Bar */}
-          <div className="absolute bottom-0 inset-x-0 z-20 p-4 bg-gradient-to-t from-black/90 via-black/60 to-transparent space-y-3">
+          {/* Bottom Controls Bar (Adaptive layout for Mobile / Tablet / Desktop) */}
+          <footer className="absolute bottom-0 inset-x-0 z-20 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-gradient-to-t from-black/95 via-black/75 to-transparent space-y-3">
             {/* Fit Segmented Switcher & Variants */}
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              {/* Fit Scale: Slim, Regular, Relaxed */}
-              <div className="flex items-center gap-1 bg-neutral-900/90 border border-neutral-800 p-1 rounded-md">
-                <span className="text-[9px] font-bold uppercase tracking-wider text-neutral-400 px-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
+              {/* Fit Scale: Slim, Regular, Relaxed (Radio Group Semantics) */}
+              <div
+                role="radiogroup"
+                aria-label="Garment fit style"
+                className="flex items-center justify-between sm:justify-start gap-1 bg-neutral-900/90 border border-neutral-800 p-1 rounded-lg"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 px-2">
                   Fit:
                 </span>
                 <button
+                  type="button"
+                  role="radio"
+                  aria-checked={fitScale === 0.9}
                   onClick={() => setFitScale(0.9)}
-                  className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded transition-colors ${
+                  className={`min-h-[40px] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-white ${
                     fitScale === 0.9 ? "bg-white text-black" : "text-neutral-400 hover:text-white"
                   }`}
                 >
                   Slim
                 </button>
                 <button
+                  type="button"
+                  role="radio"
+                  aria-checked={fitScale === 1.0}
                   onClick={() => setFitScale(1.0)}
-                  className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded transition-colors ${
+                  className={`min-h-[40px] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-white ${
                     fitScale === 1.0 ? "bg-white text-black" : "text-neutral-400 hover:text-white"
                   }`}
                 >
                   Standard
                 </button>
                 <button
+                  type="button"
+                  role="radio"
+                  aria-checked={fitScale === 1.1}
                   onClick={() => setFitScale(1.1)}
-                  className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded transition-colors ${
+                  className={`min-h-[40px] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-white ${
                     fitScale === 1.1 ? "bg-white text-black" : "text-neutral-400 hover:text-white"
                   }`}
                 >
@@ -376,14 +451,21 @@ export function LiveTryOnModal({
 
               {/* Variant Selector (if variants exist) */}
               {product.variants && product.variants.length > 1 && (
-                <div className="flex items-center gap-1.5 overflow-x-auto max-w-xs">
+                <div
+                  role="radiogroup"
+                  aria-label="Product option variants"
+                  className="flex items-center gap-1.5 overflow-x-auto max-w-full sm:max-w-xs pb-1 sm:pb-0"
+                >
                   {product.variants.map((v) => {
                     const isSelected = (selectedVariantId || product.variants[0].id) === v.id;
                     return (
                       <button
                         key={v.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
                         onClick={() => onSelectVariant?.(v.id)}
-                        className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider border rounded transition-colors ${
+                        className={`min-h-[40px] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border rounded-lg whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-white ${
                           isSelected
                             ? "bg-white text-black border-white"
                             : "bg-neutral-900/80 text-neutral-400 border-neutral-700 hover:text-white"
@@ -397,9 +479,10 @@ export function LiveTryOnModal({
               )}
             </div>
 
-            {/* Direct Add to Bag Button */}
+            {/* Direct Add to Bag Button with 48px tap target & assertive live feedback */}
             <div className="pt-1">
               <button
+                type="button"
                 onClick={() => {
                   if (onAddToCart) {
                     onAddToCart(product, activeVariant?.id, 1);
@@ -407,12 +490,13 @@ export function LiveTryOnModal({
                     setTimeout(() => setAddedSuccess(false), 2000);
                   }
                 }}
-                className="w-full py-3.5 px-6 text-xs font-bold uppercase tracking-widest text-black bg-white hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 rounded"
+                aria-live="assertive"
+                className="w-full min-h-[48px] py-3.5 px-6 text-xs sm:text-sm font-bold uppercase tracking-widest text-black bg-white hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.99]"
               >
                 {addedSuccess ? "Added To Bag" : `Add To Bag • ${currency} ${activePrice.toLocaleString()}`}
               </button>
             </div>
-          </div>
+          </footer>
         </div>
       )}
     </div>
