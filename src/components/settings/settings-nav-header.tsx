@@ -140,7 +140,7 @@ export function SettingsNavHeader({
               href={tab.href}
               className={`flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-t-md whitespace-nowrap transition-colors border-b-2 -mb-[2px] ${
                 isActive
-                  ? "border-neutral-900 dark:border-neutral-100 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 font-semibold"
+                  ? "border-neutral-900 dark:border-neutral-100 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 font-semibold"
                   : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/60"
               }`}
             >

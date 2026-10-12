@@ -40,7 +40,7 @@ export async function verifySuperAdmin(): Promise<{ isSuperAdmin: boolean; userI
     return { isSuperAdmin: false, userId: null };
   }
 
-  const isSuperAdmin = user.email === "admin@zedwix.com";
+  const isSuperAdmin = user.email === "admin@zedwix.studio";
   return { isSuperAdmin, userId: user.id };
 }
 

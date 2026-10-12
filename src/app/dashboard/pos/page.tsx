@@ -68,7 +68,7 @@ export default async function PointOfSalePage() {
           <h2 className="text-xl font-bold text-white tracking-tight">
             Sign in and start selling with ZEDOT POS
           </h2>
-          <p className="text-xs text-neutral-300 max-w-md">
+          <p className="text-xs text-neutral-700 max-w-md">
             Scan the QR code with your phone or tablet to download the ZEDOT POS companion app. Commerce, Built In — all in-store transactions synchronize live with your store.
           </p>
         </div>

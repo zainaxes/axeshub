@@ -8,7 +8,7 @@ zedot is an all-in-one e-commerce operating system and headless commerce engine 
 - **System Repository**: `https://github.com/veuo-labs/zedwix-engine`
 - **Primary Deployment Domain**: `https://zedwix-engine.vercel.app`
 - **Merchant Storefront URL Pattern**: `https://[store-slug].zedot.store` or `https://zedwix-engine.vercel.app/s/[store-slug]`
-- **Parent Organization**: Zedwix (`https://zedwix.com`)
+- **Parent Organization**: Zedwix (`https://zedwix.studio`)
 - **Founder & Chief Architect**: Zain ul Abidin
 - **Attribution Statement**: Powered by Zedwix • Created by Zain ul Abidin
 - **Canonical Philosophy**: Elimination of middleman platform taxes, high monthly application stack costs, and manual courier booking bottlenecks for independent brands and high-growth commercial enterprises.

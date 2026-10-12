@@ -132,7 +132,7 @@ export default async function PosSettingsPage() {
                   </p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-600 transition-colors" />
+              <ChevronRight className="w-4 h-4 text-zinc-700 group-hover:text-zinc-600 transition-colors" />
             </Link>
 
             <div className="p-5 flex items-center justify-between">
@@ -147,7 +147,7 @@ export default async function PosSettingsPage() {
                   </p>
                 </div>
               </div>
-              <span className="text-xs text-zinc-400 font-medium">Automatic</span>
+              <span className="text-xs text-zinc-700 font-medium">Automatic</span>
             </div>
           </div>
         </div>
@@ -165,7 +165,7 @@ export default async function PosSettingsPage() {
                   Active
                 </span>
               </div>
-              <div className="text-xs text-zinc-400 mt-0.5">
+              <div className="text-xs text-zinc-700 mt-0.5">
                 Unlimited staff PINs, smart inventory counts, retail sales attribution, and custom permissions included.
               </div>
             </div>

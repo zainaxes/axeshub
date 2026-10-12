@@ -3,7 +3,7 @@
 --
 -- Prerequisites:
 --   1. Run migrations first.
---   2. Create a test user via Supabase Auth (email: test@zedwix.com).
+--   2. Create a test user via Supabase Auth (email: test@zedwix.studio).
 --   3. Replace the user_id below with that auth user's ID.
 --   4. Replace the store_id if needed.
 --

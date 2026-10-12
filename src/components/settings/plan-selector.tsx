@@ -113,7 +113,7 @@ export function PlanSelector({
                     trialStatus === "active"
                       ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30"
                       : trialStatus === "converted"
-                      ? "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]"
+                      ? "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 border border-[#d6d6cb]"
                       : "bg-muted text-muted-foreground border border-border"
                   }`}
                 >
@@ -190,7 +190,7 @@ export function PlanSelector({
                     <div className="flex items-center justify-between mb-1">
                       <h3 className="text-base font-bold text-foreground">{plan.name}</h3>
                       {isCurrent && (
-                        <span className="text-[10px] font-bold text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 bg-[#e9e9e0] dark:bg-neutral-800/40 px-2 py-0.5 rounded border border-[#d6d6cb] uppercase">
+                        <span className="text-[10px] font-bold text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 bg-[#e9e9e0] dark:bg-neutral-800/40 px-2 py-0.5 rounded border border-[#d6d6cb] uppercase">
                           Current
                         </span>
                       )}

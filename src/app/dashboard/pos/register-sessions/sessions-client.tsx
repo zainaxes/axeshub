@@ -123,12 +123,12 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
         {/* Filters bar */}
         <div className="flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-[#D2D5D8] rounded-lg text-xs font-medium text-zinc-700 shadow-2xs">
-            <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+            <Calendar className="w-3.5 h-3.5 text-zinc-700" />
             <span>Date: {dateFilter}</span>
           </div>
 
           <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-[#D2D5D8] rounded-lg text-xs font-medium text-zinc-700 shadow-2xs">
-            <MapPin className="w-3.5 h-3.5 text-zinc-400" />
+            <MapPin className="w-3.5 h-3.5 text-zinc-700" />
             <span>{locationFilter}</span>
           </div>
         </div>
@@ -201,7 +201,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
 
           {filteredSessions.length === 0 ? (
             <div className="p-12 text-center max-w-md mx-auto">
-              <div className="w-12 h-12 rounded-full bg-zinc-100 flex items-center justify-center mx-auto mb-4 text-zinc-400">
+              <div className="w-12 h-12 rounded-full bg-zinc-100 flex items-center justify-center mx-auto mb-4 text-zinc-700">
                 <Search className="w-6 h-6" />
               </div>
               <h3 className="text-base font-semibold text-zinc-900 mb-1">No register sessions found</h3>
@@ -238,7 +238,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                         {s.register_name}
                       </td>
                       <td className="py-3.5 px-4">{s.opened_by_name || "Staff"}</td>
-                      <td className="py-3.5 px-4 text-zinc-500">
+                      <td className="py-3.5 px-4 text-zinc-500" suppressHydrationWarning>
                         {new Date(s.opened_at).toLocaleDateString()} {new Date(s.opened_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </td>
                       <td className="py-3.5 px-4 text-right font-mono">
@@ -276,7 +276,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                             Close session
                           </button>
                         ) : (
-                          <span className="text-zinc-400 text-[11px]">Reconciled</span>
+                          <span className="text-zinc-700 text-[11px]">Reconciled</span>
                         )}
                       </td>
                     </tr>
@@ -296,7 +296,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
               <h3 className="font-semibold text-zinc-900 text-sm">Open Register Session</h3>
               <button 
                 onClick={() => setIsOpenModalOpen(false)}
-                className="text-zinc-400 hover:text-zinc-600 p-1"
+                className="text-zinc-700 hover:text-zinc-600 p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -368,7 +368,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
               <h3 className="font-semibold text-zinc-900 text-sm">Close Register: {closingSession.register_name}</h3>
               <button 
                 onClick={() => setClosingSession(null)}
-                className="text-zinc-400 hover:text-zinc-600 p-1"
+                className="text-zinc-700 hover:text-zinc-600 p-1"
               >
                 <X className="w-4 h-4" />
               </button>

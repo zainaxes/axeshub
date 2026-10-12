@@ -16,6 +16,7 @@ export interface AIProviderConfig {
 export interface AIProviderResponse {
   success: boolean;
   parseResult?: ZedParseResult;
+  directAnswer?: string;
   usage?: {
     promptTokens: number;
     completionTokens: number;
@@ -103,24 +104,38 @@ export class CloudAIProviderAdapter implements AIProviderAdapter {
     }
 
     try {
-      // If external provider is Gemini
-      if (this.providerId === "gemini") {
-        const toolDefinitions = availableCommands.map((c) => ({
-          name: c.id.replace(/\./g, "_"),
-          description: c.description,
-          parameters: {
-            type: "object",
-            properties: c.parameters.reduce((acc, p) => {
-              acc[p.name] = { type: p.type === "number" ? "number" : "string", description: p.description };
-              return acc;
-            }, {} as Record<string, any>),
-          },
-        }));
+      const systemPrompt = `You are Zed Studio, an autonomous AI store assistant for "${ctx.storeName}" (${ctx.storeSlug}).
+You have live access to verified store tools:
+- Checking stock & inventory
+- Looking up customer orders & fulfillments
+- Viewing sales, orders, and revenue metrics
+- Creating promo codes / discounts
+- Checking store and legal policies
+Instructions:
+1. If the merchant wants to check stock, look up orders, review revenue, create discounts, or query policies, call the appropriate function tool.
+2. If the merchant asks general store questions, business suggestions, marketing copy, summaries, explanations, or chats casually, answer directly in clear, concise, well-formatted markdown.`;
 
+      const toolDefinitions = availableCommands.map((c) => ({
+        name: c.id.replace(/\./g, "_"),
+        description: c.description,
+        parameters: {
+          type: "object",
+          properties: c.parameters.reduce((acc, p) => {
+            acc[p.name] = { type: p.type === "number" ? "number" : "string", description: p.description };
+            return acc;
+          }, {} as Record<string, any>),
+        },
+      }));
+
+      // Determine provider from ID or key pattern
+      const isGemini = this.providerId === "gemini" || this.apiKey.startsWith("AIza");
+      const isOpenAI = this.providerId === "openai" || (!isGemini && this.apiKey.startsWith("sk-") && !this.apiKey.startsWith("sk-ant"));
+
+      if (isGemini) {
         const requestedModel =
           this.defaultModel === "gemini-2.5-flash" ? "gemini-3.8-flash" : this.defaultModel;
         const candidateModels = Array.from(
-          new Set([requestedModel, "gemini-3.8-flash", "gemini-2.0-flash", "gemini-1.5-flash"])
+          new Set([requestedModel, "gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"])
         );
 
         let data: any = null;
@@ -133,6 +148,7 @@ export class CloudAIProviderAdapter implements AIProviderAdapter {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
                 contents: [{ role: "user", parts: [{ text: input }] }],
                 tools: [{ functionDeclarations: toolDefinitions }],
                 toolConfig: { functionCallingConfig: { mode: "AUTO" } },
@@ -152,10 +168,11 @@ export class CloudAIProviderAdapter implements AIProviderAdapter {
           throw new Error(`Gemini API error: ${lastErrorText}`);
         }
 
-        const call = data.candidates?.[0]?.content?.parts?.[0]?.functionCall;
+        const candidateParts = data.candidates?.[0]?.content?.parts || [];
+        const functionCallPart = candidateParts.find((p: any) => p.functionCall);
 
-        if (call && call.name) {
-          const originalCmdId = call.name.replace(/_/g, ".");
+        if (functionCallPart?.functionCall?.name) {
+          const originalCmdId = functionCallPart.functionCall.name.replace(/_/g, ".");
           const cmd = zedRegistry.getCommand(originalCmdId);
           if (cmd) {
             return {
@@ -163,7 +180,7 @@ export class CloudAIProviderAdapter implements AIProviderAdapter {
               parseResult: {
                 status: "matched",
                 command: cmd,
-                parameters: call.args || {},
+                parameters: functionCallPart.functionCall.args || {},
                 confidence: 0.98,
               },
               usage: {
@@ -173,6 +190,86 @@ export class CloudAIProviderAdapter implements AIProviderAdapter {
               },
             };
           }
+        }
+
+        // Check if text was returned
+        const textParts = candidateParts.map((p: any) => p.text).filter(Boolean);
+        if (textParts.length > 0) {
+          return {
+            success: true,
+            directAnswer: textParts.join("\n").trim(),
+            usage: {
+              promptTokens: data.usageMetadata?.promptTokenCount || 0,
+              completionTokens: data.usageMetadata?.candidatesTokenCount || 0,
+              totalTokens: data.usageMetadata?.totalTokenCount || 0,
+            },
+          };
+        }
+      } else if (isOpenAI) {
+        const model = this.defaultModel.startsWith("gpt") ? this.defaultModel : "gpt-4o-mini";
+        const response = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${this.apiKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: input },
+            ],
+            tools: toolDefinitions.map((t) => ({
+              type: "function",
+              function: t,
+            })),
+          }),
+        });
+
+        if (!response.ok) {
+          const errText = await response.text();
+          throw new Error(`OpenAI API error: ${errText}`);
+        }
+
+        const data = await response.json();
+        const message = data.choices?.[0]?.message;
+
+        if (message?.tool_calls?.length > 0) {
+          const call = message.tool_calls[0].function;
+          const originalCmdId = call.name.replace(/_/g, ".");
+          const cmd = zedRegistry.getCommand(originalCmdId);
+          if (cmd) {
+            let parsedArgs = {};
+            try {
+              parsedArgs = JSON.parse(call.arguments || "{}");
+            } catch {}
+            return {
+              success: true,
+              parseResult: {
+                status: "matched",
+                command: cmd,
+                parameters: parsedArgs,
+                confidence: 0.98,
+              },
+              usage: {
+                promptTokens: data.usage?.prompt_tokens || 0,
+                completionTokens: data.usage?.completion_tokens || 0,
+                totalTokens: data.usage?.total_tokens || 0,
+              },
+            };
+          }
+        }
+
+        if (message?.content) {
+          return {
+            success: true,
+            directAnswer: message.content.trim(),
+            usage: {
+              promptTokens: data.usage?.prompt_tokens || 0,
+              completionTokens: data.usage?.completion_tokens || 0,
+              totalTokens: data.usage?.total_tokens || 0,
+            },
+          };
         }
       }
 
@@ -218,9 +315,13 @@ export class ZedProviderManager {
     clientOrConfig?: any
   ): Promise<AIProviderAdapter> {
     if (clientOrConfig?.apiKey) {
+      const detectedProvider = clientOrConfig.providerId || (
+        clientOrConfig.apiKey.startsWith("sk-ant") ? "anthropic" :
+        clientOrConfig.apiKey.startsWith("sk-") ? "openai" : "gemini"
+      );
       return new CloudAIProviderAdapter(
-        clientOrConfig.providerId || "gemini",
-        clientOrConfig.modelId || "gemini-3.8-flash",
+        detectedProvider,
+        clientOrConfig.modelId || (detectedProvider === "openai" ? "gpt-4o-mini" : "gemini-3.8-flash"),
         clientOrConfig.apiKey
       );
     }
@@ -230,15 +331,26 @@ export class ZedProviderManager {
       try {
         const { data: store } = await clientOrConfig
           .from("stores")
-          .select("metafields_config")
+          .select("theme_config, metafields_config")
           .eq("id", storeId)
           .maybeSingle();
 
-        const zedConf = store?.metafields_config?.zed_config;
-        if (zedConf && zedConf.mode === "mode_b_byok" && zedConf.apiKey) {
+        const rawTheme = store?.theme_config;
+        const rawMeta = store?.metafields_config;
+        const zedConf = (typeof rawTheme === "object" && rawTheme !== null && !Array.isArray(rawTheme) && rawTheme.zed_config)
+          ? rawTheme.zed_config
+          : (typeof rawMeta === "object" && rawMeta !== null && !Array.isArray(rawMeta) && rawMeta.zed_config)
+          ? rawMeta.zed_config
+          : null;
+
+        if (zedConf && (zedConf.mode === "mode_b_byok" || zedConf.apiKey) && zedConf.apiKey) {
+          const detectedProvider = zedConf.providerId || (
+            zedConf.apiKey.startsWith("sk-ant") ? "anthropic" :
+            zedConf.apiKey.startsWith("sk-") ? "openai" : "gemini"
+          );
           return new CloudAIProviderAdapter(
-            zedConf.providerId || "gemini",
-            zedConf.modelId || "gemini-3.8-flash",
+            detectedProvider,
+            zedConf.modelId || (detectedProvider === "openai" ? "gpt-4o-mini" : "gemini-3.8-flash"),
             zedConf.apiKey
           );
         }

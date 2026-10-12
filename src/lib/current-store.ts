@@ -33,7 +33,7 @@ export async function getCurrentStoreContext(): Promise<StoreContext | null> {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  const isSuperAdmin = user.email === "admin@zedwix.com";
+  const isSuperAdmin = user.email === "admin@zedwix.studio";
 
   if (isSuperAdmin) {
     const cookieStore = await cookies();

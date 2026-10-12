@@ -179,7 +179,7 @@ export function DiscountForm({
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard/discounts"
-            className="px-3.5 py-1.5 text-xs font-medium text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors"
+            className="px-3.5 py-1.5 text-xs font-medium text-neutral-700 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors"
           >
             Discard
           </Link>
@@ -196,7 +196,7 @@ export function DiscountForm({
       {/* Breadcrumb Header */}
       <div className="flex items-center gap-2 text-xs text-neutral-500 mb-4">
         <Link href="/dashboard/discounts" className="hover:text-neutral-900 transition-colors flex items-center gap-1">
-          <svg className="w-4 h-4 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg className="w-4 h-4 text-neutral-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
           </svg>
           Discounts
@@ -484,7 +484,7 @@ export function DiscountForm({
                       onChange={(e) => setDiscountValue(Number(e.target.value))}
                       className="w-full h-9 pl-3 pr-8 text-sm border border-neutral-300 rounded-lg outline-none"
                     />
-                    <span className="absolute right-3 top-2 text-xs text-neutral-400">
+                    <span className="absolute right-3 top-2 text-xs text-neutral-600">
                       {valueType === "percentage" ? "%" : currencySymbol}
                     </span>
                   </div>
@@ -505,7 +505,7 @@ export function DiscountForm({
 
                   <div className="flex gap-2">
                     <div className="relative flex-1">
-                      <span className="absolute left-3 top-2.5 text-neutral-400">🔍</span>
+                      <span className="absolute left-3 top-2.5 text-neutral-600">🔍</span>
                       <input
                         type="text"
                         value={searchTarget}
@@ -644,7 +644,7 @@ export function DiscountForm({
           <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
             <div className="flex items-center justify-between mb-1">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Combinations</h3>
-              <span className="text-neutral-400 text-xs">⊕</span>
+              <span className="text-neutral-600 text-xs">⊕</span>
             </div>
             <p className="text-xs text-neutral-500 mb-3">
               This discount won&apos;t combine with other product, order, or shipping discounts unless selected below.
@@ -744,7 +744,7 @@ export function DiscountForm({
             <div className="text-xs font-bold text-neutral-900 tracking-tight">
               {method === "code" ? (code.trim() ? code : "No discount code yet") : (title.trim() ? title : "Automatic discount")}
             </div>
-            <div className="text-[11px] text-neutral-400 mt-0.5">
+            <div className="text-[11px] text-neutral-600 mt-0.5">
               {method === "code" ? "Code" : "Automatic"}
             </div>
           </div>
@@ -763,15 +763,15 @@ export function DiscountForm({
             <div className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Details</div>
             <ul className="space-y-2 text-xs text-neutral-700">
               <li className="flex items-start gap-2">
-                <span className="text-neutral-400">•</span>
+                <span className="text-neutral-600">•</span>
                 <span>{eligibility === "all" ? "All customers" : "Selected customer groups"}</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-400">•</span>
+                <span className="text-neutral-600">•</span>
                 <span>For Online Store &amp; Point of Sale</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-400">•</span>
+                <span className="text-neutral-600">•</span>
                 <span>
                   {minReqType === "none" 
                     ? "No minimum purchase requirement" 
@@ -781,13 +781,13 @@ export function DiscountForm({
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-400">•</span>
+                <span className="text-neutral-600">•</span>
                 <span>
                   {limitTotalUses ? `Limit of ${totalUsageLimit} total uses` : "No usage limits"}
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-400">•</span>
+                <span className="text-neutral-600">•</span>
                 <span>
                   {combineProduct || combineOrder || combineShipping 
                     ? "Can combine with selected discounts" 
@@ -795,7 +795,7 @@ export function DiscountForm({
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-400">•</span>
+                <span className="text-neutral-600">•</span>
                 <span>Active from today ({startDate})</span>
               </li>
             </ul>
@@ -822,7 +822,7 @@ export function DiscountForm({
               {tags.map((t) => (
                 <span key={t} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-neutral-100 text-neutral-800 text-[11px]">
                   {t}
-                  <button type="button" onClick={() => handleRemoveTag(t)} className="text-neutral-400 hover:text-neutral-700">×</button>
+                  <button type="button" onClick={() => handleRemoveTag(t)} className="text-neutral-600 hover:text-neutral-700">×</button>
                 </span>
               ))}
             </div>

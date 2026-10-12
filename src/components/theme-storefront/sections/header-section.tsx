@@ -191,7 +191,7 @@ export function HeaderSection({
               style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
             >
               <div className="relative">
-                <Search className="absolute left-3.5 top-3 w-4 h-4 text-neutral-400" />
+                <Search className="absolute left-3.5 top-3 w-4 h-4 text-neutral-600" />
                 <input
                   type="text"
                   placeholder="Search products by title, category, or style..."
@@ -203,7 +203,7 @@ export function HeaderSection({
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-3 top-3 text-neutral-400 hover:text-neutral-600"
+                    className="absolute right-3 top-3 text-neutral-600 hover:text-neutral-600"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -214,7 +214,7 @@ export function HeaderSection({
               {searchQuery.trim() && (
                 <div className="mt-3 max-h-60 overflow-y-auto divide-y divide-neutral-100">
                   {filteredProducts.length === 0 ? (
-                    <div className="p-4 text-center text-xs text-neutral-400">
+                    <div className="p-4 text-center text-xs text-neutral-600">
                       No products matching &ldquo;{searchQuery}&rdquo;
                     </div>
                   ) : (
@@ -292,7 +292,7 @@ export function HeaderSection({
               </Link>
 
               <div className="pt-4 border-t border-neutral-100">
-                <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Categories</p>
+                <p className="text-xs font-semibold text-neutral-600 uppercase tracking-wider mb-2">Categories</p>
                 {commerce.categories.map((c) => (
                   <Link
                     key={c.id}

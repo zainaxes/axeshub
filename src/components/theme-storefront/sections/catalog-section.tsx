@@ -84,7 +84,7 @@ export function CatalogSection({
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
                 {title}
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+              <p className="mt-1 text-xs sm:text-sm text-neutral-600 dark:text-neutral-600">
                 {subtitle}
               </p>
             </div>
@@ -102,7 +102,7 @@ export function CatalogSection({
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                   selectedCategory === "all"
                     ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                    : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300"
+                    : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-700"
                 }`}
               >
                 All Departments
@@ -114,7 +114,7 @@ export function CatalogSection({
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                     selectedCategory === c.id
                       ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                      : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300"
+                      : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-700"
                   }`}
                 >
                   {c.name}
@@ -124,7 +124,7 @@ export function CatalogSection({
 
             {/* Sort & In-Stock Controls */}
             <div className="flex items-center gap-3">
-              <label className="flex items-center gap-1.5 text-xs text-neutral-600 dark:text-neutral-300 cursor-pointer">
+              <label className="flex items-center gap-1.5 text-xs text-neutral-600 dark:text-neutral-700 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={inStockOnly}
@@ -153,7 +153,7 @@ export function CatalogSection({
         {/* Product Grid */}
         {filteredProducts.length === 0 ? (
           <div className="py-20 text-center bg-neutral-50 dark:bg-neutral-800/40 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700">
-            <SlidersHorizontal className="w-10 h-10 mx-auto text-neutral-400 mb-3" />
+            <SlidersHorizontal className="w-10 h-10 mx-auto text-neutral-600 mb-3" />
             <h3 className="text-base font-bold text-neutral-900 dark:text-white">
               No products match your active filters
             </h3>

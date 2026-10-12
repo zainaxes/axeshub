@@ -211,7 +211,7 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
 
           <div>
             <label className="block text-xs font-medium text-zinc-700 mb-1">
-              AI Provider Key {initialConfig.maskedKey && <span className="text-zinc-400 font-mono">({initialConfig.maskedKey})</span>}
+              AI Provider Key {initialConfig.maskedKey && <span className="text-zinc-700 font-mono">({initialConfig.maskedKey})</span>}
             </label>
             <div className="flex gap-2">
               <input

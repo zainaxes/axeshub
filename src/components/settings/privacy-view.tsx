@@ -86,12 +86,12 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
         <div
           className={`flex items-center gap-2.5 p-3.5 rounded-xl text-xs font-medium border ${
             feedback.type === "success"
-              ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-300"
-              : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-300"
+              ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-700"
+              : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-700"
           }`}
         >
           {feedback.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
           )}
@@ -120,7 +120,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   : "No policy set"}
               </p>
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 border border-[#d6d6cb]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#e9e9e0]0" />
                   Automated
                 </span>
@@ -148,7 +148,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   : "Not required for regions you're selling in"}
               </p>
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 border border-[#d6d6cb]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#e9e9e0]0" />
                   Automated
                 </span>
@@ -176,7 +176,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   : "Not required for regions you're selling in"}
               </p>
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 border border-[#d6d6cb]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#e9e9e0]0" />
                   Automated
                 </span>
@@ -191,14 +191,14 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
       <div className="rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-sm space-y-3.5">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 shrink-0">
+            <div className="p-2 rounded-xl bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 shrink-0">
               <Shield className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-foreground">zedot Network Intelligence</h3>
               <div className="pt-0.5">
                 {settings.network_intelligence_enabled ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-900 dark:text-neutral-100 dark:text-neutral-300">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-900 dark:text-neutral-100 dark:text-neutral-700">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#e9e9e0]0" />
                     Enabled
                   </span>
@@ -315,7 +315,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
           <div className="bg-card border border-border rounded-2xl w-full max-w-md shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2">
-                <Cookie className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
+                <Cookie className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
                 <h3 className="text-base font-semibold text-foreground">Cookie Banner Configuration</h3>
               </div>
               <button
@@ -423,7 +423,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
           <div className="bg-card border border-border rounded-2xl w-full max-w-md shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2">
-                <UserX className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
+                <UserX className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
                 <h3 className="text-base font-semibold text-foreground">Data Sharing Opt-Out Page</h3>
               </div>
               <button
@@ -514,7 +514,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
           <div className="bg-card border border-border rounded-2xl w-full max-w-md shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2">
-                <Mail className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
+                <Mail className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
                 <h3 className="text-base font-semibold text-foreground">Marketing at Checkout</h3>
               </div>
               <button

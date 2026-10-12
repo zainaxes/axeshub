@@ -81,7 +81,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
               {[1, 2, 3, 4, 5].map((s) => (
                 <svg
                   key={s}
-                  className={`w-3.5 h-3.5 ${s <= Math.round(Number(avgRating)) ? "fill-amber-400 text-amber-500" : "fill-gray-200 text-gray-300"}`}
+                  className={`w-3.5 h-3.5 ${s <= Math.round(Number(avgRating)) ? "fill-amber-400 text-amber-500" : "fill-gray-200 text-gray-700"}`}
                   viewBox="0 0 24 24"
                   stroke="currentColor"
                   strokeWidth="1.5"
@@ -187,7 +187,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                       {[1, 2, 3, 4, 5].map((s) => (
                         <svg
                           key={s}
-                          className={`w-3 h-3 ${s <= rev.rating ? "fill-amber-400 text-amber-500" : "fill-gray-200 text-gray-300"}`}
+                          className={`w-3 h-3 ${s <= rev.rating ? "fill-amber-400 text-amber-500" : "fill-gray-200 text-gray-700"}`}
                           viewBox="0 0 24 24"
                           stroke="currentColor"
                           strokeWidth="1.5"

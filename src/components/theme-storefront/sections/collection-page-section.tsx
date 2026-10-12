@@ -136,7 +136,7 @@ export function CollectionPageSection({
 
         {/* Product Grid */}
         {filtered.length === 0 ? (
-          <div className="py-20 text-center text-neutral-400 border border-dashed border-neutral-200 rounded-xl">
+          <div className="py-20 text-center text-neutral-600 border border-dashed border-neutral-200 rounded-xl">
             No products found matching your current filter.
           </div>
         ) : (

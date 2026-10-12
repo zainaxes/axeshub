@@ -172,7 +172,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <h2 className="text-base font-bold text-foreground">Configurations</h2>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e9e9e0] dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb] uppercase">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e9e9e0] dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 border border-[#d6d6cb] uppercase">
               Active
             </span>
           </div>

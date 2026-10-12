@@ -43,7 +43,7 @@ export function EditorialSection({
             {quote}
           </blockquote>
           {author && (
-            <p className="text-xs uppercase tracking-widest font-bold text-neutral-400">
+            <p className="text-xs uppercase tracking-widest font-bold text-neutral-600">
               — {author}
             </p>
           )}
@@ -97,7 +97,7 @@ export function EditorialSection({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
                     <h3 className="text-base font-bold tracking-tight">{cat.name}</h3>
-                    <span className="text-xs text-neutral-300 mt-1 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span className="text-xs text-neutral-700 mt-1 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                       Explore Collection <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
@@ -134,7 +134,7 @@ export function EditorialSection({
 
           <div className={`space-y-6 ${align === "right" ? "lg:col-start-1" : ""}`}>
             {eyebrow && (
-              <span className="text-xs font-bold tracking-widest uppercase text-neutral-400">
+              <span className="text-xs font-bold tracking-widest uppercase text-neutral-600">
                 {eyebrow}
               </span>
             )}

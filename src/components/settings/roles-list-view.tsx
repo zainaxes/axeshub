@@ -164,7 +164,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-neutral-900 dark:text-neutral-100 dark:group-hover:text-neutral-300 transition-colors">
+                    <h3 className="text-sm font-semibold text-foreground group-hover:text-neutral-900 dark:text-neutral-100 dark:group-hover:text-neutral-700 transition-colors">
                       {role.name}
                     </h3>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-muted border border-border text-muted-foreground">

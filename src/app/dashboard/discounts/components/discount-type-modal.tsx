@@ -72,7 +72,7 @@ export function DiscountTypeModal({ isOpen, onClose }: DiscountTypeModalProps) {
           <h2 className="text-base font-semibold text-neutral-900 tracking-tight">Select discount type</h2>
           <button 
             onClick={onClose}
-            className="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"
+            className="p-1 rounded-lg text-neutral-600 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"
             aria-label="Close modal"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -105,7 +105,7 @@ export function DiscountTypeModal({ isOpen, onClose }: DiscountTypeModalProps) {
                 </div>
               </div>
               <svg 
-                className="w-4 h-4 text-neutral-400 group-hover:text-neutral-700 group-hover:translate-x-0.5 transition-all shrink-0 ml-3" 
+                className="w-4 h-4 text-neutral-600 group-hover:text-neutral-700 group-hover:translate-x-0.5 transition-all shrink-0 ml-3" 
                 viewBox="0 0 24 24" 
                 fill="none" 
                 stroke="currentColor" 

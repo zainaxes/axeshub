@@ -42,3 +42,9 @@ next-env.d.ts
 
 # supabase temp
 supabase/.temp/
+
+# agent IDE directories
+.agents/
+.aagent/
+.qodo/
+.kilo/

@@ -100,7 +100,7 @@ export function MerchandisingSection({
 
           {/* Product Grid */}
           {displayedProducts.length === 0 ? (
-            <div className="py-16 text-center text-neutral-400 border border-dashed border-neutral-200 rounded-lg">
+            <div className="py-16 text-center text-neutral-600 border border-dashed border-neutral-200 rounded-lg">
               No products found in this category.
             </div>
           ) : (
@@ -153,12 +153,12 @@ export function MerchandisingSection({
               >
                 {heading}
               </h2>
-              {subheading && <p className="text-sm text-neutral-400 mt-1">{subheading}</p>}
+              {subheading && <p className="text-sm text-neutral-600 mt-1">{subheading}</p>}
             </div>
 
             <Link
               href={`/s/${storeSlug}/new-drops`}
-              className="text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white flex items-center gap-1 transition-colors"
+              className="text-xs font-bold uppercase tracking-wider text-neutral-700 hover:text-white flex items-center gap-1 transition-colors"
             >
               View Full Drop <ArrowRight className="w-3.5 h-3.5" />
             </Link>

@@ -57,19 +57,21 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --primary: #4f46e5;
+  --foreground: #000000;
+  --surface: #e9e9e0;
+  --muted: #e9e9e0;
+  --muted-foreground: #1c1917;
+  --border: #e9e9e0;
+  --border-strong: #000000;
+  --input: #e9e9e0;
+  --primary: #000000;
   --primary-foreground: #ffffff;
-  --destructive: #dc2626;
+  --destructive: #000000;
   --destructive-foreground: #ffffff;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
+  --accent: #e9e9e0;
+  --accent-foreground: #000000;
   --success: #e9e9e0;
-  --warning: #d97706;
+  --warning: #000000;
 }
 
 * {

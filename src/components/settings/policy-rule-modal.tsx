@@ -114,7 +114,7 @@ export function PolicyRuleModal({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
           <div className="flex items-center gap-2">
-            <Sliders className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
+            <Sliders className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
             <h3 className="text-base font-semibold text-foreground">
               {rule ? "Edit Policy Rule" : "Add Policy Rule"}
             </h3>
@@ -248,7 +248,7 @@ export function PolicyRuleModal({
                   onChange={(e) => setIsActive(e.target.checked)}
                   className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
                 />
-                <span className="font-semibold text-neutral-900 dark:text-neutral-100 dark:text-neutral-300">
+                <span className="font-semibold text-neutral-900 dark:text-neutral-100 dark:text-neutral-700">
                   Rule is active and evaluated during return submissions
                 </span>
               </label>

@@ -1,4 +1,4 @@
-﻿import { isR2Configured, uploadToR2, deleteFromR2, deleteManyFromR2, getR2PublicUrl } from "./r2";
+import { isR2Configured, uploadToR2, deleteFromR2, deleteManyFromR2, getR2PublicUrl } from "./r2";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const R2_PREFIX = "r2:";
@@ -22,12 +22,13 @@ export async function uploadOptimizedImage(
   buffer: Buffer,
   storeId: string,
   productId: string,
-  fileName: string
+  fileName: string,
+  contentType: string = "image/webp"
 ): Promise<UploadImageResult> {
   const relativeKey = `${storeId}/${productId}/${fileName}`;
 
   if (isR2Configured()) {
-    const r2Result = await uploadToR2(buffer, relativeKey, "image/webp");
+    const r2Result = await uploadToR2(buffer, relativeKey, contentType);
     if (r2Result.success) {
       return {
         success: true,
@@ -43,8 +44,8 @@ export async function uploadOptimizedImage(
   const { error: uploadError } = await supabase.storage
     .from("product-images")
     .upload(relativeKey, buffer, {
-      contentType: "image/webp",
-      upsert: false,
+      contentType,
+      upsert: true,
     });
 
   if (uploadError) {

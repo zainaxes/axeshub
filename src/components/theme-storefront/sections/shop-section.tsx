@@ -57,7 +57,7 @@ export function ShopSection({
               <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
                 {title}
               </h1>
-              <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-xl">
+              <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-600 max-w-xl">
                 {subtitle}
               </p>
             </div>
@@ -103,7 +103,7 @@ export function ShopSection({
           </div>
           <Link
             href={`/s/${storeSlug}/products`}
-            className="text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1"
+            className="text-xs font-semibold text-neutral-600 dark:text-neutral-600 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1"
           >
             <span>View All</span>
             <ArrowRight className="w-3 h-3" />
@@ -112,8 +112,8 @@ export function ShopSection({
 
         {categories.length === 0 ? (
           <div className="p-8 text-center bg-neutral-50 dark:bg-neutral-800/50 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700">
-            <Layers className="w-10 h-10 mx-auto text-neutral-400 mb-2" />
-            <p className="text-sm font-medium text-neutral-600 dark:text-neutral-300">
+            <Layers className="w-10 h-10 mx-auto text-neutral-600 mb-2" />
+            <p className="text-sm font-medium text-neutral-600 dark:text-neutral-700">
               No categories configured yet.
             </p>
             <Link
@@ -147,7 +147,7 @@ export function ShopSection({
                   <h3 className="text-lg font-bold tracking-tight uppercase group-hover:text-neutral-200 transition-colors">
                     {cat.name}
                   </h3>
-                  <p className="text-xs text-neutral-300 mt-1 flex items-center gap-1 opacity-90 group-hover:opacity-100">
+                  <p className="text-xs text-neutral-700 mt-1 flex items-center gap-1 opacity-90 group-hover:opacity-100">
                     <span>Shop Collection</span>
                     <ArrowRight className="w-3 h-3 transform group-hover:translate-x-1 transition-transform" />
                   </p>

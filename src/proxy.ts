@@ -51,7 +51,7 @@ export async function proxy(request: NextRequest) {
   const isAppHost = 
     host.includes("localhost") || 
     host.includes("127.0.0.1") || 
-    host.includes("zedwix.com") || 
+    host.includes("zedwix.studio") || 
     host.includes("vercel.app");
 
   // If request arrives from a merchant's custom domain (e.g., shop.fashionest.com)

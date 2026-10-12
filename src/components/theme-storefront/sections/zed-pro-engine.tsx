@@ -17,10 +17,13 @@ import {
   Info,
   ShieldCheck,
   RotateCcw,
+  RotateCw,
   Truck,
   MessageCircle,
   Package,
 } from "lucide-react";
+import { LiveTryOnModal } from "../virtual-try-on/live-try-on-modal";
+import { Product360Modal } from "../interactive-3d/product-360-modal";
 
 type ViewMode = "Circle" | "ROW -" | "Grid" | "Store";
 
@@ -96,6 +99,10 @@ export function ZedProEngine({
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [policyModal, setPolicyModal] = useState<"FAQ" | "Terms" | "Privacy" | null>(null);
   const [addedSuccessMessage, setAddedSuccessMessage] = useState(false);
+  const [isTryOnOpen, setIsTryOnOpen] = useState(false);
+  const [tryOnProduct, setTryOnProduct] = useState<(PublicProduct & { meta?: ZedProItemMeta }) | null>(null);
+  const [is360ModalOpen, setIs360ModalOpen] = useState(false);
+  const [modal360Product, setModal360Product] = useState<(PublicProduct & { meta?: ZedProItemMeta }) | null>(null);
 
   // Rotation physics state
   const [rotationAngle, setRotationAngle] = useState(0);
@@ -450,7 +457,7 @@ export function ZedProEngine({
                   <h3 className="text-sm font-semibold tracking-tight text-white line-clamp-2 leading-snug">
                     {focusedProduct.name}
                   </h3>
-                  <div className="mt-2 text-xs font-medium text-neutral-400">
+                  <div className="mt-2 text-xs font-medium text-neutral-600">
                     {focusedProduct.meta?.isSoldOut ? (
                       <span className="text-neutral-500 font-bold uppercase tracking-wider text-[11px]">
                         Sold Out
@@ -558,7 +565,7 @@ export function ZedProEngine({
                   <h3 className="text-sm font-semibold tracking-tight text-white line-clamp-2">
                     {focusedProduct.name}
                   </h3>
-                  <div className="mt-2 text-xs font-medium text-neutral-400">
+                  <div className="mt-2 text-xs font-medium text-neutral-600">
                     {focusedProduct.meta?.isSoldOut ? (
                       <span className="text-neutral-500 uppercase font-bold text-[11px]">
                         Sold Out
@@ -568,8 +575,8 @@ export function ZedProEngine({
                     )}
                   </div>
                 </div>
-                <div className="flex items-center gap-3 shrink-0">
-                  <div className="w-16 h-16 rounded-xl bg-neutral-200 p-1 flex items-center justify-center">
+                <div className="flex items-center gap-2 shrink-0">
+                  <div className="w-16 h-16 rounded-xl bg-neutral-900 border border-neutral-800 p-1 flex items-center justify-center">
                     <img
                       src={focusedProduct.images[0]?.url}
                       alt={focusedProduct.name}
@@ -577,9 +584,35 @@ export function ZedProEngine({
                     />
                   </div>
                   <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setModal360Product(focusedProduct);
+                      setIs360ModalOpen(true);
+                    }}
+                    aria-label={`360 view for ${focusedProduct.name}`}
+                    className="px-3 py-2 rounded-full text-xs font-semibold bg-neutral-800 text-white hover:bg-neutral-700 transition-all border border-neutral-700 flex items-center gap-1 active:scale-95 cursor-pointer"
+                  >
+                    <RotateCw className="w-3 h-3 text-emerald-400" />
+                    360°
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setTryOnProduct(focusedProduct);
+                      setIsTryOnOpen(true);
+                    }}
+                    aria-label={`Virtual Try-On for ${focusedProduct.name}`}
+                    className="px-3 py-2 rounded-full text-xs font-semibold bg-neutral-800 text-white hover:bg-neutral-700 transition-all border border-neutral-700 flex items-center gap-1 active:scale-95 cursor-pointer"
+                  >
+                    <Sparkles className="w-3 h-3 text-amber-400" />
+                    Try
+                  </button>
+                  <button
                     onClick={() => openProductDetail(focusedProduct)}
                     disabled={focusedProduct.meta?.isSoldOut}
-                    className="px-4 py-2 rounded-full text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition-all"
+                    className="px-4 py-2 rounded-full text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition-all active:scale-95 cursor-pointer"
                   >
                     Open
                   </button>
@@ -658,21 +691,43 @@ export function ZedProEngine({
           {/* Spotlight Hero Piece */}
           <div className="bg-[#141414] text-white rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
             <div className="max-w-md space-y-4">
-              <span className="text-[11px] uppercase tracking-widest text-neutral-400 font-bold block">
+              <span className="text-[11px] uppercase tracking-widest text-neutral-600 font-bold block">
                 Signature Capsule Release
               </span>
               <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white leading-tight">
                 {catalogProducts[0]?.name}
               </h2>
-              <p className="text-sm text-neutral-300 leading-relaxed">
+              <p className="text-sm text-neutral-700 leading-relaxed">
                 {catalogProducts[0]?.meta?.fabricDetails[0]}
               </p>
-              <div className="pt-2 flex items-center gap-4">
+              <div className="pt-2 flex items-center gap-3">
                 <button
                   onClick={() => openProductDetail(catalogProducts[0])}
-                  className="px-6 py-3 rounded-full bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-neutral-200 transition-all shadow-md"
+                  className="px-6 py-3 rounded-full bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-neutral-200 transition-all shadow-md active:scale-95"
                 >
                   Explore Piece — ${catalogProducts[0]?.price.toFixed(2)}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModal360Product(catalogProducts[0]);
+                    setIs360ModalOpen(true);
+                  }}
+                  className="px-5 py-3 rounded-full bg-neutral-900 border border-neutral-700 text-white font-bold text-xs uppercase tracking-wider hover:bg-neutral-800 transition-all shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                >
+                  <RotateCw className="w-3.5 h-3.5 text-emerald-400" />
+                  360°
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTryOnProduct(catalogProducts[0]);
+                    setIsTryOnOpen(true);
+                  }}
+                  className="px-5 py-3 rounded-full bg-neutral-900 border border-neutral-700 text-white font-bold text-xs uppercase tracking-wider hover:bg-neutral-800 transition-all shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  Try On
                 </button>
               </div>
             </div>
@@ -700,8 +755,23 @@ export function ZedProEngine({
                 <div
                   key={item.id}
                   onClick={() => openProductDetail(item)}
-                  className="cursor-pointer group rounded-2xl bg-white/60 p-4 border border-black/5 hover:border-black/20 hover:bg-white transition-all duration-300"
+                  className="cursor-pointer group rounded-2xl bg-white/60 p-4 border border-black/5 hover:border-black/20 hover:bg-white transition-all duration-300 relative"
                 >
+                  <div className="absolute top-3 right-3 z-10">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setTryOnProduct(item);
+                        setIsTryOnOpen(true);
+                      }}
+                      aria-label={`Virtual Try-On for ${item.name}`}
+                      className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-900/80 hover:bg-black text-white backdrop-blur-xs flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <Sparkles className="w-2.5 h-2.5 text-amber-400" />
+                      Try On
+                    </button>
+                  </div>
                   <div className="aspect-square w-full flex items-center justify-center mb-3">
                     <img
                       src={item.images[0]?.url}
@@ -794,7 +864,7 @@ export function ZedProEngine({
               >
                 <span>Close</span>
                 <div className="w-4 h-4 rounded-full bg-neutral-800 overflow-hidden flex items-center justify-center">
-                  <X className="w-2.5 h-2.5 text-neutral-300" />
+                  <X className="w-2.5 h-2.5 text-neutral-400" />
                 </div>
               </button>
             </div>
@@ -879,7 +949,7 @@ export function ZedProEngine({
               </div>
             </div>
 
-            {/* Call-To-Action (Add to Cart) */}
+            {/* Call-To-Action (Add to Cart & Virtual Try-On) */}
             <div className="mt-auto pt-6 space-y-3">
               {addedSuccessMessage && (
                 <div className="p-2.5 rounded-xl bg-[#141414] border border-neutral-700 text-[#e9e9e0] text-xs font-semibold flex items-center justify-center gap-2">
@@ -899,6 +969,32 @@ export function ZedProEngine({
               >
                 {selectedProduct.meta?.isSoldOut ? "Sold Out" : "Add to Cart"}
               </button>
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModal360Product(selectedProduct);
+                    setIs360ModalOpen(true);
+                  }}
+                  className="w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 border border-neutral-700 bg-neutral-900 text-white hover:bg-neutral-800 flex items-center justify-center gap-1.5 active:scale-[0.98] shadow-sm cursor-pointer"
+                >
+                  <RotateCw className="w-3.5 h-3.5 text-emerald-400" />
+                  360° Studio
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTryOnProduct(selectedProduct);
+                    setIsTryOnOpen(true);
+                  }}
+                  className="w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 border border-neutral-700 bg-neutral-900 text-white hover:bg-neutral-800 flex items-center justify-center gap-1.5 active:scale-[0.98] shadow-sm cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  Try-On
+                </button>
+              </div>
             </div>
           </aside>
         </div>
@@ -1008,6 +1104,42 @@ export function ZedProEngine({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Real-time in-browser Virtual Try-On Modal */}
+      {tryOnProduct && (
+        <LiveTryOnModal
+          isOpen={isTryOnOpen}
+          onClose={() => {
+            setIsTryOnOpen(false);
+            setTryOnProduct(null);
+          }}
+          product={tryOnProduct}
+          selectedVariantId={selectedVariantId || tryOnProduct.variants?.[0]?.id}
+          onSelectVariant={(varId) => setSelectedVariantId(varId)}
+          onAddToCart={(prod, varId, qty) => {
+            if (onAddToCart) {
+              onAddToCart(prod, varId, qty);
+            }
+            setIsTryOnOpen(false);
+            setTryOnProduct(null);
+          }}
+          currency="PKR"
+        />
+      )}
+
+      {/* Interactive 360° Studio Modal */}
+      {modal360Product && (
+        <Product360Modal
+          isOpen={is360ModalOpen}
+          onClose={() => {
+            setIs360ModalOpen(false);
+            setModal360Product(null);
+          }}
+          product={modal360Product}
+          onAddToCart={onAddToCart}
+          currency="PKR"
+        />
       )}
     </div>
   );

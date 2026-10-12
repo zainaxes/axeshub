@@ -1,6 +1,7 @@
 # Customers Production Readiness Progress
 
 ## Stage A - Read-only repository and Customers audit
+
 - **Status**: COMPLETED
 - **Mapped Routes & Files**:
   - List View: `src/app/dashboard/customers/page.tsx`
@@ -17,6 +18,7 @@
   - **Demo Data Purged**: Removed starter catalog seed logic (`seedStarterData`, sample products, and demo categories) from `src/app/api/stores/register/route.ts` and `src/app/create-store/page.tsx`. Ensured 0 demo or sample data is added.
 
 ## Stage B - Define Customers invariants and domain rules
+
 - **Status**: COMPLETED
 - **Defined Invariants**:
   1. **Strict Multi-Tenant Isolation**: Every customer lookup, profile retrieval, order aggregation, and address query must strictly filter by `store_id = ctx.storeId`. Store A staff cannot read, mutate, or search Store B customer profiles (CRM-04).
@@ -26,6 +28,7 @@
   5. **Styling Compliance**: Strict prohibition of green, emerald, or teal styling. High-contrast `#e9e9e0` and dark text for quick action buttons, badges, and verification pills.
 
 ## Stage C - Repair data model and backend correctness
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Repaired `src/app/dashboard/customers/page.tsx` to query real verified columns.
@@ -35,6 +38,7 @@
   - Repaired `src/app/api/public/[store]/customers/profile/route.ts` to eliminate non-existent `store_credit_balance` column query.
 
 ## Stage D - Security, tenancy, roles, privacy, and abuse resistance
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Enforced strict tenant boundary on all operations: customer list, customer detail, address book, and order history.
@@ -43,6 +47,7 @@
   - Hardened store resolution in public customer profile route with `maybeSingle()`.
 
 ## Stage E - Customers UI/UX and accessibility polish
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Replaced emerald quick action WhatsApp button in `src/app/dashboard/customers/page.tsx` with `bg-[#e9e9e0] hover:bg-[#deded4] text-black border border-black/10 font-semibold`.
@@ -52,18 +57,21 @@
   - Zero green styling remains in customers UI.
 
 ## Stage F - Cross-function integrations and reliable side effects
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Linked customer detail view with order history table, showing real order numbers, dates, payment status, and totals.
   - Cart snapshot persistence: verified active bag line items render accurately.
 
 ## Stage G - Performance, scalability and runtime reliability
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Replaced broken columns with single-pass order metric aggregation, dropping query failures.
   - All customer profile queries indexed by `store_id`.
 
 ## Stage H - Automated and manual testing
+
 - **Status**: COMPLETED
 - **Automated Test Results**:
   - Test Suite: `scripts/verify/test-customers-production-readiness.ts`
@@ -82,6 +90,7 @@
     12. Password hashes, salts, and session tokens are strictly excluded from dashboard projection
 
 ## Stage I - Code-quality and AI-generated-code cleanup
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Removed seed catalog demo data generation from `src/app/api/stores/register/route.ts` and `src/app/create-store/page.tsx`.
@@ -89,12 +98,13 @@
   - Verified full TypeScript compilation (`npx tsc --noEmit` exited 0).
 
 ## Stage J - Release evidence, final gate, and handoff
+
 - **Status**: COMPLETED
 - **Release Verdict**: **PASS**
 - **Artifacts Verified**:
-  - [Customers List Page](file:///e:/Projects/Apps/zedhub/src/app/dashboard/customers/page.tsx)
-  - [Customer Detail Page](file:///e:/Projects/Apps/zedhub/src/app/dashboard/customers/[id]/page.tsx)
-  - [Customer Accounts Service](file:///e:/Projects/Apps/zedhub/src/lib/customer-accounts/service.ts)
-  - [Public Customer Profile Route](file:///e:/Projects/Apps/zedhub/src/app/api/public/[store]/customers/profile/route.ts)
-  - [Zed Customers Tool](file:///e:/Projects/Apps/zedhub/src/lib/zed/tools/customers.ts)
-  - [Verification Test Suite](file:///e:/Projects/Apps/zedhub/scripts/verify/test-customers-production-readiness.ts)
+  - [Customers List Page](file:///e:/Projects/Apps/zedot/src/app/dashboard/customers/page.tsx)
+  - [Customer Detail Page](file:///e:/Projects/Apps/zedot/src/app/dashboard/customers/[id]/page.tsx)
+  - [Customer Accounts Service](file:///e:/Projects/Apps/zedot/src/lib/customer-accounts/service.ts)
+  - [Public Customer Profile Route](file:///e:/Projects/Apps/zedot/src/app/api/public/[store]/customers/profile/route.ts)
+  - [Zed Customers Tool](file:///e:/Projects/Apps/zedot/src/lib/zed/tools/customers.ts)
+  - [Verification Test Suite](file:///e:/Projects/Apps/zedot/scripts/verify/test-customers-production-readiness.ts)

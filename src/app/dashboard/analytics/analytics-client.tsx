@@ -76,9 +76,9 @@ export function AnalyticsClient({
                   Store timezone: GMT+5
                 </span>
               </div>
-              <p className="text-xs text-zinc-500 mt-0.5 flex items-center gap-1.5">
-                <Clock className="w-3 h-3 text-zinc-400" />
-                Last refreshed: {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              <p className="text-xs text-zinc-500 mt-0.5 flex items-center gap-1.5" suppressHydrationWarning>
+                <Clock className="w-3 h-3 text-zinc-700" />
+                <span suppressHydrationWarning>Last refreshed: {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
               </p>
             </div>
           </div>
@@ -88,13 +88,13 @@ export function AnalyticsClient({
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-[#D2D5D8] rounded-lg text-xs font-semibold text-zinc-800 shadow-2xs hover:bg-zinc-50 cursor-pointer">
               <Calendar className="w-3.5 h-3.5 text-zinc-500" />
               <span>{dateRange}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-zinc-700" />
             </div>
 
             {/* Comparison Period Selector */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-[#D2D5D8] rounded-lg text-xs font-medium text-zinc-600 shadow-2xs hover:bg-zinc-50 cursor-pointer">
               <span>{comparePeriod}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-zinc-700" />
             </div>
 
             {/* Currency badge */}
@@ -120,7 +120,7 @@ export function AnalyticsClient({
         <div className="bg-white p-5 rounded-xl border border-[#E1E3E5] shadow-2xs">
           <div className="flex items-center justify-between text-zinc-500 text-xs font-medium">
             <span>Gross sales</span>
-            <span className="text-[11px] text-zinc-400">Total volume</span>
+            <span className="text-[11px] text-zinc-700">Total volume</span>
           </div>
           <div className="text-2xl font-bold text-zinc-900 mt-2 font-mono">
             {currencySymbol} {grossSales.toLocaleString()}
@@ -135,7 +135,7 @@ export function AnalyticsClient({
         <div className="bg-white p-5 rounded-xl border border-[#E1E3E5] shadow-2xs">
           <div className="flex items-center justify-between text-zinc-500 text-xs font-medium">
             <span>Returning customer rate</span>
-            <Users className="w-4 h-4 text-zinc-400" />
+            <Users className="w-4 h-4 text-zinc-700" />
           </div>
           <div className="text-2xl font-bold text-zinc-900 mt-2 font-mono">
             {returningCustomerRate}%
@@ -163,7 +163,7 @@ export function AnalyticsClient({
         <div className="bg-white p-5 rounded-xl border border-[#E1E3E5] shadow-2xs">
           <div className="flex items-center justify-between text-zinc-500 text-xs font-medium">
             <span>Total orders</span>
-            <ShoppingBag className="w-4 h-4 text-zinc-400" />
+            <ShoppingBag className="w-4 h-4 text-zinc-700" />
           </div>
           <div className="text-2xl font-bold text-zinc-900 mt-2 font-mono">
             {totalOrdersCount}
@@ -204,7 +204,7 @@ export function AnalyticsClient({
               />
             </div>
           ) : (
-            <div className="h-48 flex items-center justify-center text-xs text-zinc-400">
+            <div className="h-48 flex items-center justify-center text-xs text-zinc-700">
               Interactive timeline trajectory active
             </div>
           )}
@@ -262,7 +262,7 @@ export function AnalyticsClient({
           </div>
 
           {topProducts.length === 0 ? (
-            <div className="text-center py-12 text-xs text-zinc-400">
+            <div className="text-center py-12 text-xs text-zinc-700">
               No product sales recorded yet. Once checkouts occur, your bestsellers will rank here.
             </div>
           ) : (
@@ -272,7 +272,7 @@ export function AnalyticsClient({
                 return (
                   <div key={idx} className="py-3 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-3">
-                      <span className="w-5 text-center font-mono font-bold text-zinc-400">#{idx + 1}</span>
+                      <span className="w-5 text-center font-mono font-bold text-zinc-700">#{idx + 1}</span>
                       <div>
                         <div className="font-semibold text-zinc-900">{prod.name}</div>
                         <div className="text-zinc-500 text-[11px]">{prod.units} units sold</div>
@@ -282,7 +282,7 @@ export function AnalyticsClient({
                       <div className="font-bold text-zinc-900 font-mono">
                         {currencySymbol} {prod.revenue.toLocaleString()}
                       </div>
-                      <div className="text-zinc-400 text-[11px]">{share}% of revenue</div>
+                      <div className="text-zinc-700 text-[11px]">{share}% of revenue</div>
                     </div>
                   </div>
                 );

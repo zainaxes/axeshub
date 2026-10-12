@@ -11,7 +11,7 @@ SECURITY DEFINER
 SET search_path = ''
 AS $$
   SELECT COALESCE(
-    (SELECT (auth.jwt() ->> 'email') = 'admin@zedwix.com'),
+    (SELECT (auth.jwt() ->> 'email') = 'admin@zedwix.studio'),
     false
   );
 $$;

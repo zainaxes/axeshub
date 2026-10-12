@@ -224,7 +224,7 @@ export function AddressesClient({
         </div>
       ) : (
         <div className="bg-white rounded-xl border border-neutral-200 p-12 text-center shadow-xs">
-          <MapPin className="w-10 h-10 text-neutral-300 mx-auto mb-3" />
+          <MapPin className="w-10 h-10 text-neutral-700 mx-auto mb-3" />
           <h3 className="text-sm font-bold text-neutral-900">No addresses saved yet</h3>
           <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
             Add your primary shipping address to enjoy faster checkout across all your devices.
@@ -249,7 +249,7 @@ export function AddressesClient({
               </h3>
               <button
                 onClick={() => setShowModal(false)}
-                className="p-1 text-neutral-400 hover:text-neutral-700 cursor-pointer"
+                className="p-1 text-neutral-600 hover:text-neutral-700 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

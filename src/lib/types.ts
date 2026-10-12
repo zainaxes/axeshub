@@ -63,6 +63,8 @@ export interface Product {
   seo_handle?: string | null;
   options?: any[];
   custom_fields?: ProductCustomField[];
+  model_3d_url?: string | null;
+  images_360?: string[];
   created_at: string;
   updated_at: string;
 }
@@ -123,6 +125,8 @@ export interface PublicProduct {
   images: PublicProductImage[];
   variants: PublicProductVariant[];
   category: PublicCategory | null;
+  model3dUrl?: string | null;
+  images360?: string[];
 }
 
 export interface PublicProductImage {

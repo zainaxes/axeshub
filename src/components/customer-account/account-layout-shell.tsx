@@ -150,7 +150,7 @@ export function AccountLayoutShell({
                           : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
                       }`}
                     >
-                      <Icon className={`w-4 h-4 ${isActive ? "text-white" : "text-neutral-400"}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? "text-white" : "text-neutral-600"}`} />
                       {item.label}
                     </Link>
                   );

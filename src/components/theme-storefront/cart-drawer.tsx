@@ -116,8 +116,8 @@ export function CartDrawer({
         {/* Cart Item List */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {items.length === 0 ? (
-            <div className="py-16 text-center text-neutral-400 space-y-3">
-              <ShoppingBag className="w-12 h-12 mx-auto stroke-[1.25] text-neutral-300" />
+            <div className="py-16 text-center text-neutral-600 space-y-3">
+              <ShoppingBag className="w-12 h-12 mx-auto stroke-[1.25] text-neutral-700" />
               <p className="text-sm font-medium text-neutral-600">Your shopping bag is empty</p>
               <button
                 onClick={onClose}
@@ -154,7 +154,7 @@ export function CartDrawer({
                         </h4>
                         <button
                           onClick={() => onRemoveItem(item.product.id, item.variantId)}
-                          className="text-neutral-400 hover:text-red-500 transition-colors"
+                          className="text-neutral-600 hover:text-red-500 transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -216,7 +216,7 @@ export function CartDrawer({
               Order via WhatsApp / COD <ArrowRight className="w-4 h-4" />
             </a>
 
-            <div className="flex items-center justify-center gap-1.5 text-[10px] text-neutral-400">
+            <div className="flex items-center justify-center gap-1.5 text-[10px] text-neutral-600">
               <ShieldCheck className="w-3.5 h-3.5 text-neutral-500" />
               <span>Safe Delivery • Cash on Delivery • 7-Day Exchange</span>
             </div>

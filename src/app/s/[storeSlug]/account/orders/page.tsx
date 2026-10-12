@@ -159,7 +159,7 @@ export default async function CustomerOrdersPage({ params }: OrdersPageProps) {
           </div>
         ) : (
           <div className="p-12 text-center">
-            <Package className="w-10 h-10 text-neutral-300 mx-auto mb-3" />
+            <Package className="w-10 h-10 text-neutral-700 mx-auto mb-3" />
             <h3 className="text-sm font-bold text-neutral-900">No orders placed yet</h3>
             <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
               When you purchase items from {store.name}, your tracking updates and invoices will appear here.

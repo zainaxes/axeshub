@@ -9,6 +9,7 @@
  * 3. Velocity Superstore (High-Volume Tech & Sports Mega-Catalog)
  * 4. Maison Botanique (Artisanal Organic Living & Apothecary)
  * 5. CyberCraft Midnight (Brutalist Streetwear & Midnight Drops)
+ * 6. Surge Dropship (Yellow High-Contrast Curated Dropshipping Powerhouse)
  */
 
 import { ThemeDefinition, ThemePreset, GlobalThemeSettings, TemplateDefinition } from "./types";
@@ -1269,10 +1270,314 @@ export const THEME_ZED_PRO: ThemeDefinition = {
 };
 
 // ─────────────────────────────────────────────────────────────
+// 6. THEME 6: SURGE DROPSHIP (Yellow High-Contrast Curated Dropshipping)
+// ─────────────────────────────────────────────────────────────
+const SURGE_PRESET: ThemePreset = {
+  id: "surge_default",
+  name: "Surge Dropship",
+  description: "Ultra-clean, yellow high-contrast dropshipping powerhouse. Curated catalog architecture, no AI fluff, premium Syne/DM Sans typography, full-width responsive layout engineered for maximum conversion on a dropshipping store.",
+  thumbnail: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=800&auto=format&fit=crop",
+  globalSettings: createGlobalSettings({
+    brand: {
+      name: "ZedDrop",
+      tagline: "Curated. Fast. Direct.",
+    },
+    colors: {
+      primary: "#FACC15",
+      background: "#FACC15",
+      surface: "#FFFFFF",
+      text: "#09090B",
+      mutedText: "#3F3F46",
+      border: "#09090B",
+      accent: "#09090B",
+      saleBadge: "#EF4444",
+      success: "#16A34A",
+    },
+    typography: {
+      headingFont: "Syne, sans-serif",
+      bodyFont: "DM Sans, sans-serif",
+      headingScale: 1.15,
+      bodyScale: 1.0,
+      letterSpacing: "-0.01em",
+    },
+    layout: {
+      maxContentWidth: 1440,
+      sectionSpacing: 80,
+      cardGap: 20,
+      containerPadding: 32,
+    },
+    buttons: {
+      borderRadius: 0,
+      style: "filled",
+      textTransform: "uppercase",
+    },
+    productCards: {
+      aspectRatio: "3:4",
+      showSecondImageOnHover: true,
+      showQuickAdd: true,
+      showBadges: true,
+      showSwatches: true,
+      titleLines: 2,
+    },
+  }),
+  templates: {
+    home: {
+      id: "home",
+      name: "Homepage",
+      type: "home",
+      sections: [
+        {
+          id: "sec-ann",
+          type: "announcement-bar",
+          settings: {
+            text: "FREE SHIPPING ON ORDERS OVER PKR 2,500 // CASH ON DELIVERY NATIONWIDE // 7-DAY EASY RETURNS",
+            bgColor: "#09090B",
+            textColor: "#FACC15",
+          },
+          blocks: [],
+        },
+        {
+          id: "sec-hdr",
+          type: "main-header",
+          settings: { layout: "left", isSticky: true, enableSearch: true, enableCartDrawer: true },
+          blocks: [],
+        },
+        {
+          id: "sec-hero",
+          type: "hero-full-bleed",
+          settings: {
+            eyebrow: "CURATED DROPSHIP CATALOG — 2026",
+            heading: "Everything You Need, Delivered Fast.",
+            subheading: "300+ premium products across 20 categories. Sourced globally, delivered locally. COD available nationwide.",
+            desktopImage: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1600&auto=format&fit=crop",
+            primaryCtaText: "Shop All Products",
+            primaryCtaLink: "/products",
+            secondaryCtaText: "Browse Categories →",
+            secondaryCtaLink: "/shop",
+            overlayStrength: 40,
+          },
+          blocks: [],
+        },
+        {
+          id: "sec-depts",
+          type: "shop-departments",
+          settings: {
+            title: "Browse Categories",
+            subtitle: "20 curated departments. Thousands of products.",
+          },
+          blocks: [],
+        },
+        {
+          id: "sec-feat-col",
+          type: "featured-collection",
+          settings: {
+            heading: "Trending This Week",
+            subheading: "Fast-moving products across all departments — always in stock.",
+            productLimit: 8,
+            columnsDesktop: "4",
+            showQuickAdd: true,
+            showSaleBadges: true,
+          },
+          blocks: [],
+        },
+        {
+          id: "sec-editorial-split",
+          type: "image-with-text",
+          settings: {
+            heading: "Nationwide COD Delivery",
+            bodyText: "Every order ships within 24 hours. Cash on delivery available at checkout — no card required. Track your order in real time.",
+            imageUrl: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop",
+            imagePosition: "right",
+            ctaText: "See All Products",
+            ctaLink: "/products",
+          },
+          blocks: [],
+        },
+        {
+          id: "sec-spotlight",
+          type: "product-spotlight",
+          settings: { badge: "DEAL OF THE WEEK", title: "Most Wanted Item" },
+          blocks: [],
+        },
+        {
+          id: "sec-trust",
+          type: "trust-features-strip",
+          settings: {},
+          blocks: [],
+        },
+        {
+          id: "sec-reviews",
+          type: "testimonials-grid",
+          settings: {
+            title: "Trusted By Thousands",
+            subtitle: "Real orders. Real customers. Real reviews.",
+          },
+          blocks: [
+            { id: "rev-1", type: "review-card", settings: { clientName: "Sara Nawaz", location: "Lahore", rating: 5, quote: "Super fast delivery and product quality exceeded my expectations. Will order again!" } },
+            { id: "rev-2", type: "review-card", settings: { clientName: "Usman Riaz", location: "Karachi", rating: 5, quote: "Cash on delivery made it so easy. Got my order in 2 days. Genuine product." } },
+            { id: "rev-3", type: "review-card", settings: { clientName: "Fatima Javed", location: "Islamabad", rating: 5, quote: "Largest selection I've found in one place. Great packaging and tracking updates." } },
+          ],
+        },
+        {
+          id: "sec-newsletter",
+          type: "newsletter-signup",
+          settings: {
+            heading: "Get Exclusive Deals First",
+            subheading: "Join 50,000+ shoppers. Get early access to flash sales and restocks.",
+          },
+          blocks: [],
+        },
+        {
+          id: "sec-footer",
+          type: "site-footer",
+          settings: {
+            aboutText: "ZedDrop is a curated multi-category dropshipping store delivering premium products nationwide with COD, real-time tracking, and zero-hassle returns.",
+          },
+          blocks: [],
+        },
+      ],
+    },
+    shop: {
+      id: "shop",
+      name: "Shop Hub",
+      type: "shop",
+      sections: [
+        { id: "sec-ann", type: "announcement-bar", settings: { text: "FREE SHIPPING OVER PKR 2,500 // COD AVAILABLE", bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
+        { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
+        { id: "sec-shop-hdr", type: "shop-hub-header", settings: { title: "All Departments", subtitle: "20 curated categories. Shop everything in one place." }, blocks: [] },
+        { id: "sec-depts", type: "shop-departments", settings: {}, blocks: [] },
+        { id: "sec-trust", type: "trust-features-strip", settings: {}, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    products: {
+      id: "products",
+      name: "All Products (Catalog)",
+      type: "products",
+      sections: [
+        { id: "sec-ann", type: "announcement-bar", settings: { text: "FREE SHIPPING OVER PKR 2,500 // COD AVAILABLE", bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
+        { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
+        { id: "sec-catalog", type: "catalog-browse", settings: { title: "Full Catalog", perPage: 16 }, blocks: [] },
+        { id: "sec-trust", type: "trust-features-strip", settings: {}, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    "product-default": {
+      id: "product-default",
+      name: "Product Detail",
+      type: "product",
+      sections: [
+        { id: "sec-ann", type: "announcement-bar", settings: { text: "COD AVAILABLE // FREE RETURNS WITHIN 7 DAYS", bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
+        { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
+        { id: "sec-prod-main", type: "product-main", settings: { galleryLayout: "grid" }, blocks: [] },
+        { id: "sec-recs", type: "product-recommendations", settings: { title: "You May Also Like", limit: 4 }, blocks: [] },
+        { id: "sec-trust", type: "trust-features-strip", settings: {}, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    "collection-default": {
+      id: "collection-default",
+      name: "Category / Collection",
+      type: "collection",
+      sections: [
+        { id: "sec-ann", type: "announcement-bar", settings: { text: "FREE SHIPPING OVER PKR 2,500 // COD AVAILABLE", bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
+        { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
+        { id: "sec-col-hero", type: "collection-hero", settings: { showImage: true }, blocks: [] },
+        { id: "sec-col-grid", type: "collection-grid", settings: { columns: "4" }, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    cart: {
+      id: "cart",
+      name: "Shopping Cart",
+      type: "cart",
+      sections: [
+        { id: "sec-ann", type: "announcement-bar", settings: { text: "FREE SHIPPING OVER PKR 2,500 // COD AVAILABLE", bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
+        { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
+        { id: "sec-cart-page", type: "cart-page-main", settings: { enableOrderNotes: true }, blocks: [] },
+        { id: "sec-trust", type: "trust-features-strip", settings: {}, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    contact: {
+      id: "contact",
+      name: "Contact",
+      type: "contact",
+      sections: [
+        { id: "sec-ann", type: "announcement-bar", settings: { bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
+        { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
+        { id: "sec-contact", type: "contact-form-main", settings: { title: "Contact Support", subtitle: "Questions about your order? We respond within 2 hours on WhatsApp." }, blocks: [] },
+        { id: "sec-faq", type: "faq-accordion", settings: { title: "Frequently Asked Questions" }, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    search: {
+      id: "search",
+      name: "Search Catalog",
+      type: "search",
+      sections: [
+        { id: "sec-ann", type: "announcement-bar", settings: { bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
+        { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
+        { id: "sec-search", type: "search-page-main", settings: { title: "Search Products", placeholder: "Search 300+ products across all categories..." }, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    page: {
+      id: "page",
+      name: "CMS Page",
+      type: "page",
+      sections: [
+        { id: "sec-ann", type: "announcement-bar", settings: { bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
+        { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
+        { id: "sec-page-content", type: "rich-text-page", settings: { showLastUpdated: true }, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+    "new-drops": {
+      id: "new-drops",
+      name: "New Arrivals",
+      type: "new-drops",
+      sections: [
+        { id: "sec-ann", type: "announcement-bar", settings: { text: "NEW ARRIVALS DROPPING WEEKLY // FREE SHIPPING ON ALL NEW ITEMS", bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
+        { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
+        {
+          id: "sec-drops-hero",
+          type: "collection-hero",
+          settings: {
+            showImage: true,
+            eyebrow: "FRESH INVENTORY",
+            title: "New Arrivals",
+            subtitle: "The latest additions to our catalog — new products added weekly from our global suppliers.",
+          },
+          blocks: [],
+        },
+        { id: "sec-col-grid", type: "collection-grid", settings: { columns: "4" }, blocks: [] },
+        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
+      ],
+    },
+  },
+};
+
+export const THEME_SURGE: ThemeDefinition = {
+  id: "theme_surge",
+  slug: "surge",
+  name: "Surge Dropship",
+  version: "1.0.0",
+  developer: "Zedot Commerce Systems",
+  description: "Ultra-clean yellow high-contrast dropshipping powerhouse. Zero AI design, premium Syne/DM Sans typography, full-width responsive layout with 20+ section types engineered for maximum conversion.",
+  thumbnail: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=800&auto=format&fit=crop",
+  capabilities: STANDARD_CAPABILITIES,
+  presets: [SURGE_PRESET],
+  defaultPresetId: "surge_default",
+  badge: "DROPSHIP",
+};
+
+// ─────────────────────────────────────────────────────────────
 // MASTER LIST OF PRODUCTION FLAGSHIP THEMES
 // ─────────────────────────────────────────────────────────────
 export const AVAILABLE_THEMES: ThemeDefinition[] = [
   THEME_ZED_PRO,
+  THEME_SURGE,
   THEME_HORIZON,
   THEME_PRESTIGE,
   THEME_VELOCITY,

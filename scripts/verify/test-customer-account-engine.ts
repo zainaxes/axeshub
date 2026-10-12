@@ -53,7 +53,7 @@ function recordCheck(id: string, name: string, passed: boolean, details: string)
 
 async function runTestSuite() {
   console.log("\n========================================================");
-  console.log(" ZEDHUB CUSTOMER ACCOUNTS & CROSS-DEVICE SYNC TEST SUITE");
+  console.log(" zedot CUSTOMER ACCOUNTS & CROSS-DEVICE SYNC TEST SUITE");
   console.log(" Benchmarked against Shopify Customer Account Blueprint");
   console.log("========================================================\n");
 

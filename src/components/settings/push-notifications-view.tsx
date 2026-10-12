@@ -123,8 +123,8 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
         <div
           className={`flex items-center gap-2.5 p-3.5 rounded-xl text-xs font-medium border ${
             feedback.type === "success"
-              ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-300"
-              : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-300"
+              ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-700"
+              : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-700"
           }`}
         >
           {feedback.type === "success" ? (
@@ -262,7 +262,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
             disabled={isPlayingAudio}
             className="px-3 py-1.5 rounded-lg border border-border text-foreground hover:bg-muted text-xs font-medium flex items-center gap-1.5 shrink-0 transition-colors"
           >
-            <Play className={`w-3.5 h-3.5 ${isPlayingAudio ? "text-neutral-700 dark:text-neutral-300 animate-pulse" : ""}`} />
+            <Play className={`w-3.5 h-3.5 ${isPlayingAudio ? "text-neutral-700 dark:text-neutral-700 animate-pulse" : ""}`} />
             <span>Test Sound</span>
           </button>
         </div>
@@ -273,7 +273,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
             handleToggle("sounds_installed");
             playChaChingSound();
           }}
-          className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 hover:underline block"
+          className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 hover:underline block"
         >
           {prefs.sounds_installed ? "Reinstall zedot sounds" : "Install zedot sounds"}
         </button>

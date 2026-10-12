@@ -386,7 +386,7 @@ export function UsersManager({
                   <label
                     className={`p-3 rounded-lg border cursor-pointer flex flex-col justify-between transition-colors ${
                       userType === "admin"
-                        ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-[#111111] dark:text-neutral-200 dark:text-neutral-300 font-medium"
+                        ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-[#111111] dark:text-neutral-200 dark:text-neutral-700 font-medium"
                         : "border-border bg-background hover:bg-muted/40"
                     }`}
                   >
@@ -408,7 +408,7 @@ export function UsersManager({
                   <label
                     className={`p-3 rounded-lg border cursor-pointer flex flex-col justify-between transition-colors ${
                       userType === "pos"
-                        ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-[#111111] dark:text-neutral-200 dark:text-neutral-300 font-medium"
+                        ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-[#111111] dark:text-neutral-200 dark:text-neutral-700 font-medium"
                         : "border-border bg-background hover:bg-muted/40"
                     }`}
                   >

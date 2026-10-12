@@ -366,7 +366,7 @@ export function NotificationsView({
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
+            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
           ) : (
             <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-600 dark:text-rose-400" />
           )}
@@ -574,7 +574,7 @@ export function NotificationsView({
                             className={`px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors ${
                               tpl.is_enabled
                                 ? "bg-muted text-foreground border-border hover:bg-muted/80"
-                                : "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 border-[#d6d6cb] hover:bg-[#e9e9e0] dark:bg-neutral-800/40 dark:text-neutral-300 dark:border-neutral-700"
+                                : "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 border-[#d6d6cb] hover:bg-[#e9e9e0] dark:bg-neutral-800/40 dark:text-neutral-700 dark:border-neutral-700"
                             }`}
                           >
                             {tpl.is_enabled ? "Enabled" : "Disabled"}
@@ -787,7 +787,7 @@ export function NotificationsView({
                     <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-muted text-muted-foreground uppercase">
                       {wh.format}
                     </span>
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800 dark:text-neutral-300">
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800 dark:text-neutral-700">
                       Active
                     </span>
                   </div>

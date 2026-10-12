@@ -191,7 +191,7 @@ export function LoginFormClient({
               className={`flex-1 pb-3 text-xs font-bold uppercase tracking-wider text-center border-b-2 transition-all ${
                 authMode === "otp"
                   ? "border-neutral-950 text-neutral-950"
-                  : "border-transparent text-neutral-400 hover:text-neutral-700"
+                  : "border-transparent text-neutral-600 hover:text-neutral-700"
               }`}
             >
               One-Time Code (OTP)
@@ -205,7 +205,7 @@ export function LoginFormClient({
               className={`flex-1 pb-3 text-xs font-bold uppercase tracking-wider text-center border-b-2 transition-all ${
                 authMode === "password"
                   ? "border-neutral-950 text-neutral-950"
-                  : "border-transparent text-neutral-400 hover:text-neutral-700"
+                  : "border-transparent text-neutral-600 hover:text-neutral-700"
               }`}
             >
               Password
@@ -240,7 +240,7 @@ export function LoginFormClient({
                       Email Address
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-3 w-4 h-4 text-neutral-400" />
+                      <Mail className="absolute left-3 top-3 w-4 h-4 text-neutral-600" />
                       <input
                         type="email"
                         required
@@ -262,7 +262,7 @@ export function LoginFormClient({
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
 
-                  <p className="text-[11px] text-neutral-400 text-center leading-normal">
+                  <p className="text-[11px] text-neutral-600 text-center leading-normal">
                     We will send a 6-digit one-time code to your email. No password required.
                   </p>
                 </form>
@@ -282,7 +282,7 @@ export function LoginFormClient({
                       </button>
                     </div>
                     <div className="relative">
-                      <KeyRound className="absolute left-3 top-3 w-4 h-4 text-neutral-400" />
+                      <KeyRound className="absolute left-3 top-3 w-4 h-4 text-neutral-600" />
                       <input
                         type="text"
                         maxLength={6}
@@ -396,7 +396,7 @@ export function LoginFormClient({
           )}
 
           {/* Security Guarantee Strip */}
-          <div className="mt-8 pt-6 border-t border-neutral-100 flex items-center justify-center gap-2 text-[11px] text-neutral-400">
+          <div className="mt-8 pt-6 border-t border-neutral-100 flex items-center justify-center gap-2 text-[11px] text-neutral-600">
             <ShieldCheck className="w-3.5 h-3.5 text-neutral-900" />
             <span>Store-scoped secure customer authentication</span>
           </div>

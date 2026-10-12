@@ -84,7 +84,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to All Orders
           </Link>
-          <span className="font-mono text-xs text-neutral-400">
+          <span className="font-mono text-xs text-neutral-600">
             ID: {order.id}
           </span>
         </div>
@@ -186,7 +186,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                       className="w-14 h-14 object-cover rounded-lg border border-neutral-200"
                     />
                   ) : (
-                    <div className="w-14 h-14 bg-neutral-100 rounded-lg flex items-center justify-center text-neutral-400">
+                    <div className="w-14 h-14 bg-neutral-100 rounded-lg flex items-center justify-center text-neutral-600">
                       <Package className="w-6 h-6" />
                     </div>
                   )}
@@ -197,7 +197,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                     {item.variant_title && (
                       <p className="text-xs text-neutral-500">{item.variant_title}</p>
                     )}
-                    <p className="text-xs text-neutral-400 mt-0.5">
+                    <p className="text-xs text-neutral-600 mt-0.5">
                       Qty: {item.quantity} × Rs {Number(item.unit_price).toLocaleString()}
                     </p>
                   </div>

@@ -5,8 +5,8 @@ const sharp = require('sharp');
 const SOURCE_PATH = 'C:\\Users\\SKY\\.gemini\\antigravity-ide\\brain\\692d407f-0f30-4c17-863a-bcb616f0923e\\.user_uploaded\\media_1791526945326.png';
 const RES_DIR = path.resolve('E:/Projects/Apps/zedwix-android-app/android/app/src/main/res');
 const WWW_DIR = path.resolve('E:/Projects/Apps/zedwix-android-app/www');
-const ZEDHUB_PUBLIC_DIR = path.resolve('E:/Projects/Apps/zedhub/public');
-const ZEDHUB_APP_DIR = path.resolve('E:/Projects/Apps/zedhub/src/app');
+const zedot_PUBLIC_DIR = path.resolve('E:/Projects/Apps/zedot/public');
+const zedot_APP_DIR = path.resolve('E:/Projects/Apps/zedot/src/app');
 
 async function main() {
   console.log('[Icon Generator] Reading source icon...');
@@ -225,10 +225,10 @@ async function main() {
   const webTargets = [
     path.join(WWW_DIR, 'favicon.png'),
     path.join(WWW_DIR, 'assets', 'icon.png'),
-    path.join(ZEDHUB_PUBLIC_DIR, 'icon.png'),
-    path.join(ZEDHUB_PUBLIC_DIR, 'apple-icon.png'),
-    path.join(ZEDHUB_APP_DIR, 'icon.png'),
-    path.join(ZEDHUB_APP_DIR, 'apple-icon.png'),
+    path.join(zedot_PUBLIC_DIR, 'icon.png'),
+    path.join(zedot_PUBLIC_DIR, 'apple-icon.png'),
+    path.join(zedot_APP_DIR, 'icon.png'),
+    path.join(zedot_APP_DIR, 'apple-icon.png'),
   ];
 
   for (const target of webTargets) {

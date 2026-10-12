@@ -174,7 +174,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
             </div>
 
             <div className="relative w-full sm:w-64">
-              <span className="absolute left-3 top-2.5 text-neutral-400 text-xs">🔍</span>
+              <span className="absolute left-3 top-2.5 text-neutral-600 text-xs">🔍</span>
               <input
                 type="text"
                 value={searchQuery}

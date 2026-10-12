@@ -152,7 +152,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
               </div>
             ) : (
               <div className="py-8 text-center text-xs text-neutral-500">
-                <Clock className="w-8 h-8 text-neutral-300 mx-auto mb-2" />
+                <Clock className="w-8 h-8 text-neutral-700 mx-auto mb-2" />
                 No orders placed yet.
               </div>
             )}
@@ -190,7 +190,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
               </div>
             ) : (
               <div className="py-8 text-center text-xs text-neutral-500">
-                <MapPin className="w-8 h-8 text-neutral-300 mx-auto mb-2" />
+                <MapPin className="w-8 h-8 text-neutral-700 mx-auto mb-2" />
                 No saved address yet.
                 <Link
                   href={`/s/${storeSlug}/account/addresses`}

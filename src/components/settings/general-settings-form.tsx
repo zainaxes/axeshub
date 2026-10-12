@@ -346,7 +346,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
           <div className="p-3 rounded-lg border border-border bg-muted/30">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-foreground">Store Currency</span>
-              <span className="text-xs font-mono font-bold text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 px-2 py-0.5 rounded bg-[#e9e9e0] dark:bg-neutral-800/40 border border-[#d6d6cb]">
+              <span className="text-xs font-mono font-bold text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 px-2 py-0.5 rounded bg-[#e9e9e0] dark:bg-neutral-800/40 border border-[#d6d6cb]">
                 {currency}
               </span>
             </div>
@@ -404,7 +404,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
                 onClick={() => setUnitSystem("metric")}
                 className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors ${
                   unitSystem === "metric"
-                    ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 font-semibold"
+                    ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 font-semibold"
                     : "border-border bg-background text-muted-foreground hover:bg-muted"
                 }`}
               >
@@ -415,7 +415,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
                 onClick={() => setUnitSystem("imperial")}
                 className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors ${
                   unitSystem === "imperial"
-                    ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 font-semibold"
+                    ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 font-semibold"
                     : "border-border bg-background text-muted-foreground hover:bg-muted"
                 }`}
               >

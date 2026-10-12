@@ -328,7 +328,7 @@ export default async function OrdersPage(props: {
                             Paid
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-zinc-500/10 px-2 py-0.5 text-[11px] font-semibold text-zinc-400">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-zinc-500/10 px-2 py-0.5 text-[11px] font-semibold text-zinc-700">
                             COD (Unpaid)
                           </span>
                         )}

@@ -150,7 +150,7 @@ export function OrderSoundAlert({ storeSlug }: OrderSoundAlertProps) {
                 <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">New Order Received</span>
                 <button
                   onClick={() => setLiveOrder(null)}
-                  className="text-slate-400 hover:text-slate-200 text-xs px-1"
+                  className="text-slate-700 hover:text-slate-200 text-xs px-1"
                 >
                   ✕
                 </button>
@@ -158,7 +158,7 @@ export function OrderSoundAlert({ storeSlug }: OrderSoundAlertProps) {
               <div className="text-sm font-semibold truncate mt-0.5">
                 #{liveOrder.id} • Rs. {liveOrder.total.toLocaleString()}
               </div>
-              <div className="text-xs text-slate-400 truncate">
+              <div className="text-xs text-slate-700 truncate">
                 {liveOrder.customerName} ({liveOrder.city}) • {liveOrder.itemsCount} item{liveOrder.itemsCount > 1 ? "s" : ""}
               </div>
               <div className="flex items-center gap-2 mt-2.5">

@@ -7,7 +7,14 @@ import { createCategory } from "@/app/dashboard/categories/actions";
 import {
   uploadProductImages,
   deleteProductImage,
+  uploadProduct3DModel,
+  deleteProduct3DModel,
+  saveProduct3DModelUrl,
+  uploadProduct360Images,
+  deleteProduct360Images,
 } from "@/app/dashboard/products/image-actions";
+import { Product3DViewer } from "@/components/theme-storefront/interactive-3d/product-3d-viewer";
+import { Box, RotateCw, Trash2, Upload, Link as LinkIcon, Sparkles } from "lucide-react";
 import { compressImageInBrowser, formatFileSize } from "@/lib/client-image-compressor";
 import { CURRENCY_SYMBOL, MAX_IMAGES_PER_PRODUCT } from "@/lib/constants";
 import type { Product, ProductVariant, ProductImage, Category } from "@/lib/types";
@@ -29,6 +36,17 @@ export function ProductForm({
 }: ProductFormProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const modelInputRef = useRef<HTMLInputElement>(null);
+  const spin360InputRef = useRef<HTMLInputElement>(null);
+
+  // 3D Model & 360 Spin states
+  const [model3dUrlInput, setModel3dUrlInput] = useState("");
+  const [isUploading3d, setIsUploading3d] = useState(false);
+  const [isUploading360, setIsUploading360] = useState(false);
+  const [pending3dFile, setPending3dFile] = useState<File | null>(null);
+  const [pending360Files, setPending360Files] = useState<{ file: File; previewUrl: string }[]>([]);
+  const [activeMediaTab, setActiveMediaTab] = useState<"3d" | "360">("3d");
+  const [showStudioPreview, setShowStudioPreview] = useState(false);
 
   const [name, setName] = useState(product?.name ?? "");
   const [price, setPrice] = useState(product?.price?.toString() ?? "");
@@ -202,6 +220,37 @@ export function ProductForm({
             console.error("Auto upload on create failed:", uploadErr);
           }
         }
+
+        // Auto-upload pending 3D model if chosen
+        if (pending3dFile) {
+          try {
+            const mData = new FormData();
+            mData.append("model", pending3dFile);
+            await uploadProduct3DModel(result.productId, mData);
+          } catch (mErr) {
+            console.error("Auto upload 3D model on create failed:", mErr);
+          }
+        } else if (model3dUrlInput.trim()) {
+          try {
+            await saveProduct3DModelUrl(result.productId, model3dUrlInput.trim());
+          } catch (mErr) {
+            console.error("Auto save 3D model URL failed:", mErr);
+          }
+        }
+
+        // Auto-upload pending 360 spin images if chosen
+        if (pending360Files.length > 0) {
+          try {
+            const sData = new FormData();
+            for (const item of pending360Files) {
+              sData.append("images360", item.file);
+            }
+            await uploadProduct360Images(result.productId, sData);
+          } catch (sErr) {
+            console.error("Auto upload 360 frames failed:", sErr);
+          }
+        }
+
         router.push(`/dashboard/products/${result.productId}/edit`);
         return;
       }
@@ -309,6 +358,157 @@ export function ProductForm({
     router.refresh();
   }
 
+  // Derived media groupings
+  const standardImages = images.filter(
+    (img) =>
+      !img.alt_text?.includes("[3D_MODEL]") &&
+      !img.alt_text?.includes("[360_VIEW]") &&
+      !img.storage_path?.toLowerCase().endsWith(".glb") &&
+      !img.storage_path?.toLowerCase().endsWith(".gltf")
+  );
+
+  const model3dImage = images.find(
+    (img) =>
+      img.alt_text?.includes("[3D_MODEL]") ||
+      img.storage_path?.toLowerCase().endsWith(".glb") ||
+      img.storage_path?.toLowerCase().endsWith(".gltf")
+  );
+
+  const images360List = images.filter((img) => img.alt_text?.includes("[360_VIEW]"));
+
+  async function handle3dModelFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (mode === "create") {
+      setPending3dFile(file);
+      setSuccess(`3D model "${file.name}" selected.`);
+      setTimeout(() => setSuccess(null), 3000);
+      return;
+    }
+
+    if (!product) return;
+    setIsUploading3d(true);
+    setError(null);
+    try {
+      const fd = new FormData();
+      fd.append("model", file);
+      const res = await uploadProduct3DModel(product.id, fd);
+      if (!res.success) {
+        setError(res.error || "Failed to upload 3D model.");
+      } else {
+        setSuccess("3D Model uploaded successfully!");
+        setTimeout(() => setSuccess(null), 3000);
+      }
+    } catch (err) {
+      setError("Failed to upload 3D model file.");
+    } finally {
+      setIsUploading3d(false);
+      if (modelInputRef.current) modelInputRef.current.value = "";
+      router.refresh();
+    }
+  }
+
+  async function handleSave3dUrl() {
+    if (!model3dUrlInput.trim()) return;
+
+    if (mode === "create") {
+      setSuccess("3D Model URL attached.");
+      setTimeout(() => setSuccess(null), 3000);
+      return;
+    }
+
+    if (!product) return;
+    setIsUploading3d(true);
+    setError(null);
+    try {
+      const res = await saveProduct3DModelUrl(product.id, model3dUrlInput.trim());
+      if (!res.success) {
+        setError(res.error || "Failed to save 3D model URL.");
+      } else {
+        setSuccess("3D Model URL linked successfully!");
+        setModel3dUrlInput("");
+        setTimeout(() => setSuccess(null), 3000);
+      }
+    } catch (err) {
+      setError("Failed to link 3D model URL.");
+    } finally {
+      setIsUploading3d(false);
+      router.refresh();
+    }
+  }
+
+  async function handleDelete3dModel() {
+    if (mode === "create") {
+      setPending3dFile(null);
+      setModel3dUrlInput("");
+      return;
+    }
+    if (!product) return;
+    setIsUploading3d(true);
+    try {
+      const res = await deleteProduct3DModel(product.id);
+      if (!res.success) setError(res.error || "Failed to delete 3D model.");
+    } finally {
+      setIsUploading3d(false);
+      router.refresh();
+    }
+  }
+
+  async function handle360FileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const rawFiles = e.target.files;
+    if (!rawFiles || rawFiles.length === 0) return;
+    const fileList = Array.from(rawFiles);
+
+    if (mode === "create") {
+      const toAdd = fileList.map((file) => ({
+        file,
+        previewUrl: URL.createObjectURL(file),
+      }));
+      setPending360Files((prev) => [...prev, ...toAdd]);
+      return;
+    }
+
+    if (!product) return;
+    setIsUploading360(true);
+    setError(null);
+    try {
+      const fd = new FormData();
+      for (const f of fileList) {
+        fd.append("images360", f);
+      }
+      const res = await uploadProduct360Images(product.id, fd);
+      if (!res.success) {
+        setError(res.error || "Failed to upload 360 images.");
+      } else {
+        setSuccess(`${res.count} 360° spin frames uploaded successfully!`);
+        setTimeout(() => setSuccess(null), 4000);
+      }
+    } catch (err) {
+      setError("Failed to upload 360 spin images.");
+    } finally {
+      setIsUploading360(false);
+      if (spin360InputRef.current) spin360InputRef.current.value = "";
+      router.refresh();
+    }
+  }
+
+  async function handleDelete360() {
+    if (mode === "create") {
+      setPending360Files([]);
+      return;
+    }
+    if (!product) return;
+    setIsUploading360(true);
+    try {
+      const res = await deleteProduct360Images(product.id);
+      if (!res.success) setError(res.error || "Failed to delete 360 images.");
+    } finally {
+      setIsUploading360(false);
+      router.refresh();
+    }
+  }
+
   function addVariant() {
     setFormVariants([...formVariants, { name: "", stockQuantity: "0" }]);
   }
@@ -354,7 +554,7 @@ export function ProductForm({
           <span className="text-xs text-muted-foreground">
             {mode === "create"
               ? (pendingCreateFiles.length + "/" + MAX_IMAGES_PER_PRODUCT + " photos selected")
-              : (images.length + "/" + MAX_IMAGES_PER_PRODUCT + " photos uploaded")}
+              : (standardImages.length + "/" + MAX_IMAGES_PER_PRODUCT + " photos uploaded")}
           </span>
         </div>
 
@@ -395,7 +595,7 @@ export function ProductForm({
 
           {/* Edit Mode: Uploaded Images from Cloud */}
           {mode === "edit" &&
-            images.map((img, idx) => (
+            standardImages.map((img, idx) => (
               <div
                 key={img.id}
                 className="relative group aspect-square rounded-md overflow-hidden border border-border bg-black/40 flex items-center justify-center"
@@ -425,7 +625,7 @@ export function ProductForm({
             ))}
 
           {/* Add Photo Button */}
-          {(mode === "create" ? pendingCreateFiles.length : images.length) < MAX_IMAGES_PER_PRODUCT && (
+          {(mode === "create" ? pendingCreateFiles.length : standardImages.length) < MAX_IMAGES_PER_PRODUCT && (
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
@@ -490,6 +690,300 @@ export function ProductForm({
           onChange={handleImageUpload}
           className="hidden"
         />
+      </div>
+
+      {/* ─────────────────────────────────────────────────────────────
+          UNIVERSAL ENGINE: INTERACTIVE 3D MODEL & 360° STUDIO ASSETS
+      ───────────────────────────────────────────────────────────── */}
+      <div className="rounded-2xl border border-border/80 bg-neutral-900/40 p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/50 pb-3">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2">
+              <RotateCw className="w-4 h-4 text-emerald-500" />
+              <Box className="w-4 h-4 text-amber-500" />
+              <label className="text-sm font-bold text-foreground">
+                3D Models &amp; 360° Studio (Universal Engine)
+              </label>
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                All Themes
+              </span>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Provide a real 3D model (.glb / .gltf) or a 360° turntable photo sequence to enable interactive 360° viewing across all storefront themes.
+            </p>
+          </div>
+
+          {/* Test / Live Preview button if any 3D/360 assets exist */}
+          {(model3dImage || pending3dFile || images360List.length > 0 || pending360Files.length > 0 || standardImages.length > 0) && (
+            <button
+              type="button"
+              onClick={() => setShowStudioPreview(!showStudioPreview)}
+              className="self-start sm:self-auto px-3 py-1.5 text-xs font-semibold rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              {showStudioPreview ? "Hide 3D Preview" : "Live 3D/360 Preview"}
+            </button>
+          )}
+        </div>
+
+        {/* Live Interactive Preview Box */}
+        {showStudioPreview && (
+          <div className="rounded-xl border border-neutral-800 bg-black/60 p-3 space-y-2">
+            <div className="flex items-center justify-between px-2">
+              <span className="text-xs font-bold text-neutral-700 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                Storefront Interactive 360° &amp; 3D Studio Preview
+              </span>
+              <span className="text-[10px] text-neutral-500">
+                Drag horizontally to rotate turntable • Pinch to zoom
+              </span>
+            </div>
+            <Product3DViewer
+              productName={name || "Product Preview"}
+              images={standardImages.map((img) => ({ url: img.url, altText: img.alt_text }))}
+              images360={
+                images360List.length > 0
+                  ? images360List.map((img) => img.url)
+                  : pending360Files.map((item) => item.previewUrl)
+              }
+              model3dUrl={model3dImage?.url || (pending3dFile ? URL.createObjectURL(pending3dFile) : null)}
+              heightClass="h-[320px] sm:h-[400px]"
+              showModeTabs={true}
+            />
+          </div>
+        )}
+
+        {/* Sub-Tabs: 3D Model vs 360° Turntable Sequence */}
+        <div className="flex items-center gap-1 bg-muted/60 p-1 rounded-lg w-fit border border-border/50">
+          <button
+            type="button"
+            onClick={() => setActiveMediaTab("3d")}
+            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${
+              activeMediaTab === "3d"
+                ? "bg-background text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Box className="w-3.5 h-3.5 text-amber-500" />
+            3D Model (.glb / .gltf)
+            {(model3dImage || pending3dFile) && (
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveMediaTab("360")}
+            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${
+              activeMediaTab === "360"
+                ? "bg-background text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <RotateCw className="w-3.5 h-3.5 text-emerald-500" />
+            360° Photo Sequence
+            {(images360List.length > 0 || pending360Files.length > 0) && (
+              <span className="text-[10px] px-1.5 py-0.2 bg-emerald-500/20 text-emerald-400 font-bold rounded-full">
+                {images360List.length || pending360Files.length}
+              </span>
+            )}
+          </button>
+        </div>
+
+        {/* TAB 1: 3D MODEL CONFIGURATION */}
+        {activeMediaTab === "3d" && (
+          <div className="space-y-3">
+            {model3dImage || pending3dFile ? (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                    <Box className="w-5 h-5 text-emerald-500" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold text-foreground">
+                        {pending3dFile ? pending3dFile.name : "3D Model File Attached"}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded">
+                        Active .GLB
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground truncate max-w-md mt-0.5">
+                      {pending3dFile
+                        ? `${(pending3dFile.size / (1024 * 1024)).toFixed(2)} MB • Ready to save`
+                        : model3dImage?.url || "Available in 3D & AR Viewer"}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => modelInputRef.current?.click()}
+                    disabled={isUploading3d}
+                    className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-border bg-background hover:bg-muted text-foreground transition-colors cursor-pointer"
+                  >
+                    Replace Model
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDelete3dModel}
+                    disabled={isUploading3d}
+                    className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 transition-colors flex items-center gap-1 cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {/* File Upload Box */}
+                <div
+                  onClick={() => modelInputRef.current?.click()}
+                  className="rounded-xl border-2 border-dashed border-border/80 hover:border-primary/80 bg-background/50 hover:bg-muted/40 p-5 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-2"
+                >
+                  <div className="w-10 h-10 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+                    <Upload className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-bold text-foreground block">
+                      {isUploading3d ? "Uploading 3D Model..." : "Upload 3D Model File (.glb, .gltf)"}
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      Maximum 60MB. WebXR and Apple AR QuickLook compatible.
+                    </span>
+                  </div>
+                </div>
+
+                {/* Or paste CDN URL */}
+                <div className="flex items-center gap-2 pt-1">
+                  <div className="relative flex-1">
+                    <LinkIcon className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="url"
+                      value={model3dUrlInput}
+                      onChange={(e) => setModel3dUrlInput(e.target.value)}
+                      placeholder="Or enter external 3D model CDN URL (e.g. https://.../model.glb)"
+                      className="block w-full rounded-md border border-input bg-background pl-8 pr-3 py-2 text-xs placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSave3dUrl}
+                    disabled={!model3dUrlInput.trim() || isUploading3d}
+                    className="px-3.5 py-2 text-xs font-bold rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 cursor-pointer"
+                  >
+                    Save URL
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <input
+              ref={modelInputRef}
+              type="file"
+              accept=".glb,.gltf,model/gltf-binary,model/gltf+json"
+              onChange={handle3dModelFileChange}
+              className="hidden"
+            />
+          </div>
+        )}
+
+        {/* TAB 2: 360° TURNTABLE PHOTO SEQUENCE */}
+        {activeMediaTab === "360" && (
+          <div className="space-y-3">
+            {images360List.length > 0 || pending360Files.length > 0 ? (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-foreground flex items-center gap-2">
+                    <RotateCw className="w-3.5 h-3.5 text-emerald-500" />
+                    {mode === "create" ? pending360Files.length : images360List.length} Rotational Frames Loaded
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => spin360InputRef.current?.click()}
+                      disabled={isUploading360}
+                      className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-border bg-background hover:bg-muted text-foreground transition-colors cursor-pointer"
+                    >
+                      + Add More Frames
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDelete360}
+                      disabled={isUploading360}
+                      className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 transition-colors flex items-center gap-1 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      Clear All
+                    </button>
+                  </div>
+                </div>
+
+                {/* Horizontal Rotational Filmstrip */}
+                <div className="flex items-center gap-2 overflow-x-auto pb-2 border border-border/50 rounded-xl p-2 bg-black/30">
+                  {mode === "create"
+                    ? pending360Files.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="relative aspect-square w-14 shrink-0 rounded-md border border-border overflow-hidden bg-black/50"
+                        >
+                          <img
+                            src={item.previewUrl}
+                            alt={`Spin frame ${idx + 1}`}
+                            className="w-full h-full object-contain p-0.5"
+                          />
+                          <span className="absolute bottom-0 inset-x-0 bg-black/80 text-[8px] text-center text-neutral-300 font-mono">
+                            {idx + 1}
+                          </span>
+                        </div>
+                      ))
+                    : images360List.map((img, idx) => (
+                        <div
+                          key={img.id}
+                          className="relative aspect-square w-14 shrink-0 rounded-md border border-border overflow-hidden bg-black/50"
+                        >
+                          <img
+                            src={img.url}
+                            alt={`Spin frame ${idx + 1}`}
+                            className="w-full h-full object-contain p-0.5"
+                          />
+                          <span className="absolute bottom-0 inset-x-0 bg-black/80 text-[8px] text-center text-neutral-300 font-mono">
+                            {idx + 1}
+                          </span>
+                        </div>
+                      ))}
+                </div>
+              </div>
+            ) : (
+              <div
+                onClick={() => spin360InputRef.current?.click()}
+                className="rounded-xl border-2 border-dashed border-border/80 hover:border-primary/80 bg-background/50 hover:bg-muted/40 p-5 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-2"
+              >
+                <div className="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+                  <RotateCw className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold text-foreground block">
+                    {isUploading360 ? "Uploading 360° Spin Photos..." : "Upload 360° Spin Photo Sequence"}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground">
+                    Select 8 to 36 sequential photos captured at rotating angles around the item.
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <input
+              ref={spin360InputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              onChange={handle360FileChange}
+              className="hidden"
+            />
+          </div>
+        )}
       </div>
 
       {/* Hero Showcase Option */}
@@ -1000,7 +1494,7 @@ export function ProductForm({
             {seoTitle || name || "Product Title"}
           </div>
           <div className="text-emerald-700 dark:text-emerald-400 font-mono text-[11px] truncate">
-            https://store.zedwix.com/products/{seoHandle || (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "handle")}
+            https://store.zedwix.studio/products/{seoHandle || (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "handle")}
           </div>
           <div className="text-muted-foreground line-clamp-2 text-xs">
             {seoDescription || description || "Add a meta description to see how your product listing might look in search results."}

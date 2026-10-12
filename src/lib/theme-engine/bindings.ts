@@ -100,7 +100,7 @@ export async function loadStoreCommerceContext(
   // Map into typed PublicProduct format
   const products: PublicProduct[] = (prodData || []).map(p => {
     const rawImages = (p as any).product_images || [];
-    const images = rawImages
+    const allImages = rawImages
       .sort((a: any, b: any) => (a.sort_order || 0) - (b.sort_order || 0))
       .map((img: any) => ({
         id: img.id,
@@ -108,6 +108,27 @@ export async function loadStoreCommerceContext(
         altText: img.alt_text || null,
         sortOrder: img.sort_order || 0,
       }));
+
+    // Detect 3D model (.glb / .gltf)
+    const modelImg = allImages.find((img: any) =>
+      img.altText?.includes("[3D_MODEL]") ||
+      img.url?.toLowerCase().endsWith(".glb") ||
+      img.url?.toLowerCase().endsWith(".gltf")
+    );
+    const model3dUrl = (p as any).model_3d_url || (modelImg ? modelImg.url : null);
+
+    // Detect 360 spin turntable image frames sequence
+    const spinImages = allImages
+      .filter((img: any) => img.altText?.includes("[360_VIEW]") || img.altText?.includes("[360_SPIN]"))
+      .map((img: any) => img.url);
+
+    // Standard photos (exclude raw glb model files from standard 2D image gallery)
+    const images = allImages.filter(
+      (img: any) =>
+        !img.altText?.includes("[3D_MODEL]") &&
+        !img.url?.toLowerCase().endsWith(".glb") &&
+        !img.url?.toLowerCase().endsWith(".gltf")
+    );
 
     const rawVariants = (p as any).product_variants || [];
     const variants = rawVariants.map((v: any) => ({
@@ -129,9 +150,11 @@ export async function loadStoreCommerceContext(
       salePrice: p.sale_price ? Number(p.sale_price) : null,
       stock: Number(p.stock_quantity) || 0,
       status: p.status,
-      images,
+      images: images.length > 0 ? images : allImages,
       variants,
       category: matchedCat,
+      model3dUrl,
+      images360: spinImages.length > 0 ? spinImages : undefined,
     };
   });
 

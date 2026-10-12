@@ -55,17 +55,17 @@ export function StoreCookieBanner({ storeSlug }: StoreCookieBannerProps) {
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
         <div className="bg-neutral-900 border border-neutral-800 text-neutral-200 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl animate-in zoom-in-95 duration-200">
           <div className="flex items-center gap-2.5">
-            <Cookie className="w-5 h-5 text-neutral-400 shrink-0" />
+            <Cookie className="w-5 h-5 text-neutral-600 shrink-0" />
             <h3 className="text-sm font-semibold text-white">We value your privacy</h3>
           </div>
-          <p className="text-xs text-neutral-400 leading-relaxed">
+          <p className="text-xs text-neutral-600 leading-relaxed">
             {storeName} uses cookies and related technologies to optimize your shopping experience, analyze site traffic, and deliver personalized promotions.
           </p>
           <div className="flex items-center justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => handleConsent(false)}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-xl border border-neutral-700 text-neutral-300 hover:bg-neutral-800 transition-colors"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-xl border border-neutral-700 text-neutral-700 hover:bg-neutral-800 transition-colors"
             >
               Essential Only
             </button>
@@ -90,10 +90,10 @@ export function StoreCookieBanner({ storeSlug }: StoreCookieBannerProps) {
     >
       <div className="max-w-4xl mx-auto rounded-2xl bg-neutral-900/95 border border-neutral-800/90 backdrop-blur-md p-4 sm:p-5 shadow-2xl text-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <Cookie className="w-5 h-5 text-neutral-400 shrink-0 mt-0.5" />
+          <Cookie className="w-5 h-5 text-neutral-600 shrink-0 mt-0.5" />
           <div className="space-y-0.5">
             <h4 className="text-xs font-semibold text-white">Cookie & Privacy Preferences</h4>
-            <p className="text-[11px] text-neutral-400 leading-relaxed max-w-xl">
+            <p className="text-[11px] text-neutral-600 leading-relaxed max-w-xl">
               We use cookies to maintain your shopping bag, analyze traffic, and ensure seamless checkout performance.
             </p>
           </div>
@@ -103,7 +103,7 @@ export function StoreCookieBanner({ storeSlug }: StoreCookieBannerProps) {
           <button
             type="button"
             onClick={() => handleConsent(false)}
-            className="px-3 py-1.5 text-xs font-medium rounded-xl border border-neutral-700 text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+            className="px-3 py-1.5 text-xs font-medium rounded-xl border border-neutral-700 text-neutral-600 hover:text-white hover:bg-neutral-800 transition-colors"
           >
             Decline
           </button>

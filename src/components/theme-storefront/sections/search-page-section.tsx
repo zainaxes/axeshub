@@ -59,7 +59,7 @@ export function SearchPageSection({
           </h1>
 
           <div className="relative flex items-center">
-            <Search className="w-5 h-5 text-neutral-400 absolute left-4 pointer-events-none" />
+            <Search className="w-5 h-5 text-neutral-600 absolute left-4 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -70,7 +70,7 @@ export function SearchPageSection({
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-4 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+                className="absolute right-4 text-neutral-600 hover:text-neutral-600 dark:hover:text-neutral-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -78,12 +78,12 @@ export function SearchPageSection({
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-neutral-500">
-            <span className="font-semibold text-neutral-700 dark:text-neutral-300">Trending Queries:</span>
+            <span className="font-semibold text-neutral-700 dark:text-neutral-700">Trending Queries:</span>
             {["Hoodie", "Oversized Tee", "Cargo", "Linen Shirt", "Black"].map((tag) => (
               <button
                 key={tag}
                 onClick={() => setSearchQuery(tag)}
-                className="px-2.5 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-300 transition-colors"
+                className="px-2.5 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-700 transition-colors"
               >
                 {tag}
               </button>
@@ -109,7 +109,7 @@ export function SearchPageSection({
         {/* Results Grid */}
         {results.length === 0 ? (
           <div className="py-16 text-center bg-neutral-50 dark:bg-neutral-800/40 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 max-w-lg mx-auto">
-            <Search className="w-10 h-10 mx-auto text-neutral-400 mb-3" />
+            <Search className="w-10 h-10 mx-auto text-neutral-600 mb-3" />
             <h3 className="text-base font-bold text-neutral-900 dark:text-white">
               No matching products found
             </h3>

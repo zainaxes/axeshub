@@ -145,7 +145,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                     </span>
                     <button 
                       onClick={() => handleUnpair(device.id)}
-                      className="text-xs text-zinc-400 hover:text-rose-600 font-medium"
+                      className="text-xs text-zinc-700 hover:text-rose-600 font-medium"
                     >
                       Unpair
                     </button>
@@ -165,7 +165,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
               <h3 className="font-semibold text-zinc-900 text-sm">Pair New POS Device</h3>
               <button 
                 onClick={() => setIsModalOpen(false)}
-                className="text-zinc-400 hover:text-zinc-600 p-1"
+                className="text-zinc-700 hover:text-zinc-600 p-1"
               >
                 <X className="w-4 h-4" />
               </button>

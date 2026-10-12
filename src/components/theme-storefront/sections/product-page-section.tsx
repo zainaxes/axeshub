@@ -18,6 +18,9 @@ import { CommerceContext } from "@/lib/theme-engine/bindings";
 import { PublicProduct } from "@/lib/types";
 import { ProductCard } from "../product-card";
 import { LiveTryOnModal } from "../virtual-try-on/live-try-on-modal";
+import { Product3DViewer } from "../interactive-3d/product-3d-viewer";
+import { Product360Modal } from "../interactive-3d/product-360-modal";
+import { RotateCw, Box } from "lucide-react";
 
 interface ProductPageSectionProps {
   sectionId: string;
@@ -47,10 +50,12 @@ export function ProductPageSection({
   const [added, setAdded] = useState(false);
   const [activeTab, setActiveTab] = useState<"desc" | "care" | "shipping">("desc");
   const [tryOnOpen, setTryOnOpen] = useState(false);
+  const [is360ModalOpen, setIs360ModalOpen] = useState(false);
+  const [mediaViewMode, setMediaViewMode] = useState<"gallery" | "3d_360">("gallery");
 
   if (!p) {
     return (
-      <div className="py-24 text-center text-neutral-400">
+      <div className="py-24 text-center text-neutral-600">
         No product selected for preview.
       </div>
     );
@@ -129,7 +134,7 @@ export function ProductPageSection({
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
       >
         {/* Breadcrumb Navigation */}
-        <nav className="mb-6 flex items-center gap-2 text-xs text-neutral-400">
+        <nav className="mb-6 flex items-center gap-2 text-xs text-neutral-600">
           <Link href={`/s/${storeSlug}`} className="hover:text-neutral-700">Home</Link>
           <span>/</span>
           {p.category && (
@@ -146,7 +151,54 @@ export function ProductPageSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Left Column: Media Gallery */}
           <div className="lg:col-span-7 space-y-4">
-            {galleryLayout === "stacked" ? (
+            {/* Gallery / 360 & 3D Interactive Studio Switcher */}
+            <div className="flex items-center justify-between pb-1">
+              <div className="flex items-center gap-1.5 p-1 bg-neutral-100 rounded-xl border border-neutral-200">
+                <button
+                  type="button"
+                  onClick={() => setMediaViewMode("gallery")}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                    mediaViewMode === "gallery"
+                      ? "bg-white text-neutral-900 shadow-xs"
+                      : "text-neutral-500 hover:text-neutral-900"
+                  }`}
+                >
+                  Gallery Photos
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMediaViewMode("3d_360")}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                    mediaViewMode === "3d_360"
+                      ? "bg-neutral-900 text-white shadow-xs"
+                      : "text-neutral-500 hover:text-neutral-900"
+                  }`}
+                >
+                  <RotateCw className="w-3.5 h-3.5 text-emerald-500" />
+                  360° &amp; 3D Studio
+                  {(p.model3dUrl || (p.images360 && p.images360.length > 0)) && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  )}
+                </button>
+              </div>
+
+              {mediaViewMode === "3d_360" && p.model3dUrl && (
+                <span className="text-[11px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <Box className="w-3 h-3" /> 3D Model Active
+                </span>
+              )}
+            </div>
+
+            {mediaViewMode === "3d_360" ? (
+              <Product3DViewer
+                productName={p.name}
+                images={images}
+                images360={p.images360}
+                model3dUrl={p.model3dUrl}
+                heightClass="aspect-[4/5] min-h-[460px]"
+                showModeTabs={true}
+              />
+            ) : galleryLayout === "stacked" ? (
               <div className="space-y-4">
                 {images.length > 0 ? (
                   images.map((img, idx) => (
@@ -163,7 +215,7 @@ export function ProductPageSection({
                     </div>
                   ))
                 ) : (
-                  <div className="aspect-[4/5] bg-neutral-100 rounded-xl flex items-center justify-center text-neutral-400">
+                  <div className="aspect-[4/5] bg-neutral-100 rounded-xl flex items-center justify-center text-neutral-600">
                     No Images Available
                   </div>
                 )}
@@ -201,7 +253,7 @@ export function ProductPageSection({
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <div>
               {p.category && (
-                <span className="text-xs font-bold uppercase tracking-widest text-neutral-400 block mb-1">
+                <span className="text-xs font-bold uppercase tracking-widest text-neutral-600 block mb-1">
                   {p.category.name}
                 </span>
               )}
@@ -219,7 +271,7 @@ export function ProductPageSection({
                 </span>
                 {hasDiscount && (
                   <>
-                    <span className="text-base text-neutral-400 line-through">
+                    <span className="text-base text-neutral-600 line-through">
                       PKR {p.price.toLocaleString()}
                     </span>
                     <span
@@ -314,18 +366,33 @@ export function ProductPageSection({
                 </button>
               </div>
 
-              {/* Minimalist Virtual Try-On Action (WCAG 2.1 AA Compliant & Adaptive) */}
-              <button
-                type="button"
-                onClick={() => setTryOnOpen(true)}
-                aria-haspopup="dialog"
-                aria-expanded={tryOnOpen}
-                aria-label={`Open real-time virtual try-on for ${p.name}`}
-                className="w-full min-h-[48px] py-3.5 px-4 text-xs font-bold uppercase tracking-widest text-neutral-900 bg-white hover:bg-neutral-50 border border-neutral-300 hover:border-neutral-900 transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-                style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
-              >
-                Virtual Try-On
-              </button>
+              {/* Interactive Actions: 360° / 3D Studio & Virtual Try-On */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setIs360ModalOpen(true)}
+                  aria-haspopup="dialog"
+                  aria-expanded={is360ModalOpen}
+                  aria-label={`Open interactive 360 studio for ${p.name}`}
+                  className="w-full min-h-[46px] py-3 px-3 text-xs font-bold uppercase tracking-wider text-black bg-[#e9e9e0] hover:bg-[#e9e9e0]/80 border border-black/20 hover:border-black transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black cursor-pointer"
+                  style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
+                >
+                  <RotateCw className="w-3.5 h-3.5 text-black" />
+                  360° Studio
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setTryOnOpen(true)}
+                  aria-haspopup="dialog"
+                  aria-expanded={tryOnOpen}
+                  aria-label={`Open real-time virtual try-on for ${p.name}`}
+                  className="w-full min-h-[46px] py-3 px-3 text-xs font-bold uppercase tracking-widest text-black bg-white hover:bg-[#e9e9e0] border border-black/20 hover:border-black transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black cursor-pointer"
+                  style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
+                >
+                  Virtual Try-On
+                </button>
+              </div>
 
               {/* Direct WhatsApp Ordering */}
               <a
@@ -371,7 +438,7 @@ export function ProductPageSection({
                 <button
                   onClick={() => setActiveTab("desc")}
                   className={`pb-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 mr-6 ${
-                    activeTab === "desc" ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-400 hover:text-neutral-700"
+                    activeTab === "desc" ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-600 hover:text-neutral-700"
                   }`}
                 >
                   Description
@@ -380,7 +447,7 @@ export function ProductPageSection({
                   <button
                     onClick={() => setActiveTab("care")}
                     className={`pb-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 mr-6 ${
-                      activeTab === "care" ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-400 hover:text-neutral-700"
+                      activeTab === "care" ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-600 hover:text-neutral-700"
                     }`}
                   >
                     Fabric &amp; Care
@@ -389,7 +456,7 @@ export function ProductPageSection({
                 <button
                   onClick={() => setActiveTab("shipping")}
                   className={`pb-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 ${
-                    activeTab === "shipping" ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-400 hover:text-neutral-700"
+                    activeTab === "shipping" ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-600 hover:text-neutral-700"
                   }`}
                 >
                   Shipping &amp; COD
@@ -421,6 +488,15 @@ export function ProductPageSection({
         product={p}
         selectedVariantId={selectedVariantId}
         onSelectVariant={(varId) => setSelectedVariantId(varId)}
+        onAddToCart={onAddToCart}
+        currency="PKR"
+      />
+
+      {/* Interactive 360° Studio Modal */}
+      <Product360Modal
+        isOpen={is360ModalOpen}
+        onClose={() => setIs360ModalOpen(false)}
+        product={p}
         onAddToCart={onAddToCart}
         currency="PKR"
       />

@@ -137,8 +137,8 @@ export function SecurityOverviewView({
         <div
           className={`flex items-center gap-2.5 p-3.5 rounded-xl text-xs font-medium border ${
             feedback.type === "success"
-              ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-300"
-              : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-300"
+              ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-700"
+              : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-700"
           }`}
         >
           {feedback.type === "success" ? (
@@ -196,7 +196,7 @@ export function SecurityOverviewView({
                 title="Click to copy code"
               >
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
+                  <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
                 ) : (
                   <Copy className="w-3.5 h-3.5 text-muted-foreground" />
                 )}
@@ -281,7 +281,7 @@ export function SecurityOverviewView({
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${
                         req.status === "approved"
-                          ? "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]"
+                          ? "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 border border-[#d6d6cb]"
                           : req.status === "pending"
                           ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20"
                           : req.status === "revoked"

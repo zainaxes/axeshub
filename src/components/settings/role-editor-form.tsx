@@ -324,7 +324,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                   key={item.id}
                   className={`p-3 rounded-lg border cursor-pointer flex flex-col justify-between transition-colors ${
                     scope === item.id
-                      ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-[#111111] dark:text-neutral-200 dark:text-neutral-300 font-medium"
+                      ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-[#111111] dark:text-neutral-200 dark:text-neutral-700 font-medium"
                       : "border-border bg-background hover:bg-muted/40"
                   }`}
                 >
@@ -373,7 +373,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-base font-semibold text-foreground">Permissions</h2>
-              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#e9e9e0] dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 border border-[#d6d6cb]">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#e9e9e0] dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 border border-[#d6d6cb]">
                 {totalSelected} selected
               </span>
             </div>

@@ -171,7 +171,7 @@ export default function CreateStorePage() {
         {/* Wizard Card */}
         <div className="rounded-2xl border border-white/10 bg-[#0d0d0d] backdrop-blur-xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
           {errorMsg && (
-            <div className="mb-6 rounded-xl border border-red-500/30 bg-red-950/40 p-4 text-sm text-red-300">
+            <div className="mb-6 rounded-xl border border-red-500/30 bg-red-950/40 p-4 text-sm text-red-700">
               {errorMsg}
             </div>
           )}

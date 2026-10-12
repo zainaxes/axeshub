@@ -237,7 +237,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                           Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-500/10 px-2 py-0.5 text-[11px] font-semibold text-zinc-400">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-500/10 px-2 py-0.5 text-[11px] font-semibold text-zinc-700">
                           <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
                           Disabled
                         </span>

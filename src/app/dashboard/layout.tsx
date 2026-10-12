@@ -19,7 +19,7 @@ export default async function DashboardLayout({
           </div>
           <h2 className="text-xl font-bold text-white mb-1">Welcome to ZEDOT</h2>
           <p className="text-xs font-semibold text-emerald-400 uppercase tracking-widest mb-2">Commerce, Built In.</p>
-          <p className="text-sm text-slate-400 mb-6 leading-relaxed">
+          <p className="text-sm text-slate-700 mb-6 leading-relaxed">
             Your account is authenticated, but you haven't created or connected a store yet. Launch your live store in 30 seconds:
           </p>
           <div className="flex flex-col gap-3">

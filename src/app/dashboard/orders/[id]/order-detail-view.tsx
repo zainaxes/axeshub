@@ -224,7 +224,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                       Cash Paid
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-500/15 px-2.5 py-1 text-xs font-bold text-zinc-400">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-500/15 px-2.5 py-1 text-xs font-bold text-zinc-700">
                       <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
                       COD Unpaid
                     </span>

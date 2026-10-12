@@ -101,7 +101,7 @@ export function ContentSection({
           >
             {heading}
           </h2>
-          <p className="text-sm text-neutral-400 leading-relaxed max-w-md mx-auto">
+          <p className="text-sm text-neutral-600 leading-relaxed max-w-md mx-auto">
             {subheading}
           </p>
 

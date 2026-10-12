@@ -81,7 +81,7 @@ export function ProfileClient({
                 Full Name
               </label>
               <div className="relative">
-                <User className="absolute left-3 top-3 w-4 h-4 text-neutral-400" />
+                <User className="absolute left-3 top-3 w-4 h-4 text-neutral-600" />
                 <input
                   type="text"
                   required
@@ -97,7 +97,7 @@ export function ProfileClient({
                 Phone Number
               </label>
               <div className="relative">
-                <Phone className="absolute left-3 top-3 w-4 h-4 text-neutral-400" />
+                <Phone className="absolute left-3 top-3 w-4 h-4 text-neutral-600" />
                 <input
                   type="tel"
                   value={phone}
@@ -114,7 +114,7 @@ export function ProfileClient({
               Email Address (Verified)
             </label>
             <div className="relative">
-              <Mail className="absolute left-3 top-3 w-4 h-4 text-neutral-400" />
+              <Mail className="absolute left-3 top-3 w-4 h-4 text-neutral-600" />
               <input
                 type="email"
                 disabled
@@ -122,7 +122,7 @@ export function ProfileClient({
                 className="w-full pl-10 pr-3 py-2.5 text-sm bg-neutral-100/80 border border-neutral-200 rounded-lg text-neutral-500 cursor-not-allowed"
               />
             </div>
-            <p className="text-[11px] text-neutral-400 mt-1">
+            <p className="text-[11px] text-neutral-600 mt-1">
               Your email is used for passwordless OTP verification and order tracking.
             </p>
           </div>

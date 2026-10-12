@@ -45,7 +45,7 @@ export function StorePolicyModal({ storeSlug }: StorePolicyModalProps) {
   return (
     <>
       {/* Footer Policy Links List */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-neutral-400 text-[11px] pt-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-neutral-600 text-[11px] pt-3">
         {policies.map((pol) => (
           <button
             key={pol.id}
@@ -64,7 +64,7 @@ export function StorePolicyModal({ storeSlug }: StorePolicyModalProps) {
           <div className="bg-neutral-900 border border-neutral-800 text-neutral-200 rounded-2xl w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-800">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-neutral-400" />
+                <FileText className="w-4 h-4 text-neutral-600" />
                 <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
                   {activePolicy.title}
                 </h3>
@@ -72,13 +72,13 @@ export function StorePolicyModal({ storeSlug }: StorePolicyModalProps) {
               <button
                 type="button"
                 onClick={() => setActivePolicy(null)}
-                className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+                className="p-1 rounded-lg text-neutral-600 hover:text-white hover:bg-neutral-800 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-4 text-xs text-neutral-300 leading-relaxed font-sans whitespace-pre-wrap">
+            <div className="p-6 overflow-y-auto space-y-4 text-xs text-neutral-700 leading-relaxed font-sans whitespace-pre-wrap">
               {activePolicy.content || "No detailed terms specified for this policy."}
             </div>
 

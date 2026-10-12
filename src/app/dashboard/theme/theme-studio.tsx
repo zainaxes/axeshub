@@ -425,7 +425,7 @@ export function ThemeStudio({
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard"
-            className="text-neutral-400 hover:text-white transition-colors text-xs font-semibold"
+            className="text-neutral-600 hover:text-white transition-colors text-xs font-semibold"
           >
             ← Exit Studio
           </Link>
@@ -441,7 +441,7 @@ export function ThemeStudio({
         {/* Center: Template & Resource Context Selector */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 px-3 py-1 rounded-lg">
-            <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Template:</span>
+            <span className="text-[11px] font-bold text-neutral-600 uppercase tracking-wider">Template:</span>
             <select
               value={activeTemplateId}
               onChange={(e) => {
@@ -466,7 +466,7 @@ export function ThemeStudio({
           {/* Product Preview Context Switcher (When on Product Template) */}
           {activeTemplateId === "product-default" && (
             <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 px-3 py-1 rounded-lg">
-              <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Previewing:</span>
+              <span className="text-[11px] font-bold text-neutral-600 uppercase tracking-wider">Previewing:</span>
               <select
                 value={previewProductId}
                 onChange={(e) => setPreviewProductId(e.target.value)}
@@ -498,7 +498,7 @@ export function ThemeStudio({
             <button
               onClick={() => setViewportMode("desktop")}
               className={`p-1.5 rounded transition-colors ${
-                viewportMode === "desktop" ? "bg-neutral-800 text-white" : "text-neutral-400 hover:text-white"
+                viewportMode === "desktop" ? "bg-neutral-800 text-white" : "text-neutral-600 hover:text-white"
               }`}
               title="Desktop (100%)"
             >
@@ -507,7 +507,7 @@ export function ThemeStudio({
             <button
               onClick={() => setViewportMode("tablet")}
               className={`p-1.5 rounded transition-colors ${
-                viewportMode === "tablet" ? "bg-neutral-800 text-white" : "text-neutral-400 hover:text-white"
+                viewportMode === "tablet" ? "bg-neutral-800 text-white" : "text-neutral-600 hover:text-white"
               }`}
               title="Tablet (768px)"
             >
@@ -516,7 +516,7 @@ export function ThemeStudio({
             <button
               onClick={() => setViewportMode("mobile")}
               className={`p-1.5 rounded transition-colors ${
-                viewportMode === "mobile" ? "bg-neutral-800 text-white" : "text-neutral-400 hover:text-white"
+                viewportMode === "mobile" ? "bg-neutral-800 text-white" : "text-neutral-600 hover:text-white"
               }`}
               title="Mobile (375px)"
             >
@@ -530,7 +530,7 @@ export function ThemeStudio({
           <button
             onClick={handleUndo}
             disabled={undoStack.length === 0}
-            className="p-1.5 rounded text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
+            className="p-1.5 rounded text-neutral-600 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
             title="Undo"
           >
             <Undo2 className="w-4 h-4" />
@@ -538,7 +538,7 @@ export function ThemeStudio({
           <button
             onClick={handleRedo}
             disabled={redoStack.length === 0}
-            className="p-1.5 rounded text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
+            className="p-1.5 rounded text-neutral-600 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
             title="Redo"
           >
             <Redo2 className="w-4 h-4" />
@@ -551,7 +551,7 @@ export function ThemeStudio({
             href={`/s/${storeSlug}`}
             target="_blank"
             rel="noreferrer"
-            className="hidden sm:flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-neutral-300 hover:text-white transition-colors"
+            className="hidden sm:flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:text-white transition-colors"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>Storefront</span>
@@ -589,7 +589,7 @@ export function ThemeStudio({
             <button
               onClick={() => setSidebarTab("structure")}
               className={`flex-1 py-1.5 text-xs font-bold rounded flex items-center justify-center gap-1.5 transition-colors ${
-                sidebarTab === "structure" ? "bg-neutral-800 text-white shadow-2xs" : "text-neutral-400 hover:text-white"
+                sidebarTab === "structure" ? "bg-neutral-800 text-white shadow-2xs" : "text-neutral-600 hover:text-white"
               }`}
             >
               <Layers className="w-3.5 h-3.5" /> Structure
@@ -597,7 +597,7 @@ export function ThemeStudio({
             <button
               onClick={() => setSidebarTab("settings")}
               className={`flex-1 py-1.5 text-xs font-bold rounded flex items-center justify-center gap-1.5 transition-colors ${
-                sidebarTab === "settings" ? "bg-neutral-800 text-white shadow-2xs" : "text-neutral-400 hover:text-white"
+                sidebarTab === "settings" ? "bg-neutral-800 text-white shadow-2xs" : "text-neutral-600 hover:text-white"
               }`}
             >
               <Sliders className="w-3.5 h-3.5" /> Theme
@@ -605,7 +605,7 @@ export function ThemeStudio({
             <button
               onClick={() => setSidebarTab("presets")}
               className={`flex-1 py-1.5 text-xs font-bold rounded flex items-center justify-center gap-1.5 transition-colors ${
-                sidebarTab === "presets" ? "bg-neutral-800 text-white shadow-2xs" : "text-neutral-400 hover:text-white"
+                sidebarTab === "presets" ? "bg-neutral-800 text-white shadow-2xs" : "text-neutral-600 hover:text-white"
               }`}
             >
               <Palette className="w-3.5 h-3.5" /> Themes
@@ -613,7 +613,7 @@ export function ThemeStudio({
             <button
               onClick={() => setSidebarTab("history")}
               className={`py-1.5 px-2.5 text-xs font-bold rounded flex items-center justify-center transition-colors ${
-                sidebarTab === "history" ? "bg-neutral-800 text-white shadow-2xs" : "text-neutral-400 hover:text-white"
+                sidebarTab === "history" ? "bg-neutral-800 text-white shadow-2xs" : "text-neutral-600 hover:text-white"
               }`}
               title="Revision History"
             >
@@ -624,7 +624,7 @@ export function ThemeStudio({
           {/* TAB 1: STRUCTURE TREE */}
           {sidebarTab === "structure" && (
             <div className="flex-1 flex flex-col overflow-hidden">
-              <div className="p-3 border-b border-neutral-800/80 flex items-center justify-between text-xs text-neutral-400">
+              <div className="p-3 border-b border-neutral-800/80 flex items-center justify-between text-xs text-neutral-600">
                 <span className="font-semibold uppercase tracking-wider text-[10px]">
                   Sections ({currentTemplate.sections.length})
                 </span>
@@ -649,7 +649,7 @@ export function ThemeStudio({
                       className={`group p-2.5 rounded-lg border text-xs flex items-center justify-between transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-neutral-800/90 border-neutral-500 text-white shadow-xs"
-                          : "bg-neutral-900/50 border-neutral-800 text-neutral-300 hover:bg-neutral-800/50 hover:text-white"
+                          : "bg-neutral-900/50 border-neutral-800 text-neutral-700 hover:bg-neutral-800/50 hover:text-white"
                       } ${sec.disabled ? "opacity-50" : ""}`}
                     >
                       <div className="flex items-center gap-2 truncate flex-1">
@@ -723,7 +723,7 @@ export function ThemeStudio({
               <div className="p-3 border-t border-neutral-800">
                 <button
                   onClick={() => setIsAddSectionModalOpen(true)}
-                  className="w-full py-2 px-3 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 rounded-lg flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2 px-3 text-xs font-bold uppercase tracking-wider text-neutral-700 hover:text-white bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 rounded-lg flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Section to Template
                 </button>
@@ -736,12 +736,12 @@ export function ThemeStudio({
             <div className="flex-1 overflow-y-auto p-4 space-y-6 text-xs">
               {/* Colors */}
               <div className="space-y-3">
-                <h4 className="font-bold text-neutral-300 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
+                <h4 className="font-bold text-neutral-700 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
                   Global Colors
                 </h4>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] text-neutral-400 block mb-1">Primary Accent</label>
+                    <label className="text-[10px] text-neutral-600 block mb-1">Primary Accent</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -749,12 +749,12 @@ export function ThemeStudio({
                         onChange={(e) => updateGlobalSettings("colors.primary", e.target.value)}
                         className="w-6 h-6 rounded border-0 cursor-pointer bg-transparent"
                       />
-                      <span className="font-mono text-[11px] text-neutral-300">{draft.globalSettings.colors.primary}</span>
+                      <span className="font-mono text-[11px] text-neutral-700">{draft.globalSettings.colors.primary}</span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-neutral-400 block mb-1">Background</label>
+                    <label className="text-[10px] text-neutral-600 block mb-1">Background</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -762,12 +762,12 @@ export function ThemeStudio({
                         onChange={(e) => updateGlobalSettings("colors.background", e.target.value)}
                         className="w-6 h-6 rounded border-0 cursor-pointer bg-transparent"
                       />
-                      <span className="font-mono text-[11px] text-neutral-300">{draft.globalSettings.colors.background}</span>
+                      <span className="font-mono text-[11px] text-neutral-700">{draft.globalSettings.colors.background}</span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-neutral-400 block mb-1">Text Color</label>
+                    <label className="text-[10px] text-neutral-600 block mb-1">Text Color</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -775,12 +775,12 @@ export function ThemeStudio({
                         onChange={(e) => updateGlobalSettings("colors.text", e.target.value)}
                         className="w-6 h-6 rounded border-0 cursor-pointer bg-transparent"
                       />
-                      <span className="font-mono text-[11px] text-neutral-300">{draft.globalSettings.colors.text}</span>
+                      <span className="font-mono text-[11px] text-neutral-700">{draft.globalSettings.colors.text}</span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-neutral-400 block mb-1">Sale Badge</label>
+                    <label className="text-[10px] text-neutral-600 block mb-1">Sale Badge</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -788,7 +788,7 @@ export function ThemeStudio({
                         onChange={(e) => updateGlobalSettings("colors.saleBadge", e.target.value)}
                         className="w-6 h-6 rounded border-0 cursor-pointer bg-transparent"
                       />
-                      <span className="font-mono text-[11px] text-neutral-300">{draft.globalSettings.colors.saleBadge}</span>
+                      <span className="font-mono text-[11px] text-neutral-700">{draft.globalSettings.colors.saleBadge}</span>
                     </div>
                   </div>
                 </div>
@@ -796,11 +796,11 @@ export function ThemeStudio({
 
               {/* Typography */}
               <div className="space-y-3">
-                <h4 className="font-bold text-neutral-300 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
+                <h4 className="font-bold text-neutral-700 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
                   Typography &amp; Fonts
                 </h4>
                 <div>
-                  <label className="text-[10px] text-neutral-400 block mb-1">Heading Font Family</label>
+                  <label className="text-[10px] text-neutral-600 block mb-1">Heading Font Family</label>
                   <select
                     value={draft.globalSettings.typography.headingFont}
                     onChange={(e) => updateGlobalSettings("typography.headingFont", e.target.value)}
@@ -816,12 +816,12 @@ export function ThemeStudio({
 
               {/* Buttons & Radii */}
               <div className="space-y-3">
-                <h4 className="font-bold text-neutral-300 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
+                <h4 className="font-bold text-neutral-700 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
                   Buttons &amp; Elements
                 </h4>
                 <div>
                   <div className="flex justify-between text-[11px] mb-1">
-                    <span className="text-neutral-400">Corner Radius:</span>
+                    <span className="text-neutral-600">Corner Radius:</span>
                     <span className="font-bold">{draft.globalSettings.buttons.borderRadius}px</span>
                   </div>
                   <input
@@ -838,11 +838,11 @@ export function ThemeStudio({
 
               {/* Product Cards */}
               <div className="space-y-3">
-                <h4 className="font-bold text-neutral-300 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
+                <h4 className="font-bold text-neutral-700 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
                   Product Card Behavior
                 </h4>
                 <div>
-                  <label className="text-[10px] text-neutral-400 block mb-1">Image Ratio</label>
+                  <label className="text-[10px] text-neutral-600 block mb-1">Image Ratio</label>
                   <select
                     value={draft.globalSettings.productCards.aspectRatio}
                     onChange={(e) => updateGlobalSettings("productCards.aspectRatio", e.target.value)}
@@ -862,7 +862,7 @@ export function ThemeStudio({
                       onChange={(e) => updateGlobalSettings("productCards.showSecondImageOnHover", e.target.checked)}
                       className="rounded accent-neutral-200"
                     />
-                    <span className="text-neutral-300">Show second image on hover</span>
+                    <span className="text-neutral-700">Show second image on hover</span>
                   </label>
 
                   <label className="flex items-center gap-2 cursor-pointer">
@@ -872,7 +872,7 @@ export function ThemeStudio({
                       onChange={(e) => updateGlobalSettings("productCards.showQuickAdd", e.target.checked)}
                       className="rounded accent-neutral-200"
                     />
-                    <span className="text-neutral-300">Enable 1-Click Quick Add</span>
+                    <span className="text-neutral-700">Enable 1-Click Quick Add</span>
                   </label>
                 </div>
               </div>
@@ -882,7 +882,7 @@ export function ThemeStudio({
           {/* TAB 3: FLAGSHIP THEMES GALLERY */}
           {sidebarTab === "presets" && (
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
-              <div className="text-xs text-neutral-400 leading-relaxed mb-1">
+              <div className="text-xs text-neutral-600 leading-relaxed mb-1">
                 Select from {AVAILABLE_THEMES.length} flagship standalone themes, including our premier <strong className="text-amber-400">Star Pro</strong> interactive engine. Switching themes updates storefront templates, palettes, and typography while <strong className="text-white">your products, catalog, and collections are never changed.</strong>
               </div>
 
@@ -936,7 +936,7 @@ export function ThemeStudio({
                         </div>
                         <span className="text-[10px] font-mono text-neutral-500">v{theme.version}</span>
                       </div>
-                      <p className="text-[11px] text-neutral-400 line-clamp-2 leading-relaxed">{theme.description}</p>
+                      <p className="text-[11px] text-neutral-600 line-clamp-2 leading-relaxed">{theme.description}</p>
                       
                       {/* Color Palette & Font Previews */}
                       <div className="flex items-center gap-2 pt-1 border-t border-neutral-800">
@@ -958,7 +958,7 @@ export function ThemeStudio({
                             title="Background"
                           />
                         </div>
-                        <span className="text-[10px] text-neutral-400 ml-auto font-medium">
+                        <span className="text-[10px] text-neutral-600 ml-auto font-medium">
                           {preset.globalSettings.typography.headingFont.split(",")[0]}
                         </span>
                       </div>
@@ -981,7 +981,7 @@ export function ThemeStudio({
                           disabled={isLivePublished || publishStatus === "publishing"}
                           className={`py-1.5 text-[11px] font-bold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-1 ${
                             isLivePublished
-                              ? "bg-neutral-800 text-neutral-400 border border-neutral-700 cursor-default"
+                              ? "bg-neutral-800 text-neutral-600 border border-neutral-700 cursor-default"
                               : "bg-[#e9e9e0] hover:bg-white text-neutral-950 shadow-xs"
                           }`}
                         >
@@ -999,7 +999,7 @@ export function ThemeStudio({
           {/* TAB 4: REVISION HISTORY */}
           {sidebarTab === "history" && (
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
-              <h4 className="font-bold text-neutral-300 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
+              <h4 className="font-bold text-neutral-700 uppercase tracking-wider text-[11px] pb-1 border-b border-neutral-800">
                 Published Revisions
               </h4>
               {(!initialDoc.history || initialDoc.history.length === 0) ? (
@@ -1013,12 +1013,12 @@ export function ThemeStudio({
                     className="p-3 rounded-lg border border-neutral-800 bg-neutral-900/60 space-y-2 text-xs"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-white text-[11px]">
+                      <span suppressHydrationWarning className="font-bold text-white text-[11px]">
                         {new Date(rev.createdAt).toLocaleDateString()} at {new Date(rev.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </span>
                       <span className="text-[10px] text-neutral-500 font-mono">v{rev.state?.version || 1}</span>
                     </div>
-                    <p className="text-neutral-400 text-[11px]">{rev.note}</p>
+                    <p className="text-neutral-600 text-[11px]">{rev.note}</p>
                     <button
                       onClick={() => handleRollback(rev.id)}
                       className="text-[10px] font-bold text-amber-400 hover:text-amber-300 uppercase tracking-wider pt-1 block"
@@ -1078,7 +1078,7 @@ export function ThemeStudio({
                 </div>
                 <button
                   onClick={() => setSelectedSectionId(null)}
-                  className="p-1 text-neutral-400 hover:text-white"
+                  className="p-1 text-neutral-600 hover:text-white"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1091,7 +1091,7 @@ export function ThemeStudio({
 
                   return (
                     <div key={field.id} className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-neutral-300 block">
+                      <label className="text-[11px] font-bold text-neutral-700 block">
                         {field.label}
                       </label>
 
@@ -1118,7 +1118,7 @@ export function ThemeStudio({
                       {/* Range Slider */}
                       {field.type === "range" && (
                         <div className="space-y-1">
-                          <div className="flex justify-between text-[10px] text-neutral-400">
+                          <div className="flex justify-between text-[10px] text-neutral-600">
                             <span>Value</span>
                             <span className="font-bold text-white">{val}</span>
                           </div>
@@ -1158,7 +1158,7 @@ export function ThemeStudio({
                             onChange={(e) => updateSectionSettings(selectedSection.id, { [field.id]: e.target.checked })}
                             className="rounded accent-neutral-200"
                           />
-                          <span className="text-neutral-300 text-xs">{field.label}</span>
+                          <span className="text-neutral-700 text-xs">{field.label}</span>
                         </label>
                       )}
 
@@ -1171,7 +1171,7 @@ export function ThemeStudio({
                             onChange={(e) => updateSectionSettings(selectedSection.id, { [field.id]: e.target.value })}
                             className="w-6 h-6 rounded border-0 bg-transparent cursor-pointer"
                           />
-                          <span className="font-mono text-xs text-neutral-300">{val}</span>
+                          <span className="font-mono text-xs text-neutral-700">{val}</span>
                         </div>
                       )}
 
@@ -1194,13 +1194,13 @@ export function ThemeStudio({
               <div className="p-3 border-t border-neutral-800 bg-neutral-900 flex items-center justify-between">
                 <button
                   onClick={() => duplicateSection(selectedSection.id)}
-                  className="text-xs font-semibold text-neutral-300 hover:text-white flex items-center gap-1"
+                  className="text-xs font-semibold text-neutral-700 hover:text-white flex items-center gap-1"
                 >
                   <Copy className="w-3.5 h-3.5" /> Duplicate
                 </button>
                 <button
                   onClick={() => deleteSection(selectedSection.id)}
-                  className="text-xs font-semibold text-red-400 hover:text-red-300 flex items-center gap-1"
+                  className="text-xs font-semibold text-red-400 hover:text-red-700 flex items-center gap-1"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Remove
                 </button>
@@ -1209,7 +1209,7 @@ export function ThemeStudio({
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-neutral-500 space-y-2">
               <Sliders className="w-8 h-8 text-neutral-600 stroke-[1.5]" />
-              <p className="text-xs font-bold text-neutral-400">No Section Selected</p>
+              <p className="text-xs font-bold text-neutral-600">No Section Selected</p>
               <p className="text-[11px] text-neutral-600 max-w-[200px]">
                 Click any section in the preview or select one from the Structure tree to inspect its settings.
               </p>
@@ -1227,13 +1227,13 @@ export function ThemeStudio({
             <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
               <div>
                 <h3 className="text-base font-bold text-white">Add Section</h3>
-                <p className="text-xs text-neutral-400">
+                <p className="text-xs text-neutral-600">
                   Select a commerce-native section to insert into your template.
                 </p>
               </div>
               <button
                 onClick={() => setIsAddSectionModalOpen(false)}
-                className="text-neutral-400 hover:text-white"
+                className="text-neutral-600 hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1257,7 +1257,7 @@ export function ThemeStudio({
                           {sec.category}
                         </span>
                       </div>
-                      <p className="text-[11px] text-neutral-400 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] text-neutral-600 line-clamp-2 leading-relaxed">
                         {sec.description}
                       </p>
                     </div>
@@ -1280,7 +1280,7 @@ export function ThemeStudio({
             <h3 className="text-base font-bold text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-neutral-200" /> Apply Theme Preset
             </h3>
-            <div className="text-xs text-neutral-300 space-y-2 leading-relaxed">
+            <div className="text-xs text-neutral-700 space-y-2 leading-relaxed">
               <p>
                 Applying this preset will update the storefront layout, section order, fonts, and colors to match the chosen aesthetic.
               </p>
@@ -1291,7 +1291,7 @@ export function ThemeStudio({
             <div className="pt-2 flex justify-end gap-3">
               <button
                 onClick={() => setPresetModal(null)}
-                className="px-4 py-2 text-xs font-semibold text-neutral-400 hover:text-white"
+                className="px-4 py-2 text-xs font-semibold text-neutral-600 hover:text-white"
               >
                 Cancel
               </button>

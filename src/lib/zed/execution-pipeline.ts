@@ -130,13 +130,22 @@ export class ZedExecutionPipeline {
     // 5. Intent Resolution (Provider Adapter: Mode A Local or Mode B BYOK)
     const adapter = await zedProviderManager.getAdapter(ctx.storeId, ctx.client);
     const providerRes = await adapter.parseIntent(input, zedRegistry.getAllCommands(), ctx);
+
+    // If external AI provided a direct text answer (conversational, advisory, or analytical response)
+    if (providerRes.directAnswer) {
+      return {
+        status: "executed",
+        message: providerRes.directAnswer,
+      };
+    }
+
     const parseResult = providerRes.parseResult || zedParser.parse(input);
 
     if (parseResult.status === "unrecognized" || !parseResult.command) {
       return {
         status: "unrecognized",
         message:
-          "I couldn't resolve that store command with certainty. Here are some verified operations you can run:",
+          "I didn't recognize that specific operation. Try a command from the sidebar like 'Check low stock', 'Show unpaid orders', or 'Today's revenue', or connect an AI API key in Agent Settings for full conversational AI.",
         suggestions: parseResult.suggestions,
       };
     }

@@ -28,7 +28,7 @@ export function FooterSection({
   const col2Title = settings.col2Title || "Client Care";
 
   return (
-    <footer className="w-full bg-neutral-950 text-neutral-400 text-xs border-t border-neutral-800">
+    <footer className="w-full bg-neutral-950 text-neutral-600 text-xs border-t border-neutral-800">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8 py-16"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
@@ -39,12 +39,12 @@ export function FooterSection({
             <Link href={`/s/${storeSlug}`} className="text-white font-black text-lg tracking-tight uppercase">
               {commerce.store.name}
             </Link>
-            <p className="text-neutral-400 max-w-sm leading-relaxed">
+            <p className="text-neutral-600 max-w-sm leading-relaxed">
               {aboutText}
             </p>
             <div className="pt-2 flex items-center gap-4 text-neutral-500">
-              <span className="flex items-center gap-1.5"><Truck className="w-4 h-4 text-neutral-400" /> Express Dispatch</span>
-              <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-neutral-400" /> Cash on Delivery</span>
+              <span className="flex items-center gap-1.5"><Truck className="w-4 h-4 text-neutral-600" /> Express Dispatch</span>
+              <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-neutral-600" /> Cash on Delivery</span>
             </div>
           </div>
 
@@ -115,12 +115,12 @@ export function FooterSection({
 
         {/* Bottom Bar */}
         <div className="mt-6 pt-6 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-500 text-[11px]">
-          <p>© {new Date().getFullYear()} {commerce.store.name}. Powered by <strong className="text-neutral-300">ZEDOT</strong>.</p>
+          <p>© {new Date().getFullYear()} {commerce.store.name}. Powered by <strong className="text-neutral-700">ZEDOT</strong>.</p>
           <div className="flex items-center gap-3">
-            <span className="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono text-[10px]">
+            <span className="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-700 font-mono text-[10px]">
               CASH ON DELIVERY (COD)
             </span>
-            <span className="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono text-[10px]">
+            <span className="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-700 font-mono text-[10px]">
               TRAX / LEOPARDS
             </span>
           </div>

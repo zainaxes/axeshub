@@ -1,5 +1,5 @@
 -- ==============================================================================
--- MIGRATION 028: ZEDHUB CUSTOMER ACCOUNTS, IDENTITY & CROSS-DEVICE SYNC ENGINE
+-- MIGRATION 028: zedot CUSTOMER ACCOUNTS, IDENTITY & CROSS-DEVICE SYNC ENGINE
 -- Documented Shopify-benchmarked Customer Account Engine
 -- 1. customer_identities (Email OTP, password, social auth credentials)
 -- 2. customer_sessions (Hashed session tokens, device metadata, rotation & revocation)

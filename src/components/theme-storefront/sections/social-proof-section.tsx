@@ -135,7 +135,7 @@ export function SocialProofSection({
               <div className="pt-4 border-t border-neutral-200/60 mt-4 flex items-center justify-between">
                 <div>
                   <h4 className="text-xs font-bold text-neutral-900">{rev.name}</h4>
-                  <p className="text-[11px] text-neutral-400">{rev.city}</p>
+                  <p className="text-[11px] text-neutral-600">{rev.city}</p>
                 </div>
                 <span className="text-[10px] font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded-full border border-neutral-200">
                   Verified Delivery

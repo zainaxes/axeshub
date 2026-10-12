@@ -1,6 +1,7 @@
 # Categories Production Readiness Progress
 
 ## Stage A - Read-only repository and Categories audit
+
 - **Status**: COMPLETED
 - **Mapped Routes & Files**:
   - List View & Counts: `src/app/dashboard/categories/page.tsx`
@@ -21,6 +22,7 @@
     6. UI styling verified and updated to use `#e9e9e0` pills with black text.
 
 ## Stage B - Define Categories invariants and domain rules
+
 - **Status**: COMPLETED
 - **Defined Invariants**:
   1. **Tenant Isolation**: Every category read, insert, update, reorder, or delete must strictly filter by `store_id = ctx.storeId`. Cross-tenant IDOR must be prevented.
@@ -32,6 +34,7 @@
   7. **Styling Compliance**: Strict prohibition of green, emerald, or teal styling. High-contrast `#e9e9e0` and dark text for accents, pills, and badges.
 
 ## Stage C - Repair data model and backend correctness
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Replaced two-query product counting with single-query PostgREST join `select("*, products(count)")` in `src/app/dashboard/categories/page.tsx`.
@@ -41,6 +44,7 @@
   - Added storefront path cache revalidation (`/s/${storeSlug}/collections/${slug}`, `/s/${storeSlug}/shop`, `/s/${storeSlug}/products`) to all category write actions.
 
 ## Stage D - Security, tenancy, roles, privacy, and abuse resistance
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Enforced strict tenant boundary on all operations: `createCategory`, `updateCategory`, `deleteCategory`, `reorderCategories`.
@@ -49,6 +53,7 @@
   - Hardened public API route `src/app/api/public/[store]/categories/route.ts` with rate-limiting and safe store resolution.
 
 ## Stage E - Categories UI/UX and accessibility polish
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Styled category product count badges with high-contrast `#e9e9e0` background and black font (`px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e9e9e0] text-black`).
@@ -56,6 +61,7 @@
   - Accessible keyboard navigation and aria labels for reordering up/down controls.
 
 ## Stage F - Cross-function integrations and reliable side effects
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Integrated safe referential check blocking category deletion when products are linked.
@@ -63,12 +69,14 @@
   - Storefront synchronization: instant cache revalidation across collections and storefront catalog.
 
 ## Stage G - Performance, scalability and runtime reliability
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Replaced $O(N)$ full table scan of products with single PostgREST count aggregation query, cutting database roundtrips.
   - Optimized image upload and WebP transformation.
 
 ## Stage H - Automated and manual testing
+
 - **Status**: COMPLETED
 - **Automated Test Results**:
   - Test Suite: `scripts/verify/test-categories-production-readiness.ts`
@@ -91,18 +99,20 @@
     16. Empty category confirmed removed from DB
 
 ## Stage I - Code-quality and AI-generated-code cleanup
+
 - **Status**: COMPLETED
 - **Completed Actions**:
   - Cleaned up obsolete column references across app and tooling.
   - Verified full TypeScript compilation and Next.js Turbopack production build (`npm run build` exited 0).
 
 ## Stage J - Release evidence, final gate, and handoff
+
 - **Status**: COMPLETED
 - **Release Verdict**: **PASS**
 - **Artifacts Verified**:
-  - [Categories Server Actions](file:///e:/Projects/Apps/zedhub/src/app/dashboard/categories/actions.ts)
-  - [Categories Page](file:///e:/Projects/Apps/zedhub/src/app/dashboard/categories/page.tsx)
-  - [Category List Component](file:///e:/Projects/Apps/zedhub/src/components/category-list.tsx)
-  - [Storefront Collection Page](file:///e:/Projects/Apps/zedhub/src/app/s/[storeSlug]/collections/[collectionSlug]/page.tsx)
-  - [Zed Categories Tool](file:///e:/Projects/Apps/zedhub/src/lib/zed/tools/categories.ts)
-  - [Verification Test Suite](file:///e:/Projects/Apps/zedhub/scripts/verify/test-categories-production-readiness.ts)
+  - [Categories Server Actions](file:///e:/Projects/Apps/zedot/src/app/dashboard/categories/actions.ts)
+  - [Categories Page](file:///e:/Projects/Apps/zedot/src/app/dashboard/categories/page.tsx)
+  - [Category List Component](file:///e:/Projects/Apps/zedot/src/components/category-list.tsx)
+  - [Storefront Collection Page](file:///e:/Projects/Apps/zedot/src/app/s/[storeSlug]/collections/[collectionSlug]/page.tsx)
+  - [Zed Categories Tool](file:///e:/Projects/Apps/zedot/src/lib/zed/tools/categories.ts)
+  - [Verification Test Suite](file:///e:/Projects/Apps/zedot/scripts/verify/test-categories-production-readiness.ts)

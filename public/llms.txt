@@ -35,4 +35,4 @@ zedot is engineered for independent commercial brands, high-growth direct-to-con
 - **Merchant Authentication**: https://zedwix-engine.vercel.app/login
 - **Store Setup Wizard**: https://zedwix-engine.vercel.app/create-store
 - **Direct WhatsApp Operations**: https://wa.me/923215925249
-- **Official Organization**: Zedwix (https://zedwix.com)
+- **Official Organization**: Zedwix (https://zedwix.studio)

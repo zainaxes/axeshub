@@ -59,7 +59,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
         { commandId: "orders.search", label: "Unpaid Orders", example: "Show unpaid orders" },
         { commandId: "policies.list", label: "Legal Policies", example: "Show policies" },
       ],
-      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      timestamp: "Just now",
     },
   ]);
   const [input, setInput] = useState("");
@@ -239,24 +239,24 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
                   Deterministic Mode A
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-400">Store-Operation Agent</p>
+              <p className="text-[11px] text-zinc-700">Store-Operation Agent</p>
             </div>
           </div>
           <button 
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
+            className="p-1.5 text-zinc-700 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Console info banner */}
-        <div className="px-4 py-1.5 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between text-[11px] text-neutral-300 font-mono">
+        <div className="px-4 py-1.5 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between text-[11px] text-neutral-700 font-mono">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
             <span>Store: {storeName}</span>
           </div>
-          <span className="text-zinc-400">Zero AI Key Required</span>
+          <span className="text-zinc-700">Zero AI Key Required</span>
         </div>
 
         {/* Message history */}
@@ -327,7 +327,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
                 )}
 
                 <div className="mt-1 flex items-center justify-end">
-                  <span className="text-[10px] text-zinc-400 font-mono">{m.timestamp}</span>
+                  <span suppressHydrationWarning className="text-[10px] text-zinc-700 font-mono">{m.timestamp}</span>
                 </div>
               </div>
             </div>
@@ -363,7 +363,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
           )}
 
           {isProcessing && (
-            <div className="flex items-center gap-2 text-zinc-400 text-xs italic pl-2">
+            <div className="flex items-center gap-2 text-zinc-700 text-xs italic pl-2">
               <Loader2 className="w-4 h-4 animate-spin text-neutral-900" />
               <span>Zed is validating & executing store operation...</span>
             </div>

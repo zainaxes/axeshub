@@ -65,7 +65,7 @@ If a size does not fit you impeccably, our concierge team coordinates seamless 7
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
             {title}
           </h1>
-          <div className="flex items-center gap-4 mt-4 text-xs text-neutral-400 font-mono">
+          <div className="flex items-center gap-4 mt-4 text-xs text-neutral-600 font-mono">
             <span className="flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
               Published by {storeName} Atelier
@@ -74,7 +74,7 @@ If a size does not fit you impeccably, our concierge team coordinates seamless 7
         </header>
 
         {/* Formatted Content */}
-        <div className="prose dark:prose-invert prose-neutral max-w-none text-sm sm:text-base leading-relaxed space-y-6 text-neutral-700 dark:text-neutral-300">
+        <div className="prose dark:prose-invert prose-neutral max-w-none text-sm sm:text-base leading-relaxed space-y-6 text-neutral-700 dark:text-neutral-700">
           {content.split("\n\n").map((para: string, idx: number) => {
             if (para.startsWith("### ")) {
               return (

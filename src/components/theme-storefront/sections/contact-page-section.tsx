@@ -57,7 +57,7 @@ export function ContactPageSection({
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
             Get in Touch
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+          <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-600">
             Have questions regarding sizing, custom tailoring, urgent dispatch, or exchange requests? Our styling concierge team is ready to assist.
           </p>
         </div>
@@ -75,7 +75,7 @@ export function ContactPageSection({
                   href={`https://wa.me/${storeWhatsapp.replace(/[^0-9]/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3.5 group text-neutral-700 dark:text-neutral-300 hover:opacity-80 transition-opacity"
+                  className="flex items-start gap-3.5 group text-neutral-700 dark:text-neutral-700 hover:opacity-80 transition-opacity"
                 >
                   <div
                     className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
@@ -94,8 +94,8 @@ export function ContactPageSection({
                   </div>
                 </a>
 
-                <div className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-300">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-700">
+                  <div className="w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-700 flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
@@ -104,8 +104,8 @@ export function ContactPageSection({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-300">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-700">
+                  <div className="w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-700 flex items-center justify-center shrink-0">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
@@ -114,8 +114,8 @@ export function ContactPageSection({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-300">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-700">
+                  <div className="w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-700 flex items-center justify-center shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
@@ -173,7 +173,7 @@ export function ContactPageSection({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-300 mb-1">
+                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
                         Full Name *
                       </label>
                       <input
@@ -186,7 +186,7 @@ export function ContactPageSection({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-300 mb-1">
+                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
                         Phone / WhatsApp or Email *
                       </label>
                       <input
@@ -202,7 +202,7 @@ export function ContactPageSection({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-300 mb-1">
+                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
                         Inquiry Topic
                       </label>
                       <select
@@ -217,7 +217,7 @@ export function ContactPageSection({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-300 mb-1">
+                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
                         Order Number (Optional)
                       </label>
                       <input
@@ -231,7 +231,7 @@ export function ContactPageSection({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-300 mb-1">
+                    <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
                       Message *
                     </label>
                     <textarea

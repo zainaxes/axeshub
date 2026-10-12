@@ -52,7 +52,13 @@ export function detectProductAnchorCategory(
     text.includes("sunglass") ||
     text.includes("spectacle") ||
     text.includes("eyewear") ||
-    text.includes("frame")
+    text.includes("frame") ||
+    text.includes("optical") ||
+    text.includes("shades") ||
+    text.includes("aviator") ||
+    text.includes("wayfarer") ||
+    text.includes("goggle") ||
+    text.includes("lenses")
   ) {
     return "eyewear";
   }

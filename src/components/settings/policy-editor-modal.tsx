@@ -116,7 +116,7 @@ export function PolicyEditorModal({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-card">
           <div className="flex items-center gap-2.5">
-            <FileText className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-300" />
+            <FileText className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
             <div>
               <h2 className="text-base font-semibold text-foreground">{policy.title}</h2>
               <p className="text-xs text-muted-foreground">
@@ -138,8 +138,8 @@ export function PolicyEditorModal({
           <div
             className={`mx-6 mt-4 p-3 rounded-xl text-xs flex items-center gap-2 border ${
               feedback.type === "success"
-                ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-300"
-                : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-300"
+                ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-700"
+                : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-700"
             }`}
           >
             {feedback.type === "success" ? (
@@ -173,7 +173,7 @@ export function PolicyEditorModal({
                 type="button"
                 onClick={handleGenerateTemplate}
                 disabled={isGenerating}
-                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#d6d6cb] bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-300 hover:bg-neutral-200/40 flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#d6d6cb] bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 hover:bg-neutral-200/40 flex items-center gap-1.5 transition-colors"
                 title="Populate standard legal language"
               >
                 {isGenerating ? (

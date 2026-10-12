@@ -19,8 +19,7 @@ import {
   FileText, 
   RotateCcw,
   Sparkles,
-  ChevronRight,
-  Info
+  ChevronRight
 } from "lucide-react";
 import { sendZedCommand } from "./actions";
 import type { 
@@ -61,14 +60,8 @@ export function ZedStudioClient({
     {
       id: "initial",
       role: "zed",
-      text: `**ZED Intelligence Studio** is active for **${storeName}**.\n\nYou can query store metrics, inspect stock levels, search customer orders, manage fulfillments, or adjust policies. Type any store command or click a quick prompt below to start.`,
-      suggestions: [
-        { commandId: "inventory.status", label: "Check Low Stock", example: "Check low stock" },
-        { commandId: "analytics.summary", label: "Today's Revenue", example: "Today's revenue" },
-        { commandId: "orders.search", label: "Unpaid Orders", example: "Show unpaid orders" },
-        { commandId: "policies.list", label: "Store Policies", example: "Show policies" },
-      ],
-      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      text: "Zed Studio is ready to assist with your store operations, inventory, orders, and inquiries.",
+      timestamp: "Just now",
     },
   ]);
 
@@ -299,7 +292,7 @@ export function ZedStudioClient({
                 {
                   id: `rst_${Date.now()}`,
                   role: "zed",
-                  text: `Session reset. Ready for new store instructions for **${storeName}**.`,
+                  text: "Zed Studio is ready to assist with your store operations, inventory, orders, and inquiries.",
                   timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
                 },
               ]);
@@ -350,35 +343,17 @@ export function ZedStudioClient({
               })}
             </div>
           </div>
-
-          {/* Engine Capability Card */}
-          <div className="bg-[#e9e9e0]/60 p-4 rounded-xl border border-[#d6d6cb] space-y-2 text-xs text-[#222222]">
-            <div className="flex items-center gap-2 font-bold text-[#111111]">
-              <Info className="w-4 h-4 text-[#111111]" />
-              <span>Execution Guarantees</span>
-            </div>
-            <ul className="space-y-1 text-[11px] text-[#55554e] leading-relaxed">
-              <li>• <strong>Deterministic</strong>: Fast slot-filler execution with zero token delay.</li>
-              <li>• <strong>Safety Guardrails</strong>: Destructive mutations require explicit confirmation.</li>
-              <li>• <strong>Audit Ledger</strong>: All store state modifications are logged.</li>
-              <li>• <strong>Live Data</strong>: Grounded against production store records only.</li>
-            </ul>
-          </div>
         </div>
 
         {/* Right 3 Columns: Console & Multi-Turn Chat */}
         <div className="lg:col-span-3 bg-white rounded-2xl border border-[#d6d6cb] shadow-2xs flex flex-col h-[650px] overflow-hidden">
           {/* Top Console Bar */}
-          <div className="px-5 py-3 border-b border-[#d6d6cb] bg-[#111111] text-white flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-              <span>TERMINAL: STORE AGENT SESSION</span>
+          <div className="px-4 py-2.5 border-b border-[#e5e5dc] bg-white text-zinc-800 flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="font-semibold text-zinc-900">Zed Studio</span>
             </div>
-            <div className="flex items-center gap-3 text-neutral-400 font-mono text-[11px]">
-              <span>ID: {storeSlug || "store"}</span>
-              <span>•</span>
-              <span>ZERO MOCK DATA</span>
-            </div>
+            <span className="text-[11px] text-zinc-500">{storeName}</span>
           </div>
 
           {/* Messages Timeline */}
@@ -433,23 +408,8 @@ export function ZedStudioClient({
                     </div>
                   )}
 
-                  {/* Suggestion Chips */}
-                  {m.suggestions && m.suggestions.length > 0 && (
-                    <div className="mt-3 pt-2 border-t border-[#e9e9e0] flex flex-wrap gap-1.5">
-                      {m.suggestions.map((s, i) => (
-                        <button
-                          key={i}
-                          onClick={() => executeInput(s.example)}
-                          className="px-2.5 py-1 rounded-md bg-[#e9e9e0] hover:bg-[#d6d6cb] text-[11px] text-[#111111] font-medium transition-colors"
-                        >
-                          {s.label}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
                   <div className="mt-1.5 flex items-center justify-end">
-                    <span className="text-[10px] text-[#888880] font-mono">{m.timestamp}</span>
+                    <span suppressHydrationWarning className="text-[10px] text-[#888880] font-mono">{m.timestamp}</span>
                   </div>
                 </div>
               </div>
