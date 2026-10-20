@@ -12,22 +12,22 @@ export default async function DashboardLayout({
   const ctx = await getCurrentStoreContext();
   if (!ctx) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 p-4 text-slate-100">
-        <div className="max-w-md w-full rounded-2xl border border-slate-800 bg-slate-900/80 p-8 text-center shadow-2xl backdrop-blur-xl">
-          <div className="w-16 h-16 rounded-2xl bg-black p-1.5 mx-auto mb-4 border border-slate-700 shadow-md">
-            <img src="/zedot-logo.png" alt="ZEDOT Logo" className="w-full h-full object-contain rounded-xl" />
+      <div className="min-h-screen flex items-center justify-center bg-[#f1f1eb] p-4 text-foreground">
+        <div className="max-w-md w-full rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+          <div className="w-14 h-14 rounded-2xl bg-neutral-900 p-2 mx-auto mb-4 border border-border shadow-xs flex items-center justify-center">
+            <img src="/zedot-logo.png" alt="ZEDOT" className="w-full h-full object-contain rounded-xl" />
           </div>
-          <h2 className="text-xl font-bold text-white mb-1">Welcome to ZEDOT</h2>
-          <p className="text-xs font-semibold text-emerald-400 uppercase tracking-widest mb-2">Commerce, Built In.</p>
-          <p className="text-sm text-slate-700 mb-6 leading-relaxed">
-            Your account is authenticated, but you haven't created or connected a store yet. Launch your live store in 30 seconds:
+          <h2 className="text-xl font-bold text-foreground mb-1">Welcome to ZEDOT</h2>
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Commerce Platform</p>
+          <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+            Your account is authenticated, but no active store is connected yet. Create a new store to access your merchant dashboard:
           </p>
           <div className="flex flex-col gap-3">
             <Link
               href="/create-store"
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20"
+              className="w-full py-2.5 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-sm transition-colors shadow-xs"
             >
-              🚀 Launch Your Store Now (30 Sec)
+              Create your store
             </Link>
             <div className="flex justify-center pt-2">
               <LogoutButton />

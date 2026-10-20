@@ -22,7 +22,35 @@ export default function AuthPage() {
   const [signupLoading, setSignupLoading] = useState(false);
   const [signupError, setSignupError] = useState<string | null>(null);
 
+  // Forgot Password States
+  const [showForgotModal, setShowForgotModal] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotLoading, setForgotLoading] = useState(false);
+  const [forgotSuccess, setForgotSuccess] = useState(false);
+  const [forgotError, setForgotError] = useState<string | null>(null);
+
   const router = useRouter();
+
+  async function handleResetPassword(e: React.FormEvent) {
+    e.preventDefault();
+    setForgotError(null);
+    setForgotLoading(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail, {
+        redirectTo: `${window.location.origin}/dashboard/settings/security`,
+      });
+      if (error) {
+        setForgotError(error.message);
+      } else {
+        setForgotSuccess(true);
+      }
+    } catch {
+      setForgotError("Unable to send reset email. Please try again or contact support.");
+    } finally {
+      setForgotLoading(false);
+    }
+  }
 
   async function handleSignIn(e: React.FormEvent) {
     e.preventDefault();
@@ -96,7 +124,6 @@ export default function AuthPage() {
   return (
     <div
       className="min-h-screen bg-[#050505] text-[#f5f5f5] flex flex-col justify-between selection:bg-white selection:text-black relative overflow-hidden"
-      style={{ fontFamily: "'Montserrat', sans-serif" }}
     >
       {/* Background Ambience: Pure Monochrome */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
@@ -162,11 +189,10 @@ export default function AuthPage() {
                 setMode("signin");
                 setError(null);
               }}
-              className={`py-2 text-xs font-semibold rounded-lg transition-all ${
-                mode === "signin"
+              className={`py-2 text-xs font-semibold rounded-lg transition-all ${mode === "signin"
                   ? "bg-white text-black shadow-md"
                   : "text-white/60 hover:text-white"
-              }`}
+                }`}
             >
               Sign In
             </button>
@@ -176,11 +202,10 @@ export default function AuthPage() {
                 setMode("signup");
                 setError(null);
               }}
-              className={`py-2 text-xs font-semibold rounded-lg transition-all ${
-                mode === "signup"
+              className={`py-2 text-xs font-semibold rounded-lg transition-all ${mode === "signup"
                   ? "bg-white text-black shadow-md"
                   : "text-white/60 hover:text-white"
-              }`}
+                }`}
             >
               New Store
             </button>
@@ -225,14 +250,16 @@ export default function AuthPage() {
                   >
                     Password
                   </label>
-                  <a
-                    href="https://wa.me/923215925249?text=Hi%2C%20I%20need%20help%20recovering%20my%20ZEDOT%20store%20password."
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[10px] text-white/40 hover:text-white transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setForgotEmail(email);
+                      setShowForgotModal(true);
+                    }}
+                    className="text-[10px] text-white/50 hover:text-white transition-colors"
                   >
                     Forgot password?
-                  </a>
+                  </button>
                 </div>
                 <input
                   id="password"
@@ -369,7 +396,7 @@ export default function AuthPage() {
             <span>WhatsApp (+923215925249)</span>
           </a>
           <a
-            href="https://www.instagram.com/zedwix"
+            href="https://www.instagram.com/zainaxes"
             target="_blank"
             rel="noreferrer"
             className="hover:text-white transition-colors"
@@ -377,7 +404,7 @@ export default function AuthPage() {
             Instagram
           </a>
           <a
-            href="https://www.linkedin.com/in/zedwix"
+            href="https://www.linkedin.com/in/zainaxes"
             target="_blank"
             rel="noreferrer"
             className="hover:text-white transition-colors"
@@ -386,6 +413,77 @@ export default function AuthPage() {
           </a>
         </div>
       </footer>
+
+      {/* Forgot Password Modal */}
+      {showForgotModal && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#111111] border border-white/10 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-white">Reset Password</h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowForgotModal(false);
+                  setForgotSuccess(false);
+                  setForgotError(null);
+                }}
+                className="text-white/40 hover:text-white text-sm"
+              >
+                ✕
+              </button>
+            </div>
+            {forgotSuccess ? (
+              <div className="space-y-4">
+                <p className="text-xs text-emerald-400 leading-relaxed">
+                  A password reset link has been dispatched to <strong>{forgotEmail}</strong>. Please check your inbox.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowForgotModal(false)}
+                  className="w-full py-2.5 rounded-xl bg-white text-black font-semibold text-xs"
+                >
+                  Done
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleResetPassword} className="space-y-4">
+                <p className="text-xs text-white/60 leading-relaxed">
+                  Enter your registered store email address to receive password recovery instructions.
+                </p>
+                {forgotError && (
+                  <p className="text-xs text-rose-400 bg-rose-950/40 border border-rose-900/60 p-2.5 rounded-lg">
+                    {forgotError}
+                  </p>
+                )}
+                <input
+                  type="email"
+                  value={forgotEmail}
+                  onChange={(e) => setForgotEmail(e.target.value)}
+                  placeholder="name@company.com"
+                  required
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:border-white focus:outline-none"
+                />
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowForgotModal(false)}
+                    className="px-3 py-2 text-xs text-white/60 hover:text-white"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={forgotLoading}
+                    className="px-4 py-2 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors"
+                  >
+                    {forgotLoading ? "Sending..." : "Send Reset Link"}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
--- Zedwix Engine: Centralized Telemetry, Error Logging & Notifications Schema
+-- zainaxes Engine: Centralized Telemetry, Error Logging & Notifications Schema
 
 -- ============================================================
 -- 0. HELPER FUNCTION: is_super_admin()
@@ -11,7 +11,7 @@ SECURITY DEFINER
 SET search_path = ''
 AS $$
   SELECT COALESCE(
-    (SELECT (auth.jwt() ->> 'email') = 'admin@zedwix.studio'),
+    (SELECT (auth.jwt() ->> 'email') = 'admin@zainaxes.studio'),
     false
   );
 $$;

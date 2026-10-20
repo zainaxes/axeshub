@@ -1,5 +1,7 @@
 "use client";
 
+import { AlertTriangle } from "lucide-react";
+
 export default function DashboardError({
   error,
   reset,
@@ -9,8 +11,10 @@ export default function DashboardError({
 }) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[50vh] px-4">
-      <div className="rounded-lg border border-red-200 bg-red-50 p-8 text-center max-w-md">
-        <div className="text-3xl mb-3">⚠️</div>
+      <div className="rounded-xl border border-destructive/20 bg-red-50 p-8 text-center max-w-md">
+        <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+          <AlertTriangle className="w-6 h-6 text-destructive" />
+        </div>
         <h2 className="text-lg font-semibold text-red-800 mb-2">
           Something went wrong
         </h2>
@@ -19,7 +23,7 @@ export default function DashboardError({
         </p>
         <button
           onClick={reset}
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+          className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
         >
           Try again
         </button>

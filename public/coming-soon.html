@@ -256,7 +256,7 @@
 </style>
 </head><body>
 <div class="zedot-header-actions">
-  <a href="/login" class="zedot-btn-login">Log In</a>
+  <a href="#early-access" onclick="openEarlyAccessModal(event)" class="zedot-btn-login">Log In</a>
   <a href="/login?mode=signup" class="zedot-btn-getstarted">Get Started</a>
 </div>
 
@@ -332,5 +332,120 @@
       initMenu();
     }
   })();
+</script>
+<!-- EARLY ACCESS MODAL -->
+<div id="early-access-modal" style="display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);">
+  <div style="background:#0E0E12;border:1px solid rgba(255,255,255,0.15);border-radius:1.5rem;padding:2.5rem;max-width:480px;width:90%;position:relative;box-shadow:0 40px 80px rgba(0,0,0,0.9);">
+    <button onclick="closeEarlyAccessModal()" style="position:absolute;top:1rem;right:1.25rem;background:none;border:none;color:#94A3B8;font-size:1.5rem;cursor:pointer;line-height:1;">&times;</button>
+    <div style="text-align:center;margin-bottom:1.75rem;">
+      <img src="/zedot-logo.png" alt="ZEDOT" style="width:52px;height:52px;border-radius:50%;margin-bottom:0.75rem;border:1px solid rgba(255,255,255,0.2);" onerror="this.style.display='none'" />
+      <h2 style="font-size:1.5rem;font-weight:800;color:#fff;margin:0 0 0.4rem;">Request Early Access</h2>
+      <p style="color:#94A3B8;font-size:0.9rem;margin:0;">Be among the first to experience ZEDOT. We'll notify you on launch.</p>
+    </div>
+    <form id="early-access-form" action="https://formspree.io/f/xvkzndzn" method="POST" style="display:flex;flex-direction:column;gap:1rem;">
+      <div>
+        <label style="display:block;color:#CBD5E1;font-size:0.82rem;font-weight:600;margin-bottom:0.35rem;letter-spacing:0.03em;">Full Name <span style="color:#f87171;">*</span></label>
+        <input type="text" name="name" placeholder="Your full name" required style="width:100%;padding:0.75rem 1rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-size:0.9rem;outline:none;box-sizing:border-box;" />
+      </div>
+      <div>
+        <label style="display:block;color:#CBD5E1;font-size:0.82rem;font-weight:600;margin-bottom:0.35rem;letter-spacing:0.03em;">Email Address <span style="color:#f87171;">*</span></label>
+        <input type="email" name="email" placeholder="you@example.com" required style="width:100%;padding:0.75rem 1rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-size:0.9rem;outline:none;box-sizing:border-box;" />
+      </div>
+      <div>
+        <label style="display:block;color:#CBD5E1;font-size:0.82rem;font-weight:600;margin-bottom:0.35rem;letter-spacing:0.03em;">Phone Number <span style="color:#f87171;">*</span></label>
+        <input type="tel" name="phone" placeholder="+92 300 0000000" required style="width:100%;padding:0.75rem 1rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-size:0.9rem;outline:none;box-sizing:border-box;" />
+      </div>
+      <input type="hidden" name="_subject" value="ZEDOT Early Access Request" />
+      <button type="submit" style="margin-top:0.5rem;padding:0.875rem;background:#fff;color:#000;font-weight:800;font-size:0.95rem;border:none;border-radius:0.75rem;cursor:pointer;letter-spacing:0.02em;transition:opacity 0.2s;" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1">Request Early Access &rarr;</button>
+      <p style="text-align:center;color:#64748B;font-size:0.78rem;margin:0;">By submitting, you agree to be contacted about ZEDOT&#x27;s launch.</p>
+    </form>
+    <div id="early-access-success" style="display:none;text-align:center;padding:1.5rem 0;">
+      <div style="font-size:2.5rem;margin-bottom:0.75rem;">🎉</div>
+      <h3 style="color:#fff;font-weight:800;font-size:1.2rem;margin:0 0 0.5rem;">You're on the list!</h3>
+      <p style="color:#94A3B8;font-size:0.9rem;margin:0;">We'll reach out soon. Stay tuned for your exclusive early access invite.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT SALES MODAL -->
+<div id="contact-sales-modal" style="display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);">
+  <div style="background:#0E0E12;border:1px solid rgba(255,255,255,0.15);border-radius:1.5rem;padding:2.5rem;max-width:480px;width:90%;position:relative;box-shadow:0 40px 80px rgba(0,0,0,0.9);">
+    <button onclick="closeContactSalesModal()" style="position:absolute;top:1rem;right:1.25rem;background:none;border:none;color:#94A3B8;font-size:1.5rem;cursor:pointer;line-height:1;">&times;</button>
+    <div style="text-align:center;margin-bottom:1.75rem;">
+      <img src="/zedot-logo.png" alt="ZEDOT" style="width:52px;height:52px;border-radius:50%;margin-bottom:0.75rem;border:1px solid rgba(255,255,255,0.2);" onerror="this.style.display='none'" />
+      <h2 style="font-size:1.5rem;font-weight:800;color:#fff;margin:0 0 0.4rem;">Contact Sales</h2>
+      <p style="color:#94A3B8;font-size:0.9rem;margin:0;">Tell us about your business and we'll find the right plan for you.</p>
+    </div>
+    <form id="contact-sales-form" action="https://formspree.io/f/xvkzndzn" method="POST" style="display:flex;flex-direction:column;gap:1rem;">
+      <div>
+        <label style="display:block;color:#CBD5E1;font-size:0.82rem;font-weight:600;margin-bottom:0.35rem;letter-spacing:0.03em;">Full Name <span style="color:#f87171;">*</span></label>
+        <input type="text" name="name" placeholder="Your full name" required style="width:100%;padding:0.75rem 1rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-size:0.9rem;outline:none;box-sizing:border-box;" />
+      </div>
+      <div>
+        <label style="display:block;color:#CBD5E1;font-size:0.82rem;font-weight:600;margin-bottom:0.35rem;letter-spacing:0.03em;">Email Address <span style="color:#f87171;">*</span></label>
+        <input type="email" name="email" placeholder="you@example.com" required style="width:100%;padding:0.75rem 1rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-size:0.9rem;outline:none;box-sizing:border-box;" />
+      </div>
+      <div>
+        <label style="display:block;color:#CBD5E1;font-size:0.82rem;font-weight:600;margin-bottom:0.35rem;letter-spacing:0.03em;">Phone Number <span style="color:#f87171;">*</span></label>
+        <input type="tel" name="phone" placeholder="+92 300 0000000" required style="width:100%;padding:0.75rem 1rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-size:0.9rem;outline:none;box-sizing:border-box;" />
+      </div>
+      <div>
+        <label style="display:block;color:#CBD5E1;font-size:0.82rem;font-weight:600;margin-bottom:0.35rem;letter-spacing:0.03em;">Plan of Interest</label>
+        <select name="plan" style="width:100%;padding:0.75rem 1rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.15);background:#0E0E12;color:#fff;font-size:0.9rem;outline:none;box-sizing:border-box;">
+          <option value="Early Access">Early Access (Free)</option>
+          <option value="Starter">Starter</option>
+          <option value="Growth">Growth</option>
+          <option value="Enterprise">Enterprise / Custom</option>
+        </select>
+      </div>
+      <input type="hidden" name="_subject" value="ZEDOT Sales Inquiry" />
+      <button type="submit" style="margin-top:0.5rem;padding:0.875rem;background:#fff;color:#000;font-weight:800;font-size:0.95rem;border:none;border-radius:0.75rem;cursor:pointer;letter-spacing:0.02em;transition:opacity 0.2s;" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1">Send Inquiry &rarr;</button>
+    </form>
+    <div id="contact-sales-success" style="display:none;text-align:center;padding:1.5rem 0;">
+      <div style="font-size:2.5rem;margin-bottom:0.75rem;">✅</div>
+      <h3 style="color:#fff;font-weight:800;font-size:1.2rem;margin:0 0 0.5rem;">Message Received!</h3>
+      <p style="color:#94A3B8;font-size:0.9rem;margin:0;">Our team will reach out within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function openEarlyAccessModal(e){if(e)e.preventDefault();var m=document.getElementById('early-access-modal');m.style.display='flex';}
+function closeEarlyAccessModal(){document.getElementById('early-access-modal').style.display='none';}
+function openContactSalesModal(e){if(e)e.preventDefault();var m=document.getElementById('contact-sales-modal');m.style.display='flex';}
+function closeContactSalesModal(){document.getElementById('contact-sales-modal').style.display='none';}
+window.addEventListener('keydown',function(e){if(e.key==='Escape'){closeEarlyAccessModal();closeContactSalesModal();}});
+document.addEventListener('click',function(e){
+  var em=document.getElementById('early-access-modal');
+  var cm=document.getElementById('contact-sales-modal');
+  if(e.target===em)closeEarlyAccessModal();
+  if(e.target===cm)closeContactSalesModal();
+});
+// Handle form submissions via AJAX
+document.addEventListener('DOMContentLoaded',function(){
+  ['early-access-form','contact-sales-form'].forEach(function(id){
+    var form=document.getElementById(id);
+    if(!form)return;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var data=new FormData(form);
+      fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}})
+        .then(function(r){
+          if(r.ok){
+            form.style.display='none';
+            var successId=id.replace('-form','-success');
+            var s=document.getElementById(successId);
+            if(s)s.style.display='block';
+            setTimeout(function(){
+              form.style.display='flex';
+              if(s)s.style.display='none';
+              form.reset();
+              closeEarlyAccessModal();closeContactSalesModal();
+            },4000);
+          }
+        }).catch(function(){alert('Error submitting. Please try again.');});
+    });
+  });
+});
 </script>
 </body></html>

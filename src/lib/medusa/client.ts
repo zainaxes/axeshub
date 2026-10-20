@@ -8,7 +8,7 @@ import Medusa from "@medusajs/js-sdk";
 const MEDUSA_BACKEND_URL =
   process.env.MEDUSA_BACKEND_URL || "http://localhost:9000";
 const MEDUSA_PUBLISHABLE_KEY =
-  process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || "pk_live_zedwix_storefront";
+  process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || "pk_live_zainaxes_storefront";
 const MEDUSA_ADMIN_API_KEY = process.env.MEDUSA_ADMIN_API_KEY || "";
 
 export const medusa = new Medusa({
@@ -24,6 +24,6 @@ export const medusaConfig = {
   adminApiKey: MEDUSA_ADMIN_API_KEY,
   isLiveServerConfigured: Boolean(
     process.env.MEDUSA_BACKEND_URL &&
-      process.env.MEDUSA_BACKEND_URL !== "http://localhost:9000"
+    process.env.MEDUSA_BACKEND_URL !== "http://localhost:9000"
   ),
 };

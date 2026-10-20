@@ -90,7 +90,7 @@ const jsonLd = {
         "name": "ZEDOT",
         "url": "https://zedot.store",
         "sameAs": [
-          "https://github.com/veuo-labs/zedwix-engine",
+          "https://github.com/veuo-labs/zainaxes-engine",
           "https://www.instagram.com/zedot",
           "https://www.linkedin.com/in/zedot",
         ],
@@ -112,9 +112,9 @@ const jsonLd = {
         "name": "Zain ul Abidin",
       },
       "sameAs": [
-        "https://github.com/veuo-labs/zedwix-engine",
-        "https://www.instagram.com/zedwix",
-        "https://www.linkedin.com/in/zedwix",
+        "https://github.com/veuo-labs/zainaxes-engine",
+        "https://www.instagram.com/zainaxes",
+        "https://www.linkedin.com/in/zainaxes",
       ],
     },
   ],

@@ -1,4 +1,4 @@
--- Zedwix Engine: Initial Schema
+-- zainaxes Engine: Initial Schema
 -- Creates all tables, constraints, indexes, and RLS policies.
 
 -- ============================================================

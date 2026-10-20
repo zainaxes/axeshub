@@ -3,6 +3,13 @@ import { redirect } from "next/navigation";
 import { DiscountsClient } from "./components/discounts-client";
 import type { Discount } from "@/lib/types";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Discounts",
+  description: "Create and manage promotional discount codes and automatic offers.",
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function DiscountsPage() {

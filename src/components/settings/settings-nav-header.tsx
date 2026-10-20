@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Sliders,
   CreditCard,
@@ -17,6 +17,7 @@ import {
   FileText,
   Shield,
   Zap,
+  ChevronDown,
 } from "lucide-react";
 
 interface SettingsNavHeaderProps {
@@ -31,76 +32,81 @@ export function SettingsNavHeader({
   backHref,
 }: SettingsNavHeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
 
   const navTabs = [
     {
       label: "General",
       href: "/dashboard/settings",
-      icon: <Sliders className="w-4 h-4" />,
+      icon: <Sliders className="w-4 h-4 shrink-0" />,
       exact: true,
     },
     {
       label: "Checkout",
       href: "/dashboard/settings/checkout",
-      icon: <ShoppingCart className="w-4 h-4" />,
+      icon: <ShoppingCart className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Payments",
       href: "/dashboard/settings/payments",
-      icon: <Wallet className="w-4 h-4" />,
+      icon: <Wallet className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Customer Accounts",
       href: "/dashboard/settings/customer-accounts",
-      icon: <UserCheck className="w-4 h-4" />,
+      icon: <UserCheck className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Notifications",
       href: "/dashboard/settings/notifications",
-      icon: <Bell className="w-4 h-4" />,
+      icon: <Bell className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Privacy",
       href: "/dashboard/settings/privacy",
-      icon: <Lock className="w-4 h-4" />,
+      icon: <Lock className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Policies",
       href: "/dashboard/settings/policies",
-      icon: <FileText className="w-4 h-4" />,
+      icon: <FileText className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Security",
       href: "/dashboard/settings/security",
-      icon: <ShieldCheck className="w-4 h-4" />,
+      icon: <ShieldCheck className="w-4 h-4 shrink-0" />,
       exact: true,
     },
     {
       label: "Plan & Billing",
       href: "/dashboard/settings/plan",
-      icon: <CreditCard className="w-4 h-4" />,
+      icon: <CreditCard className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Users & Staff",
       href: "/dashboard/settings/users",
-      icon: <Users className="w-4 h-4" />,
+      icon: <Users className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Roles & Permissions",
       href: "/dashboard/settings/roles",
-      icon: <Shield className="w-4 h-4" />,
+      icon: <Shield className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Zed Agent & AI",
       href: "/dashboard/settings/zed",
-      icon: <Zap className="w-4 h-4 text-neutral-900 dark:text-neutral-100" />,
+      icon: <Zap className="w-4 h-4 shrink-0" />,
     },
     {
       label: "Activity Log",
       href: "/dashboard/settings/security/activity",
-      icon: <Clock className="w-4 h-4" />,
+      icon: <Clock className="w-4 h-4 shrink-0" />,
     },
   ];
+
+  const currentTab = navTabs.find((tab) =>
+    tab.exact ? pathname === tab.href : pathname.startsWith(tab.href)
+  ) || navTabs[0];
 
   return (
     <div className="mb-6 space-y-4">
@@ -127,8 +133,32 @@ export function SettingsNavHeader({
         </div>
       </div>
 
-      {/* Navigation Tabs */}
-      <div className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none border-b border-border">
+      {/* Mobile Selector Dropdown (Solves 13-tab scrollability on mobile) */}
+      <div className="block sm:hidden">
+        <label htmlFor="settings-tab-select" className="sr-only">
+          Select Settings Section
+        </label>
+        <div className="relative">
+          <select
+            id="settings-tab-select"
+            value={currentTab.href}
+            onChange={(e) => router.push(e.target.value)}
+            className="w-full appearance-none rounded-lg border border-border bg-card px-3.5 py-2.5 text-xs font-semibold text-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring pr-9 shadow-2xs"
+          >
+            {navTabs.map((tab) => (
+              <option key={tab.href} value={tab.href}>
+                {tab.label}
+              </option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+            <ChevronDown className="w-4 h-4" />
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop Navigation Tabs */}
+      <div className="hidden sm:flex items-center gap-1 overflow-x-auto pb-1 scrollbar-thin border-b border-border">
         {navTabs.map((tab) => {
           const isActive = tab.exact
             ? pathname === tab.href
@@ -138,9 +168,9 @@ export function SettingsNavHeader({
             <Link
               key={tab.href}
               href={tab.href}
-              className={`flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-t-md whitespace-nowrap transition-colors border-b-2 -mb-[2px] ${
+              className={`flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-t-md whitespace-nowrap transition-colors border-b-2 -mb-[2px] ${
                 isActive
-                  ? "border-neutral-900 dark:border-neutral-100 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 font-semibold"
+                  ? "border-foreground text-foreground bg-secondary font-semibold"
                   : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/60"
               }`}
             >

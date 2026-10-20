@@ -520,7 +520,7 @@ ${itemsSummaryText}`;
 
   // Also broadcast to realtime channel for instant mobile sound and UI alert
   try {
-    const channel = supabase.channel("zedwix-owner-live");
+    const channel = supabase.channel("zainaxes-owner-live");
     await channel.send({
       type: "broadcast",
       event: "ORDER_CREATED",
@@ -581,11 +581,11 @@ ${itemsSummaryText}`;
   };
 
   // 1. Dispatch Telegram push alert to merchant (background, non-blocking)
-  OrderNotificationService.sendTelegramAlert(notificationPayload).catch(() => {});
+  OrderNotificationService.sendTelegramAlert(notificationPayload).catch(() => { });
 
   // 2. Dispatch customer email receipt if provided (background, non-blocking)
   if (customerEmail?.trim()) {
-    OrderNotificationService.sendEmailReceipt(notificationPayload).catch(() => {});
+    OrderNotificationService.sendEmailReceipt(notificationPayload).catch(() => { });
   }
 
   // 3. Dispatch universal domain event to notification pipeline, staff recipients & webhooks (Tasks 83, 84, 85, 86, 93)

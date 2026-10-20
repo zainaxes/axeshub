@@ -74,6 +74,26 @@ export async function requestEmailOtp(
 
   // Also log / store code in notification for store owner / dev testing visibility
   const supabase = createAdminClient();
+  const { data: storeInfo } = await supabase
+    .from("stores")
+    .select("name")
+    .eq("id", storeId)
+    .maybeSingle();
+
+  const storeName = storeInfo?.name || "Shopify Store";
+
+  // Send real email via OTP mailer
+  try {
+    const { sendCustomerOtpEmail } = await import("@/lib/email/otp-mailer");
+    await sendCustomerOtpEmail({
+      toEmail: cleanEmail,
+      storeName,
+      otpCode: code,
+    });
+  } catch (mailErr) {
+    console.error("Failed to dispatch OTP email:", mailErr);
+  }
+
   await supabase.from("store_notifications").insert({
     store_id: storeId,
     title: "Customer Sign-In Code Generated",
@@ -97,8 +117,7 @@ export async function requestEmailOtp(
   // Return generic response to prevent email enumeration (AUTH-01)
   return {
     success: true,
-    message: "If an account exists, a 6-digit verification code has been sent to your email.",
-    devOtpCode: code,
+    message: "A 6-digit verification code has been sent to your email.",
   };
 }
 

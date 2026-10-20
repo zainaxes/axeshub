@@ -1,4 +1,4 @@
--- Zedwix Engine: Visual Storefront Theme Customizer Schema
+-- zainaxes Engine: Visual Storefront Theme Customizer Schema
 -- Adds theme_config JSONB column to public.stores
 
 ALTER TABLE public.stores 

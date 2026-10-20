@@ -22,7 +22,7 @@ function isAuthorized(req: NextRequest): boolean {
     // Allow either service role key or admin pass
     if (
       token === process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      token === "zedwix-owner-2026-mobile" ||
+      token === "zainaxes-owner-2026-mobile" ||
       token === "Jugmug@12"
     ) {
       return true;
@@ -116,7 +116,7 @@ export async function GET(req: NextRequest) {
         .order("created_at", { ascending: false })
         .limit(100);
       if (prods) products = prods;
-    } catch (e) {}
+    } catch (e) { }
 
     // 5. Fetch Collections
     let collections: any[] = [];
@@ -126,7 +126,7 @@ export async function GET(req: NextRequest) {
         .select("*")
         .order("created_at", { ascending: false });
       if (cols) collections = cols;
-    } catch (e) {}
+    } catch (e) { }
 
     // 6. Fetch Discounts
     let discounts: any[] = [];
@@ -136,7 +136,7 @@ export async function GET(req: NextRequest) {
         .select("*")
         .order("created_at", { ascending: false });
       if (disc) discounts = disc;
-    } catch (e) {}
+    } catch (e) { }
 
     // 7. Fetch Inventory Locations & Transfers
     let locations: any[] = [];
@@ -146,21 +146,21 @@ export async function GET(req: NextRequest) {
       if (locs) locations = locs;
       const { data: trans } = await adminClient.from("inventory_transfers").select("*, inventory_transfer_items(*)").order("created_at", { ascending: false });
       if (trans) transfers = trans;
-    } catch (e) {}
+    } catch (e) { }
 
     // 8. Fetch Markets
     let markets: any[] = [];
     try {
       const { data: mrk } = await adminClient.from("markets").select("*").order("created_at", { ascending: false });
       if (mrk) markets = mrk;
-    } catch (e) {}
+    } catch (e) { }
 
     // 9. Fetch B2B Companies
     let b2bCompanies: any[] = [];
     try {
       const { data: b2b } = await adminClient.from("b2b_companies").select("*, b2b_catalogs(*)").order("created_at", { ascending: false });
       if (b2b) b2bCompanies = b2b;
-    } catch (e) {}
+    } catch (e) { }
 
     // 10. Fetch Themes & Pages & Menus
     let themes: any[] = [];
@@ -173,7 +173,7 @@ export async function GET(req: NextRequest) {
       if (pg) pages = pg;
       const { data: mn } = await adminClient.from("menus").select("*").order("created_at", { ascending: false });
       if (mn) menus = mn;
-    } catch (e) {}
+    } catch (e) { }
 
     // 11. Fetch Metaobjects & Media Files
     let metaobjects: any[] = [];
@@ -183,14 +183,14 @@ export async function GET(req: NextRequest) {
       if (mo) metaobjects = mo;
       const { data: mf } = await adminClient.from("media_files").select("*").order("created_at", { ascending: false });
       if (mf) mediaFiles = mf;
-    } catch (e) {}
+    } catch (e) { }
 
     // 12. Fetch Payouts
     let payouts: any[] = [];
     try {
       const { data: po } = await adminClient.from("payouts").select("*").order("created_at", { ascending: false });
       if (po) payouts = po;
-    } catch (e) {}
+    } catch (e) { }
 
     return NextResponse.json({
       success: true,

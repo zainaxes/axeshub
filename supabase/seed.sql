@@ -1,9 +1,9 @@
--- Zedwix Engine: Development Seed Data
+-- zainaxes Engine: Development Seed Data
 -- DO NOT run in production. This creates fake test data.
 --
 -- Prerequisites:
 --   1. Run migrations first.
---   2. Create a test user via Supabase Auth (email: test@zedwix.studio).
+--   2. Create a test user via Supabase Auth (email: test@zainaxes.studio).
 --   3. Replace the user_id below with that auth user's ID.
 --   4. Replace the store_id if needed.
 --

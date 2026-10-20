@@ -176,7 +176,7 @@ export function PaymentSettingsView({
       setManualFormName("Bank Deposit / Raast / IBFT");
       setManualFormDetails("Direct transfer to our official bank account or Raast ID.");
       setManualFormInstructions(
-        "Transfer funds to Title: Zedwix Commerce, IBAN: PK36MEZN0000000000000000. Send receipt via WhatsApp."
+        "Transfer funds to Title: zainaxes Commerce, IBAN: PK36MEZN0000000000000000. Send receipt via WhatsApp."
       );
     } else if (type === "money_order") {
       setManualFormName("Money Order");
@@ -228,12 +228,12 @@ export function PaymentSettingsView({
           prev.map((m) =>
             m.id === editingManual.id
               ? {
-                  ...m,
-                  name: manualFormName,
-                  additional_details: manualFormDetails,
-                  payment_instructions: manualFormInstructions,
-                  is_enabled: manualFormEnabled,
-                }
+                ...m,
+                name: manualFormName,
+                additional_details: manualFormDetails,
+                payment_instructions: manualFormInstructions,
+                is_enabled: manualFormEnabled,
+              }
               : m
           )
         );
@@ -309,11 +309,10 @@ export function PaymentSettingsView({
       {/* Status banner */}
       {statusMessage && (
         <div
-          className={`p-4 rounded-xl flex items-center gap-3 border text-sm transition-all duration-300 ${
-            statusMessage.type === "success"
+          className={`p-4 rounded-xl flex items-center gap-3 border text-sm transition-all duration-300 ${statusMessage.type === "success"
               ? "bg-[#e9e9e0] border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/40 dark:border-neutral-700 dark:text-neutral-200"
               : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200"
-          }`}
+            }`}
         >
           {statusMessage.type === "success" ? (
             <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
@@ -349,11 +348,10 @@ export function PaymentSettingsView({
             return (
               <div
                 key={gw.id}
-                className={`p-5 rounded-xl border transition-all duration-200 ${
-                  gw.is_enabled
+                className={`p-5 rounded-xl border transition-all duration-200 ${gw.is_enabled
                     ? "border-primary/40 bg-primary/5 shadow-sm"
                     : "border-border bg-muted/20 hover:bg-muted/30"
-                }`}
+                  }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
@@ -399,11 +397,10 @@ export function PaymentSettingsView({
                     <button
                       type="button"
                       onClick={() => handleToggleGatewayStatus(gw.provider_key, gw.is_enabled)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                        gw.is_enabled
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${gw.is_enabled
                           ? "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900"
                           : "bg-primary text-primary-foreground border-transparent hover:opacity-90"
-                      }`}
+                        }`}
                     >
                       {gw.is_enabled ? "Deactivate" : "Activate"}
                     </button>
@@ -458,11 +455,10 @@ export function PaymentSettingsView({
           {/* Automatic */}
           <div
             onClick={() => handleSaveCaptureMethod("automatic")}
-            className={`p-4 rounded-xl border cursor-pointer transition-all ${
-              captureMethod === "automatic"
+            className={`p-4 rounded-xl border cursor-pointer transition-all ${captureMethod === "automatic"
                 ? "border-primary bg-primary/5 ring-1 ring-primary"
                 : "border-border bg-muted/10 hover:bg-muted/30"
-            }`}
+              }`}
           >
             <div className="flex items-start gap-3">
               <input
@@ -486,11 +482,10 @@ export function PaymentSettingsView({
           {/* Manual */}
           <div
             onClick={() => handleSaveCaptureMethod("manual")}
-            className={`p-4 rounded-xl border cursor-pointer transition-all ${
-              captureMethod === "manual"
+            className={`p-4 rounded-xl border cursor-pointer transition-all ${captureMethod === "manual"
                 ? "border-primary bg-primary/5 ring-1 ring-primary"
                 : "border-border bg-muted/10 hover:bg-muted/30"
-            }`}
+              }`}
           >
             <div className="flex items-start gap-3">
               <input
@@ -608,11 +603,10 @@ export function PaymentSettingsView({
                   <button
                     type="button"
                     onClick={() => handleToggleManualStatus(method)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                      method.is_enabled
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${method.is_enabled
                         ? "bg-muted text-foreground border-border hover:bg-muted/80"
                         : "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 border-[#d6d6cb] hover:bg-[#e9e9e0] dark:bg-neutral-800/40 dark:text-neutral-700 dark:border-neutral-700"
-                    }`}
+                      }`}
                   >
                     {method.is_enabled ? "Deactivate" : "Activate"}
                   </button>

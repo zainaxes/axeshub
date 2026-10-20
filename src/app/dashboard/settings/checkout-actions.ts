@@ -118,7 +118,7 @@ function getDefaultManualMethods(storeId: string): StoreManualPaymentMethod[] {
       type: "bank_deposit",
       name: "Bank Deposit / Raast / IBFT",
       additional_details: "Direct electronic transfer to official store bank account or Raast ID.",
-      payment_instructions: "Transfer funds to Account Title: Zedwix Commerce, IBAN: PK36MEZN0000000000000000.",
+      payment_instructions: "Transfer funds to Account Title: zainaxes Commerce, IBAN: PK36MEZN0000000000000000.",
       is_enabled: true,
       requires_approval_before_fulfillment: true,
       sort_order: 2,

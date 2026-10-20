@@ -3,6 +3,13 @@ import Link from "next/link";
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { redirect } from "next/navigation";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Point of Sale",
+  description: "Retail register, hardware terminals, in-person cash sales, and barcode scanning.",
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function PointOfSalePage() {

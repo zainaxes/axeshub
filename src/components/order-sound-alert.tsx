@@ -69,7 +69,7 @@ export function OrderSoundAlert({ storeSlug }: OrderSoundAlertProps) {
   // Real-time Supabase In-App Notification Subscription
   useEffect(() => {
     const supabase = createClient();
-    const channel = supabase.channel("zedwix-owner-live");
+    const channel = supabase.channel("zainaxes-owner-live");
 
     channel
       .on("broadcast", { event: "ORDER_CREATED" }, (eventPayload) => {
@@ -133,7 +133,7 @@ export function OrderSoundAlert({ storeSlug }: OrderSoundAlertProps) {
           body: "You will now receive sound and instant desktop alerts for incoming customer orders without needing WhatsApp.",
         });
       }
-    } catch {}
+    } catch { }
   }
 
   return (
@@ -204,11 +204,10 @@ export function OrderSoundAlert({ storeSlug }: OrderSoundAlertProps) {
             }
             setSoundEnabled(!soundEnabled);
           }}
-          className={`inline-flex items-center gap-1 px-2 py-1 text-xs rounded-md border transition-colors ${
-            soundEnabled
+          className={`inline-flex items-center gap-1 px-2 py-1 text-xs rounded-md border transition-colors ${soundEnabled
               ? "border-emerald-500/30 text-emerald-500 bg-emerald-500/10 hover:bg-emerald-500/20"
               : "border-border text-muted-foreground hover:bg-muted"
-          }`}
+            }`}
           title={soundEnabled ? "In-app order sound alerts active (click to mute)" : "In-app order sound alerts muted (click to enable)"}
         >
           {soundEnabled ? (

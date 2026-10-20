@@ -93,13 +93,13 @@ export function NotificationTemplateModal({
   const renderPreview = () => {
     const previewSubject = emailSubject
       .replace(/{{order_code}}/g, "#1042")
-      .replace(/{{store_name}}/g, "Zedwix Modern Store")
+      .replace(/{{store_name}}/g, "zainaxes Modern Store")
       .replace(/{{customer_name}}/g, "Ali Khan")
       .replace(/{{total_price}}/g, "4,500");
 
     const previewBody = emailBody
       .replace(/{{order_code}}/g, "#1042")
-      .replace(/{{store_name}}/g, "Zedwix Modern Store")
+      .replace(/{{store_name}}/g, "zainaxes Modern Store")
       .replace(/{{customer_name}}/g, "Ali Khan")
       .replace(/{{total_price}}/g, "4,500")
       .replace(/{{tracking_number}}/g, "TRAX-994218")
@@ -133,7 +133,7 @@ export function NotificationTemplateModal({
             <div className="text-xs text-foreground p-3 rounded-lg bg-background border border-border font-mono">
               {smsBody
                 .replace(/{{order_code}}/g, "#1042")
-                .replace(/{{store_name}}/g, "Zedwix")
+                .replace(/{{store_name}}/g, "zainaxes")
                 .replace(/{{total_price}}/g, "4,500")
                 .replace(/{{tracking_number}}/g, "TRAX-994218")}
             </div>
@@ -176,11 +176,10 @@ export function NotificationTemplateModal({
           <button
             type="button"
             onClick={() => setActiveTab("email")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
-              activeTab === "email"
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "email"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            }`}
+              }`}
           >
             <Mail className="w-3.5 h-3.5" />
             Email Template
@@ -188,11 +187,10 @@ export function NotificationTemplateModal({
           <button
             type="button"
             onClick={() => setActiveTab("sms")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
-              activeTab === "sms"
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "sms"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            }`}
+              }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
             SMS / Mobile
@@ -200,11 +198,10 @@ export function NotificationTemplateModal({
           <button
             type="button"
             onClick={() => setActiveTab("preview")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
-              activeTab === "preview"
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "preview"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            }`}
+              }`}
           >
             <Eye className="w-3.5 h-3.5" />
             Live Preview

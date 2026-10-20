@@ -758,11 +758,10 @@ export function ProductForm({
           <button
             type="button"
             onClick={() => setActiveMediaTab("3d")}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${
-              activeMediaTab === "3d"
+            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${activeMediaTab === "3d"
                 ? "bg-background text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
-            }`}
+              }`}
           >
             <Box className="w-3.5 h-3.5 text-amber-500" />
             3D Model (.glb / .gltf)
@@ -773,11 +772,10 @@ export function ProductForm({
           <button
             type="button"
             onClick={() => setActiveMediaTab("360")}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${
-              activeMediaTab === "360"
+            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${activeMediaTab === "360"
                 ? "bg-background text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
-            }`}
+              }`}
           >
             <RotateCw className="w-3.5 h-3.5 text-emerald-500" />
             360° Photo Sequence
@@ -924,35 +922,35 @@ export function ProductForm({
                 <div className="flex items-center gap-2 overflow-x-auto pb-2 border border-border/50 rounded-xl p-2 bg-black/30">
                   {mode === "create"
                     ? pending360Files.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="relative aspect-square w-14 shrink-0 rounded-md border border-border overflow-hidden bg-black/50"
-                        >
-                          <img
-                            src={item.previewUrl}
-                            alt={`Spin frame ${idx + 1}`}
-                            className="w-full h-full object-contain p-0.5"
-                          />
-                          <span className="absolute bottom-0 inset-x-0 bg-black/80 text-[8px] text-center text-neutral-300 font-mono">
-                            {idx + 1}
-                          </span>
-                        </div>
-                      ))
+                      <div
+                        key={idx}
+                        className="relative aspect-square w-14 shrink-0 rounded-md border border-border overflow-hidden bg-black/50"
+                      >
+                        <img
+                          src={item.previewUrl}
+                          alt={`Spin frame ${idx + 1}`}
+                          className="w-full h-full object-contain p-0.5"
+                        />
+                        <span className="absolute bottom-0 inset-x-0 bg-black/80 text-[8px] text-center text-neutral-300 font-mono">
+                          {idx + 1}
+                        </span>
+                      </div>
+                    ))
                     : images360List.map((img, idx) => (
-                        <div
-                          key={img.id}
-                          className="relative aspect-square w-14 shrink-0 rounded-md border border-border overflow-hidden bg-black/50"
-                        >
-                          <img
-                            src={img.url}
-                            alt={`Spin frame ${idx + 1}`}
-                            className="w-full h-full object-contain p-0.5"
-                          />
-                          <span className="absolute bottom-0 inset-x-0 bg-black/80 text-[8px] text-center text-neutral-300 font-mono">
-                            {idx + 1}
-                          </span>
-                        </div>
-                      ))}
+                      <div
+                        key={img.id}
+                        className="relative aspect-square w-14 shrink-0 rounded-md border border-border overflow-hidden bg-black/50"
+                      >
+                        <img
+                          src={img.url}
+                          alt={`Spin frame ${idx + 1}`}
+                          className="w-full h-full object-contain p-0.5"
+                        />
+                        <span className="absolute bottom-0 inset-x-0 bg-black/80 text-[8px] text-center text-neutral-300 font-mono">
+                          {idx + 1}
+                        </span>
+                      </div>
+                    ))}
                 </div>
               </div>
             ) : (
@@ -1453,11 +1451,10 @@ export function ProductForm({
                       setSelectedCollections((prev) => [...prev, col]);
                     }
                   }}
-                  className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
-                    active
+                  className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${active
                       ? "bg-primary text-primary-foreground border-primary font-medium"
                       : "bg-muted/40 text-muted-foreground border-border hover:bg-muted"
-                  }`}
+                    }`}
                 >
                   {col} {active ? "âœ“" : "+"}
                 </button>
@@ -1494,7 +1491,7 @@ export function ProductForm({
             {seoTitle || name || "Product Title"}
           </div>
           <div className="text-emerald-700 dark:text-emerald-400 font-mono text-[11px] truncate">
-            https://store.zedwix.studio/products/{seoHandle || (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "handle")}
+            https://store.zainaxes.studio/products/{seoHandle || (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "handle")}
           </div>
           <div className="text-muted-foreground line-clamp-2 text-xs">
             {seoDescription || description || "Add a meta description to see how your product listing might look in search results."}
@@ -1583,8 +1580,8 @@ export function ProductForm({
           {saving
             ? "Saving..."
             : mode === "create"
-            ? "Save product"
-            : "Save changes"}
+              ? "Save product"
+              : "Save changes"}
         </button>
         <button
           type="button"

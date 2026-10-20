@@ -170,7 +170,7 @@ export function SettingsForm({ store }: SettingsFormProps) {
                 Add the following DNS record at your domain provider (GoDaddy, Namecheap, Cloudflare):
               </div>
               <div className="bg-background border border-border rounded px-2.5 py-1.5 text-xs text-foreground select-all">
-                <strong>Type:</strong> CNAME &nbsp;|&nbsp; <strong>Name:</strong> {customDomain.includes(".") && !customDomain.startsWith("www.") ? customDomain.split(".")[0] : "@"} &nbsp;|&nbsp; <strong>Target:</strong> cname.zedwix.studio
+                <strong>Type:</strong> CNAME &nbsp;|&nbsp; <strong>Name:</strong> {customDomain.includes(".") && !customDomain.startsWith("www.") ? customDomain.split(".")[0] : "@"} &nbsp;|&nbsp; <strong>Target:</strong> cname.zainaxes.studio
               </div>
               <p className="font-sans text-[11px] text-muted-foreground">
                 Automatic SSL is issued by Cloudflare Edge Gateway within 5-15 minutes once DNS propagates.

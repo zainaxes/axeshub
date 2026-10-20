@@ -40,7 +40,7 @@ export async function verifySuperAdmin(): Promise<{ isSuperAdmin: boolean; userI
     return { isSuperAdmin: false, userId: null };
   }
 
-  const isSuperAdmin = user.email === "admin@zedwix.studio";
+  const isSuperAdmin = user.email === "admin@zainaxes.studio";
   return { isSuperAdmin, userId: user.id };
 }
 
@@ -144,7 +144,7 @@ export async function selectStoreToManage(storeId: string) {
   if (!isSuperAdmin) return { error: "Unauthorized" };
 
   const cookieStore = await cookies();
-  cookieStore.set("zedwix_managed_store_id", storeId, {
+  cookieStore.set("zainaxes_managed_store_id", storeId, {
     path: "/",
     httpOnly: true,
     sameSite: "lax",
@@ -159,7 +159,7 @@ export async function selectStoreToManage(storeId: string) {
  */
 export async function exitStoreManagement() {
   const cookieStore = await cookies();
-  cookieStore.delete("zedwix_managed_store_id");
+  cookieStore.delete("zainaxes_managed_store_id");
   revalidatePath("/dashboard");
   return { success: true };
 }
@@ -220,8 +220,8 @@ export async function deleteClientStore(storeId: string) {
 
   // If this store was currently being managed by admin, clear cookie
   const cookieStore = await cookies();
-  if (cookieStore.get("zedwix_managed_store_id")?.value === storeId) {
-    cookieStore.delete("zedwix_managed_store_id");
+  if (cookieStore.get("zainaxes_managed_store_id")?.value === storeId) {
+    cookieStore.delete("zainaxes_managed_store_id");
   }
 
   revalidatePath("/dashboard/admin/stores");

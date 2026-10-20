@@ -18,6 +18,13 @@ import {
   ExternalLink 
 } from "lucide-react";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description: "Operational overview, sales channels, and store metrics.",
+};
+
 export const dynamic = "force-dynamic";
 
 function getGreeting(): string {
@@ -92,11 +99,11 @@ export default async function DashboardPage() {
       icon: Package,
     },
     {
-      title: "Customize your store theme",
-      desc: "Choose fonts, banner layouts, and color palettes.",
-      href: "/dashboard/theme",
-      completed: true,
-      icon: Palette,
+      title: "Organize products into collections",
+      desc: "Group related inventory for easier catalog browsing.",
+      href: "/dashboard/categories",
+      completed: totalCategories > 0,
+      icon: Tag,
     },
     {
       title: "Create a promotional discount",
@@ -106,32 +113,32 @@ export default async function DashboardPage() {
       icon: Tag,
     },
     {
+      title: "Customize your store theme",
+      desc: "Choose fonts, banner layouts, and color palettes.",
+      href: "/dashboard/theme",
+      completed: false,
+      icon: Palette,
+    },
+    {
       title: "Set up Point of Sale (POS)",
       desc: "Pair mobile registers and track in-person cash sales.",
       href: "/dashboard/pos",
-      completed: true,
+      completed: false,
       icon: Store,
     },
     {
       title: "Configure delivery & Cash on Delivery",
       desc: "Connect courier couriers and set shipping rates.",
       href: "/dashboard/settings",
-      completed: true,
+      completed: false,
       icon: Truck,
     },
     {
       title: "Set up payment methods",
       desc: "Accept Cash on Delivery (COD) and online payments.",
       href: "/dashboard/settings",
-      completed: true,
+      completed: false,
       icon: CreditCard,
-    },
-    {
-      title: "Organize products into collections",
-      desc: "Group related inventory for easier catalog browsing.",
-      href: "/dashboard/categories",
-      completed: totalCategories > 0,
-      icon: Tag,
     },
     {
       title: "Launch & test your live store",
@@ -160,7 +167,7 @@ export default async function DashboardPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-900">{getGreeting()}</h1>
           <p className="text-xs text-zinc-500 mt-0.5">
-            Store: <strong className="text-zinc-800">{ctx.storeName}</strong> &bull; Region: Pakistan (PKR) &bull; <span className="text-emerald-700 font-medium">Why Buy What Should Be Built In?</span>
+            Store: <strong className="text-zinc-800">{ctx.storeName}</strong> &bull; Region: Pakistan (PKR)
           </p>
         </div>
         <div className="flex items-center gap-2.5">
@@ -177,7 +184,7 @@ export default async function DashboardPage() {
           )}
           <Link
             href="/dashboard/products/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#008060] hover:bg-[#004C3F] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors"
           >
             <span>Add product</span>
           </Link>
@@ -256,7 +263,7 @@ export default async function DashboardPage() {
           {/* Progress bar */}
           <div className="w-full sm:w-48 bg-zinc-100 rounded-full h-2 overflow-hidden border border-zinc-200">
             <div 
-              className="bg-[#008060] h-full transition-all duration-300"
+              className="bg-emerald-600 h-full transition-all duration-300"
               style={{ width: `${(completedCount / setupTasks.length) * 100}%` }}
             />
           </div>
@@ -273,16 +280,16 @@ export default async function DashboardPage() {
                 <div className="flex items-center gap-3.5">
                   <div className="text-zinc-700 shrink-0">
                     {task.completed ? (
-                      <CheckCircle2 className="w-4 h-4 text-[#008060]" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     ) : (
-                      <Circle className="w-4 h-4 text-zinc-600" />
+                      <Circle className="w-4 h-4 text-zinc-400" />
                     )}
                   </div>
                   <div className="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-600 flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className={`text-xs font-semibold ${task.completed ? "text-zinc-700" : "text-zinc-900"}`}>
+                    <h3 className={`text-xs font-semibold ${task.completed ? "text-zinc-500 line-through" : "text-zinc-900"}`}>
                       {task.title}
                     </h3>
                     <p className="text-[11px] text-zinc-500 mt-0.5">
@@ -326,7 +333,7 @@ export default async function DashboardPage() {
           </h3>
           <Link
             href="/dashboard/products"
-            className="text-xs font-semibold text-[#008060] hover:underline"
+            className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
           >
             View all products →
           </Link>

@@ -33,11 +33,11 @@ export async function getCurrentStoreContext(): Promise<StoreContext | null> {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  const isSuperAdmin = user.email === "admin@zedwix.studio";
+  const isSuperAdmin = user.email === "admin@zainaxes.studio";
 
   if (isSuperAdmin) {
     const cookieStore = await cookies();
-    const managedStoreId = cookieStore.get("zedwix_managed_store_id")?.value;
+    const managedStoreId = cookieStore.get("zainaxes_managed_store_id")?.value;
 
     if (managedStoreId) {
       const adminClient = createAdminClient();

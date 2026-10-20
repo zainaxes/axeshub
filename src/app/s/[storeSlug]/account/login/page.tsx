@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: LoginPageProps): Promise<Meta
   };
 }
 
+import { CustomerAuthExperience } from "@/components/customer-account/CustomerAuthExperience";
+
 export default async function CustomerLoginPage({ params, searchParams }: LoginPageProps) {
   const { storeSlug } = await params;
   const { redirect: redirectUrl } = await searchParams;
@@ -44,7 +46,7 @@ export default async function CustomerLoginPage({ params, searchParams }: LoginP
   const globalSettings = themeDoc.published.globalSettings;
 
   return (
-    <LoginFormClient
+    <CustomerAuthExperience
       storeId={store.id}
       storeSlug={store.slug}
       storeName={store.name}

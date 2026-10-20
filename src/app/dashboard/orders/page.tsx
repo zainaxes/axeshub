@@ -5,6 +5,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Order } from "@/lib/types";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Orders",
+  description: "Manage and fulfill store orders, deliveries, and payment settlements.",
+};
+
 export const dynamic = "force-dynamic";
 
 interface SearchParams {

@@ -35,7 +35,7 @@ export async function authorizePermission(
 
   // SuperAdmin check
   const { data: authUser } = await supabase.auth.admin.getUserById(userId).catch(() => ({ data: null }));
-  if (authUser?.user?.email === "admin@zedwix.studio") {
+  if (authUser?.user?.email === "admin@zainaxes.studio") {
     return { authorized: true, roleName: "SuperAdmin", scope: "Organization" };
   }
 

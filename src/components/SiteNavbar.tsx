@@ -65,19 +65,16 @@ export default function SiteNavbar() {
           {/* 3 Animated Menu Lines */}
           <div className="flex flex-col items-center justify-center gap-1 w-5 h-4 select-none">
             <span
-              className={`block w-full h-[1.5px] bg-black transition-all duration-300 origin-center ${
-                isOpen ? "translate-y-[5.5px] rotate-45" : ""
-              }`}
+              className={`block w-full h-[1.5px] bg-black transition-all duration-300 origin-center ${isOpen ? "translate-y-[5.5px] rotate-45" : ""
+                }`}
             />
             <span
-              className={`block w-full h-[1.5px] bg-black transition-all duration-300 ${
-                isOpen ? "opacity-0" : ""
-              }`}
+              className={`block w-full h-[1.5px] bg-black transition-all duration-300 ${isOpen ? "opacity-0" : ""
+                }`}
             />
             <span
-              className={`block w-full h-[1.5px] bg-black transition-all duration-300 origin-center ${
-                isOpen ? "-translate-y-[5.5px] -rotate-45" : ""
-              }`}
+              className={`block w-full h-[1.5px] bg-black transition-all duration-300 origin-center ${isOpen ? "-translate-y-[5.5px] -rotate-45" : ""
+                }`}
             />
           </div>
         </div>
@@ -166,7 +163,7 @@ export default function SiteNavbar() {
 
               {/* Instagram */}
               <a
-                href="https://www.instagram.com/zedwix"
+                href="https://www.instagram.com/zainaxes"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
@@ -179,7 +176,7 @@ export default function SiteNavbar() {
 
               {/* LinkedIn */}
               <a
-                href="https://www.linkedin.com/in/zedwix"
+                href="https://www.linkedin.com/in/zainaxes"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
@@ -192,7 +189,7 @@ export default function SiteNavbar() {
 
               {/* Facebook */}
               <a
-                href="https://www.facebook.com/zedwix"
+                href="https://www.facebook.com/zainaxes"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"

@@ -1,5 +1,5 @@
 -- ==============================================================================
--- Zedwix Engine: Migration 012 - Bulletproof Concurrency & Security Hardening
+-- zainaxes Engine: Migration 012 - Bulletproof Concurrency & Security Hardening
 -- 100% Free Forever: Native PostgreSQL Row-Level Locking, Atomic Stock Checks,
 -- Multi-Tenant RLS Enforcement & Audit Trails.
 -- ==============================================================================

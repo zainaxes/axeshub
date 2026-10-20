@@ -3,6 +3,13 @@ import { CURRENCY_SYMBOL } from "@/lib/constants";
 import { redirect } from "next/navigation";
 import { AnalyticsClient } from "./analytics-client";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Analytics",
+  description: "Real-time store metrics, revenue tracking, and order analytics.",
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function AnalyticsPage() {

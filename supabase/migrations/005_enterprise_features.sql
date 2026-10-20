@@ -1,4 +1,4 @@
--- Zedwix Engine: Enterprise Shopify Replacement Schema
+-- zainaxes Engine: Enterprise Shopify Replacement Schema
 -- Adds Coupons, Abandoned Checkout Tracking, and Courier Logistics metadata.
 
 -- ============================================================

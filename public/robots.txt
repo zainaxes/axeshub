@@ -1,5 +1,5 @@
 # zedot Robots.txt
-# Canonical: https://zedwix-engine.vercel.app
+# Canonical: https://zainaxes-engine.vercel.app
 
 User-agent: *
 Allow: /
@@ -32,6 +32,6 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://zedwix-engine.vercel.app/sitemap.xml
+Sitemap: https://zainaxes-engine.vercel.app/sitemap.xml
 # LLM Context Document
-# See https://zedwix-engine.vercel.app/llms.txt for summary and https://zedwix-engine.vercel.app/llms-full.txt for comprehensive technical context.
+# See https://zainaxes-engine.vercel.app/llms.txt for summary and https://zainaxes-engine.vercel.app/llms-full.txt for comprehensive technical context.

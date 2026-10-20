@@ -1,4 +1,4 @@
--- Zedwix Engine: Customer Profiles, Reviews & Reactions, Hero Showcase & Product Care Schema
+-- zainaxes Engine: Customer Profiles, Reviews & Reactions, Hero Showcase & Product Care Schema
 -- Migration 009: Clean production tables with STRICT ZERO SAMPLE DATA.
 
 -- 1. Extend Categories with Optional Image Storage Path / URL

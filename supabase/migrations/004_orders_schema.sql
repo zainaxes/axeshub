@@ -1,4 +1,4 @@
--- Zedwix Engine: Orders Schema
+-- zainaxes Engine: Orders Schema
 -- Enables full Shopify-style order processing, line items, fulfillment, and customer tracking.
 
 -- ============================================================

@@ -1,10 +1,11 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
-import { ProductForm } from "@/components/product-form";
+import { ProductControlPane } from "@/components/shopify-core-upgrade";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
 export default async function NewProductPage() {
+
   const ctx = await getCurrentStoreContext();
   if (!ctx) redirect("/login");
   if (ctx.isSuperAdmin && !ctx.isManagingStore) redirect("/dashboard/admin/stores");
@@ -19,9 +20,9 @@ export default async function NewProductPage() {
     .order("sort_order");
 
   return (
-    <div>
-      <h1 className="text-2xl font-semibold mb-6">Add product</h1>
-      <ProductForm categories={categories ?? []} mode="create" />
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold text-[#202223]">Add product</h1>
+      <ProductControlPane categories={categories ?? []} mode="create" />
     </div>
   );
 }

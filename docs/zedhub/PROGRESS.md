@@ -27,7 +27,7 @@
   - WebApp Navigation & TopBar: Command Palette (`Ctrl+K`), Sidekick AI Assistant drawer, Discounts link, POS channel link (`src/components/navigation.tsx`, `global-command-palette.tsx`, `sidekick-drawer.tsx`).
   - WebApp Analytics: Metric breakdown card, comparison date filter, Lottie chart animation (`src/app/dashboard/analytics/`).
   - WebApp Dashboard Home: 8-step setup checklist, Sidekick widget (`src/app/dashboard/page.tsx`).
-  - Android Mobile App Companion: Floating capsule dock (Search, Home, Orders, Products, Menu, Sidekick), 7-step setup guide, Quick Sale modal with keypad & cart animation, mobile product editor with category taxonomy & live Google SERP preview, Lottie integration (`zedwix-android-app/www/`).
+  - Android Mobile App Companion: Floating capsule dock (Search, Home, Orders, Products, Menu, Sidekick), 7-step setup guide, Quick Sale modal with keypad & cart animation, mobile product editor with category taxonomy & live Google SERP preview, Lottie integration (`zainaxes-android-app/www/`).
 - **Phase 8 (Connect Cross-Feature Behavior)**: COMPLETED. Realtime store scoping (`store_id`), multi-channel synchronization, fallback to legacy coupons, POS session balancing.
 - **Phase 9 (Visual Design Matching)**: COMPLETED. Verified typography, spacing, border radiuses, and animations.
 - **Phase 10-14 (Testing & Verification)**: IN PROGRESS.
@@ -39,7 +39,7 @@
 1. **Discounts Parity**: The Shopify screenshots introduce 4 core discount models (`amount_off_product`, `buy_x_get_y`, `amount_off_order`, `free_shipping`) with support for discount codes AND automatic discounts. We expand the existing basic `coupons` table into a full `discounts` schema supporting combinations, customer segments, product/collection targets, usage limits, and schedules, while maintaining backwards compatibility with legacy coupons.
 2. **Point of Sale (POS)**: Screenshots (156-160) define POS Register Sessions, Cash Management with reason codes, and Device pairing. We create the dedicated database tables `pos_register_sessions`, `pos_devices`, and `pos_cash_logs` and render the complete channel UI.
 3. **Analytics Dashboard Parity**: We enrich Analytics with a comparison date filter (e.g., Today vs Yesterday / Oct 7 vs Oct 6), metric breakdown cards (Gross sales, Discounts, Returns, Net sales, Shipping, Taxes), and integrate the Lottie animation `analysis screen chart animation.json`.
-4. **Mobile App Companion**: Reconstruct `zedwix-android-app/www` to implement the floating capsule dock, 7-step onboarding checklist, quick sale modal with NFC animation, rich product manager with taxonomy browser & shipping specifications, and embed the 4 Lottie animations directly.
+4. **Mobile App Companion**: Reconstruct `zainaxes-android-app/www` to implement the floating capsule dock, 7-step onboarding checklist, quick sale modal with NFC animation, rich product manager with taxonomy browser & shipping specifications, and embed the 4 Lottie animations directly.
 5. **Sidekick AI Assistant**: Implement the Sidekick floating assistant drawer in both Web and Mobile to support conversational store operations ("Set up my import CSV", "Create a 20% discount", etc.).
 
 ---

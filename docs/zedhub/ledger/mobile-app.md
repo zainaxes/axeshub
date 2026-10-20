@@ -5,7 +5,7 @@
 ---
 
 ## 1. Overview
-- **App Target**: `e:\Projects\Apps\zedwix-android-app` (Capacitor Android wrapper with Supabase realtime & modern responsive UI)
+- **App Target**: `e:\Projects\Apps\zainaxes-android-app` (Capacitor Android wrapper with Supabase realtime & modern responsive UI)
 - **Classification**: Complete Mobile Management Companion
 
 ---

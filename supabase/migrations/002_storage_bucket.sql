@@ -1,4 +1,4 @@
--- Zedwix Engine: Storage bucket for product images
+-- zainaxes Engine: Storage bucket for product images
 -- Run this in the Supabase SQL editor or as a migration.
 
 -- Create the product-images bucket

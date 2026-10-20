@@ -8,6 +8,13 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { resolvePublicImageUrl } from "@/lib/storage";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Products",
+  description: "Manage catalog products, variants, pricing, and inventory.",
+};
+
 export const dynamic = "force-dynamic";
 
 interface SearchParams {

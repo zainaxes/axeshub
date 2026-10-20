@@ -22,6 +22,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: 'https://zedwix-engine.vercel.app/sitemap.xml',
+    sitemap: 'https://zainaxes-engine.vercel.app/sitemap.xml',
   };
 }

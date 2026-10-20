@@ -306,15 +306,15 @@ export interface MedusaSalesChannel {
   metadata?: Record<string, unknown>;
 }
 
-// ─── 10. Pakistan Commerce Extensions (Zedwix Super-Powers) ───────────────────
-export interface ZedwixPaymentOptions {
+// ─── 10. Pakistan Commerce Extensions (zainaxes Super-Powers) ───────────────────
+export interface zainaxesPaymentOptions {
   provider: "cod" | "jazzcash" | "easypaisa" | "bank_transfer" | "whatsapp_order" | "stripe";
   proof_file_url?: string;
   transaction_id?: string;
   whatsapp_number?: string;
 }
 
-export interface ZedwixShippingConfig {
+export interface zainaxesShippingConfig {
   courier_provider: "trax" | "tcs" | "leopards" | "postex" | "manual";
   delivery_fee: number;
   free_shipping_enabled: boolean;

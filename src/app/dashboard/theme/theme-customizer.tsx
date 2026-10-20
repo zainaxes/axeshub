@@ -146,33 +146,29 @@ export function ThemeCustomizer({ initialConfig, products, storeName, storeSlug 
           <div className="flex border border-border rounded-lg p-1 bg-card/60 overflow-x-auto">
             <button
               onClick={() => setActiveTab("hero")}
-              className={`flex-1 py-2 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                activeTab === "hero" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
+              className={`flex-1 py-2 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${activeTab === "hero" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
             >
               Hero Editorial
             </button>
             <button
               onClick={() => setActiveTab("announcement")}
-              className={`flex-1 py-2 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                activeTab === "announcement" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
+              className={`flex-1 py-2 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${activeTab === "announcement" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
             >
               Announcement Bar
             </button>
             <button
               onClick={() => setActiveTab("branding")}
-              className={`flex-1 py-2 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                activeTab === "branding" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
+              className={`flex-1 py-2 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${activeTab === "branding" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
             >
               Colors & Accents
             </button>
             <button
               onClick={() => setActiveTab("reviews")}
-              className={`flex-1 py-2 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                activeTab === "reviews" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
+              className={`flex-1 py-2 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${activeTab === "reviews" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
             >
               Social Proof ({config.socialProof?.reviews?.length || 0})
             </button>
@@ -258,7 +254,7 @@ export function ThemeCustomizer({ initialConfig, products, storeName, storeSlug 
                   </label>
                   <span className="text-[11px] text-muted-foreground">Pure background beautification</span>
                 </div>
-                
+
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
                   {(config.hero.backgroundImages || []).map((bgUrl, idx) => (
                     <div key={idx} className="relative aspect-video rounded-lg overflow-hidden border border-border group bg-black/40">
@@ -390,9 +386,8 @@ export function ThemeCustomizer({ initialConfig, products, storeName, storeSlug 
                         key={p.hex}
                         type="button"
                         onClick={() => updateBranding({ accentColor: p.hex })}
-                        className={`flex items-center gap-2.5 p-2.5 border rounded-lg text-left transition-all ${
-                          isSelected ? "border-primary bg-primary/10 shadow-sm" : "border-border hover:bg-muted"
-                        }`}
+                        className={`flex items-center gap-2.5 p-2.5 border rounded-lg text-left transition-all ${isSelected ? "border-primary bg-primary/10 shadow-sm" : "border-border hover:bg-muted"
+                          }`}
                       >
                         <span
                           className="w-4 h-4 rounded-full border border-black/20 flex-shrink-0"
@@ -523,7 +518,7 @@ export function ThemeCustomizer({ initialConfig, products, storeName, storeSlug 
                 <div className="w-2.5 h-2.5 rounded-full bg-neutral-400" />
               </div>
               <div className="flex-1 bg-[#1a1a1a] text-[10px] font-mono text-white/50 px-2 py-0.5 rounded text-center truncate">
-                https://{storeSlug}.zedwix.shop
+                https://{storeSlug}.zainaxes.shop
               </div>
             </div>
 

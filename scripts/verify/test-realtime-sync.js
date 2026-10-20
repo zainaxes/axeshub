@@ -2,7 +2,7 @@ const { createClient } = require('@supabase/supabase-js');
 
 const SUPABASE_URL = 'https://qdfresnjlausbeqsjyez.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_X4wMZ-S1Tq8Z4A9tM6FZTQ_-eXGXoJD';
-const CHANNEL_NAME = 'zedwix-owner-live';
+const CHANNEL_NAME = 'zainaxes-owner-live';
 
 async function runTest() {
   console.log('==================================================');
@@ -13,7 +13,7 @@ async function runTest() {
   const webClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const webChannel = webClient.channel(CHANNEL_NAME);
 
-  // Client 2: Simulates Android Dashboard App (com.zedwix.owner)
+  // Client 2: Simulates Android Dashboard App (com.zainaxes.owner)
   const androidClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const androidChannel = androidClient.channel(CHANNEL_NAME);
 

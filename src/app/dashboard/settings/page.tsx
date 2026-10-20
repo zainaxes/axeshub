@@ -5,6 +5,13 @@ import { GeneralSettingsForm } from "@/components/settings/general-settings-form
 import { StoreGeneralSettings } from "@/lib/settings/types";
 import { ensureStoreRolesSeeded } from "@/lib/settings/rbac";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "General Settings",
+  description: "Configure store details, brand identity, address, and defaults.",
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {

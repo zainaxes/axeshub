@@ -52,7 +52,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
     {
       id: "initial",
       role: "zed",
-      text: `**Zed Store Agent** is active for **${storeName}**.\nType or speak any store command or choose an action below to begin:`,
+      text: `Zed Store Agent is active for ${storeName}.\nType or speak any store command or choose an action below to begin:`,
       suggestions: [
         { commandId: "inventory.status", label: "Check Stock", example: "Check low stock" },
         { commandId: "analytics.summary", label: "Today's Sales", example: "Today's revenue" },

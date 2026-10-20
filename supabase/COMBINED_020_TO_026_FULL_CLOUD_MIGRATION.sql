@@ -952,7 +952,7 @@ BEGIN
             'bank_deposit',
             'Bank Deposit / Raast / IBFT',
             'Direct electronic transfer to our official bank account or Raast ID.',
-            'Transfer funds to Account Title: Zedwix Commerce, IBAN: PK36MEZN0000000000000000. Send receipt screenshot via WhatsApp to confirm dispatch.',
+            'Transfer funds to Account Title: zainaxes Commerce, IBAN: PK36MEZN0000000000000000. Send receipt screenshot via WhatsApp to confirm dispatch.',
             TRUE,
             TRUE,
             2

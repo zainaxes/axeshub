@@ -179,7 +179,7 @@ Thank you for shopping with us!
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Orders <orders@zedwix.studio>",
+          from: "Orders <orders@zainaxes.studio>",
           to: [payload.customerEmail],
           subject: `Order Confirmation #${payload.orderNumber} - ${payload.storeName}`,
           html: emailHtml,

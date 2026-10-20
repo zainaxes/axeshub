@@ -1,5 +1,5 @@
-﻿import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
-import { ProductForm } from "@/components/product-form";
+import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
+import { ProductControlPane } from "@/components/shopify-core-upgrade";
 import { notFound, redirect } from "next/navigation";
 import type { ProductImage } from "@/lib/types";
 import { resolvePublicImageUrl } from "@/lib/storage";
@@ -59,9 +59,9 @@ export default async function EditProductPage(
   }));
 
   return (
-    <div>
-      <h1 className="text-2xl font-semibold mb-6">Edit product</h1>
-      <ProductForm
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold text-[#202223]">Edit product</h1>
+      <ProductControlPane
         product={product}
         categories={categories ?? []}
         variants={variants ?? []}

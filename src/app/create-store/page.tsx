@@ -443,7 +443,7 @@ export default function CreateStorePage() {
             <span>WhatsApp (+923215925249)</span>
           </a>
           <a
-            href="https://www.instagram.com/zedwix"
+            href="https://www.instagram.com/zainaxes"
             target="_blank"
             rel="noreferrer"
             className="hover:text-white transition-colors"
@@ -451,7 +451,7 @@ export default function CreateStorePage() {
             Instagram
           </a>
           <a
-            href="https://www.linkedin.com/in/zedwix"
+            href="https://www.linkedin.com/in/zainaxes"
             target="_blank"
             rel="noreferrer"
             className="hover:text-white transition-colors"

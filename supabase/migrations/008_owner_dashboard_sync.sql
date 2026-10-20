@@ -1,4 +1,4 @@
--- Zedwix Engine: Owner Dashboard & Android Synchronization Schema
+-- zainaxes Engine: Owner Dashboard & Android Synchronization Schema
 -- Migration 008: Creates owner_orders table and enables Supabase Realtime for instant cross-device updates.
 
 -- ============================================================

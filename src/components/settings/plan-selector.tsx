@@ -12,11 +12,9 @@ import {
   Zap,
   Users,
   Shield,
-  HelpCircle,
   AlertCircle,
   Clock,
   ArrowRight,
-  ExternalLink,
 } from "lucide-react";
 
 interface PlanSelectorProps {
@@ -24,6 +22,8 @@ interface PlanSelectorProps {
   trialStatus: TrialStatus;
   trialEndsAt: string;
 }
+
+const PKR_RATE = 280;
 
 export function PlanSelector({
   currentTier,
@@ -83,25 +83,25 @@ export function PlanSelector({
     <div className="space-y-8 max-w-5xl pb-16">
       {/* Notifications */}
       {error && (
-        <div className="flex items-center gap-2 p-3 text-sm text-red-700 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-lg">
+        <div className="flex items-center gap-2 p-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-[#111111] dark:text-neutral-200 bg-[#e9e9e0] dark:bg-neutral-800/40 border border-[#d6d6cb] dark:border-neutral-700 rounded-lg">
+        <div className="flex items-center gap-2 p-3 text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{success}</span>
         </div>
       )}
 
-      {/* TASK B1: CURRENT PLAN STATE */}
+      {/* CURRENT PLAN STATE */}
       <div className="rounded-xl border border-border bg-card p-6 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-secondary text-foreground flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 text-neutral-800" />
             </div>
             <div>
               <div className="flex items-center gap-2.5">
@@ -111,9 +111,9 @@ export function PlanSelector({
                 <span
                   className={`text-xs px-2.5 py-0.5 rounded-full font-semibold uppercase tracking-wider ${
                     trialStatus === "active"
-                      ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30"
+                      ? "bg-amber-50 text-amber-800 border border-amber-200"
                       : trialStatus === "converted"
-                      ? "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 border border-[#d6d6cb]"
+                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                       : "bg-muted text-muted-foreground border border-border"
                   }`}
                 >
@@ -121,7 +121,7 @@ export function PlanSelector({
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">
-                {currentPlan.tagline} • ${currentPlan.priceMonthly} / month
+                {currentPlan.tagline} &bull; Rs. {(currentPlan.priceMonthly * PKR_RATE).toLocaleString()} / mo (${currentPlan.priceMonthly} USD)
               </p>
             </div>
           </div>
@@ -139,48 +139,41 @@ export function PlanSelector({
           )}
         </div>
 
-        {/* Remaining Trial Progress */}
+        {/* Free trial warning banner */}
         {trialStatus === "active" && (
-          <div className="pt-3 border-t border-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Clock className="w-3.5 h-3.5 text-amber-500" />
-              <span>
-                <strong className="text-foreground">{daysRemaining} days</strong> remaining in your free trial.
-              </span>
-            </div>
-            <div className="flex items-center gap-3 text-xs text-muted-foreground">
-              <Link href="/terms" className="hover:underline flex items-center gap-1">
-                Terms of service <ExternalLink className="w-3 h-3" />
-              </Link>
-              <span>•</span>
-              <Link href="/privacy" className="hover:underline flex items-center gap-1">
-                Privacy policy <ExternalLink className="w-3 h-3" />
-              </Link>
-            </div>
+          <div className="flex items-center gap-3 p-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-lg text-xs">
+            <Clock className="w-4 h-4 text-amber-700 shrink-0" />
+            <span>
+              You have <strong>{daysRemaining} day{daysRemaining !== 1 ? "s" : ""}</strong> left in your free trial.
+              Select a plan below to keep your online store live after trial ends.
+            </span>
           </div>
         )}
       </div>
 
-      {/* TASK B2: PLAN SELECTOR */}
+      {/* PLAN CATALOG TIERS */}
       <div className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">Choose a plan</h2>
-          <p className="text-xs text-muted-foreground">
-            Upgrade or switch plans as your commerce volume expands. Features activate instantly across your store.
+          <h2 className="text-lg font-bold text-foreground">Choose a plan for your business</h2>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Prices displayed in Pakistani Rupee (PKR) with USD benchmark. Cancel or upgrade anytime.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {(["basic", "grow", "advanced", "plus"] as PlanTier[]).map((tierKey) => {
+          {(Object.keys(PLAN_CATALOG) as PlanTier[]).map((tierKey) => {
             const plan = PLAN_CATALOG[tierKey];
             const isCurrent = currentTier === tierKey;
+            const isGrow = tierKey === "grow";
 
             return (
               <div
                 key={tierKey}
-                className={`rounded-xl border p-5 flex flex-col justify-between transition-all ${
+                className={`rounded-xl border p-5 flex flex-col justify-between transition-all relative ${
                   isCurrent
-                    ? "border-neutral-900 dark:border-neutral-100 ring-2 ring-neutral-900/10 bg-card shadow-sm"
+                    ? "border-foreground ring-2 ring-foreground/10 bg-card shadow-sm"
+                    : isGrow
+                    ? "border-emerald-600 ring-1 ring-emerald-600/30 bg-card shadow-sm"
                     : "border-border bg-card hover:border-border/80 shadow-2xs"
                 }`}
               >
@@ -189,11 +182,15 @@ export function PlanSelector({
                   <div>
                     <div className="flex items-center justify-between mb-1">
                       <h3 className="text-base font-bold text-foreground">{plan.name}</h3>
-                      {isCurrent && (
-                        <span className="text-[10px] font-bold text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 bg-[#e9e9e0] dark:bg-neutral-800/40 px-2 py-0.5 rounded border border-[#d6d6cb] uppercase">
+                      {isCurrent ? (
+                        <span className="text-[10px] font-bold text-foreground bg-secondary px-2 py-0.5 rounded border border-border uppercase">
                           Current
                         </span>
-                      )}
+                      ) : isGrow ? (
+                        <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded border border-emerald-300 uppercase">
+                          Most Popular
+                        </span>
+                      ) : null}
                     </div>
                     <p className="text-xs text-muted-foreground min-h-[32px]">{plan.tagline}</p>
                   </div>
@@ -201,20 +198,20 @@ export function PlanSelector({
                   {/* Pricing Display */}
                   <div className="pt-2 border-t border-border/70">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-extrabold text-foreground">
-                        ${plan.priceMonthly}
+                      <span className="text-xl font-extrabold text-foreground">
+                        Rs. {(plan.priceMonthly * PKR_RATE).toLocaleString()}
                       </span>
-                      <span className="text-xs text-muted-foreground">/ month</span>
+                      <span className="text-xs text-muted-foreground">/ mo</span>
                     </div>
-                    <span className="text-[11px] text-muted-foreground line-through">
-                      ${plan.originalPriceMonthly} / month
-                    </span>
+                    <div className="text-[11px] text-muted-foreground mt-0.5">
+                      ${plan.priceMonthly} USD &bull; <span className="line-through">Rs. {(plan.originalPriceMonthly * PKR_RATE).toLocaleString()}</span>
+                    </div>
                   </div>
 
                   {/* Feature Checklist */}
                   <div className="pt-3 border-t border-border/70 space-y-2 text-xs">
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                       <span>
                         <strong>
                           {plan.staffAccountsLimit >= 999
@@ -225,46 +222,46 @@ export function PlanSelector({
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                       <span>
                         AI Assistant ({(plan.aiTokensPerMonth / 1000).toLocaleString()}k tokens/mo)
                       </span>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                       <span>Support tier: <strong>{plan.supportTier}</strong></span>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                       <span>Marketing: {plan.marketingChannels}</span>
                     </div>
 
                     {plan.thirdPartyShippingRates && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                         <span>Live third-party shipping rates</span>
                       </div>
                     )}
 
                     {plan.regionTailoring && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                         <span>Region-specific store tailoring</span>
                       </div>
                     )}
 
                     {plan.scheduledLaunchesAndDiscounts && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                         <span>Schedule launches and discounts</span>
                       </div>
                     )}
 
                     {plan.b2bCatalogsLimit > 0 && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                         <span>
                           {plan.b2bCatalogsLimit >= 999
                             ? "Unlimited B2B catalogs"
@@ -275,7 +272,7 @@ export function PlanSelector({
 
                     {plan.customizableCheckout && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                         <span>Fully customizable checkout</span>
                       </div>
                     )}
@@ -291,10 +288,12 @@ export function PlanSelector({
                     className={`w-full py-2 px-3 text-xs font-semibold rounded-lg transition-colors shadow-xs ${
                       isCurrent
                         ? "bg-muted text-muted-foreground cursor-default"
-                        : "bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900"
+                        : isGrow
+                        ? "bg-emerald-600 hover:bg-emerald-700 text-white"
+                        : "bg-neutral-900 hover:bg-neutral-800 text-white"
                     }`}
                   >
-                    {isCurrent ? "Current Plan" : "Choose plan"}
+                    {isCurrent ? "Current Plan" : isGrow ? "Choose Grow (Recommended)" : `Choose ${plan.name}`}
                   </button>
                 </div>
               </div>
@@ -309,7 +308,7 @@ export function PlanSelector({
           <div className="bg-card border border-border rounded-xl p-6 max-w-md w-full shadow-lg space-y-4">
             <h3 className="text-base font-bold text-foreground">Cancel store trial?</h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Are you sure you want to cancel your free trial? Your store storefront and checkout will be suspended until a paid plan is selected.
+              Are you sure you want to cancel your free trial? Your storefront and checkout will be suspended until a paid plan is selected.
             </p>
             <div className="flex items-center justify-end gap-3 pt-2">
               <button

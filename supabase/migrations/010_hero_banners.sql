@@ -1,4 +1,4 @@
--- Zedwix Engine: Hero Banners & Background Slideshow Schema
+-- zainaxes Engine: Hero Banners & Background Slideshow Schema
 -- Migration 010: Hero Banners management for store background beautification slideshows
 
 CREATE TABLE IF NOT EXISTS public.hero_banners (

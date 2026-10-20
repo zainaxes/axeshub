@@ -3,8 +3,8 @@ const path = require('path');
 const sharp = require('sharp');
 
 const SOURCE_PATH = 'C:\\Users\\SKY\\.gemini\\antigravity-ide\\brain\\692d407f-0f30-4c17-863a-bcb616f0923e\\.user_uploaded\\media_1791526945326.png';
-const RES_DIR = path.resolve('E:/Projects/Apps/zedwix-android-app/android/app/src/main/res');
-const WWW_DIR = path.resolve('E:/Projects/Apps/zedwix-android-app/www');
+const RES_DIR = path.resolve('E:/Projects/Apps/zainaxes-android-app/android/app/src/main/res');
+const WWW_DIR = path.resolve('E:/Projects/Apps/zainaxes-android-app/www');
 const zedot_PUBLIC_DIR = path.resolve('E:/Projects/Apps/zedot/public');
 const zedot_APP_DIR = path.resolve('E:/Projects/Apps/zedot/src/app');
 
@@ -76,7 +76,7 @@ async function main() {
   // Master Adaptive Foreground: 1024x1024 canvas with emblem sized to ~520px (centered in safe zone 66%)
   const FOREGROUND_SIZE = 1024;
   const TARGET_EMBLEM_SIZE = 500; // ~49% of 1024 (safely inside 66% circle of 675px)
-  
+
   const resizedEmblemForForeground = await sharp(croppedEmblemBuffer)
     .resize(TARGET_EMBLEM_SIZE, TARGET_EMBLEM_SIZE, { fit: 'inside' })
     .toBuffer();

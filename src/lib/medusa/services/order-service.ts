@@ -37,7 +37,7 @@ export class MedusaOrderService {
         order_number: orderCode,
         customer_name: `${shippingAddress.first_name} ${shippingAddress.last_name || ""}`.trim(),
         customer_phone: shippingAddress.phone,
-        customer_email: cart.email || `${shippingAddress.phone}@zedwix.customer`,
+        customer_email: cart.email || `${shippingAddress.phone}@zainaxes.customer`,
         shipping_address: `${shippingAddress.address_1}, ${shippingAddress.city}`,
         city: shippingAddress.city,
         status: "needs_packing", // Initial status for warehouse

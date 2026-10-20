@@ -19,7 +19,7 @@ export default function ZedotBuilderPage() {
       height: "100vh",
       width: "auto",
       storageManager: false, // Handled manually via Supabase JSON later
-      panels: { defaults: [] }, 
+      panels: { defaults: [] },
       blockManager: {
         appendTo: "#blocks",
         blocks: [
@@ -70,13 +70,13 @@ export default function ZedotBuilderPage() {
           { id: 'form-email', label: 'Email Input', category: 'Forms', content: '<input type="email" placeholder="Enter your email" style="padding: 10px; width: 100%; border: 1px solid #444; background: #222; color: #fff; border-radius: 4px; margin-bottom: 10px;" />' },
           { id: 'form-submit', label: 'Submit Button', category: 'Forms', content: '<button type="submit" style="padding: 12px 24px; background: #D4FF00; color: #000; font-weight: bold; border: none; cursor: pointer; width: 100%; border-radius: 4px;">Subscribe</button>' },
 
-          // 🛒 ZEDWIX COMMERCE
+          // 🛒 zainaxes COMMERCE
           {
             id: 'product-grid',
             label: '<b>Product Grid (Live)</b>',
             category: 'Commerce',
             content: `
-              <div class="zedwix-product-grid" data-store="demo-store-123" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 20px; background: #fff; color: #000;">
+              <div class="zainaxes-product-grid" data-store="demo-store-123" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 20px; background: #fff; color: #000;">
                 <div style="text-align: center; padding: 40px; color: #666;">Loading Live Products...</div>
               </div>
               <script>
@@ -132,7 +132,7 @@ export default function ZedotBuilderPage() {
   const handlePublish = async () => {
     if (!editor) return;
     setIsSaving(true);
-    
+
     // Extract everything exactly as Elementor does
     const html = editor.getHtml();
     const css = editor.getCss();
@@ -175,14 +175,14 @@ export default function ZedotBuilderPage() {
       {/* LEFT SIDEBAR (The Elementor Replica Panel) */}
       <div className="w-[320px] h-full flex flex-col border-r border-zinc-800 bg-[#1d212a] shrink-0 shadow-2xl z-50">
         <div className="p-4 border-b border-zinc-800 flex items-center justify-between bg-[#15171c]">
-          <h1 className="font-black text-sm tracking-widest text-[#D4FF00]">ZEDWIX BUILDER</h1>
+          <h1 className="font-black text-sm tracking-widest text-[#D4FF00]">zainaxes BUILDER</h1>
           <div className="flex gap-2">
-            <button 
+            <button
               onClick={handlePreview}
               className="bg-zinc-800 hover:bg-zinc-700 text-white px-3 py-1.5 text-xs font-bold rounded transition-colors">
               Preview
             </button>
-            <button 
+            <button
               onClick={handlePublish}
               disabled={isSaving}
               className="bg-[#D4FF00] hover:bg-[#bce600] disabled:opacity-50 text-black px-4 py-1.5 text-xs font-bold rounded transition-colors">
@@ -190,10 +190,10 @@ export default function ZedotBuilderPage() {
             </button>
           </div>
         </div>
-        
+
         {/* Accordion / Tab System */}
         <div className="flex-1 overflow-y-auto custom-scrollbar">
-          
+
           <div className="p-3 text-[10px] font-bold text-zinc-500 uppercase tracking-widest bg-[#15171c] border-b border-zinc-800">
             1. Content & Widgets
           </div>
@@ -230,7 +230,7 @@ export default function ZedotBuilderPage() {
         {/* The GrapesJS Editor Frame */}
         <div className="flex-1 overflow-hidden p-8" ref={editorRef}>
           <div style={{ textAlign: "center", padding: "100px 20px", fontFamily: "sans-serif", color: "#fff" }}>
-            <h1 style={{ fontSize: "3rem", margin: "0 0 20px 0" }}>ZEDWIX</h1>
+            <h1 style={{ fontSize: "3rem", margin: "0 0 20px 0" }}>zainaxes</h1>
             <p style={{ color: "#aaa" }}>Your canvas is ready. Drag and drop widgets from the left to build your site.</p>
           </div>
         </div>

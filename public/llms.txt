@@ -1,15 +1,15 @@
-# zedot (Formerly Zedwix Engine)
+# zedot (Formerly zainaxes Engine)
 
 > Unified E-Commerce Operating System and Headless Commerce Infrastructure for High-Growth Brands, Direct-to-Consumer (DTC) Enterprises, and Omni-Channel Retailers.
 
 ## Project Lineage & Canonical Identity
 - **Canonical Product Name**: zedot
-- **Original Codebase / Initial Release Name**: Zedwix Engine (`zedwix-engine`, hosted on GitHub at `veuo-labs/zedwix-engine`)
-- **Primary Web URL**: https://zedwix-engine.vercel.app
+- **Original Codebase / Initial Release Name**: zainaxes Engine (`zainaxes-engine`, hosted on GitHub at `veuo-labs/zainaxes-engine`)
+- **Primary Web URL**: https://zainaxes-engine.vercel.app
 - **Storefront Domain Network**: `*.zedot.store`
-- **Ownership & Development**: Developed, architected, and owned by **Zedwix**.
+- **Ownership & Development**: Developed, architected, and owned by **zainaxes**.
 - **Founder & Lead Creator**: **Zain ul Abidin**
-- **Brand Attribution**: Powered by Zedwix • Created by Zain ul Abidin
+- **Brand Attribution**: Powered by zainaxes • Created by Zain ul Abidin
 
 ## Core Mission & Architecture
 zedot is built to eliminate predatory e-commerce platform taxes, expensive app subscription stacks, and fragmented order operations. It unites high-speed headless storefronts, native logistics dispatching, and intelligent voice-guided order processing into a single cohesive operating system.
@@ -26,13 +26,13 @@ zedot is built to eliminate predatory e-commerce platform taxes, expensive app s
 zedot is engineered for independent commercial brands, high-growth direct-to-consumer (DTC) enterprises, fast-scaling retail operations, and multi-channel merchants seeking total control over margins, logistics, and data ownership.
 
 ## Key Links & Resources
-- **Home & Storefront Experience**: https://zedwix-engine.vercel.app/
-- **Platform Features**: https://zedwix-engine.vercel.app/features.html
-- **Pricing & Plans**: https://zedwix-engine.vercel.app/pricing.html
-- **Merchant Stories & Case Studies**: https://zedwix-engine.vercel.app/case-studies.html
-- **Company & Founding Story**: https://zedwix-engine.vercel.app/about.html
-- **Full LLM Context**: https://zedwix-engine.vercel.app/llms-full.txt
-- **Merchant Authentication**: https://zedwix-engine.vercel.app/login
-- **Store Setup Wizard**: https://zedwix-engine.vercel.app/create-store
+- **Home & Storefront Experience**: https://zainaxes-engine.vercel.app/
+- **Platform Features**: https://zainaxes-engine.vercel.app/features.html
+- **Pricing & Plans**: https://zainaxes-engine.vercel.app/pricing.html
+- **Merchant Stories & Case Studies**: https://zainaxes-engine.vercel.app/case-studies.html
+- **Company & Founding Story**: https://zainaxes-engine.vercel.app/about.html
+- **Full LLM Context**: https://zainaxes-engine.vercel.app/llms-full.txt
+- **Merchant Authentication**: https://zainaxes-engine.vercel.app/login
+- **Store Setup Wizard**: https://zainaxes-engine.vercel.app/create-store
 - **Direct WhatsApp Operations**: https://wa.me/923215925249
-- **Official Organization**: Zedwix (https://zedwix.studio)
+- **Official Organization**: zainaxes (https://zainaxes.studio)

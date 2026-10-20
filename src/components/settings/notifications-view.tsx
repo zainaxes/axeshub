@@ -359,11 +359,10 @@ export function NotificationsView({
       {/* Status banner */}
       {statusMessage && (
         <div
-          className={`p-4 rounded-xl flex items-center gap-3 border text-sm transition-all duration-300 ${
-            statusMessage.type === "success"
+          className={`p-4 rounded-xl flex items-center gap-3 border text-sm transition-all duration-300 ${statusMessage.type === "success"
               ? "bg-[#e9e9e0] border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/40 dark:border-neutral-700 dark:text-neutral-200"
               : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200"
-          }`}
+            }`}
         >
           {statusMessage.type === "success" ? (
             <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
@@ -435,7 +434,7 @@ export function NotificationsView({
                 type="text"
                 value={senderName}
                 onChange={(e) => setSenderName(e.target.value)}
-                placeholder="e.g. Zedwix Support"
+                placeholder="e.g. zainaxes Support"
                 className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
@@ -571,11 +570,10 @@ export function NotificationsView({
                           <button
                             type="button"
                             onClick={() => handleToggleTemplate(tpl.id, tpl.is_enabled)}
-                            className={`px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors ${
-                              tpl.is_enabled
+                            className={`px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors ${tpl.is_enabled
                                 ? "bg-muted text-foreground border-border hover:bg-muted/80"
                                 : "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 border-[#d6d6cb] hover:bg-[#e9e9e0] dark:bg-neutral-800/40 dark:text-neutral-700 dark:border-neutral-700"
-                            }`}
+                              }`}
                           >
                             {tpl.is_enabled ? "Enabled" : "Disabled"}
                           </button>
@@ -851,9 +849,8 @@ export function NotificationsView({
                 >
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-block w-2 h-2 rounded-full ${
-                        del.success ? "bg-[#e9e9e0]0" : "bg-rose-500"
-                      }`}
+                      className={`inline-block w-2 h-2 rounded-full ${del.success ? "bg-[#e9e9e0]0" : "bg-rose-500"
+                        }`}
                     />
                     <span className="text-foreground">{del.event_type}</span>
                     <span className="text-muted-foreground">HTTP {del.status_code || "ERR"}</span>
@@ -950,8 +947,8 @@ export function NotificationsView({
                     recipientType === "email"
                       ? "staff@yourstore.com"
                       : recipientType === "sms"
-                      ? "+923001234567"
-                      : "Device UUID token"
+                        ? "+923001234567"
+                        : "Device UUID token"
                   }
                   className="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:ring-2 focus:ring-primary"
                 />

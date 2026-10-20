@@ -1,0 +1,66 @@
+﻿{
+  "name": "Shopify Polaris Design System Tokens",
+  "version": "12.0.0-polaris",
+  "colors": {
+    "surface": {
+      "default": "#ffffff",
+      "subdued": "#f7f7f7",
+      "hovered": "#f1f1f1",
+      "pressed": "#ebebeb",
+      "depressed": "#e3e3e3",
+      "search": "#f1f2f3",
+      "sidebar": "#f7f7f8",
+      "mobileAppBg": "#0a0a0a"
+    },
+    "backdrop": "rgba(0, 0, 0, 0.45)",
+    "text": {
+      "default": "#202223",
+      "subdued": "#6d7175",
+      "disabled": "#8c9196",
+      "link": "#005bd3",
+      "inverse": "#ffffff"
+    },
+    "border": {
+      "default": "#e1e3e5",
+      "subdued": "#ebebeb",
+      "focus": "#005bd3",
+      "critical": "#d72c0d"
+    },
+    "interactive": {
+      "primary": "#008060",
+      "primaryHover": "#006e52",
+      "primaryPressed": "#005e46",
+      "primaryText": "#ffffff",
+      "critical": "#d82c0d",
+      "criticalHover": "#bc2200"
+    },
+    "badge": {
+      "success": { "bg": "#e3f1df", "text": "#008060", "border": "#aee9d1" },
+      "attention": { "bg": "#fcf1cd", "text": "#825d00", "border": "#fedc80" },
+      "critical": { "bg": "#fed3d1", "text": "#d72c0d", "border": "#ffb6b2" },
+      "info": { "bg": "#e0f5f5", "text": "#007a8c", "border": "#bbf0f4" },
+      "neutral": { "bg": "#e4e5e7", "text": "#454f5b", "border": "#c4cdd5" }
+    }
+  },
+  "typography": {
+    "fontFamily": "var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'San Francisco', 'Segoe UI', Roboto, Helvetica, sans-serif",
+    "scales": {
+      "headingLg": { "fontSize": "1.25rem", "lineHeight": "1.75rem", "fontWeight": "600" },
+      "headingMd": { "fontSize": "1rem", "lineHeight": "1.5rem", "fontWeight": "600" },
+      "headingSm": { "fontSize": "0.875rem", "lineHeight": "1.25rem", "fontWeight": "600" },
+      "bodyMd": { "fontSize": "0.875rem", "lineHeight": "1.25rem", "fontWeight": "400" },
+      "bodySm": { "fontSize": "0.75rem", "lineHeight": "1rem", "fontWeight": "400" }
+    }
+  },
+  "shadows": {
+    "card": "0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15)",
+    "modal": "0 0 0 1px rgba(63, 63, 68, 0.05), 0 26px 80px 0 rgba(0, 0, 0, 0.2)",
+    "popover": "0 0 0 1px rgba(63, 63, 68, 0.05), 0 4px 14px 0 rgba(0, 0, 0, 0.15)"
+  },
+  "radii": {
+    "sm": "0.25rem",
+    "base": "0.5rem",
+    "lg": "0.75rem",
+    "full": "9999px"
+  }
+}

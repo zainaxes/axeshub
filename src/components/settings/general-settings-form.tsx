@@ -159,7 +159,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               type="text"
               value={legalBusinessName}
               onChange={(e) => setLegalBusinessName(e.target.value)}
-              placeholder="e.g. Zedwix Commerce Pvt Ltd"
+              placeholder="e.g. zainaxes Commerce Pvt Ltd"
               className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-neutral-500"
             />
           </div>
@@ -402,22 +402,20 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               <button
                 type="button"
                 onClick={() => setUnitSystem("metric")}
-                className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors ${
-                  unitSystem === "metric"
+                className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors ${unitSystem === "metric"
                     ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 font-semibold"
                     : "border-border bg-background text-muted-foreground hover:bg-muted"
-                }`}
+                  }`}
               >
                 Metric (kg, cm)
               </button>
               <button
                 type="button"
                 onClick={() => setUnitSystem("imperial")}
-                className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors ${
-                  unitSystem === "imperial"
+                className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors ${unitSystem === "imperial"
                     ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/60 dark:bg-neutral-800/20 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 font-semibold"
                     : "border-border bg-background text-muted-foreground hover:bg-muted"
-                }`}
+                  }`}
               >
                 Imperial (lb, in)
               </button>

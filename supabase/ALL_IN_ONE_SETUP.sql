@@ -1,5 +1,5 @@
 -- ============================================================
--- ZEDWIX ENGINE — COMPLETE ALL-IN-ONE DATABASE SETUP
+-- zainaxes ENGINE — COMPLETE ALL-IN-ONE DATABASE SETUP
 -- Paste this entire file into Supabase SQL Editor and click RUN.
 -- Everything (tables, storage, store, link, sample products) is done in 1 click!
 -- ============================================================
@@ -364,10 +364,10 @@ CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
--- Link all existing auth users (including admin@zedwix.studio)
+-- Link all existing auth users (including admin@zainaxes.studio)
 INSERT INTO public.profiles (user_id, store_id, role)
 SELECT id, '00000000-0000-0000-0000-000000000001'::uuid,
-       CASE WHEN email = 'admin@zedwix.studio' THEN 'superadmin' ELSE 'client' END
+       CASE WHEN email = 'admin@zainaxes.studio' THEN 'superadmin' ELSE 'client' END
 FROM auth.users
 ON CONFLICT (user_id) DO UPDATE SET role = EXCLUDED.role;
 

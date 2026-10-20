@@ -2,6 +2,13 @@ import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { CategoryList } from "@/components/category-list";
 import { redirect } from "next/navigation";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Categories",
+  description: "Organize products into collections and hierarchical categories.",
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function CategoriesPage() {
