@@ -221,7 +221,7 @@ export async function updateStorePlan(newTier: PlanTier): Promise<ActionResult> 
       actorName: "Store Owner",
       actorEmail: userEmail,
       eventType: "plan.updated",
-      description: `Plan switched to ${plan.name} (${plan.tagline}).`,
+      description: `Early Access plan switched to ${plan.name} ($0 / Free).`,
       scope: "Organization",
     });
 
@@ -358,8 +358,27 @@ export async function inviteStaffUser(data: {
       scope: role.scope,
     });
 
+    const { sendTransactionalEmail } = await import("@/lib/email/otp-mailer");
+    const emailRes = await sendTransactionalEmail({
+      toEmail: cleanEmail,
+      fromName: "Axes Hub Access",
+      subject: `You have been invited as ${role.name}`,
+      htmlContent: `
+        <div style="font-family: sans-serif; max-width: 520px; padding: 20px; border: 1px solid #e4e2da; border-radius: 8px;">
+          <h2 style="margin-top: 0;">Store Team Invitation</h2>
+          <p><strong>${userEmail}</strong> invited you to join their store on <strong>Axes Hub</strong> as <strong>${role.name}</strong> (${data.userType.toUpperCase()}).</p>
+          <p><a href="https://axeshub.zainaxes.com/login" style="display:inline-block;padding:10px 18px;background:#161513;color:#ffffff;text-decoration:none;border-radius:6px;">Accept Invitation</a></p>
+        </div>
+      `,
+    });
+
     revalidatePath("/dashboard/settings/users");
-    return { success: true };
+    return {
+      success: true,
+      warning: emailRes.delivered
+        ? undefined
+        : "Staff record created, but email invitation was not dispatched because SMTP/Resend credentials are not configured.",
+    };
   } catch (err: any) {
     return { success: false, error: err.message || "Something went wrong." };
   }

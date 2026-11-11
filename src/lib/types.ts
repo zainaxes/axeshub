@@ -127,6 +127,7 @@ export interface PublicProduct {
   category: PublicCategory | null;
   model3dUrl?: string | null;
   images360?: string[];
+  createdAt?: string;
 }
 
 export interface PublicProductImage {
@@ -163,6 +164,7 @@ export interface PublicStore {
 export interface ActionResult<T = undefined> {
   success: boolean;
   error?: string;
+  warning?: string;
   data?: T;
 }
 

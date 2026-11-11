@@ -118,7 +118,7 @@ function getDefaultManualMethods(storeId: string): StoreManualPaymentMethod[] {
       type: "bank_deposit",
       name: "Bank Deposit / Raast / IBFT",
       additional_details: "Direct electronic transfer to official store bank account or Raast ID.",
-      payment_instructions: "Transfer funds to Account Title: zainaxes Commerce, IBAN: PK36MEZN0000000000000000.",
+      payment_instructions: "Configure your business bank account title, bank name, and IBAN / Raast ID in payment settings before enabling.",
       is_enabled: true,
       requires_approval_before_fulfillment: true,
       sort_order: 2,

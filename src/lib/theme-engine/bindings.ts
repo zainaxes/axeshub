@@ -1,5 +1,5 @@
 /**
- * ZEDOT DYNAMIC COMMERCE DATA BINDING ENGINE
+ * Axes Hub DYNAMIC COMMERCE DATA BINDING ENGINE
  * 
  * Resolves real backend data from Supabase (products, variants, images, collections,
  * customer reviews, and new drops) into typed section component props.
@@ -14,8 +14,15 @@ export interface CommerceContext {
     id: string;
     name: string;
     slug: string;
+    currency: string;
     whatsappNumber: string | null;
     contactNumber: string | null;
+    shipping: {
+      deliveryFee: number;
+      freeShippingEnabled: boolean;
+      freeShippingThreshold: number | null;
+      estimatedDays: string;
+    };
   };
   products: PublicProduct[];
   categories: PublicCategory[];
@@ -35,6 +42,7 @@ export async function loadStoreCommerceContext(
     activeProductSlug?: string;
     activeCategorySlug?: string;
     newDropsDaysWindow?: number;
+    limit?: number;
   }
 ): Promise<CommerceContext> {
   const daysWindow = options?.newDropsDaysWindow || 30;
@@ -45,16 +53,32 @@ export async function loadStoreCommerceContext(
   // 1. Fetch Store Details
   const { data: storeData } = await client
     .from("stores")
-    .select("id, name, slug, whatsapp_number, contact_number")
+    .select("id, name, slug, currency, whatsapp_number, contact_number, theme_config")
     .eq("id", storeId)
     .single();
 
+  const tc = ((storeData as any)?.theme_config || {}) as Record<string, any>;
+  const rawShipping = tc.shipping || {};
+  const storeCurrency = String(
+    (storeData as any)?.currency || tc.general_settings?.currency || "PKR"
+  ).toUpperCase();
+
   const store = {
     id: storeData?.id || storeId,
-    name: storeData?.name || "ZEDOT Store",
+    name: storeData?.name || "Axes Hub Store",
     slug: storeData?.slug || "store",
+    currency: storeCurrency,
     whatsappNumber: storeData?.whatsapp_number || null,
     contactNumber: storeData?.contact_number || null,
+    shipping: {
+      deliveryFee: rawShipping.deliveryFee !== undefined ? Math.max(0, Number(rawShipping.deliveryFee) || 0) : 250,
+      freeShippingEnabled: rawShipping.freeShippingEnabled !== undefined ? Boolean(rawShipping.freeShippingEnabled) : true,
+      freeShippingThreshold:
+        rawShipping.freeShippingThreshold !== null && rawShipping.freeShippingThreshold !== undefined
+          ? Number(rawShipping.freeShippingThreshold)
+          : 3000,
+      estimatedDays: String(rawShipping.estimatedDays || "2-4 Business Days"),
+    },
   };
 
   // 2. Fetch Categories
@@ -95,7 +119,8 @@ export async function loadStoreCommerceContext(
     `)
     .eq("store_id", storeId)
     .eq("status", "published")
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .limit(options?.limit || 48);
 
   // Map into typed PublicProduct format
   const products: PublicProduct[] = (prodData || []).map(p => {
@@ -155,6 +180,7 @@ export async function loadStoreCommerceContext(
       category: matchedCat,
       model3dUrl,
       images360: spinImages.length > 0 ? spinImages : undefined,
+      createdAt: (p as any).created_at,
     };
   });
 

@@ -1,5 +1,5 @@
 /**
- * zedot CUSTOMER ACCOUNTS & IDENTITY ENGINE — TYPE DEFINITIONS
+ * Axes Hub CUSTOMER ACCOUNTS & IDENTITY ENGINE — TYPE DEFINITIONS
  * Scoped to store_id (multi-tenant isolation)
  */
 

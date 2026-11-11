@@ -6,7 +6,7 @@ import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
 import { getSessionCustomer } from "@/lib/customer-accounts/service";
 import { AccountLayoutShell } from "@/components/customer-account/account-layout-shell";
 import Link from "next/link";
-import { Heart, ShoppingBag, ArrowRight } from "lucide-react";
+import { Heart, ShoppingBag } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -55,27 +55,27 @@ export default async function CustomerSavedItemsPage({ params }: SavedItemsPageP
       customer={customer}
       globalSettings={globalSettings}
     >
-      <div className="bg-white rounded-xl border border-neutral-200 p-8 text-center shadow-xs">
-        <div className="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center mx-auto mb-4 text-rose-500">
-          <Heart className="w-6 h-6" />
+      <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-8 text-center">
+        <div className="w-11 h-11 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center mx-auto mb-4 text-[#1a1917]">
+          <Heart className="w-5 h-5" strokeWidth={1.5} />
         </div>
         <h2
-          className="text-lg font-bold text-neutral-900"
+          className="text-lg font-semibold tracking-tight text-[#1a1917]"
           style={{ fontFamily: globalSettings.typography.headingFont }}
         >
-          Your Saved Wishlist
+          Your saved items
         </h2>
-        <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
-          Save your favorite products while browsing {store.name} to quickly retrieve and purchase them later.
+        <p className="text-[13px] text-[#5c5952] mt-1.5 max-w-sm mx-auto leading-relaxed">
+          Save products while browsing {store.name} to retrieve and purchase them later.
         </p>
 
         <Link
           href={`/s/${storeSlug}/products`}
-          className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white rounded-lg transition-colors"
-          style={{ backgroundColor: globalSettings.colors.primary }}
+          className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-[#fdfcf9] rounded-lg transition-colors hover:opacity-90"
+          style={{ backgroundColor: globalSettings.colors.primary || "#1a1917" }}
         >
-          <ShoppingBag className="w-4 h-4" />
-          Explore Store Catalog
+          <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
+          Browse catalog
         </Link>
       </div>
     </AccountLayoutShell>

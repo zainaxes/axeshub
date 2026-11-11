@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ProductsCatalogPageProps): Pr
     .eq("slug", storeSlug)
     .maybeSingle();
 
-  if (!store) return { title: "Products Not Found | ZEDOT" };
+  if (!store) return { title: "Products Not Found | Axes Hub" };
 
   return {
     title: `All Products Catalog — ${store.name || "Store"}`,

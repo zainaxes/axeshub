@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AlertCircle, Check, ChevronRight, Layers, Plus, Search, Tag, X } from "lucide-react";
 import { createDiscount } from "../actions";
 import type { 
   DiscountType, 
@@ -170,71 +171,65 @@ export function DiscountForm({
 
   return (
     <form onSubmit={handleSubmit} className="relative pb-16">
-      {/* Top Sticky Action Bar matching Screenshot (149, 150, 151, 152) */}
-      <div className="sticky top-0 z-30 -mt-4 sm:-mt-6 md:-mt-8 -mx-4 sm:-mx-6 md:-mx-8 px-6 py-3 bg-[#1a1a1a] text-white flex items-center justify-between border-b border-black shadow-md mb-6">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-          <span className="text-xs font-medium text-neutral-200">Unsaved discount</span>
+      {/* Top sticky action bar */}
+      <div className="sticky top-0 z-30 -mt-4 sm:-mt-6 md:-mt-8 -mx-4 sm:-mx-6 md:-mx-8 px-6 py-3 bg-[#161513] text-[#efe9de] flex items-center justify-between border-b border-[#262421] mb-6">
+        <div className="flex items-center gap-2.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
+          <span className="text-xs font-medium text-[#efe9de]">Unsaved discount</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <Link
             href="/dashboard/discounts"
-            className="px-3.5 py-1.5 text-xs font-medium text-neutral-700 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors"
+            className="h-8 inline-flex items-center px-3 text-xs font-medium text-[#efe9de] bg-[#262421] hover:bg-[#3a3630] border border-[#3a3630] rounded-lg transition-colors"
           >
             Discard
           </Link>
           <button
             type="submit"
             disabled={isSubmitting || (method === "code" && !code.trim())}
-            className="px-4 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:pointer-events-none rounded-lg transition-colors shadow-xs"
+            className="h-8 px-4 text-xs font-medium text-[#161513] bg-[#efe9de] hover:bg-[#f7f6f2] disabled:opacity-50 disabled:pointer-events-none rounded-lg transition-colors"
           >
             {isSubmitting ? "Saving..." : "Save"}
           </button>
         </div>
       </div>
 
-      {/* Breadcrumb Header */}
-      <div className="flex items-center gap-2 text-xs text-neutral-500 mb-4">
-        <Link href="/dashboard/discounts" className="hover:text-neutral-900 transition-colors flex items-center gap-1">
-          <svg className="w-4 h-4 text-neutral-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-          </svg>
+      {/* Breadcrumb header */}
+      <div className="flex items-center gap-2 text-xs text-[#5c5952] mb-5">
+        <Link href="/dashboard/discounts" className="hover:text-[#1a1917] transition-colors flex items-center gap-1.5">
+          <Tag className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />
           Discounts
         </Link>
-        <span>›</span>
-        <h1 className="text-sm font-semibold text-neutral-900">Create discount</h1>
+        <ChevronRight className="w-3.5 h-3.5 text-[#68645b]" strokeWidth={1.5} />
+        <h1 className="text-sm font-semibold text-[#1a1917]">Create discount</h1>
       </div>
 
       {errorMsg && (
-        <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-          <svg className="w-4 h-4 text-red-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <circle cx="12" cy="12" r="10" strokeWidth="2" />
-            <line x1="12" y1="8" x2="12" y2="12" strokeWidth="2" />
-            <line x1="12" y1="16" x2="12.01" y2="16" strokeWidth="2" />
-          </svg>
+        <div className="mb-6 p-3.5 rounded-xl bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
           {errorMsg}
         </div>
       )}
 
-      {/* Main 2-Column Responsive Layout */}
+      {/* Main 2-column responsive layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        {/* LEFT COLUMN: Main Form Cards (8 cols) */}
+
+        {/* Left column: main form cards (8 cols) */}
         <div className="lg:col-span-8 flex flex-col gap-5">
-          
+
           {/* Card 1: Method & Code / Title */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <h2 className="text-sm font-semibold text-neutral-900 mb-3">{getTypeName()}</h2>
-            
-            <label className="block text-xs font-medium text-neutral-700 mb-1.5">Method</label>
-            <div className="inline-flex rounded-lg bg-neutral-100 p-1 mb-4 border border-neutral-200/60">
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <h2 className="text-sm font-semibold text-[#1a1917] mb-3">{getTypeName()}</h2>
+
+            <label className="block text-xs font-medium text-[#5c5952] mb-1.5">Method</label>
+            <div className="inline-flex rounded-lg bg-[#efeee8] p-1 mb-4 border border-[#e4e2da]">
               <button
                 type="button"
                 onClick={() => setMethod("code")}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
-                  method === "code" 
-                    ? "bg-white text-neutral-900 shadow-2xs" 
-                    : "text-neutral-600 hover:text-neutral-900"
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                  method === "code"
+                    ? "bg-[#fdfcf9] text-[#1a1917] border border-[#e4e2da]"
+                    : "text-[#5c5952] hover:text-[#1a1917]"
                 }`}
               >
                 Discount code
@@ -242,10 +237,10 @@ export function DiscountForm({
               <button
                 type="button"
                 onClick={() => setMethod("automatic")}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
-                  method === "automatic" 
-                    ? "bg-white text-neutral-900 shadow-2xs" 
-                    : "text-neutral-600 hover:text-neutral-900"
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                  method === "automatic"
+                    ? "bg-[#fdfcf9] text-[#1a1917] border border-[#e4e2da]"
+                    : "text-[#5c5952] hover:text-[#1a1917]"
                 }`}
               >
                 Automatic discount
@@ -255,11 +250,11 @@ export function DiscountForm({
             {method === "code" ? (
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-medium text-neutral-700">Discount code</label>
+                  <label className="text-xs font-medium text-[#1a1917]">Discount code</label>
                   <button
                     type="button"
                     onClick={generateRandomCode}
-                    className="text-xs font-medium text-blue-600 hover:text-blue-700 transition-colors"
+                    className="text-xs font-medium text-[#1a1917] hover:underline transition-colors"
                   >
                     Generate random code
                   </button>
@@ -270,43 +265,43 @@ export function DiscountForm({
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
                   placeholder="e.g. SUMMER20"
                   required
-                  className="w-full h-9 px-3 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-lg focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none uppercase font-mono tracking-wider transition-all"
+                  className="w-full h-9 px-3 text-sm text-[#1a1917] placeholder:text-[#68645b] bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg focus:border-[#1a1917] focus:ring-2 focus:ring-[#1a1917]/15 outline-none font-mono transition-colors"
                 />
-                <p className="text-[11px] text-neutral-500 mt-1.5">
+                <p className="text-[11px] text-[#5c5952] mt-1.5">
                   Customers must enter this code at checkout.
                 </p>
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-medium text-neutral-700 mb-1.5">Title</label>
+                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Title</label>
                 <input
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Buy 2 Get 1 Free Promo"
+                  placeholder="e.g. Buy 2 get 1 free"
                   required
-                  className="w-full h-9 px-3 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-lg focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-all"
+                  className="w-full h-9 px-3 text-sm text-[#1a1917] placeholder:text-[#68645b] bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg focus:border-[#1a1917] focus:ring-2 focus:ring-[#1a1917]/15 outline-none transition-colors"
                 />
-                <p className="text-[11px] text-neutral-500 mt-1.5">
-                  Customers will see this in their cart and at checkout.
+                <p className="text-[11px] text-[#5c5952] mt-1.5">
+                  Customers see this title in their cart and at checkout.
                 </p>
               </div>
             )}
           </div>
 
-          {/* Card 2: Discount Value & Specific Rules */}
+          {/* Card 2: Discount value & specific rules */}
           {discountType === "buy_x_get_y" ? (
-            <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs space-y-5">
+            <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5 space-y-5">
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Customer buys</h3>
+                <h3 className="text-xs font-semibold text-[#1a1917] mb-3">Customer buys</h3>
                 <div className="space-y-3">
-                  <div className="flex gap-4 text-xs">
+                  <div className="flex gap-4 text-xs text-[#1a1917]">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="radio"
                         checked={bxyBuyType === "quantity"}
                         onChange={() => setBxyBuyType("quantity")}
-                        className="text-neutral-900 focus:ring-neutral-900"
+                        className="accent-[#1a1917]"
                       />
                       <span>Minimum quantity of items</span>
                     </label>
@@ -315,14 +310,14 @@ export function DiscountForm({
                         type="radio"
                         checked={bxyBuyType === "amount"}
                         onChange={() => setBxyBuyType("amount")}
-                        className="text-neutral-900 focus:ring-neutral-900"
+                        className="accent-[#1a1917]"
                       />
                       <span>Minimum purchase amount</span>
                     </label>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-medium text-neutral-700 mb-1">
+                      <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
                         {bxyBuyType === "quantity" ? "Quantity" : `Amount (${currencySymbol})`}
                       </label>
                       <input
@@ -330,15 +325,15 @@ export function DiscountForm({
                         min="1"
                         value={bxyBuyQuantity}
                         onChange={(e) => setBxyBuyQuantity(Number(e.target.value))}
-                        className="w-full h-9 px-3 text-sm border border-neutral-300 rounded-lg outline-none"
+                        className="w-full h-9 px-3 text-xs font-mono tabular-nums bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-neutral-700 mb-1">Any items from</label>
-                      <select 
+                      <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Any items from</label>
+                      <select
                         value={appliesTo}
                         onChange={(e) => setAppliesTo(e.target.value as DiscountAppliesTo)}
-                        className="w-full h-9 px-3 text-sm border border-neutral-300 rounded-lg outline-none bg-white"
+                        className="w-full h-9 px-3 text-xs text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none bg-[#fdfcf9] focus:border-[#1a1917]"
                       >
                         <option value="specific_products">Specific products</option>
                         <option value="specific_collections">Specific collections</option>
@@ -348,27 +343,27 @@ export function DiscountForm({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-neutral-100">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-1">Customer gets</h3>
-                <p className="text-xs text-neutral-500 mb-3">Customers must add the quantity of items specified below to their cart.</p>
-                
+              <div className="pt-4 border-t border-[#e4e2da]">
+                <h3 className="text-xs font-semibold text-[#1a1917] mb-1">Customer gets</h3>
+                <p className="text-xs text-[#5c5952] mb-3">Customers must add the quantity of items specified below to their cart.</p>
+
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   <div>
-                    <label className="block text-xs font-medium text-neutral-700 mb-1">Quantity</label>
+                    <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Quantity</label>
                     <input
                       type="number"
                       min="1"
                       value={bxyGetQuantity}
                       onChange={(e) => setBxyGetQuantity(Number(e.target.value))}
-                      className="w-full h-9 px-3 text-sm border border-neutral-300 rounded-lg outline-none"
+                      className="w-full h-9 px-3 text-xs font-mono tabular-nums bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-neutral-700 mb-1">Any items from</label>
-                    <select 
+                    <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Any items from</label>
+                    <select
                       value={appliesTo}
                       onChange={(e) => setAppliesTo(e.target.value as DiscountAppliesTo)}
-                      className="w-full h-9 px-3 text-sm border border-neutral-300 rounded-lg outline-none bg-white"
+                      className="w-full h-9 px-3 text-xs text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none bg-[#fdfcf9] focus:border-[#1a1917]"
                     >
                       <option value="specific_products">Specific products</option>
                       <option value="specific_collections">Specific collections</option>
@@ -377,14 +372,14 @@ export function DiscountForm({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-xs font-medium text-neutral-700">At a discounted value</label>
-                  <div className="space-y-2 text-xs">
+                  <label className="block text-xs font-medium text-[#1a1917]">At a discounted value</label>
+                  <div className="space-y-2 text-xs text-[#1a1917]">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="radio"
                         checked={bxyDiscountType === "percentage"}
                         onChange={() => setBxyDiscountType("percentage")}
-                        className="text-neutral-900"
+                        className="accent-[#1a1917]"
                       />
                       <span>Percentage %</span>
                     </label>
@@ -396,7 +391,7 @@ export function DiscountForm({
                           max="100"
                           value={bxyDiscountValue}
                           onChange={(e) => setBxyDiscountValue(Number(e.target.value))}
-                          className="w-full h-8 px-2 text-sm border border-neutral-300 rounded-lg outline-none"
+                          className="w-full h-8 px-2.5 text-xs font-mono tabular-nums bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
                         />
                       </div>
                     )}
@@ -405,7 +400,7 @@ export function DiscountForm({
                         type="radio"
                         checked={bxyDiscountType === "amount"}
                         onChange={() => setBxyDiscountType("amount")}
-                        className="text-neutral-900"
+                        className="accent-[#1a1917]"
                       />
                       <span>Amount off each ({currencySymbol})</span>
                     </label>
@@ -414,7 +409,7 @@ export function DiscountForm({
                         type="radio"
                         checked={bxyDiscountType === "free"}
                         onChange={() => setBxyDiscountType("free")}
-                        className="text-neutral-900"
+                        className="accent-[#1a1917]"
                       />
                       <span>Free</span>
                     </label>
@@ -422,12 +417,12 @@ export function DiscountForm({
                 </div>
 
                 <div className="pt-3">
-                  <label className="flex items-center gap-2 text-xs cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-[#1a1917] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={typeof bxyMaxUses === "number"}
                       onChange={(e) => setBxyMaxUses(e.target.checked ? 1 : "")}
-                      className="rounded text-neutral-900"
+                      className="rounded accent-[#1a1917]"
                     />
                     <span>Set a maximum number of uses per order</span>
                   </label>
@@ -438,7 +433,7 @@ export function DiscountForm({
                         min="1"
                         value={bxyMaxUses}
                         onChange={(e) => setBxyMaxUses(Number(e.target.value))}
-                        className="w-full h-8 px-2 text-sm border border-neutral-300 rounded-lg outline-none"
+                        className="w-full h-8 px-2.5 text-xs font-mono tabular-nums bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
                       />
                     </div>
                   )}
@@ -446,33 +441,31 @@ export function DiscountForm({
               </div>
             </div>
           ) : discountType === "free_shipping" ? (
-            <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">Countries</h3>
-              <p className="text-xs text-neutral-600 mb-3">Applies to standard shipping rates for all customer destinations.</p>
-              <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200/80 text-xs text-neutral-700 flex items-center gap-2">
-                <svg className="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                </svg>
+            <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+              <h3 className="text-xs font-semibold text-[#1a1917] mb-1.5">Countries</h3>
+              <p className="text-xs text-[#5c5952] mb-3">Applies to standard shipping rates for all customer destinations.</p>
+              <div className="p-3 bg-[#f0f7f2] rounded-lg border border-[#cfe5d5] text-xs text-[#166534] flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#15803d]" strokeWidth={1.5} />
                 All countries and shipping zones enabled by default
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Discount value</h3>
+            <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+              <h3 className="text-xs font-semibold text-[#1a1917] mb-3">Discount value</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                 <div>
-                  <label className="block text-xs font-medium text-neutral-700 mb-1">Value type</label>
+                  <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Value type</label>
                   <select
                     value={valueType}
                     onChange={(e) => setValueType(e.target.value as DiscountValueType)}
-                    className="w-full h-9 px-3 text-sm border border-neutral-300 rounded-lg outline-none bg-white"
+                    className="w-full h-9 px-3 text-xs text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none bg-[#fdfcf9] focus:border-[#1a1917]"
                   >
                     <option value="percentage">Percentage</option>
                     <option value="fixed_amount">Fixed amount ({currencySymbol})</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-neutral-700 mb-1">
+                  <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
                     Value {valueType === "percentage" ? "(%)" : `(${currencySymbol})`}
                   </label>
                   <div className="relative">
@@ -482,9 +475,9 @@ export function DiscountForm({
                       max={valueType === "percentage" ? "100" : undefined}
                       value={discountValue}
                       onChange={(e) => setDiscountValue(Number(e.target.value))}
-                      className="w-full h-9 pl-3 pr-8 text-sm border border-neutral-300 rounded-lg outline-none"
+                      className="w-full h-9 pl-3 pr-10 text-xs font-mono tabular-nums bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
                     />
-                    <span className="absolute right-3 top-2 text-xs text-neutral-600">
+                    <span className="absolute right-3 top-2.5 text-[11px] font-mono text-[#68645b]">
                       {valueType === "percentage" ? "%" : currencySymbol}
                     </span>
                   </div>
@@ -492,12 +485,12 @@ export function DiscountForm({
               </div>
 
               {discountType === "amount_off_product" && (
-                <div className="pt-3 border-t border-neutral-100">
-                  <label className="block text-xs font-medium text-neutral-700 mb-1.5">Applies to</label>
+                <div className="pt-3 border-t border-[#e4e2da]">
+                  <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Applies to</label>
                   <select
                     value={appliesTo}
                     onChange={(e) => setAppliesTo(e.target.value as DiscountAppliesTo)}
-                    className="w-full h-9 px-3 text-sm border border-neutral-300 rounded-lg outline-none bg-white mb-3"
+                    className="w-full h-9 px-3 text-xs text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none bg-[#fdfcf9] focus:border-[#1a1917] mb-3"
                   >
                     <option value="specific_collections">Specific collections</option>
                     <option value="specific_products">Specific products</option>
@@ -505,18 +498,18 @@ export function DiscountForm({
 
                   <div className="flex gap-2">
                     <div className="relative flex-1">
-                      <span className="absolute left-3 top-2.5 text-neutral-600">🔍</span>
+                      <Search className="w-3.5 h-3.5 text-[#68645b] absolute left-3 top-2.5 pointer-events-none" strokeWidth={1.5} />
                       <input
                         type="text"
                         value={searchTarget}
                         onChange={(e) => setSearchTarget(e.target.value)}
                         placeholder={appliesTo === "specific_collections" ? "Search collections" : "Search products"}
-                        className="w-full h-9 pl-8 pr-3 text-xs border border-neutral-300 rounded-lg outline-none"
+                        className="w-full h-9 pl-8 pr-3 text-xs bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
                       />
                     </div>
                     <button
                       type="button"
-                      className="px-3.5 h-9 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-300 rounded-lg text-xs font-medium text-neutral-700 transition-colors"
+                      className="px-3.5 h-9 bg-[#efeee8] hover:bg-[#e8e6de] border border-[#dcd9cf] rounded-lg text-xs font-medium text-[#1a1917] transition-colors"
                     >
                       Browse
                     </button>
@@ -527,12 +520,12 @@ export function DiscountForm({
           )}
 
           {/* Card 3: Eligibility */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Eligibility</h3>
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <h3 className="text-xs font-semibold text-[#1a1917] mb-3">Eligibility</h3>
             <select
               value={eligibility}
               onChange={(e) => setEligibility(e.target.value as DiscountEligibility)}
-              className="w-full h-9 px-3 text-sm border border-neutral-300 rounded-lg outline-none bg-white"
+              className="w-full h-9 px-3 text-xs text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none bg-[#fdfcf9] focus:border-[#1a1917]"
             >
               <option value="all">All customers</option>
               <option value="customer_segments">Specific customer segments</option>
@@ -540,19 +533,19 @@ export function DiscountForm({
             </select>
           </div>
 
-          {/* Card 4: Minimum Purchase Requirements */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Minimum purchase requirements</h3>
-            <div className="space-y-3 text-xs">
+          {/* Card 4: Minimum purchase requirements */}
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <h3 className="text-xs font-semibold text-[#1a1917] mb-3">Minimum purchase requirements</h3>
+            <div className="space-y-3 text-xs text-[#1a1917]">
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="radio"
                   name="minReq"
                   checked={minReqType === "none"}
                   onChange={() => setMinReqType("none")}
-                  className="text-neutral-900 focus:ring-neutral-900"
+                  className="accent-[#1a1917]"
                 />
-                <span className="text-neutral-800">No minimum requirements</span>
+                <span>No minimum requirements</span>
               </label>
 
               <label className="flex items-center gap-2.5 cursor-pointer">
@@ -561,9 +554,9 @@ export function DiscountForm({
                   name="minReq"
                   checked={minReqType === "min_amount"}
                   onChange={() => setMinReqType("min_amount")}
-                  className="text-neutral-900 focus:ring-neutral-900"
+                  className="accent-[#1a1917]"
                 />
-                <span className="text-neutral-800">Minimum purchase amount ({currencySymbol})</span>
+                <span>Minimum purchase amount ({currencySymbol})</span>
               </label>
               {minReqType === "min_amount" && (
                 <div className="pl-6 w-48">
@@ -572,7 +565,7 @@ export function DiscountForm({
                     min="1"
                     value={minReqValue}
                     onChange={(e) => setMinReqValue(Number(e.target.value))}
-                    className="w-full h-8 px-2 text-xs border border-neutral-300 rounded-lg outline-none"
+                    className="w-full h-8 px-2.5 text-xs font-mono tabular-nums bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
                   />
                 </div>
               )}
@@ -583,9 +576,9 @@ export function DiscountForm({
                   name="minReq"
                   checked={minReqType === "min_quantity"}
                   onChange={() => setMinReqType("min_quantity")}
-                  className="text-neutral-900 focus:ring-neutral-900"
+                  className="accent-[#1a1917]"
                 />
-                <span className="text-neutral-800">Minimum quantity of items</span>
+                <span>Minimum quantity of items</span>
               </label>
               {minReqType === "min_quantity" && (
                 <div className="pl-6 w-48">
@@ -594,26 +587,26 @@ export function DiscountForm({
                     min="1"
                     value={minReqValue}
                     onChange={(e) => setMinReqValue(Number(e.target.value))}
-                    className="w-full h-8 px-2 text-xs border border-neutral-300 rounded-lg outline-none"
+                    className="w-full h-8 px-2.5 text-xs font-mono tabular-nums bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
                   />
                 </div>
               )}
             </div>
           </div>
 
-          {/* Card 5: Maximum Discount Uses */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Maximum discount uses</h3>
-            <div className="space-y-3 text-xs">
+          {/* Card 5: Maximum discount uses */}
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <h3 className="text-xs font-semibold text-[#1a1917] mb-3">Maximum discount uses</h3>
+            <div className="space-y-3 text-xs text-[#1a1917]">
               <div>
                 <label className="flex items-center gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={limitTotalUses}
                     onChange={(e) => setLimitTotalUses(e.target.checked)}
-                    className="rounded text-neutral-900"
+                    className="rounded accent-[#1a1917]"
                   />
-                  <span className="text-neutral-800">Limit number of times this discount can be used in total</span>
+                  <span>Limit number of times this discount can be used in total</span>
                 </label>
                 {limitTotalUses && (
                   <div className="pl-6 pt-2 w-48">
@@ -622,7 +615,7 @@ export function DiscountForm({
                       min="1"
                       value={totalUsageLimit}
                       onChange={(e) => setTotalUsageLimit(Number(e.target.value))}
-                      className="w-full h-8 px-2 text-xs border border-neutral-300 rounded-lg outline-none"
+                      className="w-full h-8 px-2.5 text-xs font-mono tabular-nums bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
                     />
                   </div>
                 )}
@@ -633,101 +626,102 @@ export function DiscountForm({
                   type="checkbox"
                   checked={limitPerCustomer}
                   onChange={(e) => setLimitPerCustomer(e.target.checked)}
-                  className="rounded text-neutral-900"
+                  className="rounded accent-[#1a1917]"
                 />
-                <span className="text-neutral-800">Limit to one use per customer</span>
+                <span>Limit to one use per customer</span>
               </label>
             </div>
           </div>
 
           {/* Card 6: Combinations */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
             <div className="flex items-center justify-between mb-1">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Combinations</h3>
-              <span className="text-neutral-600 text-xs">⊕</span>
+              <h3 className="text-xs font-semibold text-[#1a1917]">Combinations</h3>
+              <Layers className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />
             </div>
-            <p className="text-xs text-neutral-500 mb-3">
-              This discount won&apos;t combine with other product, order, or shipping discounts unless selected below.
+            <p className="text-xs text-[#5c5952] mb-3">
+              This discount applies standalone unless combined with selected discount types below.
             </p>
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2 text-xs text-[#1a1917]">
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={combineProduct}
                   onChange={(e) => setCombineProduct(e.target.checked)}
-                  className="rounded text-neutral-900"
+                  className="rounded accent-[#1a1917]"
                 />
-                <span className="text-neutral-800">Product discounts</span>
+                <span>Product discounts</span>
               </label>
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={combineOrder}
                   onChange={(e) => setCombineOrder(e.target.checked)}
-                  className="rounded text-neutral-900"
+                  className="rounded accent-[#1a1917]"
                 />
-                <span className="text-neutral-800">Order discounts</span>
+                <span>Order discounts</span>
               </label>
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={combineShipping}
                   onChange={(e) => setCombineShipping(e.target.checked)}
-                  className="rounded text-neutral-900"
+                  className="rounded accent-[#1a1917]"
                 />
-                <span className="text-neutral-800">Shipping discounts</span>
+                <span>Shipping discounts</span>
               </label>
             </div>
           </div>
 
           {/* Card 7: Schedule */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Schedule</h3>
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <h3 className="text-xs font-semibold text-[#1a1917] mb-3">Schedule</h3>
             <div className="flex flex-wrap items-center gap-3 text-xs mb-3">
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="h-8 px-2 border border-neutral-300 rounded-lg outline-none"
+                className="h-8 px-2.5 bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917] tabular-nums"
               />
               <input
                 type="time"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="h-8 px-2 border border-neutral-300 rounded-lg outline-none"
+                className="h-8 px-2.5 bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917] tabular-nums"
               />
-              <span className="px-2 py-1 rounded bg-neutral-100 text-neutral-500 font-mono text-[10px]">
+              <span className="px-2 py-1 rounded-md bg-[#efeee8] border border-[#e4e2da] text-[#5c5952] font-mono text-[11px]">
                 GMT+5
               </span>
               {!hasEndDate && (
                 <button
                   type="button"
                   onClick={() => setHasEndDate(true)}
-                  className="text-xs font-medium text-blue-600 hover:text-blue-700 transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#1a1917] hover:underline transition-colors"
                 >
-                  + Set end date
+                  <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  Set end date
                 </button>
               )}
             </div>
 
             {hasEndDate && (
-              <div className="flex flex-wrap items-center gap-3 text-xs pt-3 border-t border-neutral-100">
+              <div className="flex flex-wrap items-center gap-3 text-xs pt-3 border-t border-[#e4e2da]">
                 <input
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="h-8 px-2 border border-neutral-300 rounded-lg outline-none"
+                  className="h-8 px-2.5 bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917] tabular-nums"
                 />
                 <input
                   type="time"
                   value={endTime}
                   onChange={(e) => setEndTime(e.target.value)}
-                  className="h-8 px-2 border border-neutral-300 rounded-lg outline-none"
+                  className="h-8 px-2.5 bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917] tabular-nums"
                 />
                 <button
                   type="button"
                   onClick={() => setHasEndDate(false)}
-                  className="text-xs text-red-500 hover:text-red-600"
+                  className="text-xs font-medium text-[#991b1b] hover:underline"
                 >
                   Remove end date
                 </button>
@@ -736,93 +730,101 @@ export function DiscountForm({
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Summary & Metadata (4 cols) */}
+        {/* Right column: summary & metadata (4 cols) */}
         <div className="lg:col-span-4 flex flex-col gap-5 sticky top-20">
-          
-          {/* Summary Card */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <div className="text-xs font-bold text-neutral-900 tracking-tight">
+
+          {/* Summary card */}
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <div className="text-sm font-semibold text-[#1a1917] tracking-tight font-mono">
               {method === "code" ? (code.trim() ? code : "No discount code yet") : (title.trim() ? title : "Automatic discount")}
             </div>
-            <div className="text-[11px] text-neutral-600 mt-0.5">
+            <div className="text-xs text-[#5c5952] mt-1">
               {method === "code" ? "Code" : "Automatic"}
             </div>
           </div>
 
-          {/* Type Card */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <div className="text-xs text-neutral-500 font-medium mb-1">Type</div>
-            <div className="text-sm font-semibold text-neutral-900 mb-1">{getTypeName()}</div>
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-700 text-[11px] font-medium">
-              🏷️ Product discount
+          {/* Type card */}
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <div className="text-xs text-[#5c5952] font-medium mb-1">Type</div>
+            <div className="text-sm font-semibold text-[#1a1917] mb-2">{getTypeName()}</div>
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#efeee8] border border-[#e4e2da] text-[#1a1917] text-[11px] font-medium">
+              <Tag className="w-3 h-3 text-[#5c5952]" strokeWidth={1.5} />
+              Product discount
             </div>
           </div>
 
-          {/* Details Card */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <div className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Details</div>
-            <ul className="space-y-2 text-xs text-neutral-700">
+          {/* Details card */}
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <div className="text-xs font-semibold text-[#1a1917] mb-3">Details</div>
+            <ul className="space-y-2 text-xs text-[#5c5952]">
               <li className="flex items-start gap-2">
-                <span className="text-neutral-600">•</span>
+                <span className="w-1 h-1 rounded-full bg-[#68645b] mt-1.5 shrink-0" />
                 <span>{eligibility === "all" ? "All customers" : "Selected customer groups"}</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-600">•</span>
+                <span className="w-1 h-1 rounded-full bg-[#68645b] mt-1.5 shrink-0" />
                 <span>For Online Store &amp; Point of Sale</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-600">•</span>
-                <span>
-                  {minReqType === "none" 
-                    ? "No minimum purchase requirement" 
-                    : minReqType === "min_amount" 
-                    ? `${currencySymbol} ${minReqValue} minimum purchase` 
+                <span className="w-1 h-1 rounded-full bg-[#68645b] mt-1.5 shrink-0" />
+                <span className="tabular-nums">
+                  {minReqType === "none"
+                    ? "No minimum purchase requirement"
+                    : minReqType === "min_amount"
+                    ? `${currencySymbol} ${minReqValue} minimum purchase`
                     : `${minReqValue} items minimum purchase`}
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-600">•</span>
-                <span>
+                <span className="w-1 h-1 rounded-full bg-[#68645b] mt-1.5 shrink-0" />
+                <span className="tabular-nums">
                   {limitTotalUses ? `Limit of ${totalUsageLimit} total uses` : "No usage limits"}
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-600">•</span>
+                <span className="w-1 h-1 rounded-full bg-[#68645b] mt-1.5 shrink-0" />
                 <span>
-                  {combineProduct || combineOrder || combineShipping 
-                    ? "Can combine with selected discounts" 
-                    : "Can't combine with other discounts"}
+                  {combineProduct || combineOrder || combineShipping
+                    ? "Combines with selected discounts"
+                    : "Standalone discount"}
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-neutral-600">•</span>
-                <span>Active from today ({startDate})</span>
+                <span className="w-1 h-1 rounded-full bg-[#68645b] mt-1.5 shrink-0" />
+                <span className="tabular-nums">Active from {startDate}</span>
               </li>
             </ul>
           </div>
 
-          {/* Sales Channel Access */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <div className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Sales channel access</div>
-            <label className="flex items-center gap-2.5 text-xs text-neutral-700 cursor-pointer">
+          {/* Sales channel access */}
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <div className="text-xs font-semibold text-[#1a1917] mb-3">Sales channel access</div>
+            <label className="flex items-center gap-2.5 text-xs text-[#1a1917] cursor-pointer">
               <input
                 type="checkbox"
                 checked={featureOnChannels}
                 onChange={(e) => setFeatureOnChannels(e.target.checked)}
-                className="rounded text-neutral-900"
+                className="rounded accent-[#1a1917]"
               />
               <span>Allow discount to be featured on selected channels</span>
             </label>
           </div>
 
           {/* Tags */}
-          <div className="bg-white rounded-xl border border-neutral-200/90 p-5 shadow-2xs">
-            <div className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">Tags</div>
-            <div className="flex flex-wrap gap-1.5 mb-2">
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+            <div className="text-xs font-semibold text-[#1a1917] mb-2">Tags</div>
+            <div className="flex flex-wrap gap-1.5 mb-2.5">
               {tags.map((t) => (
-                <span key={t} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-neutral-100 text-neutral-800 text-[11px]">
+                <span key={t} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#efeee8] border border-[#e4e2da] text-[#1a1917] text-[11px]">
                   {t}
-                  <button type="button" onClick={() => handleRemoveTag(t)} className="text-neutral-600 hover:text-neutral-700">×</button>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveTag(t)}
+                    aria-label={`Remove ${t}`}
+                    className="text-[#5c5952] hover:text-[#1a1917]"
+                  >
+                    <X className="w-3 h-3" strokeWidth={1.5} />
+                  </button>
                 </span>
               ))}
             </div>
@@ -831,8 +833,8 @@ export function DiscountForm({
               value={newTagInput}
               onChange={(e) => setNewTagInput(e.target.value)}
               onKeyDown={handleAddTag}
-              placeholder="+ Add tags (Press Enter)"
-              className="w-full h-8 px-2.5 text-xs border border-neutral-300 rounded-lg outline-none"
+              placeholder="Add tags (press Enter)"
+              className="w-full h-8 px-2.5 text-xs bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917]"
             />
           </div>
 

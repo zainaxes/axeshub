@@ -4,6 +4,8 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { Check, MessageSquare, X } from "lucide-react";
+import { sanitizeDigitsOnly } from "@/lib/validation/auth-inputs";
 
 export default function AuthPage() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -46,7 +48,7 @@ export default function AuthPage() {
         setForgotSuccess(true);
       }
     } catch {
-      setForgotError("Unable to send reset email. Please try again or contact support.");
+      setForgotError("Unable to send reset email. Please try again.");
     } finally {
       setForgotLoading(false);
     }
@@ -71,7 +73,7 @@ export default function AuthPage() {
       });
 
       if (error) {
-        setError(error.message || "Invalid email or password. Please try again.");
+        setError(error.message || "Invalid email or password.");
         setLoading(false);
         return;
       }
@@ -90,111 +92,99 @@ export default function AuthPage() {
     setSignupLoading(true);
 
     try {
-      const formspreeRes = await fetch("https://formspree.io/f/myezqyew", {
+      const leadRes = await fetch("/api/marketing/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          storeName: signupStoreName,
+          name: signupStoreName,
           email: signupEmail,
-          whatsapp: signupWhatsapp,
-          type: "store-registration",
-          submittedAt: new Date().toISOString(),
-          brand: "ZEDOT",
+          message: signupWhatsapp ? `Early Access store signup | WhatsApp: ${signupWhatsapp}` : "Early Access store signup",
+          interests: ["Free Early Access"],
+          source: "/login",
         }),
       });
 
-      if (!formspreeRes.ok) {
-        console.warn("Notice:", formspreeRes.statusText);
+      if (!leadRes.ok) {
+        console.warn("Lead capture notice:", leadRes.statusText);
       }
 
       setSignupSuccess(true);
       setSignupLoading(false);
 
       setTimeout(() => {
-        router.push(`/create-store?email=${encodeURIComponent(signupEmail)}&name=${encodeURIComponent(signupStoreName)}`);
-      }, 1000);
+        router.push(
+          `/create-store?email=${encodeURIComponent(signupEmail)}&name=${encodeURIComponent(signupStoreName)}`
+        );
+      }, 900);
     } catch {
-      setSignupError("Registration received. Redirecting to store setup...");
+      setSignupError("Redirecting to store setup.");
       setTimeout(() => {
-        router.push("/create-store");
-      }, 1000);
+        router.push(
+          `/create-store?email=${encodeURIComponent(signupEmail)}&name=${encodeURIComponent(signupStoreName)}`
+        );
+      }, 900);
     }
   }
 
   return (
-    <div
-      className="min-h-screen bg-[#050505] text-[#f5f5f5] flex flex-col justify-between selection:bg-white selection:text-black relative overflow-hidden"
-    >
-      {/* Background Ambience: Pure Monochrome */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
-
-      {/* Top Header */}
-      <header className="w-full px-6 py-4 flex items-center justify-between z-20 border-b border-white/[0.06] bg-black/40 backdrop-blur-md">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20">
-            <img src="/zedot-logo.png" alt="ZEDOT" className="w-full h-full object-cover" />
-          </div>
-          <div>
-            <span className="text-lg font-bold tracking-tight text-white group-hover:opacity-80 transition-opacity">
-              ZEDOT
-            </span>
-            <span className="text-[10px] block text-emerald-400 font-medium">
-              Commerce, Built In.
-            </span>
-          </div>
+    <div className="min-h-screen bg-[#c8c2cf] text-[#101214] flex flex-col justify-between">
+      {/* Top Bar */}
+      <header className="w-full px-6 h-16 flex items-center justify-between border-b border-black/15 bg-[#ffffff]">
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="w-7 h-7 rounded-md overflow-hidden border border-black/15 bg-[#f3f3f3]">
+            <img src="/axes-hub-logo.png" alt="Axes Hub" className="w-full h-full object-cover" />
+          </span>
+          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#101214]">
+            Axes Hub
+          </span>
         </Link>
 
         <div className="flex items-center gap-3">
-          <a
-            href="https://wa.me/923215925249"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:flex items-center gap-1.5 text-xs text-white/70 hover:text-white transition-colors px-3 py-1.5 rounded-full border border-white/10 hover:border-white/30"
+          <Link
+            href="/contact"
+            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-black/20 bg-[#ffffff] hover:bg-[#f3f3f3] text-xs font-medium text-[#4e4b52] hover:text-[#101214] transition-colors"
           >
-            <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M12.001 2C6.477 2 2 6.477 2 12c0 1.891.526 3.662 1.442 5.177L2 22l4.982-1.411A9.957 9.957 0 0012 22c5.524 0 10-4.477 10-10s-4.476-10-10-10zm5.419 14.167c-.226.634-1.312 1.218-1.808 1.272-.496.054-1.127.079-3.488-.9-2.844-1.179-4.66-4.088-4.802-4.276-.142-.188-1.151-1.534-1.151-2.926 0-1.392.73-2.076.988-2.36.258-.284.563-.355.75-.355.188 0 .375.002.539.01.175.008.411-.067.643.491.24.577.82 2.003.892 2.148.072.145.12.316.024.508-.096.192-.144.312-.288.484-.144.172-.303.384-.433.516-.144.144-.294.3-.127.587.168.288.745 1.229 1.6 1.99 1.102.981 2.03 1.285 2.318 1.429.288.144.456.12.624-.072.168-.192.72-.841.912-1.129.192-.288.384-.24.648-.144.264.096 1.68.792 1.968.936.288.144.48.216.552.336.072.12.072.696-.154 1.33z" />
-            </svg>
-            <span>WhatsApp Support</span>
-          </a>
+            <MessageSquare className="w-3.5 h-3.5 stroke-[1.5]" />
+            <span>Support</span>
+          </Link>
           <Link
             href="/"
-            className="text-xs text-white/60 hover:text-white transition-colors px-3 py-1.5 rounded-full border border-white/10 hover:border-white/30"
+            className="inline-flex items-center h-8 px-3 rounded-lg border border-black/20 bg-[#ffffff] hover:bg-[#f3f3f3] text-xs font-medium text-[#4e4b52] hover:text-[#101214] transition-colors"
           >
-            Back to Site
+            Back to site
           </Link>
         </div>
       </header>
 
-      {/* Main Authentication Card */}
-      <main className="flex-1 flex items-center justify-center px-4 py-12 z-10">
-        <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0d0d0d] p-7 sm:p-9 shadow-2xl relative">
-          {/* Brand Heading & Taglines */}
-          <div className="text-center mb-6">
-            <div className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold mb-3">
-              Why Buy What Should Be Built In?
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">
-              {mode === "signin" ? "Sign In to ZEDOT" : "Launch with ZEDOT"}
+      {/* Main Card */}
+      <main className="flex-1 flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md rounded-2xl border border-black/15 bg-[#ffffff] p-6 sm:p-8 shadow-[0_8px_24px_rgba(16,18,20,0.08)]">
+          <div className="mb-6 space-y-1.5">
+            <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#101214]">
+              {mode === "signin" ? "Merchant sign in" : "Register a store"}
             </h1>
-            <p className="text-xs text-white/60">
-              Built Around Your Business. Not Around Apps.
+            <p className="text-sm text-[#4e4b52]">
+              {mode === "signin"
+                ? "Access your store dashboard, orders, and POS registers."
+                : "Reserve your store name and continue to setup."}
             </p>
           </div>
 
-          {/* Tab Switcher */}
-          <div className="grid grid-cols-2 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] mb-6">
+          {/* Mode Tabs */}
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#f3f3f3] border border-black/10 mb-6">
             <button
               type="button"
               onClick={() => {
                 setMode("signin");
                 setError(null);
               }}
-              className={`py-2 text-xs font-semibold rounded-lg transition-all ${mode === "signin"
-                  ? "bg-white text-black shadow-md"
-                  : "text-white/60 hover:text-white"
-                }`}
+              className={`h-8 text-xs font-medium rounded-md cursor-pointer transition-colors ${
+                mode === "signin"
+                  ? "bg-[#ffffff] text-[#101214] border border-black/15"
+                  : "text-[#4e4b52] hover:text-[#101214]"
+              }`}
             >
-              Sign In
+              Sign in
             </button>
             <button
               type="button"
@@ -202,32 +192,30 @@ export default function AuthPage() {
                 setMode("signup");
                 setError(null);
               }}
-              className={`py-2 text-xs font-semibold rounded-lg transition-all ${mode === "signup"
-                  ? "bg-white text-black shadow-md"
-                  : "text-white/60 hover:text-white"
-                }`}
+              className={`h-8 text-xs font-medium rounded-md cursor-pointer transition-colors ${
+                mode === "signup"
+                  ? "bg-[#ffffff] text-[#101214] border border-black/15"
+                  : "text-[#4e4b52] hover:text-[#101214]"
+              }`}
             >
-              New Store
+              New store
             </button>
           </div>
 
-          {/* Mode 1: Sign In Form */}
+          {/* Mode 1: Sign In */}
           {mode === "signin" && (
             <form onSubmit={handleSignIn} className="space-y-4">
               {error && (
                 <div
-                  className="rounded-xl border border-red-500/30 bg-red-950/40 px-3.5 py-2.5 text-xs text-red-700"
+                  className="rounded-lg border border-[#fecaca] bg-[#fef2f2] px-3.5 py-2.5 text-xs text-[#991b1b]"
                   role="alert"
                 >
                   {error}
                 </div>
               )}
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1.5"
-                >
+              <div className="space-y-1.5">
+                <label htmlFor="email" className="block text-[13px] font-medium text-[#101214]">
                   Email
                 </label>
                 <input
@@ -238,16 +226,13 @@ export default function AuthPage() {
                   required
                   autoComplete="email"
                   placeholder="name@company.com"
-                  className="block w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none transition-colors"
+                  className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
                 />
               </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label
-                    htmlFor="password"
-                    className="block text-[11px] font-semibold uppercase tracking-wider text-white/60"
-                  >
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label htmlFor="password" className="block text-[13px] font-medium text-[#101214]">
                     Password
                   </label>
                   <button
@@ -256,9 +241,9 @@ export default function AuthPage() {
                       setForgotEmail(email);
                       setShowForgotModal(true);
                     }}
-                    className="text-[10px] text-white/50 hover:text-white transition-colors"
+                    className="text-xs text-[#4e4b52] hover:text-[#101214] cursor-pointer"
                   >
-                    Forgot password?
+                    Forgot password
                   </button>
                 </div>
                 <input
@@ -268,50 +253,43 @@ export default function AuthPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   autoComplete="current-password"
-                  placeholder="••••••••••••"
-                  className="block w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none transition-colors"
+                  placeholder="Password"
+                  className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-white hover:bg-neutral-200 text-black py-3 text-xs font-bold uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md mt-2"
+                className="w-full h-10 rounded-lg bg-[#101214] hover:bg-[#000000] text-[#ffffff] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
               >
-                {loading ? "Signing in..." : "Sign In to Dashboard"}
+                {loading ? "Signing in" : "Sign in to dashboard"}
               </button>
             </form>
           )}
 
-          {/* Mode 2: Create Store Form */}
+          {/* Mode 2: Register Store */}
           {mode === "signup" && (
             <div>
               {signupSuccess ? (
-                <div className="text-center py-6">
-                  <div className="w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-3 text-white text-lg">
-                    ✓
+                <div className="text-center py-6 space-y-2">
+                  <div className="w-10 h-10 rounded-lg bg-[#006b6b]/10 border border-[#006b6b]/25 flex items-center justify-center mx-auto text-[#006b6b]">
+                    <Check className="w-4 h-4 stroke-[1.5]" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-1">
-                    Store Registered
-                  </h3>
-                  <p className="text-xs text-white/60">
-                    Setting up your store workspace...
-                  </p>
+                  <h2 className="text-base font-medium text-[#101214]">Store registered</h2>
+                  <p className="text-xs text-[#4e4b52]">Opening store setup.</p>
                 </div>
               ) : (
                 <form onSubmit={handleEarlyAccessSignUp} className="space-y-4">
                   {signupError && (
-                    <div className="rounded-xl border border-white/20 bg-white/5 px-3.5 py-2.5 text-xs text-white/80">
+                    <div className="rounded-lg border border-black/15 bg-[#f3f3f3] px-3.5 py-2.5 text-xs text-[#101214]">
                       {signupError}
                     </div>
                   )}
 
-                  <div>
-                    <label
-                      htmlFor="storeName"
-                      className="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1.5"
-                    >
-                      Store Name
+                  <div className="space-y-1.5">
+                    <label htmlFor="storeName" className="block text-[13px] font-medium text-[#101214]">
+                      Store name
                     </label>
                     <input
                       id="storeName"
@@ -319,16 +297,13 @@ export default function AuthPage() {
                       value={signupStoreName}
                       onChange={(e) => setSignupStoreName(e.target.value)}
                       required
-                      placeholder="Store name"
-                      className="block w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none transition-colors"
+                      placeholder="Khaadi Pulse"
+                      className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
                     />
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="signupEmail"
-                      className="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1.5"
-                    >
+                  <div className="space-y-1.5">
+                    <label htmlFor="signupEmail" className="block text-[13px] font-medium text-[#101214]">
                       Email
                     </label>
                     <input
@@ -338,34 +313,33 @@ export default function AuthPage() {
                       onChange={(e) => setSignupEmail(e.target.value)}
                       required
                       placeholder="name@company.com"
-                      className="block w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none transition-colors"
+                      className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
                     />
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="signupWhatsapp"
-                      className="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1.5"
-                    >
-                      WhatsApp Number
+                  <div className="space-y-1.5">
+                    <label htmlFor="signupWhatsapp" className="block text-[13px] font-medium text-[#101214]">
+                      WhatsApp number
                     </label>
                     <input
                       id="signupWhatsapp"
                       type="tel"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
                       value={signupWhatsapp}
-                      onChange={(e) => setSignupWhatsapp(e.target.value)}
+                      onChange={(e) => setSignupWhatsapp(sanitizeDigitsOnly(e.target.value))}
                       required
                       placeholder="03001234567"
-                      className="block w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none transition-colors"
+                      className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm font-mono text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none tabular-nums"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={signupLoading}
-                    className="w-full rounded-xl bg-white hover:bg-neutral-200 text-black py-3 text-xs font-bold uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md mt-2"
+                    className="w-full h-10 rounded-lg bg-[#101214] hover:bg-[#000000] text-[#ffffff] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
                   >
-                    {signupLoading ? "Registering..." : "Continue to Store Setup"}
+                    {signupLoading ? "Registering" : "Continue to store setup"}
                   </button>
                 </form>
               )}
@@ -374,32 +348,24 @@ export default function AuthPage() {
         </div>
       </main>
 
-      {/* Footer Credits */}
-      <footer className="w-full px-6 py-6 border-t border-white/[0.06] bg-black/50 backdrop-blur-md z-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+      {/* Footer */}
+      <footer className="w-full px-6 py-5 border-t border-black/15 bg-[#ffffff] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#65626a]">
         <div>
-          <span>Powered by </span>
-          <strong className="text-white">ZEDOT</strong>
-          <span> • Created by </span>
-          <strong className="text-white">Zain ul Abidin</strong>
+          <span>Axes Hub · Created by Zain ul Abidin</span>
         </div>
 
         <div className="flex items-center gap-5">
-          <a
-            href="https://wa.me/923215925249"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-white transition-colors flex items-center gap-1.5"
+          <Link
+            href="/contact"
+            className="hover:text-[#101214] transition-colors"
           >
-            <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M12.001 2C6.477 2 2 6.477 2 12c0 1.891.526 3.662 1.442 5.177L2 22l4.982-1.411A9.957 9.957 0 0012 22c5.524 0 10-4.477 10-10s-4.476-10-10-10zm5.419 14.167c-.226.634-1.312 1.218-1.808 1.272-.496.054-1.127.079-3.488-.9-2.844-1.179-4.66-4.088-4.802-4.276-.142-.188-1.151-1.534-1.151-2.926 0-1.392.73-2.076.988-2.36.258-.284.563-.355.75-.355.188 0 .375.002.539.01.175.008.411-.067.643.491.24.577.82 2.003.892 2.148.072.145.12.316.024.508-.096.192-.144.312-.288.484-.144.172-.303.384-.433.516-.144.144-.294.3-.127.587.168.288.745 1.229 1.6 1.99 1.102.981 2.03 1.285 2.318 1.429.288.144.456.12.624-.072.168-.192.72-.841.912-1.129.192-.288.384-.24.648-.144.264.096 1.68.792 1.968.936.288.144.48.216.552.336.072.12.072.696-.154 1.33z" />
-            </svg>
-            <span>WhatsApp (+923215925249)</span>
-          </a>
+            Support
+          </Link>
           <a
             href="https://www.instagram.com/zainaxes"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white transition-colors"
+            className="hover:text-[#101214] transition-colors"
           >
             Instagram
           </a>
@@ -407,7 +373,7 @@ export default function AuthPage() {
             href="https://www.linkedin.com/in/zainaxes"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white transition-colors"
+            className="hover:text-[#101214] transition-colors"
           >
             LinkedIn
           </a>
@@ -416,10 +382,10 @@ export default function AuthPage() {
 
       {/* Forgot Password Modal */}
       {showForgotModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111111] border border-white/10 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-[#101214]/50 flex items-center justify-center p-4">
+          <div className="bg-[#ffffff] border border-black/15 rounded-2xl p-6 max-w-sm w-full shadow-[0_8px_24px_rgba(16,18,20,0.16)] space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-white">Reset Password</h3>
+              <h2 className="text-base font-medium text-[#101214]">Reset password</h2>
               <button
                 type="button"
                 onClick={() => {
@@ -427,31 +393,32 @@ export default function AuthPage() {
                   setForgotSuccess(false);
                   setForgotError(null);
                 }}
-                className="text-white/40 hover:text-white text-sm"
+                aria-label="Close dialog"
+                className="p-1 rounded-md text-[#65626a] hover:text-[#101214] hover:bg-[#f3f3f3] cursor-pointer"
               >
-                ✕
+                <X className="w-4 h-4 stroke-[1.5]" />
               </button>
             </div>
             {forgotSuccess ? (
               <div className="space-y-4">
-                <p className="text-xs text-emerald-400 leading-relaxed">
-                  A password reset link has been dispatched to <strong>{forgotEmail}</strong>. Please check your inbox.
+                <p className="text-xs text-[#006b6b] leading-relaxed">
+                  A password reset link was sent to <strong>{forgotEmail}</strong>.
                 </p>
                 <button
                   type="button"
                   onClick={() => setShowForgotModal(false)}
-                  className="w-full py-2.5 rounded-xl bg-white text-black font-semibold text-xs"
+                  className="w-full h-9 rounded-lg bg-[#101214] text-[#ffffff] font-medium text-xs cursor-pointer"
                 >
                   Done
                 </button>
               </div>
             ) : (
               <form onSubmit={handleResetPassword} className="space-y-4">
-                <p className="text-xs text-white/60 leading-relaxed">
-                  Enter your registered store email address to receive password recovery instructions.
+                <p className="text-xs text-[#4e4b52] leading-relaxed">
+                  Enter your store owner email address to receive reset instructions.
                 </p>
                 {forgotError && (
-                  <p className="text-xs text-rose-400 bg-rose-950/40 border border-rose-900/60 p-2.5 rounded-lg">
+                  <p className="text-xs text-[#991b1b] bg-[#fef2f2] border border-[#fecaca] p-2.5 rounded-lg">
                     {forgotError}
                   </p>
                 )}
@@ -461,22 +428,22 @@ export default function AuthPage() {
                   onChange={(e) => setForgotEmail(e.target.value)}
                   placeholder="name@company.com"
                   required
-                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:border-white focus:outline-none"
+                  className="w-full h-9 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-xs text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
                 />
                 <div className="flex items-center justify-end gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setShowForgotModal(false)}
-                    className="px-3 py-2 text-xs text-white/60 hover:text-white"
+                    className="h-9 px-3 text-xs font-medium text-[#4e4b52] hover:text-[#101214] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={forgotLoading}
-                    className="px-4 py-2 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors"
+                    className="h-9 px-4 rounded-lg bg-[#101214] hover:bg-[#000000] text-[#ffffff] font-medium text-xs transition-colors cursor-pointer"
                   >
-                    {forgotLoading ? "Sending..." : "Send Reset Link"}
+                    {forgotLoading ? "Sending" : "Send reset link"}
                   </button>
                 </div>
               </form>

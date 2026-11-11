@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { updateStoreSettings } from "@/app/dashboard/settings/actions";
+import { sanitizeDigitsOnly } from "@/lib/validation/auth-inputs";
 
 
 interface SettingsFormProps {
@@ -161,16 +162,16 @@ export function SettingsForm({ store }: SettingsFormProps) {
           </div>
 
           {customDomain && (
-            <div className="rounded-md bg-muted/60 border border-border p-3 text-xs space-y-1.5 font-mono">
-              <div className="font-sans font-semibold text-foreground flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+            <div className="rounded-md bg-[#efeee8] border border-[#e4e2da] p-3 text-xs space-y-1.5 font-mono">
+              <div className="font-sans font-semibold text-[#1a1917] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]"></span>
                 DNS Configuration for {customDomain}:
               </div>
-              <div className="text-muted-foreground font-sans">
+              <div className="text-[#5c5952] font-sans">
                 Add the following DNS record at your domain provider (GoDaddy, Namecheap, Cloudflare):
               </div>
-              <div className="bg-background border border-border rounded px-2.5 py-1.5 text-xs text-foreground select-all">
-                <strong>Type:</strong> CNAME &nbsp;|&nbsp; <strong>Name:</strong> {customDomain.includes(".") && !customDomain.startsWith("www.") ? customDomain.split(".")[0] : "@"} &nbsp;|&nbsp; <strong>Target:</strong> cname.zainaxes.studio
+              <div className="bg-[#fdfcf9] border border-[#dcd9cf] rounded px-2.5 py-1.5 text-xs text-[#1a1917] select-all">
+                <strong>Type:</strong> CNAME &nbsp;|&nbsp; <strong>Name:</strong> {customDomain.includes(".") && !customDomain.startsWith("www.") ? customDomain.split(".")[0] : "@"} &nbsp;|&nbsp; <strong>Target:</strong> {process.env.NEXT_PUBLIC_CNAME_TARGET || "axeshub.zainaxes.com"}
               </div>
               <p className="font-sans text-[11px] text-muted-foreground">
                 Automatic SSL is issued by Cloudflare Edge Gateway within 5-15 minutes once DNS propagates.
@@ -189,9 +190,11 @@ export function SettingsForm({ store }: SettingsFormProps) {
           <input
             id="whatsapp-number"
             type="tel"
+            inputMode="numeric"
+            pattern="[0-9]*"
             value={whatsappNumber}
-            onChange={(e) => setWhatsappNumber(e.target.value)}
-            placeholder="+923001234567"
+            onChange={(e) => setWhatsappNumber(sanitizeDigitsOnly(e.target.value))}
+            placeholder="923001234567"
             className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
           />
           <p className="text-xs text-muted-foreground mt-1">
@@ -226,9 +229,11 @@ export function SettingsForm({ store }: SettingsFormProps) {
           <input
             id="contact-number"
             type="tel"
+            inputMode="numeric"
+            pattern="[0-9]*"
             value={contactNumber}
-            onChange={(e) => setContactNumber(e.target.value)}
-            placeholder="+923001234567"
+            onChange={(e) => setContactNumber(sanitizeDigitsOnly(e.target.value))}
+            placeholder="923001234567"
             className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
           />
         </div>

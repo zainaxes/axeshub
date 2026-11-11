@@ -31,8 +31,11 @@ export default async function CategoriesPage() {
   }));
 
   return (
-    <div>
-      <h1 className="text-2xl font-semibold mb-6">Categories</h1>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Categories</h1>
+        <p className="text-xs text-[#5c5952] mt-0.5">Organize products into storefront collections and display order.</p>
+      </div>
       <CategoryList categories={categoriesWithCount} />
     </div>
   );

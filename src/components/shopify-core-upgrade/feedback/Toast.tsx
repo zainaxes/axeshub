@@ -45,27 +45,23 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg shadow-xl text-sm font-medium transition-all animate-in slide-in-from-bottom-3 duration-200"
-            style={{
-              backgroundColor: '#202223',
-              color: '#ffffff',
-              boxShadow: '0 10px 25px rgba(0,0,0,0.2), 0 0 0 1px rgba(0,0,0,0.1)',
-            }}
+            className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg bg-[#161513] text-[#efe9de] border border-[#262421] shadow-xl text-xs font-medium"
           >
             {toast.type === 'success' && (
-              <span className="text-[#aee9d1]">
-                <CheckIcon size={18} />
+              <span className="text-[#4cc38a]">
+                <CheckIcon size={16} />
               </span>
             )}
             {toast.type === 'critical' && (
-              <span className="text-[#fed3d3]">
-                <AlertCircleIcon size={18} />
+              <span className="text-[#fca5a5]">
+                <AlertCircleIcon size={16} />
               </span>
             )}
             <span className="flex-1">{toast.content}</span>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-white/60 hover:text-white transition ml-2 p-0.5 rounded"
+              aria-label="Dismiss notification"
+              className="text-[#b0a99d] hover:text-[#efe9de] transition-colors ml-2 p-0.5 rounded"
             >
               <CloseIcon size={14} />
             </button>

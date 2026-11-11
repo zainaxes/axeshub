@@ -1,5 +1,5 @@
 /**
- * ZEDOT FLAGSHIP THEMES LIBRARY
+ * Axes Hub FLAGSHIP THEMES LIBRARY
  * 
  * Production Shopify-benchmark commerce themes engineered for public release.
  * Zero demo mockups, zero AI emojis/elements, full production typography,
@@ -17,7 +17,7 @@ import { ThemeDefinition, ThemePreset, GlobalThemeSettings, TemplateDefinition }
 function createGlobalSettings(overrides: Partial<GlobalThemeSettings>): GlobalThemeSettings {
   return {
     brand: {
-      name: "ZEDOT",
+      name: "Axes Hub",
       tagline: "Commerce, Built In.",
       ...overrides.brand,
     },
@@ -291,7 +291,7 @@ export const THEME_HORIZON: ThemeDefinition = {
   slug: "horizon",
   name: "Horizon DTC",
   version: "2.1.0",
-  developer: "Zedot Commerce Systems",
+  developer: "Axes Hub Commerce Systems",
   description: "High-conversion contemporary direct-to-consumer flagship. Engineered with razor-sharp typography, full-bleed hero visuals, dynamic collection drawers, and frictionless 1-click cart drawer architecture.",
   thumbnail: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop",
   capabilities: STANDARD_CAPABILITIES,
@@ -511,7 +511,7 @@ export const THEME_PRESTIGE: ThemeDefinition = {
   slug: "prestige",
   name: "Prestige Atelier",
   version: "2.1.0",
-  developer: "Zedot Commerce Systems",
+  developer: "Axes Hub Commerce Systems",
   description: "Haute luxury storefront featuring museum-grade serif typography, warm alabaster tones, rich gold accents, and artisanal editorial layouts.",
   thumbnail: "https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=800&auto=format&fit=crop",
   capabilities: STANDARD_CAPABILITIES,
@@ -700,7 +700,7 @@ export const THEME_VELOCITY: ThemeDefinition = {
   slug: "velocity",
   name: "Velocity Superstore",
   version: "2.1.0",
-  developer: "Zedot Commerce Systems",
+  developer: "Axes Hub Commerce Systems",
   description: "Engineered for deep catalogs, electronic mega-menus, high-density product grids, speed badges, and lightning-fast search.",
   thumbnail: "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?q=80&w=800&auto=format&fit=crop",
   capabilities: STANDARD_CAPABILITIES,
@@ -902,7 +902,7 @@ export const THEME_MAISON: ThemeDefinition = {
   slug: "maison",
   name: "Maison Botanique",
   version: "2.1.0",
-  developer: "Zedot Commerce Systems",
+  developer: "Axes Hub Commerce Systems",
   description: "Warm organic storefront tailored for apothecary, sustainable living, wellness, and conscious living with terracotta & olive accents.",
   thumbnail: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=800&auto=format&fit=crop",
   capabilities: STANDARD_CAPABILITIES,
@@ -1093,7 +1093,7 @@ export const THEME_CYBERCRAFT: ThemeDefinition = {
   slug: "cybercraft",
   name: "CyberCraft Midnight",
   version: "2.1.0",
-  developer: "Zedot Commerce Systems",
+  developer: "Axes Hub Commerce Systems",
   description: "Pitch-black darkroom aesthetic built for hype streetwear, midnight limited drops, technical apparel, and neon high-contrast accents.",
   thumbnail: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop",
   capabilities: STANDARD_CAPABILITIES,
@@ -1258,7 +1258,7 @@ export const THEME_ZED_PRO: ThemeDefinition = {
   slug: "zed-pro",
   name: "Zed Pro",
   version: "1.0.0",
-  developer: "Zedot Creative Engineering",
+  developer: "Axes Hub Creative Engineering",
   description: "Flagship Star Pro high-fashion interactive circular engine inspired by 11Eleven Store. Features dynamic rotational inertia, front/back garment flip, right-anchored preview card, slide-over obsidian drawer, and seamless view switching between Circle, ROW, Grid, and Store modes.",
   thumbnail: "/img/themes/zed-pro-thumb.jpg",
   badge: "STAR PRO",
@@ -1563,7 +1563,7 @@ export const THEME_SURGE: ThemeDefinition = {
   slug: "surge",
   name: "Surge Dropship",
   version: "1.0.0",
-  developer: "Zedot Commerce Systems",
+  developer: "Axes Hub Commerce Systems",
   description: "Ultra-clean yellow high-contrast dropshipping powerhouse. Zero AI design, premium Syne/DM Sans typography, full-width responsive layout with 20+ section types engineered for maximum conversion.",
   thumbnail: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=800&auto=format&fit=crop",
   capabilities: STANDARD_CAPABILITIES,

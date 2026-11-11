@@ -45,12 +45,15 @@ export default async function EditProductPage(
     .eq("store_id", storeId)
     .order("sort_order");
 
-  // Fetch categories
-  const { data: categories } = await supabase
-    .from("categories")
-    .select("*")
-    .eq("store_id", storeId)
-    .order("sort_order");
+  // Fetch categories and store currency
+  const [{ data: categories }, { data: storeRow }] = await Promise.all([
+    supabase.from("categories").select("*").eq("store_id", storeId).order("sort_order"),
+    supabase.from("stores").select("currency, theme_config").eq("id", storeId).maybeSingle(),
+  ]);
+
+  const currencyCode = String(
+    (storeRow as any)?.currency || (storeRow as any)?.theme_config?.general_settings?.currency || "PKR"
+  ).toUpperCase();
 
   // Format images with public URLs (supports Cloudflare R2 & Supabase)
   const formattedImages = (images ?? []).map((img) => ({
@@ -60,13 +63,14 @@ export default async function EditProductPage(
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-[#202223]">Edit product</h1>
+      <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Edit product</h1>
       <ProductControlPane
         product={product}
         categories={categories ?? []}
         variants={variants ?? []}
         images={formattedImages}
         mode="edit"
+        currencyCode={currencyCode}
       />
     </div>
   );

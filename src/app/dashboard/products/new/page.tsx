@@ -12,17 +12,20 @@ export default async function NewProductPage() {
 
   const client = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch categories
-  const { data: categories } = await client
-    .from("categories")
-    .select("*")
-    .eq("store_id", ctx.storeId)
-    .order("sort_order");
+  // Fetch categories and store currency
+  const [{ data: categories }, { data: storeRow }] = await Promise.all([
+    client.from("categories").select("*").eq("store_id", ctx.storeId).order("sort_order"),
+    client.from("stores").select("currency, theme_config").eq("id", ctx.storeId).maybeSingle(),
+  ]);
+
+  const currencyCode = String(
+    (storeRow as any)?.currency || (storeRow as any)?.theme_config?.general_settings?.currency || "PKR"
+  ).toUpperCase();
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-[#202223]">Add product</h1>
-      <ProductControlPane categories={categories ?? []} mode="create" />
+      <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Add product</h1>
+      <ProductControlPane categories={categories ?? []} mode="create" currencyCode={currencyCode} />
     </div>
   );
 }

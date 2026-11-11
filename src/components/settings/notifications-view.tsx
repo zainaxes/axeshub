@@ -38,7 +38,6 @@ import {
   Lock,
   Globe,
   Sliders,
-  Sparkles,
   Info,
   Clock,
   Smartphone,
@@ -46,6 +45,8 @@ import {
   ExternalLink,
   ShieldCheck,
   Package,
+  X,
+  Check,
 } from "lucide-react";
 
 interface NotificationsViewProps {
@@ -359,53 +360,53 @@ export function NotificationsView({
       {/* Status banner */}
       {statusMessage && (
         <div
-          className={`p-4 rounded-xl flex items-center gap-3 border text-sm transition-all duration-300 ${statusMessage.type === "success"
-              ? "bg-[#e9e9e0] border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/40 dark:border-neutral-700 dark:text-neutral-200"
-              : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200"
+          className={`p-4 rounded-lg flex items-center gap-3 border text-sm transition-colors ${statusMessage.type === "success"
+              ? "bg-[#f0f7f2] border-[#cfe5d5] text-[#166534]"
+              : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
             }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#15803d]" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-600 dark:text-rose-400" />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
           )}
           <span className="font-medium">{statusMessage.text}</span>
         </div>
       )}
 
-      {/* Mobile Push Notifications & Sounds Quick Link (Tasks 69-72) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-sky-500/20 bg-sky-500/5 shadow-sm">
+      {/* Mobile Push Notifications & Sounds Quick Link */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-lg border border-[#e4e2da] bg-[#efeee8]/70">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
-            <Smartphone className="w-5 h-5" />
+          <div className="p-2 rounded-md bg-[#fdfcf9] border border-[#e4e2da] text-[#1a1917]">
+            <Smartphone className="w-5 h-5 text-[#5c5952]" strokeWidth={1.5} />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-foreground">Mobile Push Notifications & Sounds</h3>
-            <p className="text-xs text-muted-foreground">
-              Configure device OS permissions, critical alerts, setup tips, and the zedot Cha-ching tone.
+            <h3 className="text-sm font-semibold text-[#1a1917]">Mobile push notifications and sounds</h3>
+            <p className="text-xs text-[#5c5952]">
+              Configure device OS permissions, critical alerts, setup tips, and the Axes Hub Cha-ching tone.
             </p>
           </div>
         </div>
 
         <Link
           href="/dashboard/settings/notifications/push"
-          className="px-4 py-2 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-muted transition-colors shadow-sm inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+          className="px-4 py-2 text-xs font-medium rounded-md bg-[#fdfcf9] border border-[#dcd9cf] text-[#1a1917] hover:bg-[#e8e6de] transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
         >
-          <span>Configure Push</span>
-          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+          <span>Configure push</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#68645b]" strokeWidth={1.5} />
         </Link>
       </div>
 
       {/* ==================================================================== */}
-      {/* G1. SENDER EMAIL CONFIGURATION (Task 43)                              */}
+      {/* G1. SENDER EMAIL CONFIGURATION                                       */}
       {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
-        <div className="border-b border-border pb-3">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <Mail className="w-5 h-5 text-primary" />
-            Sender Email & Sending Identity
+      <div className="rounded-lg border border-[#e4e2da] bg-[#fdfcf9] p-6 space-y-6">
+        <div className="border-b border-[#e4e2da] pb-3">
+          <h2 className="text-lg font-semibold text-[#1a1917] flex items-center gap-2">
+            <Mail className="w-5 h-5 text-[#5c5952]" strokeWidth={1.5} />
+            Sender email and identity
           </h2>
-          <p className="text-sm text-muted-foreground mt-0.5">
+          <p className="text-sm text-[#5c5952] mt-0.5">
             Configure the email address that appears in the &quot;From&quot; field for your transactional order notifications.
           </p>
         </div>
@@ -413,8 +414,8 @@ export function NotificationsView({
         <form onSubmit={handleSaveSenderEmail} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1">
-                Sender Email Address
+              <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                Sender email address
               </label>
               <input
                 type="email"
@@ -422,43 +423,43 @@ export function NotificationsView({
                 value={senderEmail}
                 onChange={(e) => setSenderEmail(e.target.value)}
                 placeholder="store@yourdomain.com"
-                className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-3.5 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
               />
             </div>
 
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1">
-                Sender Display Name
+              <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                Sender display name
               </label>
               <input
                 type="text"
                 value={senderName}
                 onChange={(e) => setSenderName(e.target.value)}
                 placeholder="e.g. zainaxes Support"
-                className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-3.5 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
               />
             </div>
           </div>
 
           {/* Public Domain Warning & Fallback Identity */}
           {isPublicDomain && (
-            <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/70 dark:border-amber-900/60 dark:bg-amber-950/20 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-3">
-              <Info className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+            <div className="p-4 rounded-md border border-[#fde68a] bg-[#fef3c7]/60 text-xs text-[#92400e] flex items-start gap-3">
+              <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#d97706]" strokeWidth={1.5} />
               <div className="space-y-1">
-                <span className="font-semibold block">Deliverability Notice: Free Webmail Address Detected</span>
+                <span className="font-semibold block">Deliverability notice: free webmail address detected</span>
                 <p className="leading-relaxed">
-                  Email providers (Gmail, Yahoo, Hotmail) publish strict DMARC policies preventing third-party servers from sending from their domains. zedot will automatically deliver your customer notifications using our verified fallback identity <span className="font-mono font-semibold">{initialSettings.fallback_sending_identity}</span> while displaying your address as the reply-to destination.
+                  Email providers (Gmail, Yahoo, Hotmail) publish strict DMARC policies preventing third-party servers from sending from their domains. Axes Hub will automatically deliver your customer notifications using our verified fallback identity <span className="font-mono font-medium">{initialSettings.fallback_sending_identity}</span> while displaying your address as the reply-to destination.
                 </p>
               </div>
             </div>
           )}
 
-          <div className="flex items-center justify-between p-4 rounded-xl border border-border bg-muted/10 gap-4">
+          <div className="flex items-center justify-between p-4 rounded-md border border-[#e4e2da] bg-[#f7f6f2] gap-4">
             <div className="space-y-0.5">
-              <span className="text-xs font-medium text-foreground block">
-                Marketing Double Opt-in
+              <span className="text-xs font-medium text-[#1a1917] block">
+                Marketing double opt-in
               </span>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-[11px] text-[#5c5952]">
                 Require new email subscribers to confirm subscription via email link before adding them to promotional lists.
               </p>
             </div>
@@ -466,7 +467,7 @@ export function NotificationsView({
               type="checkbox"
               checked={doubleOptIn}
               onChange={(e) => setDoubleOptIn(e.target.checked)}
-              className="h-4 w-4 rounded border-border text-primary focus:ring-primary"
+              className="h-4 w-4 rounded border-[#dcd9cf] accent-[#1a1917]"
             />
           </div>
 
@@ -474,86 +475,86 @@ export function NotificationsView({
             <button
               type="submit"
               disabled={savingSender}
-              className="px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 text-xs font-medium transition-colors"
             >
-              {savingSender ? "Saving..." : "Save Sender Settings"}
+              {savingSender ? "Saving..." : "Save sender settings"}
             </button>
           </div>
         </form>
       </div>
 
       {/* ==================================================================== */}
-      {/* H1 - H13. CUSTOMER NOTIFICATIONS CATALOG (Tasks 45 - 56)             */}
+      {/* H1 - H13. CUSTOMER NOTIFICATIONS CATALOG                             */}
       {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border pb-3">
+      <div className="rounded-lg border border-[#e4e2da] bg-[#fdfcf9] p-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#e4e2da] pb-3">
           <div>
-            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <Bell className="w-5 h-5 text-primary" />
-              Customer Notification Catalog
+            <h2 className="text-lg font-semibold text-[#1a1917] flex items-center gap-2">
+              <Bell className="w-5 h-5 text-[#5c5952]" strokeWidth={1.5} />
+              Customer notification catalog
             </h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
+            <p className="text-sm text-[#5c5952] mt-0.5">
               Review and customize automated emails and SMS triggers sent throughout the customer journey.
             </p>
           </div>
-          <span className="text-xs text-muted-foreground">
-            {templates.length} Active Triggers Across 14 Categories
+          <span className="text-xs text-[#68645b] tabular-nums">
+            {templates.length} triggers across 14 categories
           </span>
         </div>
 
         {/* Categories Accordion */}
-        <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
+        <div className="divide-y divide-[#e4e2da] border border-[#e4e2da] rounded-lg overflow-hidden">
           {categoriesList.map((cat) => {
             const catTemplates = templates.filter((t) => t.category === cat.key);
             const isExpanded = Boolean(expandedCategories[cat.key]);
 
             return (
-              <div key={cat.key} className="bg-card">
+              <div key={cat.key} className="bg-[#fdfcf9]">
                 <button
                   type="button"
                   onClick={() => toggleCategory(cat.key)}
-                  className="w-full p-4 flex items-center justify-between text-left hover:bg-muted/10 transition-colors"
+                  className="w-full p-4 flex items-center justify-between text-left hover:bg-[#f7f6f2] transition-colors"
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm text-foreground">
+                      <span className="font-semibold text-sm text-[#1a1917]">
                         {cat.title}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-secondary text-secondary-foreground">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#efeee8] text-[#5c5952] border border-[#e4e2da] tabular-nums">
                         {catTemplates.length} templates
                       </span>
                     </div>
-                    <p className="text-xs text-muted-foreground">{cat.desc}</p>
+                    <p className="text-xs text-[#5c5952]">{cat.desc}</p>
                   </div>
                   {isExpanded ? (
-                    <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                    <ChevronDown className="w-4 h-4 text-[#68645b]" strokeWidth={1.5} />
                   ) : (
-                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                    <ChevronRight className="w-4 h-4 text-[#68645b]" strokeWidth={1.5} />
                   )}
                 </button>
 
                 {isExpanded && (
-                  <div className="p-4 pt-0 space-y-2.5 bg-muted/5 border-t border-border/40">
+                  <div className="p-4 pt-3 space-y-2.5 bg-[#efeee8]/50 border-t border-[#e4e2da]">
                     {catTemplates.map((tpl) => (
                       <div
                         key={tpl.id}
-                        className="p-3.5 rounded-lg border border-border bg-background flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-primary/40 transition-colors"
+                        className="p-3.5 rounded-md border border-[#e4e2da] bg-[#fdfcf9] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[#dcd9cf] transition-colors"
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-xs text-foreground">
+                            <span className="font-medium text-xs text-[#1a1917]">
                               {tpl.title}
                             </span>
                             {tpl.is_customized && (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#fef3c7] text-[#92400e] border border-[#fde68a]">
                                 Customized
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-muted-foreground line-clamp-1">
+                          <p className="text-[11px] text-[#5c5952] line-clamp-1">
                             {tpl.description}
                           </p>
-                          <p className="text-[11px] text-muted-foreground/80 font-mono">
+                          <p className="text-[11px] text-[#68645b] font-mono">
                             Subject: {tpl.email_subject}
                           </p>
                         </div>
@@ -562,17 +563,17 @@ export function NotificationsView({
                           <button
                             type="button"
                             onClick={() => setEditingTemplate(tpl)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-border bg-muted/40 hover:bg-muted text-xs font-medium text-foreground transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-xs font-medium text-[#1a1917] transition-colors"
                           >
-                            <Edit3 className="w-3.5 h-3.5" />
-                            Edit Code
+                            <Edit3 className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />
+                            Edit code
                           </button>
                           <button
                             type="button"
                             onClick={() => handleToggleTemplate(tpl.id, tpl.is_enabled)}
                             className={`px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors ${tpl.is_enabled
-                                ? "bg-muted text-foreground border-border hover:bg-muted/80"
-                                : "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 border-[#d6d6cb] hover:bg-[#e9e9e0] dark:bg-neutral-800/40 dark:text-neutral-700 dark:border-neutral-700"
+                                ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5] hover:bg-[#e5f2e9]"
+                                : "bg-[#efeee8] text-[#5c5952] border-[#dcd9cf] hover:bg-[#e8e6de]"
                               }`}
                           >
                             {tpl.is_enabled ? "Enabled" : "Disabled"}
@@ -589,37 +590,37 @@ export function NotificationsView({
       </div>
 
       {/* ==================================================================== */}
-      {/* I. STAFF NOTIFICATIONS (Tasks 57, 58)                                 */}
+      {/* I. STAFF NOTIFICATIONS                                               */}
       {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border pb-3">
+      <div className="rounded-lg border border-[#e4e2da] bg-[#fdfcf9] p-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#e4e2da] pb-3">
           <div>
-            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <Clock className="w-5 h-5 text-primary" />
-              Staff Notifications & Summary
+            <h2 className="text-lg font-semibold text-[#1a1917] flex items-center gap-2">
+              <Clock className="w-5 h-5 text-[#5c5952]" strokeWidth={1.5} />
+              Staff notifications and summary
             </h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
+            <p className="text-sm text-[#5c5952] mt-0.5">
               Notify team members about new orders, customer change requests, and weekly sales metrics.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setRecipientModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
           >
-            <Plus className="w-3.5 h-3.5" />
-            Add Recipient
+            <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Add recipient
           </button>
         </div>
 
         {/* Weekly Order Summary Schedule */}
-        <div className="p-4 rounded-xl border border-border bg-muted/10 space-y-3">
+        <div className="p-4 rounded-md border border-[#e4e2da] bg-[#f7f6f2] space-y-3">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-xs font-medium text-foreground block">
-                Store Order Summary (Weekly Digest)
+              <span className="text-xs font-medium text-[#1a1917] block">
+                Store order summary (weekly digest)
               </span>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-[11px] text-[#5c5952]">
                 Automated performance digest delivered to store managers.
               </p>
             </div>
@@ -627,17 +628,17 @@ export function NotificationsView({
               type="checkbox"
               checked={summaryEnabled}
               onChange={(e) => setSummaryEnabled(e.target.checked)}
-              className="h-4 w-4 rounded border-border text-primary focus:ring-primary"
+              className="h-4 w-4 rounded border-[#dcd9cf] accent-[#1a1917]"
             />
           </div>
 
           {summaryEnabled && (
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <span className="text-xs text-muted-foreground">Delivery Schedule:</span>
+              <span className="text-xs text-[#5c5952]">Delivery schedule:</span>
               <select
                 value={summarySchedule}
                 onChange={(e) => setSummarySchedule(e.target.value)}
-                className="px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary"
+                className="px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
               >
                 <option value="mon_0900">Monday 9:00 AM (GMT+5 Pakistan Standard Time)</option>
                 <option value="fri_1700">Friday 5:00 PM (GMT+5 Weekend Wrap)</option>
@@ -647,9 +648,9 @@ export function NotificationsView({
                 type="button"
                 disabled={savingSchedule}
                 onClick={handleSaveSchedule}
-                className="px-3 py-1.5 rounded-lg border border-border bg-background hover:bg-muted text-xs font-medium text-foreground"
+                className="px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-xs font-medium text-[#1a1917] transition-colors"
               >
-                {savingSchedule ? "Saving..." : "Save Schedule"}
+                {savingSchedule ? "Saving..." : "Save schedule"}
               </button>
             </div>
           )}
@@ -657,33 +658,33 @@ export function NotificationsView({
 
         {/* Staff Recipients List */}
         <div className="space-y-3">
-          <span className="text-xs font-medium text-foreground block">
-            Subscribed Staff Recipients
+          <span className="text-xs font-medium text-[#1a1917] block">
+            Subscribed staff recipients
           </span>
           {staffRecipients.length === 0 ? (
-            <div className="p-6 text-center border border-dashed border-border rounded-xl text-xs text-muted-foreground">
-              No staff recipients configured. Click &quot;Add Recipient&quot; to route order alerts.
+            <div className="p-6 text-center border border-dashed border-[#dcd9cf] rounded-lg text-xs text-[#5c5952] bg-[#f7f6f2]/60">
+              No staff recipients configured. Click &quot;Add recipient&quot; to route order alerts.
             </div>
           ) : (
-            <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
+            <div className="divide-y divide-[#e4e2da] border border-[#e4e2da] rounded-lg overflow-hidden">
               {staffRecipients.map((rec) => (
                 <div
                   key={rec.id}
-                  className="p-3.5 flex items-center justify-between gap-3 bg-card hover:bg-muted/10 transition-colors"
+                  className="p-3.5 flex items-center justify-between gap-3 bg-[#fdfcf9] hover:bg-[#f7f6f2] transition-colors"
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-xs text-foreground">
+                      <span className="font-semibold text-xs text-[#1a1917]">
                         {rec.recipient_name || rec.recipient_target}
                       </span>
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-muted text-muted-foreground uppercase">
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-[#efeee8] text-[#5c5952] border border-[#e4e2da]">
                         {rec.recipient_type}
                       </span>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-[11px] text-[#5c5952]">
                         Scope: {rec.order_scope.replace("_", " ")}
                       </span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground font-mono">
+                    <p className="text-[11px] text-[#68645b] font-mono">
                       Target: {rec.recipient_target} • Trigger: {rec.event_type}
                     </p>
                   </div>
@@ -691,10 +692,10 @@ export function NotificationsView({
                   <button
                     type="button"
                     onClick={() => handleDeleteRecipient(rec.id)}
-                    className="p-1.5 rounded-md hover:bg-rose-50 text-rose-600 dark:hover:bg-rose-950/40 text-xs transition-colors"
+                    className="p-1.5 rounded-md hover:bg-[#fef2f2] text-[#991b1b] text-xs transition-colors"
                     title="Remove recipient"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
                 </div>
               ))}
@@ -704,16 +705,16 @@ export function NotificationsView({
       </div>
 
       {/* ==================================================================== */}
-      {/* J. FULFILLMENT REQUEST NOTIFICATION TEMPLATE (Task 59)               */}
+      {/* J. FULFILLMENT REQUEST NOTIFICATION TEMPLATE                         */}
       {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-4">
-        <div className="border-b border-border pb-3 flex items-center justify-between">
+      <div className="rounded-lg border border-[#e4e2da] bg-[#fdfcf9] p-6 space-y-4">
+        <div className="border-b border-[#e4e2da] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <Package className="w-5 h-5 text-primary" />
-              Fulfillment Request Notification Template
+            <h2 className="text-lg font-semibold text-[#1a1917] flex items-center gap-2">
+              <Package className="w-5 h-5 text-[#5c5952]" strokeWidth={1.5} />
+              Fulfillment request notification template
             </h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
+            <p className="text-sm text-[#5c5952] mt-0.5">
               Template automatically formatted and dispatched to your 3PL, warehouse, or drop-shipper.
             </p>
           </div>
@@ -723,78 +724,79 @@ export function NotificationsView({
               onClick={() =>
                 setEditingTemplate(templates.find((t) => t.category === "fulfillment") || null)
               }
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-border bg-muted/40 hover:bg-muted text-xs font-medium text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-xs font-medium text-[#1a1917] transition-colors self-start sm:self-auto"
             >
-              <Edit3 className="w-3.5 h-3.5" />
-              Customize Fulfillment Code
+              <Edit3 className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />
+              Customize fulfillment code
             </button>
           )}
         </div>
 
-        <div className="p-4 rounded-xl border border-border bg-muted/10 space-y-2 text-xs text-muted-foreground">
-          <p className="font-medium text-foreground">Dynamic Fields Included at Dispatch:</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono text-foreground/80">
-            <span className="p-1.5 rounded bg-background border border-border">• Unique items count</span>
-            <span className="p-1.5 rounded bg-background border border-border">• Total units to ship</span>
-            <span className="p-1.5 rounded bg-background border border-border">• Customer full address</span>
-            <span className="p-1.5 rounded bg-background border border-border">• Tracking & Courier</span>
+        <div className="p-4 rounded-md border border-[#e4e2da] bg-[#f7f6f2] space-y-2 text-xs text-[#5c5952]">
+          <p className="font-medium text-[#1a1917]">Dynamic fields included at dispatch:</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono text-[#1a1917]">
+            <span className="p-1.5 rounded bg-[#fdfcf9] border border-[#e4e2da]">• Unique items count</span>
+            <span className="p-1.5 rounded bg-[#fdfcf9] border border-[#e4e2da]">• Total units to ship</span>
+            <span className="p-1.5 rounded bg-[#fdfcf9] border border-[#e4e2da]">• Customer full address</span>
+            <span className="p-1.5 rounded bg-[#fdfcf9] border border-[#e4e2da]">• Tracking &amp; Courier</span>
           </div>
         </div>
       </div>
 
       {/* ==================================================================== */}
-      {/* G3. WEBHOOKS & REAL EVENT DISPATCH (Task 60)                          */}
+      {/* G3. WEBHOOKS & REAL EVENT DISPATCH                                   */}
       {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border pb-3">
+      <div className="rounded-lg border border-[#e4e2da] bg-[#fdfcf9] p-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#e4e2da] pb-3">
           <div>
-            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <Webhook className="w-5 h-5 text-primary" />
-              Webhooks & Event Streams
+            <h2 className="text-lg font-semibold text-[#1a1917] flex items-center gap-2">
+              <Webhook className="w-5 h-5 text-[#5c5952]" strokeWidth={1.5} />
+              Webhooks and event streams
             </h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
+            <p className="text-sm text-[#5c5952] mt-0.5">
               Send JSON/XML HTTPS notifications to external endpoints with HMAC SHA256 signatures.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setWebhookModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
           >
-            <Plus className="w-3.5 h-3.5" />
-            Create Webhook
+            <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Create webhook
           </button>
         </div>
 
         {webhooks.length === 0 ? (
-          <div className="p-6 text-center border border-dashed border-border rounded-xl text-xs text-muted-foreground">
-            No webhook endpoints registered yet. Click &quot;Create Webhook&quot; to subscribe external ERPs or CRMs.
+          <div className="p-6 text-center border border-dashed border-[#dcd9cf] rounded-lg text-xs text-[#5c5952] bg-[#f7f6f2]/60">
+            No webhook endpoints registered yet. Click &quot;Create webhook&quot; to subscribe external ERPs or CRMs.
           </div>
         ) : (
-          <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
+          <div className="divide-y divide-[#e4e2da] border border-[#e4e2da] rounded-lg overflow-hidden">
             {webhooks.map((wh) => (
               <div
                 key={wh.id}
-                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card hover:bg-muted/10 transition-colors"
+                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#fdfcf9] hover:bg-[#f7f6f2] transition-colors"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-xs text-foreground font-mono">
+                    <span className="font-semibold text-xs text-[#1a1917] font-mono">
                       {wh.topic}
                     </span>
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-muted text-muted-foreground uppercase">
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-[#efeee8] text-[#5c5952] border border-[#e4e2da]">
                       {wh.format}
                     </span>
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800 dark:text-neutral-700">
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                       Active
                     </span>
                   </div>
-                  <p className="text-xs text-muted-foreground font-mono truncate max-w-md">
+                  <p className="text-xs text-[#5c5952] font-mono truncate max-w-md">
                     {wh.address}
                   </p>
-                  <div className="flex items-center gap-2 pt-1 text-[11px] text-muted-foreground">
-                    <span>Secret Key:</span>
-                    <span className="font-mono text-foreground/80">
+                  <div className="flex items-center gap-2 pt-1 text-[11px] text-[#68645b]">
+                    <span>Secret key:</span>
+                    <span className="font-mono text-[#1a1917]">
                       {wh.secret_key.slice(0, 10)}...
                     </span>
                     <button
@@ -804,9 +806,19 @@ export function NotificationsView({
                         setCopiedKey(wh.id);
                         setTimeout(() => setCopiedKey(null), 2000);
                       }}
-                      className="hover:text-foreground text-[10px] underline ml-1"
+                      className="inline-flex items-center gap-1 text-[#1a1917] hover:underline text-[11px] font-medium ml-1"
                     >
-                      {copiedKey === wh.id ? "Copied!" : "Copy"}
+                      {copiedKey === wh.id ? (
+                        <>
+                          <Check className="w-3 h-3 text-[#15803d]" strokeWidth={1.5} />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3 text-[#68645b]" strokeWidth={1.5} />
+                          Copy
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>
@@ -816,18 +828,18 @@ export function NotificationsView({
                     type="button"
                     disabled={testingWebhookId === wh.id}
                     onClick={() => handleTestWebhook(wh.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#efeee8] text-[#1a1917] hover:bg-[#e8e6de] text-xs font-medium transition-colors"
                   >
-                    <Send className="w-3.5 h-3.5" />
-                    {testingWebhookId === wh.id ? "Sending Ping..." : "Send Test Ping"}
+                    <Send className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />
+                    {testingWebhookId === wh.id ? "Sending ping..." : "Send test ping"}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDeleteWebhook(wh.id)}
-                    className="p-1.5 rounded-md hover:bg-rose-50 text-rose-600 dark:hover:bg-rose-950/40 text-xs transition-colors"
+                    className="p-1.5 rounded-md hover:bg-[#fef2f2] text-[#991b1b] text-xs transition-colors"
                     title="Delete webhook"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
@@ -838,24 +850,24 @@ export function NotificationsView({
         {/* Webhook Deliveries Log */}
         {deliveries.length > 0 && (
           <div className="space-y-3 pt-3">
-            <span className="text-xs font-medium text-foreground block">
-              Recent Webhook Deliveries
+            <span className="text-xs font-medium text-[#1a1917] block">
+              Recent webhook deliveries
             </span>
-            <div className="divide-y divide-border border border-border rounded-xl overflow-hidden max-h-60 overflow-y-auto">
+            <div className="divide-y divide-[#e4e2da] border border-[#e4e2da] rounded-lg overflow-hidden max-h-60 overflow-y-auto">
               {deliveries.map((del) => (
                 <div
                   key={del.id}
-                  className="p-3 text-xs flex items-center justify-between gap-3 bg-muted/5 font-mono"
+                  className="p-3 text-xs flex items-center justify-between gap-3 bg-[#f7f6f2] font-mono"
                 >
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-block w-2 h-2 rounded-full ${del.success ? "bg-[#e9e9e0]0" : "bg-rose-500"
+                      className={`inline-block w-1.5 h-1.5 rounded-full ${del.success ? "bg-[#15803d]" : "bg-[#991b1b]"
                         }`}
                     />
-                    <span className="text-foreground">{del.event_type}</span>
-                    <span className="text-muted-foreground">HTTP {del.status_code || "ERR"}</span>
+                    <span className="text-[#1a1917]">{del.event_type}</span>
+                    <span className="text-[#5c5952] tabular-nums">HTTP {del.status_code || "ERR"}</span>
                   </div>
-                  <div className="flex items-center gap-3 text-muted-foreground text-[11px]">
+                  <div className="flex items-center gap-3 text-[#68645b] text-[11px] tabular-nums">
                     <span>{del.latency_ms}ms</span>
                     <span>{new Date(del.created_at).toLocaleTimeString()}</span>
                   </div>
@@ -867,7 +879,7 @@ export function NotificationsView({
       </div>
 
       {/* ==================================================================== */}
-      {/* MODAL: Template Editor                                                */}
+      {/* MODAL: Template Editor                                               */}
       {/* ==================================================================== */}
       {editingTemplate && (
         <NotificationTemplateModal
@@ -875,7 +887,7 @@ export function NotificationsView({
           onClose={() => setEditingTemplate(null)}
           onSaved={(updated) => {
             setTemplates((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
-            showStatus("success", `Template "${updated.title}" saved successfully.`);
+            showStatus("success", `Template "${updated.title}" saved.`);
           }}
         />
       )}
@@ -884,31 +896,32 @@ export function NotificationsView({
       {/* MODAL: Add Staff Recipient                                           */}
       {/* ==================================================================== */}
       {recipientModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-card border border-border rounded-xl shadow-2xl max-w-md w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-semibold text-foreground text-sm flex items-center gap-2">
-                <Plus className="w-4 h-4 text-primary" />
-                Add Staff Notification Recipient
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4">
+          <div className="bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg shadow-xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
+              <h3 className="font-semibold text-[#1a1917] text-sm flex items-center gap-2">
+                <Plus className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+                Add staff notification recipient
               </h3>
               <button
                 type="button"
                 onClick={() => setRecipientModalOpen(false)}
-                className="text-muted-foreground hover:text-foreground text-xs"
+                aria-label="Close modal"
+                className="p-1 rounded-md text-[#68645b] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
               >
-                ✕
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleAddRecipient} className="space-y-3">
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Event Trigger
+                <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                  Event trigger
                 </label>
                 <select
                   value={recipientEventType}
                   onChange={(e) => setRecipientEventType(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
                 >
                   <option value="new_order">New order received</option>
                   <option value="new_change_request">Customer change request</option>
@@ -920,23 +933,23 @@ export function NotificationsView({
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Recipient Type
+                <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                  Recipient type
                 </label>
                 <select
                   value={recipientType}
                   onChange={(e) => setRecipientType(e.target.value as StaffRecipientType)}
-                  className="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
                 >
                   <option value="email">Email</option>
-                  <option value="sms">SMS Phone Number</option>
-                  <option value="push_device">Mobile Device Push UUID</option>
+                  <option value="sms">SMS phone number</option>
+                  <option value="push_device">Mobile device push UUID</option>
                 </select>
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Recipient Destination ({recipientType})
+                <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                  Recipient destination ({recipientType})
                 </label>
                 <input
                   type="text"
@@ -950,52 +963,52 @@ export function NotificationsView({
                         ? "+923001234567"
                         : "Device UUID token"
                   }
-                  className="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Recipient Name (Optional)
+                <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                  Recipient name (optional)
                 </label>
                 <input
                   type="text"
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
-                  placeholder="e.g. Warehouse Team Lead"
-                  className="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary"
+                  placeholder="e.g. Warehouse team lead"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Order Scope
+                <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                  Order scope
                 </label>
                 <select
                   value={recipientScope}
                   onChange={(e) => setRecipientScope(e.target.value as StaffRecipientScope)}
-                  className="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
                 >
-                  <option value="all_orders">All orders (online & in-store)</option>
+                  <option value="all_orders">All orders (online &amp; in-store)</option>
                   <option value="online_only">Online storefront orders only</option>
                   <option value="pos_only">POS register orders only</option>
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
                 <button
                   type="button"
                   onClick={() => setRecipientModalOpen(false)}
-                  className="px-3 py-1.5 rounded-lg border border-border text-foreground hover:bg-muted text-xs font-medium"
+                  className="px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] text-xs font-medium transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingRecipient}
-                  className="px-4 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium"
+                  className="px-4 py-1.5 rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 text-xs font-medium transition-colors"
                 >
-                  {savingRecipient ? "Adding..." : "Add Recipient"}
+                  {savingRecipient ? "Adding..." : "Add recipient"}
                 </button>
               </div>
             </form>
@@ -1004,34 +1017,35 @@ export function NotificationsView({
       )}
 
       {/* ==================================================================== */}
-      {/* MODAL: Create Webhook                                                 */}
+      {/* MODAL: Create Webhook                                                */}
       {/* ==================================================================== */}
       {webhookModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-card border border-border rounded-xl shadow-2xl max-w-md w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-semibold text-foreground text-sm flex items-center gap-2">
-                <Webhook className="w-4 h-4 text-primary" />
-                Subscribe to Store Webhook
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4">
+          <div className="bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg shadow-xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
+              <h3 className="font-semibold text-[#1a1917] text-sm flex items-center gap-2">
+                <Webhook className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+                Subscribe to store webhook
               </h3>
               <button
                 type="button"
                 onClick={() => setWebhookModalOpen(false)}
-                className="text-muted-foreground hover:text-foreground text-xs"
+                aria-label="Close modal"
+                className="p-1 rounded-md text-[#68645b] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
               >
-                ✕
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleAddWebhook} className="space-y-3">
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Event Topic
+                <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                  Event topic
                 </label>
                 <select
                   value={webhookTopic}
                   onChange={(e) => setWebhookTopic(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
                 >
                   <option value="orders/create">orders/create (Order placed)</option>
                   <option value="orders/fulfilled">orders/fulfilled (Order shipped)</option>
@@ -1045,27 +1059,27 @@ export function NotificationsView({
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Payload Format
+                <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                  Payload format
                 </label>
                 <div className="flex items-center gap-4">
-                  <label className="flex items-center gap-1.5 text-xs text-foreground cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-xs text-[#1a1917] cursor-pointer">
                     <input
                       type="radio"
                       name="wh_format"
                       checked={webhookFormat === "json"}
                       onChange={() => setWebhookFormat("json")}
-                      className="text-primary focus:ring-primary"
+                      className="accent-[#1a1917]"
                     />
                     JSON (Standard)
                   </label>
-                  <label className="flex items-center gap-1.5 text-xs text-foreground cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-xs text-[#1a1917] cursor-pointer">
                     <input
                       type="radio"
                       name="wh_format"
                       checked={webhookFormat === "xml"}
                       onChange={() => setWebhookFormat("xml")}
-                      className="text-primary focus:ring-primary"
+                      className="accent-[#1a1917]"
                     />
                     XML
                   </label>
@@ -1073,33 +1087,33 @@ export function NotificationsView({
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Webhook Endpoint URL
+                <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                  Webhook endpoint URL
                 </label>
                 <input
                   type="url"
                   required
                   value={webhookAddress}
                   onChange={(e) => setWebhookAddress(e.target.value)}
-                  placeholder="https://api.yourbackend.com/webhooks/zedot"
-                  className="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:ring-2 focus:ring-primary"
+                  placeholder="https://api.yourbackend.com/webhooks/axeshub"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
                 <button
                   type="button"
                   onClick={() => setWebhookModalOpen(false)}
-                  className="px-3 py-1.5 rounded-lg border border-border text-foreground hover:bg-muted text-xs font-medium"
+                  className="px-3 py-1.5 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] text-xs font-medium transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingWebhook}
-                  className="px-4 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium"
+                  className="px-4 py-1.5 rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 text-xs font-medium transition-colors"
                 >
-                  {savingWebhook ? "Saving..." : "Save Webhook"}
+                  {savingWebhook ? "Saving..." : "Save webhook"}
                 </button>
               </div>
             </form>

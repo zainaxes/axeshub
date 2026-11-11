@@ -1,6 +1,12 @@
 import React from "react";
 
-export type BadgeVariant = "default" | "secondary" | "success" | "warning" | "destructive" | "outline";
+export type BadgeVariant =
+  | "default"
+  | "secondary"
+  | "success"
+  | "warning"
+  | "destructive"
+  | "outline";
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
@@ -13,17 +19,17 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variantStyles: Record<BadgeVariant, string> = {
-    default: "bg-primary text-primary-foreground",
-    secondary: "bg-secondary text-secondary-foreground border border-border",
-    success: "bg-emerald-50 text-emerald-700 border border-emerald-200/60",
-    warning: "bg-amber-50 text-amber-800 border border-amber-200/60",
-    destructive: "bg-red-50 text-red-700 border border-red-200/60",
-    outline: "border border-border text-foreground bg-transparent",
+    default: "bg-[#1a1917] text-[#fdfcf9]",
+    secondary: "bg-[#efeee8] text-[#1a1917] border border-[#e4e2da]",
+    success: "bg-[#ecfdf3] text-[#166534] border border-[#bbf7d0]",
+    warning: "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]",
+    destructive: "bg-[#fef2f2] text-[#991b1b] border border-[#fecaca]",
+    outline: "border border-[#e4e2da] text-[#5c5952] bg-transparent",
   };
 
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium tracking-wide ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium tabular-nums ${variantStyles[variant]} ${className}`}
       {...props}
     >
       {children}

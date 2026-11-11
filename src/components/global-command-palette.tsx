@@ -2,19 +2,19 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { 
-  Search, 
-  Package, 
-  ShoppingBag, 
-  Tag, 
-  Users, 
-  BarChart3, 
-  Store, 
-  Settings, 
-  Plus, 
+import {
+  Search,
+  Package,
+  ShoppingBag,
+  Tag,
+  Users,
+  BarChart3,
+  Store,
+  Settings,
+  Plus,
   ArrowRight,
   X,
-  CreditCard
+  CreditCard,
 } from "lucide-react";
 
 interface GlobalCommandPaletteProps {
@@ -23,20 +23,12 @@ interface GlobalCommandPaletteProps {
   storeSlug?: string;
 }
 
-export function GlobalCommandPalette({ isOpen, onClose, storeSlug }: GlobalCommandPaletteProps) {
+export function GlobalCommandPalette({ isOpen, onClose }: GlobalCommandPaletteProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
-      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-        e.preventDefault();
-        if (isOpen) {
-          onClose();
-        } else {
-          // Trigger open
-        }
-      }
       if (e.key === "Escape" && isOpen) {
         onClose();
       }
@@ -50,14 +42,14 @@ export function GlobalCommandPalette({ isOpen, onClose, storeSlug }: GlobalComma
   const quickLinks = [
     { label: "Orders", href: "/dashboard/orders", icon: ShoppingBag, category: "Navigation" },
     { label: "Products", href: "/dashboard/products", icon: Package, category: "Navigation" },
-    { label: "Discounts & Promotions", href: "/dashboard/discounts", icon: Tag, category: "Navigation" },
+    { label: "Discounts", href: "/dashboard/discounts", icon: Tag, category: "Navigation" },
     { label: "Customers", href: "/dashboard/customers", icon: Users, category: "Navigation" },
-    { label: "Analytics & Reports", href: "/dashboard/analytics", icon: BarChart3, category: "Navigation" },
-    { label: "Point of Sale (POS)", href: "/dashboard/pos", icon: Store, category: "Navigation" },
-    { label: "Store Settings", href: "/dashboard/settings", icon: Settings, category: "Navigation" },
-    { label: "Create Product", href: "/dashboard/products/new", icon: Plus, category: "Actions" },
-    { label: "Create Discount Code", href: "/dashboard/discounts", icon: Plus, category: "Actions" },
-    { label: "Open POS Register Session", href: "/dashboard/pos/register-sessions", icon: CreditCard, category: "Actions" },
+    { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3, category: "Navigation" },
+    { label: "Point of sale", href: "/dashboard/pos", icon: Store, category: "Navigation" },
+    { label: "Store settings", href: "/dashboard/settings", icon: Settings, category: "Navigation" },
+    { label: "Add product", href: "/dashboard/products/new", icon: Plus, category: "Actions" },
+    { label: "Create discount", href: "/dashboard/discounts", icon: Plus, category: "Actions" },
+    { label: "Open register session", href: "/dashboard/pos/register-sessions", icon: CreditCard, category: "Actions" },
   ];
 
   const filtered = quickLinks.filter((item) =>
@@ -70,32 +62,37 @@ export function GlobalCommandPalette({ isOpen, onClose, storeSlug }: GlobalComma
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-2xs flex items-start justify-center pt-20 p-4">
-      <div className="bg-[#1C1C1E] border border-white/10 rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden text-white animate-in fade-in zoom-in-95 duration-150">
-        {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-white/10 gap-3">
-          <Search className="w-4 h-4 text-white/40 shrink-0" />
+    <div
+      className="fixed inset-0 z-50 bg-[#1a1917]/40 flex items-start justify-center pt-20 p-4"
+      onClick={onClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#fdfcf9] border border-[#e4e2da] rounded-2xl shadow-[0_8px_24px_rgba(26,25,23,0.12)] max-w-xl w-full overflow-hidden text-[#1a1917]"
+      >
+        <div className="flex items-center px-4 h-12 border-b border-[#e4e2da] gap-3">
+          <Search className="w-4 h-4 text-[#68645b] stroke-[1.5] shrink-0" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Type a command, page, or search query..."
-            className="w-full bg-transparent text-sm text-white placeholder:text-white/40 outline-none"
+            placeholder="Search pages or actions"
+            className="w-full bg-transparent text-sm text-[#1a1917] placeholder:text-[#68645b] outline-none"
             autoFocus
           />
-          <button 
+          <button
             onClick={onClose}
-            className="p-1 text-white/40 hover:text-white rounded"
+            aria-label="Close palette"
+            className="p-1 text-[#68645b] hover:text-[#1a1917] rounded-md hover:bg-[#efeee8] cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4 stroke-[1.5]" />
           </button>
         </div>
 
-        {/* Results List */}
         <div className="max-h-80 overflow-y-auto p-2 space-y-1">
           {filtered.length === 0 ? (
-            <div className="py-8 text-center text-xs text-white/40">
-              No matching pages or actions found for &ldquo;{query}&rdquo;
+            <div className="py-8 text-center text-xs text-[#68645b]">
+              No matching pages or actions for &ldquo;{query}&rdquo;
             </div>
           ) : (
             filtered.map((item, idx) => {
@@ -104,36 +101,32 @@ export function GlobalCommandPalette({ isOpen, onClose, storeSlug }: GlobalComma
                 <button
                   key={idx}
                   onClick={() => handleSelect(item.href)}
-                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/10 text-left transition-colors group"
+                  className="w-full flex items-center justify-between px-3 h-10 rounded-lg hover:bg-[#efeee8] text-left transition-colors group cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-7 h-7 rounded-md bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500/20 group-hover:border-emerald-500/40 transition-colors">
-                      <Icon className="w-3.5 h-3.5" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-medium text-white/90 group-hover:text-white">
-                        {item.label}
-                      </div>
-                      <div className="text-[10px] text-white/40">
-                        {item.category}
-                      </div>
-                    </div>
+                    <span className="w-4 h-4 flex items-center justify-center text-[#68645b] group-hover:text-[#1a1917]">
+                      <Icon className="w-4 h-4 stroke-[1.5]" />
+                    </span>
+                    <span className="text-sm font-medium text-[#1a1917]">{item.label}</span>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-white/20 group-hover:text-white/60 transition-colors" />
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-[#68645b]">{item.category}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#68645b] group-hover:text-[#1a1917] stroke-[1.5]" />
+                  </div>
                 </button>
               );
             })
           )}
         </div>
 
-        {/* Footer shortcuts */}
-        <div className="px-4 py-2 bg-white/5 border-t border-white/10 flex items-center justify-between text-[11px] text-white/40">
-          <div className="flex items-center gap-2">
-            <span>Navigation shortcuts</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span><kbd className="px-1.5 py-0.5 bg-white/10 rounded font-mono text-[9px]">ESC</kbd> to close</span>
-          </div>
+        <div className="px-4 py-2.5 bg-[#efeee8] border-t border-[#e4e2da] flex items-center justify-between text-xs text-[#68645b]">
+          <span>Jump to workspace route</span>
+          <span>
+            <kbd className="px-1.5 py-0.5 bg-[#fdfcf9] border border-[#dcd9cf] rounded font-mono text-[11px] text-[#1a1917]">
+              Esc
+            </kbd>{" "}
+            to close
+          </span>
         </div>
       </div>
     </div>

@@ -133,9 +133,9 @@ Instructions:
 
       if (isGemini) {
         const requestedModel =
-          this.defaultModel === "gemini-2.5-flash" ? "gemini-3.8-flash" : this.defaultModel;
+          this.defaultModel === "gemini-3.8-flash" ? "gemini-2.5-flash" : this.defaultModel;
         const candidateModels = Array.from(
-          new Set([requestedModel, "gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"])
+          new Set([requestedModel, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"])
         );
 
         let data: any = null;
@@ -321,7 +321,7 @@ export class ZedProviderManager {
       );
       return new CloudAIProviderAdapter(
         detectedProvider,
-        clientOrConfig.modelId || (detectedProvider === "openai" ? "gpt-4o-mini" : "gemini-3.8-flash"),
+        clientOrConfig.modelId || (detectedProvider === "openai" ? "gpt-4o-mini" : "gemini-2.5-flash"),
         clientOrConfig.apiKey
       );
     }
@@ -350,7 +350,7 @@ export class ZedProviderManager {
           );
           return new CloudAIProviderAdapter(
             detectedProvider,
-            zedConf.modelId || (detectedProvider === "openai" ? "gpt-4o-mini" : "gemini-3.8-flash"),
+            zedConf.modelId || (detectedProvider === "openai" ? "gpt-4o-mini" : "gemini-2.5-flash"),
             zedConf.apiKey
           );
         }

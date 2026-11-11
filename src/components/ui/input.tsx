@@ -11,22 +11,18 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="space-y-1.5">
         {label && (
-          <label htmlFor={id} className="block text-xs font-semibold text-foreground">
+          <label htmlFor={id} className="block text-[13px] font-medium text-[#1a1917]">
             {label}
           </label>
         )}
-        {hint && (
-          <p className="text-[11px] text-muted-foreground">{hint}</p>
-        )}
+        {hint && <p className="text-xs text-[#68645b]">{hint}</p>}
         <input
           ref={ref}
           id={id}
-          className={`block w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+          className={`block w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-sm text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
           {...props}
         />
-        {error && (
-          <p className="text-xs text-destructive">{error}</p>
-        )}
+        {error && <p className="text-xs text-[#b91c1c]">{error}</p>}
       </div>
     );
   }

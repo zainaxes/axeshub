@@ -72,23 +72,23 @@ export function ProductPageSection({
     if (related.length === 0) return null;
 
     return (
-      <section className="w-full py-16 bg-neutral-50/60 border-t border-neutral-200">
+      <section className="w-full py-16 bg-[#f7f6f2] border-t border-[#e4e2da]">
         <div
           className="mx-auto px-4 sm:px-6 lg:px-8"
           style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
         >
           <div className="flex items-center justify-between mb-8">
             <h2
-              className="text-2xl font-black text-neutral-950 tracking-tight"
+              className="text-2xl font-semibold text-[#1a1917] tracking-tight"
               style={{ fontFamily: globalSettings.typography.headingFont }}
             >
               {heading}
             </h2>
             <Link
               href={`/s/${storeSlug}#catalog`}
-              className="text-xs font-bold uppercase tracking-wider text-neutral-500 hover:text-neutral-950 flex items-center gap-1"
+              className="text-xs font-medium text-[#5c5952] hover:text-[#1a1917] flex items-center gap-1.5"
             >
-              Explore Catalogue <ArrowRight className="w-3 h-3" />
+              Explore catalog <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
             </Link>
           </div>
 
@@ -128,24 +128,24 @@ export function ProductPageSection({
   const galleryLayout = settings.galleryLayout || "stacked"; // stacked | thumbnails | grid
 
   return (
-    <section className="w-full py-8 sm:py-12 bg-white">
+    <section className="w-full py-8 sm:py-12 bg-[#fdfcf9]">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
       >
         {/* Breadcrumb Navigation */}
-        <nav className="mb-6 flex items-center gap-2 text-xs text-neutral-600">
-          <Link href={`/s/${storeSlug}`} className="hover:text-neutral-700">Home</Link>
+        <nav className="mb-6 flex items-center gap-2 text-xs text-[#5c5952]">
+          <Link href={`/s/${storeSlug}`} className="hover:text-[#1a1917]">Home</Link>
           <span>/</span>
           {p.category && (
             <>
-              <Link href={`/s/${storeSlug}/collections/${p.category.slug}`} className="hover:text-neutral-700">
+              <Link href={`/s/${storeSlug}/collections/${p.category.slug}`} className="hover:text-[#1a1917]">
                 {p.category.name}
               </Link>
               <span>/</span>
             </>
           )}
-          <span className="text-neutral-800 font-medium truncate max-w-[200px]">{p.name}</span>
+          <span className="text-[#1a1917] font-medium truncate max-w-[200px]">{p.name}</span>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
@@ -153,38 +153,38 @@ export function ProductPageSection({
           <div className="lg:col-span-7 space-y-4">
             {/* Gallery / 360 & 3D Interactive Studio Switcher */}
             <div className="flex items-center justify-between pb-1">
-              <div className="flex items-center gap-1.5 p-1 bg-neutral-100 rounded-xl border border-neutral-200">
+              <div className="flex items-center gap-1 p-1 bg-[#efeee8] rounded-lg border border-[#e4e2da]">
                 <button
                   type="button"
                   onClick={() => setMediaViewMode("gallery")}
-                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
                     mediaViewMode === "gallery"
-                      ? "bg-white text-neutral-900 shadow-xs"
-                      : "text-neutral-500 hover:text-neutral-900"
+                      ? "bg-[#fdfcf9] text-[#1a1917] shadow-xs"
+                      : "text-[#5c5952] hover:text-[#1a1917]"
                   }`}
                 >
-                  Gallery Photos
+                  Gallery photos
                 </button>
                 <button
                   type="button"
                   onClick={() => setMediaViewMode("3d_360")}
-                  className={`px-3 py-1.5 text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-1.5 transition-colors cursor-pointer ${
                     mediaViewMode === "3d_360"
-                      ? "bg-neutral-900 text-white shadow-xs"
-                      : "text-neutral-500 hover:text-neutral-900"
+                      ? "bg-[#1a1917] text-[#fdfcf9]"
+                      : "text-[#5c5952] hover:text-[#1a1917]"
                   }`}
                 >
-                  <RotateCw className="w-3.5 h-3.5 text-emerald-500" />
-                  360° &amp; 3D Studio
+                  <RotateCw className="w-3.5 h-3.5 text-[#15803d]" strokeWidth={1.5} />
+                  360° &amp; 3D studio
                   {(p.model3dUrl || (p.images360 && p.images360.length > 0)) && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                   )}
                 </button>
               </div>
 
               {mediaViewMode === "3d_360" && p.model3dUrl && (
-                <span className="text-[11px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full flex items-center gap-1">
-                  <Box className="w-3 h-3" /> 3D Model Active
+                <span className="text-[11px] font-medium text-[#92400e] bg-[#fef3c7] border border-[#fde68a] px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <Box className="w-3 h-3" strokeWidth={1.5} /> 3D model active
                 </span>
               )}
             </div>
@@ -204,7 +204,7 @@ export function ProductPageSection({
                   images.map((img, idx) => (
                     <div
                       key={img.id || idx}
-                      className="aspect-[4/5] bg-neutral-100 rounded-xl overflow-hidden shadow-xs border border-neutral-100"
+                      className="aspect-[4/5] bg-[#efeee8] rounded-lg overflow-hidden border border-[#e4e2da]"
                     >
                       <img
                         src={img.url}
@@ -215,19 +215,19 @@ export function ProductPageSection({
                     </div>
                   ))
                 ) : (
-                  <div className="aspect-[4/5] bg-neutral-100 rounded-xl flex items-center justify-center text-neutral-600">
-                    No Images Available
+                  <div className="aspect-[4/5] bg-[#efeee8] rounded-lg border border-[#e4e2da] flex items-center justify-center text-[#5c5952] text-xs">
+                    No images available
                   </div>
                 )}
               </div>
             ) : (
               // Thumbnail + Main Stage Layout
               <div className="space-y-4">
-                <div className="aspect-[4/5] bg-neutral-100 rounded-xl overflow-hidden shadow-xs border border-neutral-100">
+                <div className="aspect-[4/5] bg-[#efeee8] rounded-lg overflow-hidden border border-[#e4e2da]">
                   <img
                     src={primaryImg}
                     alt={p.name}
-                    className="w-full h-full object-cover object-center transition-all duration-300"
+                    className="w-full h-full object-cover object-center transition-opacity duration-200"
                   />
                 </div>
                 {images.length > 1 && (
@@ -236,8 +236,8 @@ export function ProductPageSection({
                       <button
                         key={img.id || idx}
                         onClick={() => setActiveImageIdx(idx)}
-                        className={`w-20 aspect-square rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
-                          activeImageIdx === idx ? "border-neutral-950 scale-95" : "border-neutral-200 opacity-70 hover:opacity-100"
+                        className={`w-20 aspect-square rounded-md overflow-hidden border transition-colors shrink-0 ${
+                          activeImageIdx === idx ? "border-[#1a1917] ring-1 ring-[#1a1917]" : "border-[#e4e2da] opacity-75 hover:opacity-100"
                         }`}
                       >
                         <img src={img.url} alt="" className="w-full h-full object-cover" />
@@ -253,29 +253,29 @@ export function ProductPageSection({
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <div>
               {p.category && (
-                <span className="text-xs font-bold uppercase tracking-widest text-neutral-600 block mb-1">
+                <span className="text-xs font-medium text-[#5c5952] block mb-1">
                   {p.category.name}
                 </span>
               )}
               <h1
-                className="text-2xl sm:text-3xl lg:text-4xl font-black text-neutral-950 tracking-tight leading-tight"
+                className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#1a1917] tracking-tight leading-tight"
                 style={{ fontFamily: globalSettings.typography.headingFont }}
               >
                 {p.name}
               </h1>
 
               {/* Pricing */}
-              <div className="mt-3 flex items-baseline gap-3">
-                <span className="text-2xl font-black text-neutral-950">
+              <div className="mt-3 flex items-baseline gap-3 font-mono tabular-nums">
+                <span className="text-2xl font-semibold text-[#1a1917]">
                   PKR {(p.salePrice || p.price).toLocaleString()}
                 </span>
                 {hasDiscount && (
                   <>
-                    <span className="text-base text-neutral-600 line-through">
+                    <span className="text-base text-[#68645b] line-through">
                       PKR {p.price.toLocaleString()}
                     </span>
                     <span
-                      className="text-xs font-bold text-white px-2 py-0.5 rounded uppercase"
+                      className="text-xs font-medium text-white px-2 py-0.5 rounded"
                       style={{ backgroundColor: globalSettings.colors.saleBadge }}
                     >
                       Save {discountPercent}%
@@ -286,8 +286,8 @@ export function ProductPageSection({
 
               {/* Stock Warning */}
               {p.stock <= 5 && p.stock > 0 && (
-                <div className="mt-2 text-xs font-semibold text-amber-600 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
+                <div className="mt-2 text-xs font-medium text-[#92400e] flex items-center gap-1.5 tabular-nums">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
                   Only {p.stock} units remaining in stock. Fast dispatch.
                 </div>
               )}
@@ -295,10 +295,10 @@ export function ProductPageSection({
 
             {/* Variant Picker (Sizes / Colors) */}
             {p.variants && p.variants.length > 0 && (
-              <div className="space-y-2.5 pt-2 border-t border-neutral-100">
+              <div className="space-y-2.5 pt-2 border-t border-[#e4e2da]">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-900 uppercase tracking-wider">Select Option</span>
-                  <span className="text-neutral-500 font-medium">
+                  <span className="font-semibold text-[#1a1917]">Select option</span>
+                  <span className="text-[#5c5952] font-medium">
                     {p.variants.find((v) => v.id === selectedVariantId)?.name || p.variants[0].name}
                   </span>
                 </div>
@@ -309,10 +309,10 @@ export function ProductPageSection({
                       <button
                         key={v.id}
                         onClick={() => setSelectedVariantId(v.id)}
-                        className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border transition-all ${
+                        className={`px-4 py-2 text-xs font-medium border transition-colors ${
                           isSelected
-                            ? "bg-neutral-950 text-white border-neutral-950 shadow-xs"
-                            : "bg-white text-neutral-700 border-neutral-200 hover:border-neutral-400"
+                            ? "bg-[#1a1917] text-[#fdfcf9] border-[#1a1917]"
+                            : "bg-[#fdfcf9] text-[#5c5952] border-[#dcd9cf] hover:border-[#1a1917] hover:text-[#1a1917]"
                         }`}
                         style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
                       >
@@ -327,17 +327,17 @@ export function ProductPageSection({
             {/* Quantity Selector & Action Button */}
             <div className="space-y-3 pt-2">
               <div className="flex gap-3">
-                <div className="flex items-center border border-neutral-300 rounded-lg px-2 bg-neutral-50">
+                <div className="flex items-center border border-[#dcd9cf] rounded-md px-2 bg-[#f7f6f2]">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="p-2 text-neutral-600 hover:text-black font-bold"
+                    className="p-2 text-[#5c5952] hover:text-[#1a1917] font-semibold"
                   >
                     -
                   </button>
-                  <span className="px-3 text-sm font-bold text-neutral-900">{quantity}</span>
+                  <span className="px-3 text-sm font-medium font-mono tabular-nums text-[#1a1917]">{quantity}</span>
                   <button
                     onClick={() => setQuantity(quantity + 1)}
-                    className="p-2 text-neutral-600 hover:text-black font-bold"
+                    className="p-2 text-[#5c5952] hover:text-[#1a1917] font-semibold"
                   >
                     +
                   </button>
@@ -346,7 +346,7 @@ export function ProductPageSection({
                 <button
                   onClick={handleAdd}
                   disabled={p.stock <= 0}
-                  className="flex-1 py-4 px-6 text-xs font-bold uppercase tracking-wider text-white shadow-xl transition-transform active:scale-95 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
+                  className="flex-1 py-3.5 px-6 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 font-mono tabular-nums"
                   style={{
                     backgroundColor: added ? globalSettings.colors.success : globalSettings.colors.primary,
                     borderRadius: `${globalSettings.buttons.borderRadius}px`,
@@ -354,13 +354,14 @@ export function ProductPageSection({
                 >
                   {added ? (
                     <>
-                      <Check className="w-4 h-4" /> Added To Cart
+                      <Check className="w-4 h-4" strokeWidth={1.5} /> <span className="font-sans">Added to cart</span>
                     </>
                   ) : p.stock <= 0 ? (
-                    "Sold Out"
+                    <span className="font-sans">Sold out</span>
                   ) : (
                     <>
-                      <ShoppingBag className="w-4 h-4" /> Add To Bag • PKR {((p.salePrice || p.price) * quantity).toLocaleString()}
+                      <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
+                      <span className="font-sans">Add to bag •</span> PKR {((p.salePrice || p.price) * quantity).toLocaleString()}
                     </>
                   )}
                 </button>
@@ -374,11 +375,11 @@ export function ProductPageSection({
                   aria-haspopup="dialog"
                   aria-expanded={is360ModalOpen}
                   aria-label={`Open interactive 360 studio for ${p.name}`}
-                  className="w-full min-h-[46px] py-3 px-3 text-xs font-bold uppercase tracking-wider text-black bg-[#e9e9e0] hover:bg-[#e9e9e0]/80 border border-black/20 hover:border-black transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-3 text-xs font-medium text-[#1a1917] bg-[#efeee8] hover:bg-[#e8e6de] border border-[#dcd9cf] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
                 >
-                  <RotateCw className="w-3.5 h-3.5 text-black" />
-                  360° Studio
+                  <RotateCw className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />
+                  360° studio
                 </button>
 
                 <button
@@ -387,10 +388,10 @@ export function ProductPageSection({
                   aria-haspopup="dialog"
                   aria-expanded={tryOnOpen}
                   aria-label={`Open real-time virtual try-on for ${p.name}`}
-                  className="w-full min-h-[46px] py-3 px-3 text-xs font-bold uppercase tracking-widest text-black bg-white hover:bg-[#e9e9e0] border border-black/20 hover:border-black transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-3 text-xs font-medium text-[#1a1917] bg-[#fdfcf9] hover:bg-[#efeee8] border border-[#dcd9cf] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
                 >
-                  Virtual Try-On
+                  Virtual try-on
                 </button>
               </div>
 
@@ -401,17 +402,18 @@ export function ProductPageSection({
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-neutral-900 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 flex items-center justify-center gap-2 rounded-lg transition-colors"
+                className="w-full py-3 px-4 text-xs font-medium text-[#1a1917] bg-[#f7f6f2] hover:bg-[#efeee8] border border-[#dcd9cf] flex items-center justify-center gap-2 rounded-md transition-colors"
               >
-                Instant Order via WhatsApp Concierge
+                Order via WhatsApp concierge
               </a>
             </div>
 
             {/* Guarantee Strips */}
-            <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200/80 space-y-2.5 text-xs text-neutral-600">
+            <div className="p-4 rounded-lg bg-[#f7f6f2] border border-[#e4e2da] space-y-2.5 text-xs text-[#5c5952]">
               <div className="flex items-center gap-2.5 font-medium">
                 <Truck
                   className="w-4 h-4 shrink-0"
+                  strokeWidth={1.5}
                   style={{ color: globalSettings.colors.accent }}
                 />
                 <span>Express courier dispatch in 24-48 hours across Pakistan</span>
@@ -419,6 +421,7 @@ export function ProductPageSection({
               <div className="flex items-center gap-2.5 font-medium">
                 <ShieldCheck
                   className="w-4 h-4 shrink-0"
+                  strokeWidth={1.5}
                   style={{ color: globalSettings.colors.accent }}
                 />
                 <span>100% Cash on Delivery available at your doorstep</span>
@@ -426,19 +429,20 @@ export function ProductPageSection({
               <div className="flex items-center gap-2.5 font-medium">
                 <RefreshCw
                   className="w-4 h-4 shrink-0"
+                  strokeWidth={1.5}
                   style={{ color: globalSettings.colors.accent }}
                 />
-                <span>Hassle-free 7-day doorstep size replacement guaranteed</span>
+                <span>7-day doorstep size replacement supported</span>
               </div>
             </div>
 
             {/* Information Tabs & Accordions */}
-            <div className="border-t border-neutral-200 pt-4 space-y-3">
-              <div className="flex border-b border-neutral-200">
+            <div className="border-t border-[#e4e2da] pt-4 space-y-3">
+              <div className="flex border-b border-[#e4e2da]">
                 <button
                   onClick={() => setActiveTab("desc")}
-                  className={`pb-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 mr-6 ${
-                    activeTab === "desc" ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-600 hover:text-neutral-700"
+                  className={`pb-2.5 text-xs font-medium transition-colors border-b-2 mr-6 ${
+                    activeTab === "desc" ? "border-[#1a1917] text-[#1a1917]" : "border-transparent text-[#5c5952] hover:text-[#1a1917]"
                   }`}
                 >
                   Description
@@ -446,26 +450,26 @@ export function ProductPageSection({
                 {p.productCare && (
                   <button
                     onClick={() => setActiveTab("care")}
-                    className={`pb-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 mr-6 ${
-                      activeTab === "care" ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-600 hover:text-neutral-700"
+                    className={`pb-2.5 text-xs font-medium transition-colors border-b-2 mr-6 ${
+                      activeTab === "care" ? "border-[#1a1917] text-[#1a1917]" : "border-transparent text-[#5c5952] hover:text-[#1a1917]"
                     }`}
                   >
-                    Fabric &amp; Care
+                    Fabric &amp; care
                   </button>
                 )}
                 <button
                   onClick={() => setActiveTab("shipping")}
-                  className={`pb-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 ${
-                    activeTab === "shipping" ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-600 hover:text-neutral-700"
+                  className={`pb-2.5 text-xs font-medium transition-colors border-b-2 ${
+                    activeTab === "shipping" ? "border-[#1a1917] text-[#1a1917]" : "border-transparent text-[#5c5952] hover:text-[#1a1917]"
                   }`}
                 >
                   Shipping &amp; COD
                 </button>
               </div>
 
-              <div className="text-xs sm:text-sm text-neutral-600 leading-relaxed pt-2">
+              <div className="text-xs sm:text-sm text-[#5c5952] leading-relaxed pt-2">
                 {activeTab === "desc" && (
-                  <div className="whitespace-pre-line">{p.description || p.overview || "Engineered for daily luxury and comfort."}</div>
+                  <div className="whitespace-pre-line">{p.description || p.overview || "Built for daily durability and comfort."}</div>
                 )}
                 {activeTab === "care" && (
                   <div className="whitespace-pre-line">{p.productCare}</div>

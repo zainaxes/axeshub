@@ -1,7 +1,18 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { StoreError, StoreErrorSeverity } from "@/lib/types";
+import {
+  Activity,
+  AlertCircle,
+  AlertTriangle,
+  Building2,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  RefreshCw,
+  ShieldCheck,
+} from "lucide-react";
+import { StoreError } from "@/lib/types";
 import { ErrorStats, resolveStoreError, resolveAllStoreErrors, getStoreErrors } from "./actions";
 
 interface ErrorConsoleProps {
@@ -70,9 +81,9 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Store Health & Error Monitor</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Real-time incident stream and automated telemetry from all client storefronts.
+          <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Store health &amp; error monitor</h1>
+          <p className="text-xs text-[#5c5952] mt-0.5">
+            Incident stream and runtime telemetry across all client storefronts.
           </p>
         </div>
 
@@ -80,17 +91,9 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
           <button
             onClick={() => handleFilterChange(selectedStore, selectedSeverity, unresolvedOnly)}
             disabled={isPending}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-muted transition-colors"
+            className="h-8 flex items-center gap-1.5 px-3 text-xs font-medium border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] rounded-lg hover:bg-[#efeee8] transition-colors"
           >
-            <svg
-              className={`w-3.5 h-3.5 ${isPending ? "animate-spin" : ""}`}
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
+            <RefreshCw className={`w-3.5 h-3.5 ${isPending ? "animate-spin" : ""}`} strokeWidth={1.5} />
             Refresh
           </button>
 
@@ -98,79 +101,73 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
             <button
               onClick={handleResolveAll}
               disabled={isPending}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/80 transition-colors"
+              className="h-8 flex items-center gap-1.5 px-3 text-xs font-medium bg-[#1a1917] text-[#fdfcf9] rounded-lg hover:bg-[#2c2a27] transition-colors"
             >
-              Resolve All
+              Resolve all
             </button>
           )}
         </div>
       </div>
 
       {/* KPI Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* System Health Score */}
-        <div className="border border-border rounded-lg p-4 bg-card">
+        <div className="border border-[#e4e2da] rounded-xl p-4 bg-[#fdfcf9]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Health Index</span>
-            <svg className="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
+            <span className="text-xs font-medium text-[#5c5952]">Health index</span>
+            <ShieldCheck className="w-4 h-4 text-[#15803d]" strokeWidth={1.5} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-foreground">{stats.healthScore}%</span>
-            <span className="text-xs text-muted-foreground">
-              {stats.healthScore >= 95 ? "Optimal" : stats.healthScore >= 80 ? "Attention Needed" : "Degraded"}
+            <span className="text-2xl font-semibold font-mono text-[#1a1917] tabular-nums">{stats.healthScore}%</span>
+            <span className="text-xs text-[#5c5952]">
+              {stats.healthScore >= 95 ? "Optimal" : stats.healthScore >= 80 ? "Attention needed" : "Degraded"}
             </span>
           </div>
         </div>
 
         {/* Critical Incidents */}
-        <div className="border border-border rounded-lg p-4 bg-card">
+        <div className="border border-[#e4e2da] rounded-xl p-4 bg-[#fdfcf9]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Critical Failures</span>
-            <div className={`w-2 h-2 rounded-full ${stats.criticalCount > 0 ? "bg-red-500 animate-pulse" : "bg-emerald-500"}`} />
+            <span className="text-xs font-medium text-[#5c5952]">Critical failures</span>
+            <span className={`w-2 h-2 rounded-full ${stats.criticalCount > 0 ? "bg-[#b91c1c]" : "bg-[#15803d]"}`} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className={`text-2xl font-bold font-mono ${stats.criticalCount > 0 ? "text-red-500" : "text-foreground"}`}>
+            <span className={`text-2xl font-semibold font-mono tabular-nums ${stats.criticalCount > 0 ? "text-[#991b1b]" : "text-[#1a1917]"}`}>
               {stats.criticalCount}
             </span>
-            <span className="text-xs text-muted-foreground">unresolved criticals</span>
+            <span className="text-xs text-[#5c5952]">unresolved criticals</span>
           </div>
         </div>
 
         {/* 24h Incident Volume */}
-        <div className="border border-border rounded-lg p-4 bg-card">
+        <div className="border border-[#e4e2da] rounded-xl p-4 bg-[#fdfcf9]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">24h Incidents</span>
-            <svg className="w-4 h-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-            </svg>
+            <span className="text-xs font-medium text-[#5c5952]">24h incidents</span>
+            <Activity className="w-4 h-4 text-[#68645b]" strokeWidth={1.5} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-foreground">{stats.total24h}</span>
-            <span className="text-xs text-muted-foreground">across all stores</span>
+            <span className="text-2xl font-semibold font-mono text-[#1a1917] tabular-nums">{stats.total24h}</span>
+            <span className="text-xs text-[#5c5952]">across all stores</span>
           </div>
         </div>
 
         {/* Affected Stores */}
-        <div className="border border-border rounded-lg p-4 bg-card">
+        <div className="border border-[#e4e2da] rounded-xl p-4 bg-[#fdfcf9]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Affected Stores</span>
-            <svg className="w-4 h-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
+            <span className="text-xs font-medium text-[#5c5952]">Affected stores</span>
+            <Building2 className="w-4 h-4 text-[#68645b]" strokeWidth={1.5} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-foreground">{stats.affectedStoresCount}</span>
-            <span className="text-xs text-muted-foreground">of {stores.length} registered</span>
+            <span className="text-2xl font-semibold font-mono text-[#1a1917] tabular-nums">{stats.affectedStoresCount}</span>
+            <span className="text-xs text-[#5c5952] tabular-nums">of {stores.length} registered</span>
           </div>
         </div>
       </div>
 
-      {/* Filter Toolbar */}
-      <div className="flex flex-col lg:flex-row gap-3 items-start lg:items-center justify-between border border-border p-3 rounded-lg bg-card/50">
+      {/* Filter toolbar */}
+      <div className="flex flex-col lg:flex-row gap-3 items-start lg:items-center justify-between border border-[#e4e2da] p-3 rounded-xl bg-[#fdfcf9]">
         <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
-          {/* Store Selector */}
+          {/* Store selector */}
           <select
             value={selectedStore}
             onChange={(e) => {
@@ -178,9 +175,9 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
               setSelectedStore(val);
               handleFilterChange(val, selectedSeverity, unresolvedOnly);
             }}
-            className="text-xs border border-border bg-background px-3 py-1.5 rounded-md focus:outline-none focus:ring-1 focus:ring-primary font-mono"
+            className="h-8 text-xs border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] px-3 rounded-lg focus:outline-none focus:border-[#1a1917] font-mono"
           >
-            <option value="all">All Client Stores</option>
+            <option value="all">All client stores</option>
             {stores.map((s) => (
               <option key={s.id} value={s.slug}>
                 {s.name} ({s.slug})
@@ -188,8 +185,8 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
             ))}
           </select>
 
-          {/* Severity Tabs */}
-          <div className="flex items-center border border-border rounded-md overflow-hidden bg-background">
+          {/* Severity tabs */}
+          <div className="flex items-center border border-[#dcd9cf] rounded-lg overflow-hidden bg-[#f7f6f2]">
             {["all", "critical", "warning", "info"].map((sev) => (
               <button
                 key={sev}
@@ -197,10 +194,10 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                   setSelectedSeverity(sev);
                   handleFilterChange(selectedStore, sev, unresolvedOnly);
                 }}
-                className={`px-2.5 py-1 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                className={`h-8 px-3 text-xs font-medium capitalize transition-colors ${
                   selectedSeverity === sev
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-[#1a1917] text-[#fdfcf9]"
+                    : "text-[#5c5952] hover:text-[#1a1917]"
                 }`}
               >
                 {sev}
@@ -208,8 +205,8 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
             ))}
           </div>
 
-          {/* Unresolved Only Toggle */}
-          <label className="flex items-center gap-2 text-xs font-medium text-muted-foreground cursor-pointer select-none">
+          {/* Unresolved only toggle */}
+          <label className="flex items-center gap-2 text-xs font-medium text-[#5c5952] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={unresolvedOnly}
@@ -218,40 +215,32 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                 setUnresolvedOnly(checked);
                 handleFilterChange(selectedStore, selectedSeverity, checked);
               }}
-              className="rounded border-border text-primary focus:ring-primary"
+              className="rounded border-[#dcd9cf] accent-[#1a1917]"
             />
-            Unresolved Only
+            Unresolved only
           </label>
         </div>
 
-        {/* Search Query */}
+        {/* Search query */}
         <div className="w-full lg:w-64">
           <input
             type="text"
-            placeholder="Search error message / URL..."
+            placeholder="Search error message or URL..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full text-xs border border-border bg-background px-3 py-1.5 rounded-md focus:outline-none focus:ring-1 focus:ring-primary font-mono"
+            className="w-full h-8 text-xs border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] px-3 rounded-lg focus:outline-none focus:border-[#1a1917] font-mono"
           />
         </div>
       </div>
 
-      {/* Error Incident Stream */}
+      {/* Error incident stream */}
       <div className="space-y-3">
         {filteredErrors.length === 0 ? (
-          <div className="border border-border rounded-lg p-12 text-center bg-card">
-            <svg
-              className="w-12 h-12 text-emerald-500/60 mx-auto mb-3"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <h3 className="font-semibold text-foreground">Zero Incidents Reported</h3>
-            <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
-              All monitored stores are running cleanly without active runtime exceptions or checkout failures.
+          <div className="border border-[#e4e2da] rounded-xl p-12 text-center bg-[#fdfcf9]">
+            <ShieldCheck className="w-10 h-10 text-[#15803d] mx-auto mb-3" strokeWidth={1.5} />
+            <h2 className="text-sm font-semibold text-[#1a1917]">Zero incidents reported</h2>
+            <p className="text-xs text-[#5c5952] mt-1 max-w-sm mx-auto leading-relaxed">
+              Monitored stores are running without unresolved runtime exceptions or checkout failures.
             </p>
           </div>
         ) : (
@@ -263,71 +252,63 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
             return (
               <div
                 key={err.id}
-                className={`border rounded-lg p-4 transition-all bg-card ${
+                className={`border rounded-xl p-4 transition-colors bg-[#fdfcf9] ${
                   err.is_resolved
-                    ? "border-border/60 opacity-60"
+                    ? "border-[#e4e2da] opacity-65"
                     : isCritical
-                    ? "border-red-500/40 bg-red-500/[0.02]"
-                    : "border-border"
+                    ? "border-[#fecaca] bg-[#fef2f2]/40"
+                    : "border-[#e4e2da]"
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="space-y-1.5 flex-1">
                     {/* Tags row */}
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      {/* Severity Pill */}
+                      {/* Severity pill */}
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono font-bold text-[10px] uppercase ${
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono font-medium text-[11px] capitalize border ${
                           isCritical
-                            ? "bg-red-500/10 text-red-500 border border-red-500/30"
+                            ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
                             : isWarning
-                            ? "bg-amber-500/10 text-amber-500 border border-amber-500/30"
-                            : "bg-blue-500/10 text-blue-500 border border-blue-500/30"
+                            ? "bg-[#fef3c7] text-[#92400e] border-[#fde68a]"
+                            : "bg-[#efeee8] text-[#1a1917] border-[#dcd9cf]"
                         }`}
                       >
                         {isCritical ? (
-                          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                            <circle cx="12" cy="12" r="10" />
-                            <line x1="12" y1="8" x2="12" y2="12" />
-                            <line x1="12" y1="16" x2="12.01" y2="16" />
-                          </svg>
+                          <AlertCircle className="w-3 h-3" strokeWidth={1.5} />
                         ) : (
-                          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                            <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-                            <line x1="12" y1="9" x2="12" y2="13" />
-                            <line x1="12" y1="17" x2="12.01" y2="17" />
-                          </svg>
+                          <AlertTriangle className="w-3 h-3" strokeWidth={1.5} />
                         )}
                         {err.severity}
                       </span>
 
-                      {/* Store Pill */}
-                      <span className="px-2 py-0.5 rounded bg-muted font-mono font-semibold text-[11px] text-foreground">
+                      {/* Store pill */}
+                      <span className="px-2 py-0.5 rounded-md bg-[#efeee8] border border-[#e4e2da] font-mono font-medium text-[11px] text-[#1a1917]">
                         {err.store_name || err.store_slug}
                       </span>
 
-                      {/* Error Type */}
-                      <span className="font-mono text-[11px] text-muted-foreground">
+                      {/* Error type */}
+                      <span className="font-mono text-[11px] text-[#5c5952]">
                         [{err.error_type}]
                       </span>
 
                       {/* Timestamp */}
-                      <span className="text-[11px] text-muted-foreground ml-auto sm:ml-0 font-mono">
+                      <span className="text-[11px] text-[#68645b] ml-auto sm:ml-0 font-mono tabular-nums">
                         {new Date(err.created_at).toLocaleString()}
                       </span>
                     </div>
 
-                    {/* Error Message */}
-                    <div className="font-mono text-sm font-semibold text-foreground break-words pt-1">
+                    {/* Error message */}
+                    <div className="font-mono text-sm font-medium text-[#1a1917] break-words pt-1">
                       {err.message}
                     </div>
 
                     {/* URL and User Agent context */}
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground font-mono pt-1">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#5c5952] font-mono pt-1">
                       {err.page_url && (
                         <div className="flex items-center gap-1 truncate max-w-md">
                           <span>URL:</span>
-                          <span className="text-foreground/80 truncate">{err.page_url}</span>
+                          <span className="text-[#1a1917] truncate">{err.page_url}</span>
                         </div>
                       )}
                       {err.user_agent && (
@@ -343,12 +324,22 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                         <button
                           type="button"
                           onClick={() => setExpandedStack((prev) => ({ ...prev, [err.id]: !isExpanded }))}
-                          className="text-[11px] font-mono text-primary hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] font-mono text-[#1a1917] font-medium hover:underline"
                         >
-                          {isExpanded ? "Hide Trace ↑" : "Inspect Stack Trace ↓"}
+                          {isExpanded ? (
+                            <>
+                              <span>Hide trace</span>
+                              <ChevronUp className="w-3 h-3" strokeWidth={1.5} />
+                            </>
+                          ) : (
+                            <>
+                              <span>Inspect stack trace</span>
+                              <ChevronDown className="w-3 h-3" strokeWidth={1.5} />
+                            </>
+                          )}
                         </button>
                         {isExpanded && (
-                          <pre className="mt-2 p-3 bg-muted/70 rounded font-mono text-[11px] text-muted-foreground overflow-x-auto whitespace-pre-wrap max-h-48 border border-border">
+                          <pre className="mt-2 p-3 bg-[#f7f6f2] rounded-lg font-mono text-[11px] text-[#5c5952] overflow-x-auto whitespace-pre-wrap max-h-48 border border-[#e4e2da]">
                             {err.stack_trace}
                           </pre>
                         )}
@@ -359,19 +350,17 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                   {/* Actions */}
                   <div className="sm:text-right shrink-0">
                     {err.is_resolved ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-emerald-500">
-                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
+                      <span className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#166534]">
+                        <Check className="w-3.5 h-3.5 text-[#15803d]" strokeWidth={1.5} />
                         Resolved
                       </span>
                     ) : (
                       <button
                         onClick={() => handleResolve(err.id)}
                         disabled={isPending}
-                        className="px-3 py-1.5 text-xs font-semibold border border-border rounded-md hover:bg-muted text-foreground transition-colors"
+                        className="h-8 px-3 text-xs font-medium border border-[#dcd9cf] bg-[#fdfcf9] rounded-lg hover:bg-[#efeee8] text-[#1a1917] transition-colors"
                       >
-                        Mark Resolved
+                        Mark resolved
                       </button>
                     )}
                   </div>

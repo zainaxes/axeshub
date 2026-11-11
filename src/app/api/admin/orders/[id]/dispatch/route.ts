@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { CourierLogisticsService } from "@/lib/couriers/courier-service";
 import type { CourierProvider } from "@/lib/couriers/types";
 
@@ -9,26 +9,33 @@ export async function POST(
   req: Request,
   props: { params: Promise<{ id: string }> }
 ) {
+  const ctx = await getCurrentStoreContext();
+  if (!ctx) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const { id: orderId } = await props.params;
 
-  let body: any = {};
+  let body: Record<string, unknown> = {};
   try {
     body = await req.json();
   } catch {
-    // Body is optional; defaults to trax auto-booking
+    body = {};
   }
 
   const provider: CourierProvider = (body.provider as CourierProvider) || "trax";
-  const customTrackingNumber = body.trackingNumber ? String(body.trackingNumber).trim() : undefined;
+  const customTrackingNumber = body.trackingNumber
+    ? String(body.trackingNumber).trim()
+    : undefined;
 
-  const supabase = createAdminClient();
+  const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch target order
   const { data: order, error: fetchErr } = await supabase
     .from("orders")
-    .select("*, stores(name)")
+    .select("*, stores(name, currency)")
     .eq("id", orderId)
-    .single();
+    .eq("store_id", ctx.storeId)
+    .maybeSingle();
 
   if (fetchErr || !order) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
@@ -53,7 +60,10 @@ export async function POST(
     });
 
     if (!bookingRes.success) {
-      return NextResponse.json({ error: bookingRes.error || "Courier booking failed" }, { status: 500 });
+      return NextResponse.json(
+        { error: bookingRes.error || bookingRes.message || "Courier booking failed" },
+        { status: 422 }
+      );
     }
 
     trackingNumber = bookingRes.trackingNumber;
@@ -61,7 +71,6 @@ export async function POST(
     trackingUrl = bookingRes.trackingUrl;
   }
 
-  // Update order in Supabase
   const { error: updateErr } = await supabase
     .from("orders")
     .update({
@@ -70,13 +79,15 @@ export async function POST(
       tracking_number: trackingNumber,
       courier_booking_id: courierBookingId || null,
     })
-    .eq("id", orderId);
+    .eq("id", orderId)
+    .eq("store_id", ctx.storeId);
 
   if (updateErr) {
     return NextResponse.json({ error: updateErr.message }, { status: 500 });
   }
 
-  const storeName = order.stores?.name || "ZEDOT Store";
+  const storeName = order.stores?.name || ctx.storeName || "Axes Hub Store";
+  const currency = order.stores?.currency || "PKR";
   const whatsappUrl = CourierLogisticsService.generateDispatchedWhatsAppUrl({
     customerName: order.customer_name,
     customerPhone: order.customer_phone,
@@ -85,6 +96,7 @@ export async function POST(
     courierName: provider.toUpperCase(),
     trackingNumber,
     totalAmount: Number(order.total_price),
+    currency,
   });
 
   return NextResponse.json({

@@ -2,31 +2,28 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { 
-  Zap, 
-  Send, 
-  CheckCircle2, 
-  AlertCircle, 
-  ShieldAlert, 
-  Terminal, 
-  Loader2, 
-  Mic, 
-  MicOff, 
-  Settings, 
-  Package, 
-  ShoppingCart, 
-  TrendingUp, 
-  FileText, 
+import {
+  Zap,
+  Send,
+  ShieldAlert,
+  Terminal,
+  Loader2,
+  Mic,
+  MicOff,
+  Settings,
+  Package,
+  ShoppingCart,
+  TrendingUp,
+  FileText,
   RotateCcw,
-  Sparkles,
-  ChevronRight
+  ArrowRight,
 } from "lucide-react";
 import { sendZedCommand } from "./actions";
-import type { 
-  ZedPipelineResponse, 
-  ZedConfirmationRequest, 
+import type {
+  ZedPipelineResponse,
+  ZedConfirmationRequest,
   ZedClarificationRequest,
-  ZedAmbiguousEntity 
+  ZedAmbiguousEntity,
 } from "@/lib/zed/types";
 
 interface ZedStudioClientProps {
@@ -51,7 +48,6 @@ interface MessageItem {
 
 export function ZedStudioClient({
   storeName,
-  storeSlug,
   mode,
   providerId,
   voiceEnabled,
@@ -60,14 +56,16 @@ export function ZedStudioClient({
     {
       id: "initial",
       role: "zed",
-      text: "Zed Studio is ready to assist with your store operations, inventory, orders, and inquiries.",
-      timestamp: "Just now",
+      text: "Zed Studio is ready for store operations, inventory checks, and order queries.",
+      timestamp: "Now",
     },
   ]);
 
   const [input, setInput] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
-  const [pendingConfirmation, setPendingConfirmation] = useState<ZedConfirmationRequest | null>(null);
+  const [pendingConfirmation, setPendingConfirmation] = useState<ZedConfirmationRequest | null>(
+    null
+  );
   const [isListening, setIsListening] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
   const [speechError, setSpeechError] = useState<string | null>(null);
@@ -123,7 +121,7 @@ export function ZedStudioClient({
       recognition.onerror = (event: any) => {
         setIsListening(false);
         if (event.error === "not-allowed") {
-          setSpeechError("Microphone access was denied. Please allow microphone permissions.");
+          setSpeechError("Microphone access was denied.");
         } else if (event.error !== "no-speech") {
           setSpeechError(`Voice error: ${event.error}`);
         }
@@ -152,7 +150,7 @@ export function ZedStudioClient({
     const userMsg: MessageItem = {
       id: `usr_${Date.now()}`,
       role: "user",
-      text: raw || (confirmed ? "Confirmed execution" : `Selected option #${choiceIndex}`),
+      text: raw || (confirmed ? "Confirmed execution" : `Selected option ${choiceIndex}`),
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     };
 
@@ -195,7 +193,7 @@ export function ZedStudioClient({
         {
           id: `err_${Date.now()}`,
           role: "zed",
-          text: `⚠️ Execution error: ${err.message || "Failed to process command."}`,
+          text: `Execution error: ${err.message || "Failed to process command."}`,
           status: "error",
           timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         },
@@ -224,7 +222,7 @@ export function ZedStudioClient({
 
   const quickCategories = [
     {
-      category: "Inventory & Stock",
+      category: "Inventory",
       icon: Package,
       commands: [
         { label: "Check low stock", cmd: "Check low stock" },
@@ -232,15 +230,15 @@ export function ZedStudioClient({
       ],
     },
     {
-      category: "Orders & Fulfillment",
+      category: "Orders",
       icon: ShoppingCart,
       commands: [
         { label: "Show unpaid orders", cmd: "Show unpaid orders" },
-        { label: "Orders pending fulfillment", cmd: "Show unfulfilled orders" },
+        { label: "Pending fulfillment", cmd: "Show unfulfilled orders" },
       ],
     },
     {
-      category: "Revenue & Sales",
+      category: "Revenue",
       icon: TrendingUp,
       commands: [
         { label: "Today's revenue", cmd: "Today's revenue" },
@@ -248,7 +246,7 @@ export function ZedStudioClient({
       ],
     },
     {
-      category: "Store Policies",
+      category: "Policies",
       icon: FileText,
       commands: [
         { label: "List legal policies", cmd: "Show policies" },
@@ -258,33 +256,37 @@ export function ZedStudioClient({
   ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      {/* Studio Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-[#d6d6cb] shadow-2xs">
+    <div className="space-y-6 text-[#1a1917]">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e4e2da]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#111111] text-white flex items-center justify-center shadow-xs">
-            <Zap className="w-5 h-5 fill-white" />
+          <div className="w-10 h-10 rounded-xl bg-[#161513] text-[#efe9de] flex items-center justify-center shrink-0">
+            <Zap className="w-4 h-4 stroke-[1.5]" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg font-bold text-[#111111] tracking-tight">ZED Intelligence Studio</h1>
-              <span className="text-xs bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] px-2 py-0.5 rounded-full font-mono font-medium">
-                {mode === "mode_b_byok" ? `BYOK (${providerId.toUpperCase()})` : "Deterministic Mode A"}
+            <div className="flex items-center gap-2.5">
+              <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#1a1917]">
+                Zed studio
+              </h1>
+              <span className="text-xs bg-[#efeee8] text-[#1a1917] border border-[#e4e2da] px-2 py-0.5 rounded-md font-mono">
+                {mode === "mode_b_byok"
+                  ? `BYOK (${providerId.toUpperCase()})`
+                  : "Deterministic Mode A"}
               </span>
             </div>
-            <p className="text-xs text-[#55554e] mt-0.5">
-              Autonomous store operation agent connected to <span className="font-semibold text-[#111111]">{storeName}</span>
+            <p className="text-xs text-[#68645b] mt-1">
+              Store command console connected to {storeName}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <Link
             href="/dashboard/settings/zed"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d6d6cb] hover:bg-[#e9e9e0] text-xs font-medium text-[#111111] transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-xs font-medium text-[#1a1917] transition-colors"
           >
-            <Settings className="w-3.5 h-3.5" />
-            Agent Settings
+            <Settings className="w-3.5 h-3.5 text-[#5c5952] stroke-[1.5]" />
+            <span>Agent settings</span>
           </Link>
           <button
             onClick={() => {
@@ -292,114 +294,115 @@ export function ZedStudioClient({
                 {
                   id: `rst_${Date.now()}`,
                   role: "zed",
-                  text: "Zed Studio is ready to assist with your store operations, inventory, orders, and inquiries.",
-                  timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+                  text: "Zed Studio is ready for store operations, inventory checks, and order queries.",
+                  timestamp: new Date().toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }),
                 },
               ]);
               setPendingConfirmation(null);
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d6d6cb] hover:bg-[#e9e9e0] text-xs font-medium text-[#55554e] hover:text-[#111111] transition-colors"
-            title="Clear timeline"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-xs font-medium text-[#5c5952] hover:text-[#1a1917] transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Reset
+            <RotateCcw className="w-3.5 h-3.5 stroke-[1.5]" />
+            <span>Reset</span>
           </button>
         </div>
       </div>
 
-      {/* Main Studio Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
-        {/* Left Column: Quick Prompts & Knowledge */}
-        <div className="lg:col-span-1 space-y-4">
-          <div className="bg-white p-4 rounded-xl border border-[#d6d6cb] shadow-2xs space-y-4">
-            <h2 className="text-xs font-bold text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#111111]" />
-              Quick Operations
-            </h2>
+      {/* Main Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-4 rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5 space-y-5">
+          <h2 className="text-sm font-medium text-[#1a1917]">Quick operations</h2>
 
-            <div className="space-y-3.5">
-              {quickCategories.map((cat, idx) => {
-                const IconComponent = cat.icon;
-                return (
-                  <div key={idx} className="space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#55554e]">
-                      <IconComponent className="w-3.5 h-3.5 text-[#111111]" />
-                      <span>{cat.category}</span>
-                    </div>
-                    <div className="space-y-1 pl-5">
-                      {cat.commands.map((cmd, cIdx) => (
-                        <button
-                          key={cIdx}
-                          onClick={() => executeInput(cmd.cmd)}
-                          disabled={isProcessing}
-                          className="w-full text-left text-xs text-[#222222] hover:text-[#000000] hover:bg-[#e9e9e0] px-2 py-1 rounded transition-colors block truncate"
-                        >
-                          → {cmd.label}
-                        </button>
-                      ))}
-                    </div>
+          <div className="space-y-4">
+            {quickCategories.map((cat) => {
+              const IconComponent = cat.icon;
+              return (
+                <div key={cat.category} className="space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#5c5952]">
+                    <IconComponent className="w-3.5 h-3.5 text-[#68645b] stroke-[1.5]" />
+                    <span>{cat.category}</span>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="space-y-1 pl-5">
+                    {cat.commands.map((cmd) => (
+                      <button
+                        key={cmd.cmd}
+                        onClick={() => executeInput(cmd.cmd)}
+                        disabled={isProcessing}
+                        className="w-full text-left text-xs text-[#1a1917] hover:bg-[#efeee8] px-2.5 h-8 rounded-lg transition-colors flex items-center justify-between gap-2 cursor-pointer"
+                      >
+                        <span className="truncate">{cmd.label}</span>
+                        <ArrowRight className="w-3 h-3 text-[#68645b] stroke-[1.5] shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Right 3 Columns: Console & Multi-Turn Chat */}
-        <div className="lg:col-span-3 bg-white rounded-2xl border border-[#d6d6cb] shadow-2xs flex flex-col h-[650px] overflow-hidden">
-          {/* Top Console Bar */}
-          <div className="px-4 py-2.5 border-b border-[#e5e5dc] bg-white text-zinc-800 flex items-center justify-between text-xs">
+        {/* Right Console */}
+        <div className="lg:col-span-8 bg-[#fdfcf9] rounded-xl border border-[#e4e2da] flex flex-col h-[640px] overflow-hidden">
+          <div className="px-4 h-11 border-b border-[#e4e2da] bg-[#efeee8] flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="font-semibold text-zinc-900">Zed Studio</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+              <span className="font-medium text-[#1a1917]">Console</span>
             </div>
-            <span className="text-[11px] text-zinc-500">{storeName}</span>
+            <span className="text-xs font-mono text-[#68645b]">{storeName}</span>
           </div>
 
-          {/* Messages Timeline */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#fafaf7]">
+          <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#f7f6f2]">
             {messages.map((m) => (
-              <div 
+              <div
                 key={m.id}
-                className={`flex items-start gap-3 ${m.role === "user" ? "flex-row-reverse" : "flex-row"}`}
+                className={`flex items-start gap-3 ${
+                  m.role === "user" ? "flex-row-reverse" : "flex-row"
+                }`}
               >
-                <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs shadow-2xs ${
-                  m.role === "user" 
-                    ? "bg-[#222222] text-white" 
-                    : "bg-[#111111] text-white"
-                }`}>
-                  {m.role === "user" ? <Terminal className="w-4 h-4" /> : <Zap className="w-4 h-4 fill-white" />}
+                <div
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                    m.role === "user"
+                      ? "bg-[#1a1917] text-[#fdfcf9]"
+                      : "bg-[#efeee8] border border-[#e4e2da] text-[#1a1917]"
+                  }`}
+                >
+                  {m.role === "user" ? (
+                    <Terminal className="w-4 h-4 stroke-[1.5]" />
+                  ) : (
+                    <Zap className="w-4 h-4 stroke-[1.5]" />
+                  )}
                 </div>
 
-                <div className={`max-w-[80%] rounded-xl px-4 py-3 text-xs leading-relaxed ${
-                  m.role === "user"
-                    ? "bg-[#111111] text-white font-mono"
-                    : m.status === "error"
-                    ? "bg-red-50 border border-red-200 text-red-900"
-                    : m.status === "permission_denied"
-                    ? "bg-amber-50 border border-amber-200 text-amber-900"
-                    : "bg-white border border-[#d6d6cb] text-[#111111] shadow-2xs"
-                }`}>
-                  {/* Markdown/Text body */}
-                  <div className="space-y-1 whitespace-pre-line text-xs font-normal">
-                    {m.text}
-                  </div>
+                <div
+                  className={`max-w-[80%] rounded-xl px-4 py-3 text-xs leading-relaxed ${
+                    m.role === "user"
+                      ? "bg-[#1a1917] text-[#fdfcf9] font-mono"
+                      : m.status === "error"
+                      ? "bg-[#fef2f2] border border-[#fecaca] text-[#991b1b]"
+                      : m.status === "permission_denied"
+                      ? "bg-[#fef3c7] border border-[#fde68a] text-[#92400e]"
+                      : "bg-[#fdfcf9] border border-[#e4e2da] text-[#1a1917]"
+                  }`}
+                >
+                  <div className="space-y-1 whitespace-pre-line">{m.text}</div>
 
-                  {/* Ambiguous Entity Disambiguation */}
                   {m.ambiguousEntity && (
-                    <div className="mt-3 pt-2.5 border-t border-[#e9e9e0] space-y-1.5">
-                      <p className="font-semibold text-[#111111]">Select item to proceed:</p>
+                    <div className="mt-3 pt-2.5 border-t border-[#e4e2da] space-y-1.5">
+                      <p className="font-medium text-[#1a1917]">Select item to proceed:</p>
                       <div className="space-y-1">
                         {m.ambiguousEntity.matches.map((match, idx) => (
                           <button
                             key={match.id}
                             onClick={() => executeInput("", false, idx + 1)}
-                            className="w-full text-left px-3 py-2 rounded-lg bg-[#fafaf7] hover:bg-[#e9e9e0] border border-[#d6d6cb] flex items-center justify-between text-xs transition-colors"
+                            className="w-full text-left px-3 py-2 rounded-lg bg-[#f7f6f2] hover:bg-[#efeee8] border border-[#e4e2da] flex items-center justify-between text-xs transition-colors cursor-pointer"
                           >
-                            <span className="font-medium text-[#111111]">
+                            <span className="font-medium text-[#1a1917]">
                               {idx + 1}. {match.name}
                             </span>
-                            <span className="text-[11px] text-[#55554e] font-mono">
+                            <span className="text-[11px] text-[#68645b] font-mono">
                               {match.details}
                             </span>
                           </button>
@@ -409,34 +412,42 @@ export function ZedStudioClient({
                   )}
 
                   <div className="mt-1.5 flex items-center justify-end">
-                    <span suppressHydrationWarning className="text-[10px] text-[#888880] font-mono">{m.timestamp}</span>
+                    <span
+                      suppressHydrationWarning
+                      className={`text-[10px] font-mono tabular-nums ${
+                        m.role === "user" ? "text-[#b0a99d]" : "text-[#68645b]"
+                      }`}
+                    >
+                      {m.timestamp}
+                    </span>
                   </div>
                 </div>
               </div>
             ))}
 
-            {/* Pending High-Risk Confirmation Card inside Timeline */}
             {pendingConfirmation && (
-              <div className="p-4 rounded-xl border-2 border-amber-400 bg-amber-50 shadow-sm space-y-3 animate-in fade-in duration-200 max-w-lg mx-auto">
-                <div className="flex items-start gap-2.5 text-amber-950">
-                  <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl border border-[#fde68a] bg-[#fef3c7] space-y-3 max-w-lg mx-auto">
+                <div className="flex items-start gap-2.5 text-[#92400e]">
+                  <ShieldAlert className="w-4 h-4 text-[#b45309] stroke-[1.5] shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-bold text-xs uppercase tracking-wider">High-Risk Operation Gate</h3>
-                    <p className="text-xs text-amber-900 mt-1">{pendingConfirmation.prompt}</p>
+                    <h3 className="font-medium text-xs text-[#1a1917]">
+                      Confirmation required
+                    </h3>
+                    <p className="text-xs text-[#5c5952] mt-1">{pendingConfirmation.prompt}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pt-1">
                   <button
                     onClick={handleConfirm}
                     disabled={isProcessing}
-                    className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5"
+                    className="h-8 px-3.5 bg-[#1a1917] hover:bg-[#2e2c28] text-[#fdfcf9] rounded-lg text-xs font-medium transition-colors cursor-pointer"
                   >
-                    Confirm Execution
+                    Confirm execution
                   </button>
                   <button
                     onClick={handleCancelConfirmation}
                     disabled={isProcessing}
-                    className="px-3.5 py-1.5 bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 rounded-lg text-xs font-medium transition-colors"
+                    className="h-8 px-3.5 bg-[#fdfcf9] border border-[#dcd9cf] hover:bg-[#efeee8] text-[#1a1917] rounded-lg text-xs font-medium transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -445,62 +456,62 @@ export function ZedStudioClient({
             )}
 
             {isProcessing && (
-              <div className="flex items-center gap-2 text-[#55554e] text-xs italic pl-3">
-                <Loader2 className="w-4 h-4 animate-spin text-[#111111]" />
-                <span>Validating slot parameters & executing store tool...</span>
+              <div className="flex items-center gap-2 text-[#5c5952] text-xs pl-2">
+                <Loader2 className="w-4 h-4 animate-spin text-[#1a1917] stroke-[1.5]" />
+                <span>Executing store tool</span>
               </div>
             )}
 
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Speech Error Banner */}
           {speechError && (
-            <div className="px-5 py-2 bg-amber-50 border-t border-amber-200 flex items-center justify-between text-xs text-amber-900">
+            <div className="px-4 py-2 bg-[#fef3c7] border-t border-[#fde68a] flex items-center justify-between text-xs text-[#92400e]">
               <span>{speechError}</span>
-              <button onClick={() => setSpeechError(null)} className="underline font-medium">Dismiss</button>
+              <button onClick={() => setSpeechError(null)} className="underline font-medium cursor-pointer">
+                Dismiss
+              </button>
             </div>
           )}
 
-          {/* Listening Indicator */}
           {isListening && (
-            <div className="px-5 py-2 bg-rose-50 border-t border-rose-200 flex items-center justify-between text-xs text-rose-800 animate-pulse">
+            <div className="px-4 py-2 bg-[#fef2f2] border-t border-[#fecaca] flex items-center justify-between text-xs text-[#991b1b]">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-rose-600 animate-ping" />
-                <span className="font-semibold">Microphone active — speak your instruction</span>
+                <span className="w-2 h-2 rounded-full bg-[#b91c1c]" />
+                <span className="font-medium">Microphone active</span>
               </div>
-              <button
-                onClick={toggleListening}
-                className="underline font-medium hover:text-rose-950"
-              >
+              <button onClick={toggleListening} className="underline font-medium cursor-pointer">
                 Stop
               </button>
             </div>
           )}
 
-          {/* Input Box Footer */}
-          <div className="p-4 border-t border-[#d6d6cb] bg-white">
-            <form 
+          <div className="p-4 border-t border-[#e4e2da] bg-[#fdfcf9]">
+            <form
               onSubmit={(e) => {
                 e.preventDefault();
                 executeInput(input);
               }}
-              className="flex items-center gap-2.5"
+              className="flex items-center gap-2"
             >
               {speechSupported && (
                 <button
                   type="button"
                   onClick={toggleListening}
                   disabled={isProcessing}
-                  className={`p-2.5 rounded-xl transition-colors border ${
+                  className={`h-9 w-9 inline-flex items-center justify-center rounded-lg transition-colors border cursor-pointer ${
                     isListening
-                      ? "bg-rose-100 text-rose-600 border-rose-300 animate-pulse"
-                      : "bg-[#fafaf7] hover:bg-[#e9e9e0] text-[#55554e] border-[#d6d6cb]"
+                      ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                      : "bg-[#efeee8] hover:bg-[#e8e6de] text-[#5c5952] border-[#dcd9cf]"
                   }`}
-                  title={isListening ? "Stop listening" : "Speak command (Web Speech)"}
-                  aria-label={isListening ? "Stop listening" : "Speak command (Web Speech)"}
+                  title={isListening ? "Stop listening" : "Speak command"}
+                  aria-label={isListening ? "Stop listening" : "Speak command"}
                 >
-                  {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                  {isListening ? (
+                    <MicOff className="w-4 h-4 stroke-[1.5]" />
+                  ) : (
+                    <Mic className="w-4 h-4 stroke-[1.5]" />
+                  )}
                 </button>
               )}
 
@@ -508,18 +519,18 @@ export function ZedStudioClient({
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Instruct Zed (e.g. 'Check low stock', 'Show unpaid orders', 'Today's revenue')..."
+                placeholder="Instruct Zed (e.g. Check low stock)"
                 disabled={isProcessing}
-                className="flex-1 px-4 py-2.5 border border-[#d6d6cb] rounded-xl text-xs text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]"
+                className="flex-1 h-9 px-3 border border-[#dcd9cf] bg-[#fdfcf9] rounded-lg text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] focus:outline-none"
               />
 
               <button
                 type="submit"
                 disabled={!input.trim() || isProcessing}
-                className="px-4 py-2.5 bg-[#111111] hover:bg-black disabled:opacity-50 text-white rounded-xl transition-colors text-xs font-semibold flex items-center gap-1.5 shadow-2xs"
+                className="h-9 px-4 bg-[#1a1917] hover:bg-[#2e2c28] disabled:opacity-50 text-[#fdfcf9] rounded-lg transition-colors text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Execute</span>
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-3.5 h-3.5 stroke-[1.5]" />
               </button>
             </form>
           </div>

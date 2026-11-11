@@ -74,7 +74,7 @@ export function ProductCard({
           <img
             src={isHovered && cardStyle.showSecondImageOnHover ? secondaryImage : primaryImage}
             alt={product.name}
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="w-full h-full object-cover transition-opacity duration-200"
             loading="lazy"
           />
 
@@ -82,15 +82,15 @@ export function ProductCard({
           <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5 z-10 pointer-events-none">
             {hasDiscount && cardStyle.showBadges && (
               <span
-                className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 text-white shadow-xs"
+                className="text-[11px] font-semibold font-mono tabular-nums px-2 py-0.5 text-white rounded"
                 style={{ backgroundColor: globalSettings.colors.saleBadge }}
               >
                 -{discountPercent}%
               </span>
             )}
             {product.stock <= 3 && product.stock > 0 && (
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-amber-500 text-black shadow-xs">
-                Low Stock
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#fef3c7] text-[#92400e] border border-[#fde68a]">
+                Low stock
               </span>
             )}
           </div>
@@ -106,9 +106,9 @@ export function ProductCard({
               setIs360Open(true);
             }}
             aria-label={`360 view for ${product.name}`}
-            className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-black hover:bg-black/85 text-white rounded-full shadow-sm border border-[#e9e9e0] transition-transform active:scale-95 cursor-pointer flex items-center gap-1"
+            className="px-2.5 py-1 text-[11px] font-medium bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] rounded-full border border-[#3a3632] transition-colors cursor-pointer flex items-center gap-1"
           >
-            <RotateCw className="w-2.5 h-2.5 text-white" />
+            <RotateCw className="w-3 h-3" strokeWidth={1.5} />
             360°
           </button>
 
@@ -120,19 +120,19 @@ export function ProductCard({
               setIsTryOnOpen(true);
             }}
             aria-label={`Virtual Try-On for ${product.name}`}
-            className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-white hover:bg-[#e9e9e0] text-black rounded-full shadow-sm border border-black/20 transition-transform active:scale-95 cursor-pointer"
+            className="px-2.5 py-1 text-[11px] font-medium bg-[#fdfcf9] hover:bg-[#efeee8] text-[#1a1917] rounded-full border border-[#dcd9cf] transition-colors cursor-pointer"
           >
-            Try On
+            Try on
           </button>
         </div>
 
         {/* Quick Add Overlay Button on Desktop - Outside Link */}
         {showQuickAdd && cardStyle.showQuickAdd && (
-          <div className="absolute inset-x-2.5 bottom-2.5 z-20 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 hidden sm:block pointer-events-auto">
+          <div className="absolute inset-x-2.5 bottom-2.5 z-20 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-opacity duration-200 hidden sm:block pointer-events-auto">
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="w-full py-2.5 px-3 text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 shadow-lg transition-transform active:scale-95 text-white cursor-pointer"
+              className="w-full py-2.5 px-3 text-xs font-medium flex items-center justify-center gap-1.5 shadow-md transition-colors text-white cursor-pointer"
               style={{
                 backgroundColor: added ? globalSettings.colors.success : globalSettings.colors.primary,
                 borderRadius: `${globalSettings.buttons.borderRadius}px`,
@@ -140,11 +140,11 @@ export function ProductCard({
             >
               {added ? (
                 <>
-                  <Check className="w-3.5 h-3.5" /> Added to Cart
+                  <Check className="w-3.5 h-3.5" strokeWidth={1.5} /> Added to cart
                 </>
               ) : (
                 <>
-                  <ShoppingBag className="w-3.5 h-3.5" /> Quick Add
+                  <ShoppingBag className="w-3.5 h-3.5" strokeWidth={1.5} /> Quick add
                 </>
               )}
             </button>
@@ -155,25 +155,25 @@ export function ProductCard({
       {/* Product Information */}
       <div className="pt-3 pb-1 flex flex-col flex-1">
         {product.category && (
-          <span className="text-[11px] font-medium tracking-wider uppercase text-neutral-600 mb-0.5">
+          <span className="text-[11px] font-medium text-[#5c5952] mb-0.5">
             {product.category.name}
           </span>
         )}
 
         <Link
           href={`/s/${storeSlug}/products/${product.slug}`}
-          className="text-sm font-semibold text-neutral-900 group-hover:underline line-clamp-2 leading-snug transition-colors"
+          className="text-sm font-semibold text-[#1a1917] group-hover:underline line-clamp-2 leading-snug transition-colors"
         >
           {product.name}
         </Link>
 
         {/* Pricing */}
-        <div className="mt-1.5 flex items-baseline gap-2">
-          <span className="text-sm font-bold text-neutral-950">
+        <div className="mt-1.5 flex items-baseline gap-2 font-mono tabular-nums">
+          <span className="text-sm font-semibold text-[#1a1917]">
             PKR {(product.salePrice || product.price).toLocaleString()}
           </span>
           {hasDiscount && (
-            <span className="text-xs text-neutral-600 line-through">
+            <span className="text-xs text-[#68645b] line-through">
               PKR {product.price.toLocaleString()}
             </span>
           )}
@@ -186,10 +186,10 @@ export function ProductCard({
               <button
                 key={v.id}
                 onClick={() => setSelectedVariant(v.id)}
-                className={`text-[10px] font-medium px-1.5 py-0.5 border transition-colors ${
+                className={`text-[11px] font-medium px-2 py-0.5 border transition-colors ${
                   selectedVariant === v.id
-                    ? "border-neutral-950 bg-neutral-950 text-white"
-                    : "border-neutral-200 text-neutral-600 hover:border-neutral-400"
+                    ? "border-[#1a1917] bg-[#1a1917] text-[#fdfcf9]"
+                    : "border-[#dcd9cf] bg-[#fdfcf9] text-[#5c5952] hover:border-[#5c5952]"
                 }`}
                 style={{ borderRadius: `${Math.min(globalSettings.buttons.borderRadius, 4)}px` }}
               >

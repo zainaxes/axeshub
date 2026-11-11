@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Plus, Tag, X } from "lucide-react";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import { createCoupon, toggleCouponActive, deleteCoupon } from "./actions";
 import { useRouter } from "next/navigation";
@@ -65,68 +66,76 @@ export function CouponManager({ coupons }: CouponManagerProps) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">Discount Codes & Coupons</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Discount codes &amp; coupons</h1>
+          <p className="text-xs text-[#5c5952] mt-0.5">
             Create promotional codes, flash sales, and customer percentage discounts.
           </p>
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+          className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-          <span>Create Coupon</span>
+          <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <span>Create coupon</span>
         </button>
       </div>
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="text-base font-bold text-foreground">Create New Discount Code</h3>
-              <button onClick={() => setShowModal(false)} className="text-muted-foreground hover:text-foreground">
-                ✕
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          onClick={() => setShowModal(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
+              <h3 className="text-sm font-semibold text-[#1a1917]">Create new discount code</h3>
+              <button
+                type="button"
+                onClick={() => setShowModal(false)}
+                aria-label="Close modal"
+                className="p-1 rounded-md text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+              >
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               {error && (
-                <div className="rounded-lg bg-destructive/10 border border-destructive/20 p-2.5 text-destructive">
+                <div className="rounded-lg bg-[#fef2f2] border border-[#fecaca] p-2.5 text-[#991b1b]">
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="font-semibold block mb-1">Coupon Code *</label>
+                <label className="font-medium text-[#1a1917] block mb-1.5">Coupon code</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. WELCOME10, FLAT500"
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs font-mono uppercase focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-mono text-[#1a1917] placeholder:text-[#68645b] focus:outline-none focus:border-[#1a1917] focus:ring-2 focus:ring-[#1a1917]/15"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-semibold block mb-1">Discount Type</label>
+                  <label className="font-medium text-[#1a1917] block mb-1.5">Discount type</label>
                   <select
                     value={discountType}
                     onChange={(e) => setDiscountType(e.target.value as CouponDiscountType)}
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs focus:outline-none"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
                   >
-                    <option value="percentage">Percentage (% Off)</option>
-                    <option value="fixed">Fixed Amount (Rs. Off)</option>
+                    <option value="percentage">Percentage (% off)</option>
+                    <option value="fixed">Fixed amount (PKR off)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="font-semibold block mb-1">
-                    {discountType === "percentage" ? "Percentage Value (%)" : "Fixed Discount (PKR)"}
+                  <label className="font-medium text-[#1a1917] block mb-1.5">
+                    {discountType === "percentage" ? "Percentage value (%)" : "Fixed discount (PKR)"}
                   </label>
                   <input
                     type="number"
@@ -134,50 +143,50 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                     required
                     value={discountValue}
                     onChange={(e) => setDiscountValue(Number(e.target.value))}
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs focus:outline-none"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-semibold block mb-1">Min Order Amount (PKR)</label>
+                  <label className="font-medium text-[#1a1917] block mb-1.5">Min order amount (PKR)</label>
                   <input
                     type="number"
                     min="0"
                     placeholder="0 = No minimum"
                     value={minOrderAmount}
                     onChange={(e) => setMinOrderAmount(Number(e.target.value))}
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs focus:outline-none"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold block mb-1">Total Usage Limit</label>
+                  <label className="font-medium text-[#1a1917] block mb-1.5">Total usage limit</label>
                   <input
                     type="number"
                     min="1"
                     placeholder="Blank = Unlimited"
                     value={usageLimit}
                     onChange={(e) => setUsageLimit(e.target.value)}
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs focus:outline-none"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-3 py-1.5 rounded-md text-muted-foreground hover:text-foreground"
+                  className="h-8 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] font-medium hover:bg-[#efeee8] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-md bg-primary px-4 py-1.5 font-bold text-primary-foreground hover:bg-primary/90 transition-colors"
+                  className="h-8 rounded-lg bg-[#1a1917] px-4 font-medium text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 transition-colors"
                 >
-                  {loading ? "Saving..." : "Save Coupon"}
+                  {loading ? "Saving..." : "Save coupon"}
                 </button>
               </div>
             </form>
@@ -185,18 +194,15 @@ export function CouponManager({ coupons }: CouponManagerProps) {
         </div>
       )}
 
-      {/* Coupons Table */}
-      <div className="rounded-xl border border-border bg-card overflow-hidden">
+      {/* Coupons table */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
         {coupons.length === 0 ? (
           <div className="p-12 text-center">
-            <div className="mx-auto w-12 h-12 rounded-lg bg-muted flex items-center justify-center text-muted-foreground mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-                <circle cx="7.5" cy="7.5" r="1.5" />
-              </svg>
+            <div className="mx-auto w-11 h-11 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#5c5952] mb-3">
+              <Tag className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="text-base font-semibold text-foreground">No coupons created yet</h3>
-            <p className="text-xs text-muted-foreground max-w-sm mx-auto mt-1">
+            <h2 className="text-sm font-semibold text-[#1a1917]">No coupons created yet</h2>
+            <p className="text-xs text-[#5c5952] max-w-sm mx-auto mt-1.5 leading-relaxed">
               Create your first promotional code like WELCOME10 to offer discounts to your store customers.
             </p>
           </div>
@@ -204,55 +210,55 @@ export function CouponManager({ coupons }: CouponManagerProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-border bg-muted/40 text-muted-foreground font-semibold uppercase tracking-wider">
+                <tr className="border-b border-[#e4e2da] bg-[#f7f6f2] text-[#5c5952] font-medium">
                   <th className="py-3 px-4">Code</th>
                   <th className="py-3 px-4">Discount</th>
-                  <th className="py-3 px-4">Min Order</th>
+                  <th className="py-3 px-4">Min order</th>
                   <th className="py-3 px-4">Usage</th>
                   <th className="py-3 px-4">Status</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-[#e4e2da]">
                 {coupons.map((c) => (
-                  <tr key={c.id} className="hover:bg-muted/30 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-foreground">
-                      <span className="rounded bg-muted px-2 py-1">{c.code}</span>
+                  <tr key={c.id} className="hover:bg-[#f7f6f2]/70 transition-colors">
+                    <td className="py-3.5 px-4 font-mono font-medium text-[#1a1917]">
+                      <span className="rounded-md bg-[#efeee8] border border-[#e4e2da] px-2 py-0.5">{c.code}</span>
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-foreground">
+                    <td className="py-3.5 px-4 font-medium text-[#1a1917] tabular-nums">
                       {c.discount_type === "percentage"
-                        ? `${c.discount_value}% OFF`
-                        : `${CURRENCY_SYMBOL} ${Number(c.discount_value).toLocaleString()} OFF`}
+                        ? `${c.discount_value}% off`
+                        : `${CURRENCY_SYMBOL} ${Number(c.discount_value).toLocaleString("en-US")} off`}
                     </td>
-                    <td className="py-3.5 px-4 text-muted-foreground">
-                      {c.min_order_amount > 0 ? `${CURRENCY_SYMBOL} ${Number(c.min_order_amount).toLocaleString()}` : "No Min"}
+                    <td className="py-3.5 px-4 text-[#5c5952] tabular-nums">
+                      {c.min_order_amount > 0 ? `${CURRENCY_SYMBOL} ${Number(c.min_order_amount).toLocaleString("en-US")}` : "No minimum"}
                     </td>
-                    <td className="py-3.5 px-4 text-muted-foreground">
+                    <td className="py-3.5 px-4 text-[#5c5952] font-mono tabular-nums">
                       {c.times_used} {c.usage_limit ? `/ ${c.usage_limit}` : "used"}
                     </td>
                     <td className="py-3.5 px-4">
                       {c.is_active ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] border border-[#d6d6cb] px-2 py-0.5 text-[11px] font-semibold text-neutral-900">
-                          <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" />
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#f0f7f2] border border-[#cfe5d5] px-2 py-0.5 text-[11px] font-medium text-[#166534]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                           Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-500/10 px-2 py-0.5 text-[11px] font-semibold text-zinc-700">
-                          <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#efeee8] border border-[#e4e2da] px-2 py-0.5 text-[11px] font-medium text-[#5c5952]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#68645b]" />
                           Disabled
                         </span>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 text-right space-x-2 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-right space-x-3 whitespace-nowrap">
                       <button
                         onClick={() => handleToggle(c)}
-                        className="text-[11px] text-muted-foreground hover:text-foreground hover:underline"
+                        className="text-xs font-medium text-[#5c5952] hover:text-[#1a1917] transition-colors"
                       >
                         {c.is_active ? "Disable" : "Enable"}
                       </button>
                       <button
                         onClick={() => handleDelete(c.id)}
-                        className="text-[11px] text-destructive hover:underline"
+                        className="text-xs font-medium text-[#991b1b] hover:underline"
                       >
                         Delete
                       </button>

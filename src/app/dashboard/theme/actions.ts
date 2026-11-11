@@ -1,6 +1,6 @@
 "use server";
 
-import { getStoreAndClient } from "@/lib/current-store";
+import { getCurrentStoreContext, getScopedClient, getStoreAndClient } from "@/lib/current-store";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 import { 
@@ -25,12 +25,18 @@ export interface ThemeStudioData {
 }
 
 /**
- * Resolves store ID and Supabase client with optional override for CLI / testing
+ * Resolves store ID and Supabase client strictly for the authenticated user.
+ * Super admins may override storeId; regular store owners are confined to their own store.
  */
 async function resolveStoreAndClient(overrideStoreId?: string) {
   if (overrideStoreId) {
-    const adminClient = createAdminClient();
-    const { data: store, error } = await adminClient
+    const current = await getCurrentStoreContext();
+    if (!current || (!current.isSuperAdmin && current.storeId !== overrideStoreId)) {
+      throw new Error("Unauthorized: Cannot access theme settings for another store.");
+    }
+
+    const client = await getScopedClient(current.isSuperAdmin);
+    const { data: store, error } = await client
       .from("stores")
       .select("id, name, slug")
       .eq("id", overrideStoreId)
@@ -38,11 +44,11 @@ async function resolveStoreAndClient(overrideStoreId?: string) {
     if (error || !store) throw new Error("Store not found for theme operations.");
     return {
       storeId: store.id,
-      client: adminClient,
+      client,
       ctx: {
-        userId: "system",
-        userEmail: "system@zedot.com",
-        isSuperAdmin: true,
+        userId: current.userId,
+        userEmail: current.userEmail,
+        isSuperAdmin: current.isSuperAdmin,
         isManagingStore: true,
         storeId: store.id,
         storeName: store.name,
@@ -51,33 +57,7 @@ async function resolveStoreAndClient(overrideStoreId?: string) {
     };
   }
 
-  try {
-    return await getStoreAndClient();
-  } catch (err: any) {
-    // Safe fallback for scripts or background tasks
-    const adminClient = createAdminClient();
-    const { data: store } = await adminClient
-      .from("stores")
-      .select("id, name, slug")
-      .limit(1)
-      .single();
-    if (store) {
-      return {
-        storeId: store.id,
-        client: adminClient,
-        ctx: {
-          userId: "system",
-          userEmail: "system@zedot.com",
-          isSuperAdmin: true,
-          isManagingStore: true,
-          storeId: store.id,
-          storeName: store.name,
-          storeSlug: store.slug,
-        },
-      };
-    }
-    throw err;
-  }
+  return await getStoreAndClient();
 }
 
 /**

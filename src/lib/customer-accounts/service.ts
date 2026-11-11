@@ -80,7 +80,7 @@ export async function requestEmailOtp(
     .eq("id", storeId)
     .maybeSingle();
 
-  const storeName = storeInfo?.name || "Shopify Store";
+  const storeName = storeInfo?.name || "Axes Hub Store";
 
   // Send real email via OTP mailer
   try {
@@ -94,10 +94,11 @@ export async function requestEmailOtp(
     console.error("Failed to dispatch OTP email:", mailErr);
   }
 
+  // Record non-sensitive audit notification (never expose OTP code in merchant notifications)
   await supabase.from("store_notifications").insert({
     store_id: storeId,
-    title: "Customer Sign-In Code Generated",
-    message: `Sign-in verification code for ${cleanEmail}: ${code}`,
+    title: "Customer Sign-In Requested",
+    message: `Customer verification requested for ${cleanEmail}.`,
     type: "info",
     link: "/dashboard/customers",
     is_read: false,

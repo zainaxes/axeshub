@@ -31,37 +31,100 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
-  const host = request.headers.get("host")?.toLowerCase() || "";
+  const hostHeader = request.headers.get("host")?.toLowerCase() || "";
+  const host = hostHeader.split(":")[0];
+
+  if (pathname === "/login.html") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    return NextResponse.redirect(url);
+  }
 
   // ─── LOCAL DEV DETECTION ─────────────────────────────────────────────────────
   // Only localhost / 127.0.0.1 get unrestricted engine access.
   const isLocalDev =
-    host.includes("localhost") || host.includes("127.0.0.1");
+    host === "localhost" || host === "127.0.0.1";
+
+  // ─── CUSTOM DOMAIN & SUBDOMAIN TENANT RESOLUTION (Option B: Edge Router) ─────
+  const configuredBaseDomain = (process.env.NEXT_PUBLIC_STORE_BASE_DOMAIN || "zainaxes.com").toLowerCase().trim();
+  const rootHosts = new Set([
+    "axeshub.zainaxes.com",
+    "www.axeshub.zainaxes.com",
+    configuredBaseDomain,
+    `www.${configuredBaseDomain}`,
+    "zianaxes.com",
+    "www.zianaxes.com",
+    "zainaxes.com",
+    "www.zainaxes.com",
+    "axeshub.com",
+    "www.axeshub.com",
+  ]);
+  const isRootPlatformHost = rootHosts.has(host);
+
+  const isConfiguredSubdomain =
+    host.endsWith(`.${configuredBaseDomain}`) && !isRootPlatformHost;
+  const isZianaxesSubdomain =
+    host.endsWith(".zianaxes.com") && !isRootPlatformHost;
+  const isZainaxesComSubdomain =
+    host.endsWith(".zainaxes.com") && !isRootPlatformHost;
+
+  const isTenantRequest =
+    (isConfiguredSubdomain ||
+      isZianaxesSubdomain ||
+      isZainaxesComSubdomain ||
+      (!isLocalDev && !isRootPlatformHost && !host.includes("vercel.app"))) &&
+    !pathname.startsWith("/api") &&
+    !pathname.startsWith("/_next");
+
+  if (isTenantRequest) {
+    let tenantIdentifier = host;
+
+    if (isConfiguredSubdomain) {
+      tenantIdentifier = host.replace(`.${configuredBaseDomain}`, "").trim();
+    } else if (isZianaxesSubdomain) {
+      tenantIdentifier = host.replace(".zianaxes.com", "").trim();
+    } else if (isZainaxesComSubdomain) {
+      tenantIdentifier = host.replace(".zainaxes.com", "").trim();
+    }
+
+    const customUrl = request.nextUrl.clone();
+    if (pathname === "/" || pathname === "") {
+      customUrl.pathname = `/s/${tenantIdentifier}`;
+    } else if (!pathname.startsWith("/s/")) {
+      customUrl.pathname = `/s/${tenantIdentifier}${pathname}`;
+    }
+
+    const rewriteResponse = NextResponse.rewrite(customUrl);
+    rewriteResponse.headers.set("x-axeshub-tenant-host", host);
+    rewriteResponse.headers.set("x-axeshub-tenant-id", tenantIdentifier);
+    rewriteResponse.headers.set("x-axeshub-routing-tier", "edge-isolated");
+    return rewriteResponse;
+  }
 
   // ─── ENGINE ROUTE GUARD (Production only) ────────────────────────────────────
-  // Block all engine-facing routes from public visitors when not in local dev.
-  // This ensures the live website is purely a marketing/early-access site.
+  // Block internal platform-facing routes from unauthenticated public visitors on main domain.
+  // Storefront routes (/s/...) are always public and accessible.
   const engineRoutes = [
     "/login",
     "/create-store",
     "/dashboard",
     "/builder",
-    "/s/",
-    "/shopify-preview",
   ];
   const isEngineRoute = engineRoutes.some(
     (r) => pathname === r || pathname.startsWith(r)
   );
 
-  if (!isLocalDev && isEngineRoute) {
-    // Redirect public visitors to the marketing homepage
-    const url = request.nextUrl.clone();
-    url.pathname = "/index.html";
-    return NextResponse.redirect(url);
+  if (!isLocalDev && isEngineRoute && !pathname.startsWith("/s/")) {
+    // If not local dev and visiting private admin tools, verify session
+    if (!user && (pathname.startsWith("/dashboard") || pathname.startsWith("/builder"))) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      return NextResponse.redirect(url);
+    }
   }
 
-  // Redirect unauthenticated users away from dashboard (applies in dev)
-  if (!user && pathname.startsWith("/dashboard")) {
+  // Redirect unauthenticated users away from dashboard and builder (applies in dev and prod)
+  if (!user && (pathname.startsWith("/dashboard") || pathname.startsWith("/builder"))) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
@@ -72,28 +135,6 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     return NextResponse.redirect(url);
-  }
-
-  // Custom Domain & Subdomain Tenant Resolution (Option B: Cloudflare for SaaS)
-  const isAppHost =
-    isLocalDev ||
-    host.includes("zainaxes.studio") ||
-    host.includes("vercel.app");
-
-  // If request arrives from a merchant's custom domain (e.g., shop.fashionest.com)
-  if (
-    !isAppHost &&
-    !pathname.startsWith("/api") &&
-    !pathname.startsWith("/_next")
-  ) {
-    const customUrl = request.nextUrl.clone();
-    // Route root or paths seamlessly to the merchant's storefront renderer
-    if (pathname === "/" || pathname === "") {
-      customUrl.pathname = `/s/${host}`;
-    } else if (!pathname.startsWith("/s/")) {
-      customUrl.pathname = `/s/${host}${pathname}`;
-    }
-    return NextResponse.rewrite(customUrl);
   }
 
   return supabaseResponse;
@@ -109,6 +150,6 @@ export const config = {
      * - public API routes
      * - static assets (svg, png, jpg, etc.)
      */
-    "/((?!_next/static|_next/image|favicon.ico|api/public|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|api/public|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|mp4|webm|riv|woff|woff2|ttf|otf)$).*)",
   ],
 };

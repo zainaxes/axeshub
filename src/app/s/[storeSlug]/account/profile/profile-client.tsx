@@ -77,7 +77,7 @@ export function ProfileClient({
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-bold text-neutral-700 uppercase tracking-wide mb-1.5">
+              <label className="block text-xs font-medium text-[#5c5952] mb-1.5">
                 Full Name
               </label>
               <div className="relative">
@@ -93,7 +93,7 @@ export function ProfileClient({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-neutral-700 uppercase tracking-wide mb-1.5">
+              <label className="block text-xs font-medium text-[#5c5952] mb-1.5">
                 Phone Number
               </label>
               <div className="relative">
@@ -103,34 +103,34 @@ export function ProfileClient({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+92 300 1234567"
-                  className="w-full pl-10 pr-3 py-2.5 text-sm bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                  className="w-full pl-10 pr-3 py-2.5 text-sm bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] rounded-lg focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-700 uppercase tracking-wide mb-1.5">
-              Email Address (Verified)
+            <label className="block text-xs font-medium text-[#5c5952] mb-1.5">
+              Email address (verified)
             </label>
             <div className="relative">
-              <Mail className="absolute left-3 top-3 w-4 h-4 text-neutral-600" />
+              <Mail className="absolute left-3 top-3 w-4 h-4 text-[#68645b]" strokeWidth={1.5} />
               <input
                 type="email"
                 disabled
                 value={customer.email}
-                className="w-full pl-10 pr-3 py-2.5 text-sm bg-neutral-100/80 border border-neutral-200 rounded-lg text-neutral-500 cursor-not-allowed"
+                className="w-full pl-10 pr-3 py-2.5 text-sm bg-[#efeee8] border border-[#e4e2da] rounded-lg text-[#5c5952] cursor-not-allowed"
               />
             </div>
-            <p className="text-[11px] text-neutral-600 mt-1">
+            <p className="text-[11px] text-[#68645b] mt-1">
               Your email is used for passwordless OTP verification and order tracking.
             </p>
           </div>
 
           {/* Marketing Consents (Section 11.6 Privacy & Consent) */}
-          <div className="pt-6 border-t border-neutral-100">
-            <h3 className="text-xs font-bold text-neutral-900 uppercase tracking-wider mb-3">
-              Communication Preferences
+          <div className="pt-6 border-t border-[#e4e2da]">
+            <h3 className="text-xs font-semibold text-[#1a1917] mb-3">
+              Communication preferences
             </h3>
             <div className="space-y-3">
               <label className="flex items-start gap-3 cursor-pointer">
@@ -138,13 +138,13 @@ export function ProfileClient({
                   type="checkbox"
                   checked={marketingOptIn}
                   onChange={(e) => setMarketingOptIn(e.target.checked)}
-                  className="mt-0.5 rounded border-neutral-300 text-neutral-900 focus:ring-0"
+                  className="mt-0.5 rounded border-[#dcd9cf] accent-[#1a1917] focus:ring-0"
                 />
                 <div>
-                  <span className="text-xs font-bold text-neutral-800 block">
-                    Product Drops & Exclusive Promotions
+                  <span className="text-xs font-semibold text-[#1a1917] block">
+                    Product drops &amp; seasonal notices
                   </span>
-                  <span className="text-[11px] text-neutral-500 block">
+                  <span className="text-[11px] text-[#5c5952] block">
                     Receive announcements regarding new arrivals and seasonal sale events.
                   </span>
                 </div>
@@ -156,38 +156,38 @@ export function ProfileClient({
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white rounded-lg transition-colors cursor-pointer disabled:opacity-50"
-              style={{ backgroundColor: globalSettings.colors.primary }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-medium text-[#fdfcf9] rounded-lg transition-colors hover:opacity-90 cursor-pointer disabled:opacity-50"
+              style={{ backgroundColor: globalSettings.colors.primary || "#1a1917" }}
             >
-              <Save className="w-4 h-4" />
-              {loading ? "Saving..." : "Save Changes"}
+              <Save className="w-4 h-4" strokeWidth={1.5} />
+              {loading ? "Saving..." : "Save changes"}
             </button>
           </div>
         </form>
       </div>
 
       {/* Security & Account Information Card */}
-      <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs">
-        <div className="flex items-center gap-2 mb-3 text-neutral-900">
-          <ShieldCheck className="w-5 h-5 text-neutral-900" />
-          <h3 className="text-sm font-bold uppercase tracking-wide">
-            Security & Session State
+      <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-6">
+        <div className="flex items-center gap-2 mb-3 text-[#1a1917]">
+          <ShieldCheck className="w-4 h-4 text-[#15803d]" strokeWidth={1.5} />
+          <h3 className="text-[13px] font-semibold">
+            Security &amp; session state
           </h3>
         </div>
-        <div className="text-xs text-neutral-500 space-y-2">
-          <p>
-            • Authenticated via <strong>Secure Single-Use Email OTP</strong> (OWASP Session Standard)
-          </p>
-          <p>
-            • Customer Account ID: <code className="bg-neutral-100 px-1.5 py-0.5 rounded font-mono text-[11px] text-neutral-800">{customer.id}</code>
-          </p>
-          <p>
-            • Account Created: <strong>{new Date(customer.created_at).toLocaleDateString()}</strong>
-          </p>
-          <p>
-            • Multi-tenant constraint: This account is private and strictly isolated to this store.
-          </p>
-        </div>
+        <ul className="text-xs text-[#5c5952] space-y-1.5">
+          <li>
+            Authenticated via <strong className="font-medium text-[#1a1917]">single-use email OTP</strong> (OWASP session standard)
+          </li>
+          <li>
+            Customer account ID: <code className="bg-[#efeee8] border border-[#e4e2da] px-1.5 py-0.5 rounded font-mono text-[11px] text-[#1a1917]">{customer.id}</code>
+          </li>
+          <li>
+            Account created: <strong className="font-medium text-[#1a1917]">{new Date(customer.created_at).toLocaleDateString()}</strong>
+          </li>
+          <li>
+            Store isolation: this account is private and strictly scoped to this store.
+          </li>
+        </ul>
       </div>
     </div>
   );

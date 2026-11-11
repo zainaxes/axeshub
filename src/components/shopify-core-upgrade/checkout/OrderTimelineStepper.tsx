@@ -8,9 +8,9 @@ interface OrderTimelineStepperProps {
 }
 
 const STAGES: { key: DeliveryStage; label: string; desc: string }[] = [
-  { key: 'placed', label: 'Order Placed', desc: 'Received & queued' },
-  { key: 'payment_verified', label: 'Payment Verified', desc: 'Authorized via Stripe' },
-  { key: 'processing', label: 'Processing', desc: 'Picked & packed in hub' },
+  { key: 'placed', label: 'Order placed', desc: 'Received & queued' },
+  { key: 'payment_verified', label: 'Payment verified', desc: 'Confirmed on ledger' },
+  { key: 'processing', label: 'Processing', desc: 'Picked & packed' },
   { key: 'fulfilled', label: 'Fulfilled', desc: 'Out for delivery' },
 ];
 
@@ -18,14 +18,14 @@ export const OrderTimelineStepper: React.FC<OrderTimelineStepperProps> = ({ curr
   const currentIdx = STAGES.findIndex((s) => s.key === currentStage);
 
   return (
-    <div className="bg-white border border-[#e1e3e5] rounded-lg p-6 shadow-sm">
-      <h3 className="text-sm font-bold text-[#202223] mb-6">Delivery Status Tracker</h3>
+    <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-6">
+      <h3 className="text-sm font-semibold text-[#1a1917] mb-6">Delivery status tracker</h3>
       <div className="relative flex justify-between items-start">
         {/* Progress connecting line */}
-        <div className="absolute top-4 left-6 right-6 h-0.5 bg-[#e1e3e5] -z-0">
+        <div className="absolute top-4 left-6 right-6 h-0.5 bg-[#e4e2da] z-0">
           <div
-            className="h-full bg-[#008060] transition-all duration-500"
-            style={{ width: `${(currentIdx / (STAGES.length - 1)) * 100}%` }}
+            className="h-full bg-[#15803d] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ width: `${(Math.max(0, currentIdx) / (STAGES.length - 1)) * 100}%` }}
           />
         </div>
 
@@ -36,29 +36,29 @@ export const OrderTimelineStepper: React.FC<OrderTimelineStepperProps> = ({ curr
           return (
             <div key={stage.key} className="flex flex-col items-center relative z-10 text-center w-28">
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                   isCompleted
-                    ? 'bg-[#008060] text-white shadow-sm'
+                    ? 'bg-[#15803d] text-[#fdfcf9]'
                     : isCurrent
-                    ? 'bg-white border-2 border-[#008060] text-[#008060] ring-4 ring-[#aee9d1]/40'
-                    : 'bg-[#f6f6f7] border border-[#c9cccf] text-[#8c9196]'
+                    ? 'bg-[#fdfcf9] border-2 border-[#15803d] text-[#15803d] ring-4 ring-[#f0f7f2]'
+                    : 'bg-[#efeee8] border border-[#dcd9cf] text-[#68645b]'
                 }`}
               >
                 {isCompleted ? (
                   <CheckIcon size={16} />
                 ) : (
-                  <span className="text-xs font-bold">{idx + 1}</span>
+                  <span className="text-xs font-mono font-semibold tabular-nums">{idx + 1}</span>
                 )}
               </div>
               <div className="mt-3">
                 <div
-                  className={`text-xs font-semibold ${
-                    isCurrent || isCompleted ? 'text-[#202223]' : 'text-[#8c9196]'
+                  className={`text-xs font-medium ${
+                    isCurrent || isCompleted ? 'text-[#1a1917]' : 'text-[#68645b]'
                   }`}
                 >
                   {stage.label}
                 </div>
-                <div className="text-[10px] text-[#6d7175] mt-0.5">{stage.desc}</div>
+                <div className="text-[11px] text-[#5c5952] mt-0.5">{stage.desc}</div>
               </div>
             </div>
           );

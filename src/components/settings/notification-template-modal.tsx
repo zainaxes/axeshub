@@ -6,13 +6,10 @@ import { updateNotificationTemplate } from "@/app/dashboard/settings/notificatio
 import {
   Mail,
   MessageSquare,
-  Sparkles,
-  CheckCircle2,
   AlertCircle,
-  RotateCcw,
   Code,
   Eye,
-  Info,
+  X,
 } from "lucide-react";
 
 interface NotificationTemplateModalProps {
@@ -93,44 +90,44 @@ export function NotificationTemplateModal({
   const renderPreview = () => {
     const previewSubject = emailSubject
       .replace(/{{order_code}}/g, "#1042")
-      .replace(/{{store_name}}/g, "zainaxes Modern Store")
+      .replace(/{{store_name}}/g, "Axes Hub Store")
       .replace(/{{customer_name}}/g, "Ali Khan")
       .replace(/{{total_price}}/g, "4,500");
 
     const previewBody = emailBody
       .replace(/{{order_code}}/g, "#1042")
-      .replace(/{{store_name}}/g, "zainaxes Modern Store")
+      .replace(/{{store_name}}/g, "Axes Hub Store")
       .replace(/{{customer_name}}/g, "Ali Khan")
       .replace(/{{total_price}}/g, "4,500")
       .replace(/{{tracking_number}}/g, "TRAX-994218")
       .replace(/{{courier_name}}/g, "Trax Express")
-      .replace(/{{tracking_url}}/g, "https://zedot.com/orders/track/1042")
+      .replace(/{{tracking_url}}/g, "https://axeshub.zainaxes.com/orders/track/1042")
       .replace(/{{shipping_address}}/g, "House 14, Street 9, F-7/2, Islamabad")
-      .replace(/{{checkout_url}}/g, "https://zedot.com/checkout/pay/1042");
+      .replace(/{{checkout_url}}/g, "https://axeshub.zainaxes.com/checkout/pay/1042");
 
     return (
-      <div className="space-y-4 p-4 rounded-xl border border-border bg-muted/10">
-        <div className="space-y-1 pb-3 border-b border-border">
-          <span className="text-[11px] text-muted-foreground uppercase font-medium tracking-wider">
-            Subject Line
+      <div className="space-y-4 p-4 rounded-lg border border-[#e4e2da] bg-[#efeee8]/50">
+        <div className="space-y-1 pb-3 border-b border-[#e4e2da]">
+          <span className="text-[11px] text-[#68645b] font-medium">
+            Subject line
           </span>
-          <p className="text-sm font-semibold text-foreground">{previewSubject}</p>
+          <p className="text-sm font-semibold text-[#1a1917]">{previewSubject}</p>
         </div>
         <div className="space-y-1">
-          <span className="text-[11px] text-muted-foreground uppercase font-medium tracking-wider">
-            Email Message
+          <span className="text-[11px] text-[#68645b] font-medium">
+            Email message
           </span>
-          <div className="text-xs text-foreground leading-relaxed whitespace-pre-wrap p-3 rounded-lg bg-background border border-border font-sans">
+          <div className="text-xs text-[#1a1917] leading-relaxed whitespace-pre-wrap p-3 rounded-md bg-[#fdfcf9] border border-[#e4e2da] font-sans">
             {previewBody}
           </div>
         </div>
 
         {smsBody && (
-          <div className="space-y-1 pt-2 border-t border-border">
-            <span className="text-[11px] text-muted-foreground uppercase font-medium tracking-wider">
-              SMS / WhatsApp Notification Preview
+          <div className="space-y-1 pt-2 border-t border-[#e4e2da]">
+            <span className="text-[11px] text-[#68645b] font-medium">
+              SMS and WhatsApp preview
             </span>
-            <div className="text-xs text-foreground p-3 rounded-lg bg-background border border-border font-mono">
+            <div className="text-xs text-[#1a1917] p-3 rounded-md bg-[#fdfcf9] border border-[#e4e2da] font-mono tabular-nums">
               {smsBody
                 .replace(/{{order_code}}/g, "#1042")
                 .replace(/{{store_name}}/g, "zainaxes")
@@ -144,67 +141,68 @@ export function NotificationTemplateModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="bg-card border border-border rounded-xl shadow-2xl max-w-2xl w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200 my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4 overflow-y-auto">
+      <div className="bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg shadow-xl max-w-2xl w-full p-6 space-y-5 my-8">
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-border pb-3">
+        <div className="flex items-start justify-between border-b border-[#e4e2da] pb-3">
           <div>
-            <h3 className="font-semibold text-foreground text-base flex items-center gap-2">
-              <Mail className="w-4 h-4 text-primary" />
+            <h3 className="font-semibold text-[#1a1917] text-base flex items-center gap-2">
+              <Mail className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
               {template.title}
             </h3>
-            <p className="text-xs text-muted-foreground mt-0.5">{template.description}</p>
+            <p className="text-xs text-[#5c5952] mt-0.5">{template.description}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground text-xs"
+            aria-label="Close modal"
+            className="p-1 rounded-md text-[#68645b] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
           >
-            ✕
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
         {error && (
-          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 flex-shrink-0" />
+          <div className="p-3 rounded-md bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             <span>{error}</span>
           </div>
         )}
 
         {/* Tab switcher */}
-        <div className="flex items-center gap-2 border-b border-border pb-2">
+        <div className="flex items-center gap-2 border-b border-[#e4e2da] pb-2">
           <button
             type="button"
             onClick={() => setActiveTab("email")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "email"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "email"
+                ? "bg-[#1a1917] text-[#fdfcf9]"
+                : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
               }`}
           >
-            <Mail className="w-3.5 h-3.5" />
-            Email Template
+            <Mail className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Email template
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("sms")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "sms"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "sms"
+                ? "bg-[#1a1917] text-[#fdfcf9]"
+                : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
               }`}
           >
-            <MessageSquare className="w-3.5 h-3.5" />
+            <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
             SMS / Mobile
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("preview")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "preview"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "preview"
+                ? "bg-[#1a1917] text-[#fdfcf9]"
+                : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
               }`}
           >
-            <Eye className="w-3.5 h-3.5" />
-            Live Preview
+            <Eye className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Live preview
           </button>
         </div>
 
@@ -216,31 +214,31 @@ export function NotificationTemplateModal({
             {activeTab === "email" && (
               <>
                 <div>
-                  <label className="text-xs font-medium text-foreground block mb-1">
-                    Email Subject Line
+                  <label className="text-xs font-medium text-[#1a1917] block mb-1">
+                    Email subject line
                   </label>
                   <input
                     type="text"
                     required
                     value={emailSubject}
                     onChange={(e) => setEmailSubject(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs font-medium text-foreground">
-                      Email Body (Supports HTML and liquid tags)
+                    <label className="text-xs font-medium text-[#1a1917]">
+                      Email body (supports HTML and liquid tags)
                     </label>
-                    <span className="text-[11px] text-muted-foreground">HTML / Plain Text</span>
+                    <span className="text-[11px] text-[#68645b]">HTML / Plain text</span>
                   </div>
                   <textarea
                     rows={6}
                     required
                     value={emailBody}
                     onChange={(e) => setEmailBody(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary leading-relaxed"
+                    className="w-full px-3 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono focus:outline-none focus:border-[#1a1917] leading-relaxed"
                   />
                 </div>
               </>
@@ -249,10 +247,10 @@ export function NotificationTemplateModal({
             {activeTab === "sms" && (
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-medium text-foreground">
-                    SMS / Mobile Notification Body
+                  <label className="text-xs font-medium text-[#1a1917]">
+                    SMS / Mobile notification body
                   </label>
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-[11px] text-[#68645b] font-mono tabular-nums">
                     {smsBody.length} chars (~{Math.ceil((smsBody.length || 1) / 160)} SMS segment)
                   </span>
                 </div>
@@ -261,15 +259,15 @@ export function NotificationTemplateModal({
                   value={smsBody}
                   onChange={(e) => setSmsBody(e.target.value)}
                   placeholder="Optional short message template for SMS or WhatsApp..."
-                  className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary leading-relaxed"
+                  className="w-full px-3 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono focus:outline-none focus:border-[#1a1917] leading-relaxed"
                 />
               </div>
             )}
 
             {/* Template Variables Helper */}
-            <div className="space-y-2 pt-2 border-t border-border">
-              <span className="text-[11px] text-muted-foreground font-medium flex items-center gap-1">
-                <Code className="w-3.5 h-3.5" /> Click variable to insert into template:
+            <div className="space-y-2 pt-2 border-t border-[#e4e2da]">
+              <span className="text-[11px] text-[#5c5952] font-medium flex items-center gap-1.5">
+                <Code className="w-3.5 h-3.5 text-[#68645b]" strokeWidth={1.5} /> Insert template variable:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {availableVariables.map((v) => (
@@ -277,7 +275,7 @@ export function NotificationTemplateModal({
                     key={v.tag}
                     type="button"
                     onClick={() => handleInsertVariable(v.tag)}
-                    className="px-2 py-1 rounded bg-muted/50 hover:bg-muted text-foreground border border-border text-[10px] font-mono transition-colors"
+                    className="px-2 py-1 rounded bg-[#efeee8] hover:bg-[#e8e6de] text-[#1a1917] border border-[#dcd9cf] text-[10px] font-mono transition-colors"
                     title={v.label}
                   >
                     {v.tag}
@@ -286,20 +284,20 @@ export function NotificationTemplateModal({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e4e2da]">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-lg border border-border text-foreground hover:bg-muted text-xs font-medium"
+                className="px-4 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] text-xs font-medium transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium transition-colors"
+                className="px-5 py-2 rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 text-xs font-medium transition-colors"
               >
-                {saving ? "Saving..." : "Save Template"}
+                {saving ? "Saving..." : "Save template"}
               </button>
             </div>
           </form>

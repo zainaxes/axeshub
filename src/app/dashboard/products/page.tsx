@@ -1,12 +1,7 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
-import { CURRENCY_SYMBOL } from "@/lib/constants";
-import { StockToggleButton } from "@/components/stock-toggle-button";
-import { ProductActions } from "@/components/product-actions";
-import { Pagination } from "@/components/pagination";
-import Link from "next/link";
-import Image from "next/image";
 import { redirect } from "next/navigation";
 import { resolvePublicImageUrl } from "@/lib/storage";
+import { PolarisProductIndexTable } from "@/components/shopify-core-upgrade";
 
 import type { Metadata } from "next";
 
@@ -140,277 +135,33 @@ export default async function ProductsPage(props: {
     return resolvePublicImageUrl(sorted[0].storage_path, supabase);
   }
 
+  const formattedProducts = filteredProducts.map((product) => {
+    const categoryData = product.categories as unknown as { id: string; name: string } | null;
+    return {
+      id: product.id,
+      name: product.name,
+      slug: product.slug,
+      price: product.price,
+      sale_price: product.sale_price,
+      stock_quantity: product.stock_quantity,
+      stock_tracking_enabled: product.stock_tracking_enabled,
+      status: product.status,
+      created_at: product.created_at,
+      category_id: product.category_id,
+      category_name: categoryData?.name || null,
+      image_url: getImageUrl(product),
+    };
+  });
+
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-semibold">Products</h1>
-        <Link
-          href="/dashboard/products/new"
-          className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-          Add product
-        </Link>
-      </div>
-
-      {/* Category Navigation Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-4 scrollbar-none border-b border-border">
-        <Link
-          href={`/dashboard/products${
-            searchParams.q ? `?q=${encodeURIComponent(searchParams.q)}` : ""
-          }${searchParams.status ? `&status=${searchParams.status}` : ""}${
-            searchParams.stock ? `&stock=${searchParams.stock}` : ""
-          }`}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-            !searchParams.category
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "bg-muted text-muted-foreground hover:text-foreground hover:bg-accent"
-          }`}
-        >
-          All Products
-          <span
-            className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
-              !searchParams.category
-                ? "bg-primary-foreground/20 text-primary-foreground"
-                : "bg-background text-muted-foreground"
-            }`}
-          >
-            {totalStoreProducts}
-          </span>
-        </Link>
-
-        {categories?.map((cat) => {
-          const isSelected = searchParams.category === cat.id;
-          const count = countsByCategory[cat.id] ?? 0;
-          const href = `/dashboard/products?category=${cat.id}${
-            searchParams.q ? `&q=${encodeURIComponent(searchParams.q)}` : ""
-          }${searchParams.status ? `&status=${searchParams.status}` : ""}${
-            searchParams.stock ? `&stock=${searchParams.stock}` : ""
-          }`;
-
-          return (
-            <Link
-              key={cat.id}
-              href={href}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-                isSelected
-                  ? "bg-primary text-primary-foreground shadow-sm"
-                  : "bg-muted text-muted-foreground hover:text-foreground hover:bg-accent"
-              }`}
-            >
-              {cat.name}
-              <span
-                className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
-                  isSelected
-                    ? "bg-primary-foreground/20 text-primary-foreground"
-                    : "bg-background text-muted-foreground"
-                }`}
-              >
-                {count}
-              </span>
-            </Link>
-          );
-        })}
-
-        {countsByCategory["uncategorized"] > 0 && (
-          <Link
-            href={`/dashboard/products?category=uncategorized${
-              searchParams.q ? `&q=${encodeURIComponent(searchParams.q)}` : ""
-            }${searchParams.status ? `&status=${searchParams.status}` : ""}${
-              searchParams.stock ? `&stock=${searchParams.stock}` : ""
-            }`}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-              searchParams.category === "uncategorized"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "bg-muted text-muted-foreground hover:text-foreground hover:bg-accent"
-            }`}
-          >
-            Uncategorized
-            <span
-              className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
-                searchParams.category === "uncategorized"
-                  ? "bg-primary-foreground/20 text-primary-foreground"
-                  : "bg-background text-muted-foreground"
-              }`}
-            >
-              {countsByCategory["uncategorized"]}
-            </span>
-          </Link>
-        )}
-      </div>
-
-      {/* Filters */}
-      <form className="flex flex-wrap gap-3 mb-6">
-        <input
-          type="text"
-          name="q"
-          defaultValue={searchParams.q ?? ""}
-          placeholder="Search products..."
-          className="flex-1 min-w-[200px] rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
-        />
-        <select
-          name="category"
-          defaultValue={searchParams.category ?? ""}
-          className="rounded-md border border-input bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary"
-        >
-          <option value="">All categories</option>
-          {categories?.map((cat) => (
-            <option key={cat.id} value={cat.id}>
-              {cat.name}
-            </option>
-          ))}
-          {countsByCategory["uncategorized"] > 0 && (
-            <option value="uncategorized">Uncategorized</option>
-          )}
-        </select>
-        <select
-          name="status"
-          defaultValue={searchParams.status ?? ""}
-          className="rounded-md border border-input bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary"
-        >
-          <option value="">All status</option>
-          <option value="published">Published</option>
-          <option value="draft">Draft</option>
-        </select>
-        <select
-          name="stock"
-          defaultValue={searchParams.stock ?? ""}
-          className="rounded-md border border-input bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary"
-        >
-          <option value="">All stock</option>
-          <option value="in">In stock</option>
-          <option value="low">Low stock</option>
-          <option value="out">Out of stock</option>
-        </select>
-        <button
-          type="submit"
-          className="rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-accent transition-colors"
-        >
-          Filter
-        </button>
-      </form>
-
-      {/* Product list */}
-      {filteredProducts.length === 0 ? (
-        <div className="rounded-lg border border-border p-8 text-center">
-          <p className="text-muted-foreground mb-4">
-            {searchParams.q || searchParams.category || searchParams.status || searchParams.stock
-              ? "No products match your filters."
-              : "No products yet. Add your first product to start managing your shop."}
-          </p>
-          {!(searchParams.q || searchParams.category || searchParams.status || searchParams.stock) && (
-            <Link
-              href="/dashboard/products/new"
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              Add product
-            </Link>
-          )}
-        </div>
-      ) : (
-        <div className="rounded-lg border border-border divide-y divide-border">
-          {filteredProducts.map((product) => {
-            const imageUrl = getImageUrl(product);
-            const categoryData = product.categories as unknown as { id: string; name: string } | null;
-
-            return (
-              <div
-                key={product.id}
-                className="flex items-center gap-4 px-4 py-3 hover:bg-accent/30 transition-colors"
-              >
-                {/* Thumbnail */}
-                <div className="relative h-12 w-12 flex-shrink-0 rounded-md overflow-hidden bg-muted border border-border">
-                  {imageUrl ? (
-                    <Image
-                      src={imageUrl}
-                      alt={product.name}
-                      fill
-                      sizes="48px"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="h-full w-full flex items-center justify-center text-muted-foreground">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <polyline points="21 15 16 10 5 21" />
-                      </svg>
-                    </div>
-                  )}
-                </div>
-
-                {/* Info */}
-                <Link
-                  href={`/dashboard/products/${product.id}/edit`}
-                  className="flex-1 min-w-0"
-                >
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-medium truncate">{product.name}</p>
-                    {categoryData?.name ? (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-muted text-muted-foreground border border-border/60 shrink-0">
-                        {categoryData.name}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] text-muted-foreground/60 italic shrink-0">
-                        Uncategorized
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-0.5">
-                    {CURRENCY_SYMBOL}{" "}
-                    {Number(
-                      product.sale_price ?? product.price
-                    ).toLocaleString()}
-                    {product.sale_price && (
-                      <span className="line-through ml-2 text-muted-foreground/60">
-                        {CURRENCY_SYMBOL}{" "}
-                        {Number(product.price).toLocaleString()}
-                      </span>
-                    )}
-                  </p>
-                </Link>
-
-                {/* Status & Stock */}
-                <div className="hidden sm:flex items-center gap-3">
-                  <StockToggleButton
-                    productId={product.id}
-                    quantity={product.stock_quantity}
-                    trackingEnabled={product.stock_tracking_enabled}
-                  />
-                  <span
-                    className={`text-xs px-2 py-0.5 rounded-full ${
-                      product.status === "published"
-                        ? "bg-[#e9e9e0] text-black font-semibold"
-                        : "bg-gray-100 text-gray-600"
-                    }`}
-                  >
-                    {product.status === "published" ? "Published" : "Draft"}
-                  </span>
-                </div>
-
-                {/* Actions */}
-                <ProductActions
-                  productId={product.id}
-                  productName={product.name}
-                  status={product.status}
-                  stockQuantity={product.stock_quantity}
-                />
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Server-side Pagination controls */}
-      <Pagination
-        currentPage={page}
-        pageSize={PAGE_SIZE}
-        totalItems={totalCount}
-      />
-    </div>
+    <PolarisProductIndexTable
+      products={formattedProducts}
+      totalCount={totalCount}
+      categories={categories.map((c) => ({ id: c.id, name: c.name }))}
+      currentPage={page}
+      pageSize={PAGE_SIZE}
+    />
   );
 }
+
 

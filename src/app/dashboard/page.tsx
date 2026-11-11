@@ -3,19 +3,19 @@ import { LOW_STOCK_THRESHOLD, CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import { StockBadge } from "@/components/stock-badge";
 import { redirect } from "next/navigation";
-import { 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  Circle, 
-  Package, 
-  Palette, 
-  CreditCard, 
-  Tag, 
-  Store, 
-  Truck, 
-  Globe, 
-  ExternalLink 
+import {
+  Terminal,
+  ArrowRight,
+  CheckCircle2,
+  Circle,
+  Package,
+  Palette,
+  CreditCard,
+  Tag,
+  Store,
+  Truck,
+  Globe,
+  ExternalLink,
 } from "lucide-react";
 
 import type { Metadata } from "next";
@@ -27,26 +27,17 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-function getGreeting(): string {
-  const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 17) return "Good afternoon";
-  return "Good evening";
-}
-
 export default async function DashboardPage() {
   const ctx = await getCurrentStoreContext();
   if (!ctx) redirect("/login");
 
-  // Super Admin lands directly on Master Control Panel unless managing a store
   if (ctx.isSuperAdmin && !ctx.isManagingStore) {
     redirect("/dashboard/admin/stores");
   }
 
   const client = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch stats for active store
-  const [productsRes, categoriesRes, discountsRes, ordersRes] = await Promise.all([
+  const [productsRes, categoriesRes, discountsRes, ordersRes, storeRes, posRes] = await Promise.all([
     client
       .from("products")
       .select("id, stock_quantity, stock_tracking_enabled", { count: "exact" })
@@ -63,12 +54,38 @@ export default async function DashboardPage() {
       .from("orders")
       .select("id, total_price, fulfillment_status", { count: "exact" })
       .eq("store_id", ctx.storeId),
+    client
+      .from("stores")
+      .select("currency, theme_config")
+      .eq("id", ctx.storeId)
+      .maybeSingle(),
+    client
+      .from("pos_devices")
+      .select("id", { count: "exact", head: true })
+      .eq("store_id", ctx.storeId),
   ]);
 
   const totalProducts = productsRes.count ?? 0;
   const totalCategories = categoriesRes.count ?? 0;
   const totalDiscounts = discountsRes.count ?? 0;
   const totalOrders = ordersRes.count ?? 0;
+  const tc = (storeRes.data?.theme_config as Record<string, any>) || {};
+  const storeCurrency = storeRes.data?.currency || "PKR";
+  const themeCustomized = Boolean(
+    tc.theme_id || tc.colors || tc.typography || tc.sections?.length || tc.updated_at
+  );
+  const posConfigured = Boolean((posRes.count ?? 0) > 0 || tc.pos_settings?.enabled);
+  const shippingConfigured = Boolean(
+    tc.shipping?.deliveryFee !== undefined ||
+      tc.shipping?.flatRate !== undefined ||
+      tc.courier_settings ||
+      tc.checkout_settings?.shippingConfigured
+  );
+  const paymentConfigured = Boolean(
+    tc.payment_settings ||
+      tc.checkout_payment?.manualMethods?.length ||
+      tc.checkout_payment?.codEnabled !== undefined
+  );
 
   const products = productsRes.data ?? [];
   const outOfStockCount = products.filter(
@@ -81,7 +98,6 @@ export default async function DashboardPage() {
       p.stock_quantity <= LOW_STOCK_THRESHOLD
   ).length;
 
-  // Recent products
   const { data: recentProducts } = await client
     .from("products")
     .select("id, name, price, sale_price, stock_quantity, stock_tracking_enabled, status, created_at")
@@ -89,7 +105,6 @@ export default async function DashboardPage() {
     .order("created_at", { ascending: false })
     .limit(5);
 
-  // Setup Guide calculation (8 tasks)
   const setupTasks = [
     {
       title: "Add your first product",
@@ -100,7 +115,7 @@ export default async function DashboardPage() {
     },
     {
       title: "Organize products into collections",
-      desc: "Group related inventory for easier catalog browsing.",
+      desc: "Group related inventory for catalog browsing.",
       href: "/dashboard/categories",
       completed: totalCategories > 0,
       icon: Tag,
@@ -114,35 +129,35 @@ export default async function DashboardPage() {
     },
     {
       title: "Customize your store theme",
-      desc: "Choose fonts, banner layouts, and color palettes.",
+      desc: "Configure fonts, sections, and storefront layout.",
       href: "/dashboard/theme",
-      completed: false,
+      completed: themeCustomized,
       icon: Palette,
     },
     {
       title: "Set up Point of Sale (POS)",
-      desc: "Pair mobile registers and track in-person cash sales.",
+      desc: "Pair retail registers and track in-person cash sales.",
       href: "/dashboard/pos",
-      completed: false,
+      completed: posConfigured,
       icon: Store,
     },
     {
-      title: "Configure delivery & Cash on Delivery",
-      desc: "Connect courier couriers and set shipping rates.",
+      title: "Configure delivery and Cash on Delivery",
+      desc: "Connect courier providers and set shipping rates.",
       href: "/dashboard/settings",
-      completed: false,
+      completed: shippingConfigured,
       icon: Truck,
     },
     {
       title: "Set up payment methods",
-      desc: "Accept Cash on Delivery (COD) and online payments.",
-      href: "/dashboard/settings",
-      completed: false,
+      desc: "Enable Cash on Delivery and online payment gateways.",
+      href: "/dashboard/settings/payments",
+      completed: paymentConfigured,
       icon: CreditCard,
     },
     {
-      title: "Launch & test your live store",
-      desc: "Place a test order to verify checkout fulfillment.",
+      title: "Launch and verify live storefront",
+      desc: "Place a test order to verify checkout and dispatch.",
       href: ctx.storeSlug ? `/s/${ctx.storeSlug}` : "/dashboard",
       completed: totalOrders > 0,
       icon: Globe,
@@ -153,169 +168,177 @@ export default async function DashboardPage() {
   const completedCount = setupTasks.filter((t) => t.completed).length;
 
   const stats = [
-    { label: "Products", value: totalProducts, href: "/dashboard/products" },
-    { label: "Collections", value: totalCategories, href: "/dashboard/categories" },
-    { label: "Active Discounts", value: totalDiscounts, href: "/dashboard/discounts" },
-    { label: "Low Stock Alert", value: lowStockCount, warn: lowStockCount > 0, href: "/dashboard/products" },
-    { label: "Out of Stock", value: outOfStockCount, warn: outOfStockCount > 0, href: "/dashboard/products" },
+    { label: "Products", value: totalProducts, href: "/dashboard/products", warn: false },
+    { label: "Collections", value: totalCategories, href: "/dashboard/categories", warn: false },
+    { label: "Active discounts", value: totalDiscounts, href: "/dashboard/discounts", warn: false },
+    { label: "Low stock", value: lowStockCount, warn: lowStockCount > 0, href: "/dashboard/products" },
+    { label: "Out of stock", value: outOfStockCount, warn: outOfStockCount > 0, href: "/dashboard/products" },
   ];
 
   return (
-    <div className="space-y-6 text-[#1A1A1A]">
-      {/* Top Greeting Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-8 text-[#101214]">
+      {/* Page Title */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/10">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">{getGreeting()}</h1>
-          <p className="text-xs text-zinc-500 mt-0.5">
-            Store: <strong className="text-zinc-800">{ctx.storeName}</strong> &bull; Region: Pakistan (PKR)
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#101214]">
+            {ctx.storeName}
+          </h1>
+          <p className="text-xs text-[#65626a] mt-1 font-mono tabular-nums">
+            Store overview · {storeCurrency}
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           {ctx.storeSlug && (
             <a
               href={`/s/${ctx.storeSlug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#D2D5D8] hover:bg-zinc-50 text-xs font-semibold text-zinc-700 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#ffffff] border border-black/15 hover:bg-[#f3f3f3] text-xs font-medium text-[#101214] transition-colors"
             >
               <span>View live store</span>
-              <ExternalLink className="w-3.5 h-3.5 text-zinc-700" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#65626a] stroke-[1.5]" />
             </a>
           )}
           <Link
             href="/dashboard/products/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#101214] hover:bg-[#000000] px-4 text-xs font-medium text-[#ffffff] transition-colors"
           >
             <span>Add product</span>
           </Link>
         </div>
       </div>
 
-      {/* Zed Store-Operation Agent Widget */}
-      <div className="rounded-xl border border-zinc-800 bg-black p-4 text-white shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white shrink-0">
-              <Sparkles className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
-                Zed Store-Operation Agent
-                <span className="text-[10px] bg-zinc-800 text-zinc-300 border border-zinc-700 px-1.5 py-0.5 rounded font-mono">
-                  Mode A Active
-                </span>
-              </h3>
-              <p className="text-[11px] text-zinc-300">
-                Execute verified store operations without an AI key: check stock, fulfill orders, create promo codes, or inspect sales.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link
-              href="/dashboard/discounts"
-              className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[11px] font-semibold text-white transition-colors"
-            >
-              Manage discounts →
-            </Link>
-            <Link
-              href="/dashboard/pos"
-              className="px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-100 text-[11px] font-semibold text-black transition-colors"
-            >
-              Open POS channel →
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* KPI Stats Overview */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-        {stats.map((s, i) => (
+      {/* KPI Row */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        {stats.map((s) => (
           <Link
-            key={i}
+            key={s.label}
             href={s.href}
-            className="rounded-xl border border-[#E1E3E5] bg-white p-4 shadow-2xs hover:border-zinc-400 transition-colors"
+            className="rounded-xl border border-black/10 bg-[#f3f3f3] hover:bg-[#c8c2cf]/35 p-4 transition-colors"
           >
-            <div className="text-xs text-zinc-500 font-medium">{s.label}</div>
-            <div className={`text-xl font-bold mt-1 font-mono ${s.warn ? "text-rose-600" : "text-zinc-900"}`}>
+            <div className="text-xs text-[#65626a]">{s.label}</div>
+            <div
+              className={`text-2xl font-medium mt-2 font-mono tabular-nums ${
+                s.warn ? "text-[#b91c1c]" : "text-[#101214]"
+              }`}
+            >
               {s.value}
             </div>
           </Link>
         ))}
       </div>
 
-      {/* 8-Step Setup Guide Checklist (Shopify Parity) */}
-      <div className="rounded-xl border border-[#E1E3E5] bg-white shadow-2xs overflow-hidden">
-        <div className="p-5 border-b border-[#E1E3E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Axes Agent Operations Bar */}
+      <div className="rounded-xl border border-black/15 bg-[#101214] p-5 text-[#ffffff]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#1b1e22] border border-white/10 flex items-center justify-center text-[#ffffff] shrink-0">
+              <Terminal className="w-4 h-4 stroke-[1.5]" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm font-medium text-[#ffffff]">
+                  Axes Agent
+                </h2>
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#c8c2cf] font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#006b6b]" />
+                  Ready
+                </span>
+              </div>
+              <p className="text-xs text-[#9b989f] mt-1">
+                Floating autonomous agent for store operations and builder edits.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/dashboard/axes-agent/settings"
+              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#1b1e22] hover:bg-[#23272c] border border-white/15 text-xs font-medium text-[#ffffff] transition-colors"
+            >
+              Agent settings
+            </Link>
+            <Link
+              href="/dashboard/pos"
+              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#c8c2cf] hover:bg-[#d8d3de] text-xs font-medium text-[#101214] transition-colors"
+            >
+              Open POS
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Setup Guide Checklist */}
+      <div className="rounded-xl border border-black/10 bg-[#ffffff] overflow-hidden">
+        <div className="p-5 border-b border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-zinc-900">
-                Store setup guide
-              </h2>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                {completedCount} of {setupTasks.length} completed
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-base font-medium text-[#101214]">Store setup guide</h2>
+              <span className="text-xs font-mono text-[#006b6b] bg-[#006b6b]/10 border border-[#006b6b]/25 px-2 py-0.5 rounded-md tabular-nums">
+                {completedCount} / {setupTasks.length}
               </span>
             </div>
-            <p className="text-xs text-zinc-500 mt-0.5">
-              Follow these recommended steps to launch and scale {ctx.storeName}
+            <p className="text-xs text-[#65626a] mt-1">
+              Recommended configuration steps for {ctx.storeName}
             </p>
           </div>
 
-          {/* Progress bar */}
-          <div className="w-full sm:w-48 bg-zinc-100 rounded-full h-2 overflow-hidden border border-zinc-200">
-            <div 
-              className="bg-emerald-600 h-full transition-all duration-300"
+          <div className="w-full sm:w-48 bg-[#f3f3f3] rounded-full h-1.5 overflow-hidden border border-black/10">
+            <div
+              className="bg-[#006b6b] h-full transition-[width] duration-300"
               style={{ width: `${(completedCount / setupTasks.length) * 100}%` }}
             />
           </div>
         </div>
 
-        <div className="divide-y divide-[#E1E3E5]">
-          {setupTasks.map((task, idx) => {
+        <div className="divide-y divide-black/10">
+          {setupTasks.map((task) => {
             const Icon = task.icon;
             return (
               <div
-                key={idx}
-                className="p-4 flex items-center justify-between hover:bg-zinc-50/70 transition-colors group"
+                key={task.title}
+                className="px-5 py-3.5 flex items-center justify-between hover:bg-[#f3f3f3] transition-colors gap-4"
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="text-zinc-700 shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="shrink-0">
                     {task.completed ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <CheckCircle2 className="w-4 h-4 text-[#006b6b] stroke-[1.5]" />
                     ) : (
-                      <Circle className="w-4 h-4 text-zinc-400" />
+                      <Circle className="w-4 h-4 text-[#9b989f] stroke-[1.5]" />
                     )}
                   </div>
-                  <div className="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-600 flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4" />
+                  <div className="w-8 h-8 rounded-lg bg-[#f3f3f3] border border-black/10 text-[#4e4b52] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 stroke-[1.5]" />
                   </div>
-                  <div>
-                    <h3 className={`text-xs font-semibold ${task.completed ? "text-zinc-500 line-through" : "text-zinc-900"}`}>
+                  <div className="min-w-0">
+                    <h3
+                      className={`text-sm font-medium truncate ${
+                        task.completed ? "text-[#9b989f] line-through" : "text-[#101214]"
+                      }`}
+                    >
                       {task.title}
                     </h3>
-                    <p className="text-[11px] text-zinc-500 mt-0.5">
-                      {task.desc}
-                    </p>
+                    <p className="text-xs text-[#65626a] truncate mt-0.5">{task.desc}</p>
                   </div>
                 </div>
 
-                <div className="shrink-0 pl-4">
+                <div className="shrink-0">
                   {task.external ? (
                     <a
                       href={task.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 border border-[#D2D5D8] rounded-lg text-xs font-semibold text-zinc-700 hover:bg-zinc-100 transition-colors inline-flex items-center gap-1"
+                      className="h-8 px-3 border border-black/15 bg-[#ffffff] hover:bg-[#f3f3f3] rounded-lg text-xs font-medium text-[#101214] transition-colors inline-flex items-center gap-1.5"
                     >
                       <span>View</span>
-                      <ExternalLink className="w-3 h-3 text-zinc-700" />
+                      <ExternalLink className="w-3.5 h-3.5 text-[#65626a] stroke-[1.5]" />
                     </a>
                   ) : (
                     <Link
                       href={task.href}
-                      className="px-3 py-1.5 border border-[#D2D5D8] rounded-lg text-xs font-semibold text-zinc-700 hover:bg-zinc-100 transition-colors inline-flex items-center gap-1"
+                      className="h-8 px-3 border border-black/15 bg-[#ffffff] hover:bg-[#f3f3f3] rounded-lg text-xs font-medium text-[#101214] transition-colors inline-flex items-center gap-1.5"
                     >
                       <span>Configure</span>
-                      <ArrowRight className="w-3 h-3 text-zinc-700" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#65626a] stroke-[1.5]" />
                     </Link>
                   )}
                 </div>
@@ -325,41 +348,42 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      {/* Recent Catalog Activity Table */}
-      <div className="rounded-xl border border-[#E1E3E5] bg-white shadow-2xs overflow-hidden">
-        <div className="p-4 border-b border-[#E1E3E5] flex items-center justify-between">
-          <h3 className="text-xs font-bold text-zinc-900 uppercase tracking-wider">
-            Recently Added Products
-          </h3>
+      {/* Recently Added Products */}
+      <div className="rounded-xl border border-black/10 bg-[#ffffff] overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-black/10 flex items-center justify-between">
+          <h2 className="text-sm font-medium text-[#101214]">Recently added products</h2>
           <Link
             href="/dashboard/products"
-            className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
+            className="text-xs font-medium text-[#006b6b] hover:underline"
           >
-            View all products →
+            View all products
           </Link>
         </div>
 
         {recentProducts && recentProducts.length > 0 ? (
-          <div className="divide-y divide-[#E1E3E5]">
+          <div className="divide-y divide-black/10">
             {recentProducts.map((p) => (
-              <div key={p.id} className="p-3.5 flex items-center justify-between hover:bg-zinc-50 text-xs">
+              <Link
+                key={p.id}
+                href={`/dashboard/products/${p.id}/edit`}
+                className="px-5 py-3 flex items-center justify-between hover:bg-[#f3f3f3] text-xs transition-colors"
+              >
                 <div>
-                  <div className="font-semibold text-zinc-900">{p.name}</div>
-                  <div className="text-zinc-500 text-[11px]">
-                    Added {new Date(p.created_at).toLocaleDateString()} &bull; {CURRENCY_SYMBOL} {p.price}
+                  <div className="text-sm font-medium text-[#101214]">{p.name}</div>
+                  <div className="text-[#65626a] font-mono tabular-nums mt-0.5">
+                    {new Date(p.created_at).toLocaleDateString()} · {CURRENCY_SYMBOL}{" "}
+                    {Number(p.price).toLocaleString()}
                   </div>
                 </div>
-                <div>
-                  <StockBadge
-                    quantity={p.stock_quantity}
-                    trackingEnabled={p.stock_tracking_enabled}
-                  />
-                </div>
-              </div>
+                <StockBadge
+                  quantity={p.stock_quantity}
+                  trackingEnabled={p.stock_tracking_enabled}
+                />
+              </Link>
             ))}
           </div>
         ) : (
-          <div className="p-8 text-center text-xs text-zinc-700">
+          <div className="p-8 text-center text-xs text-[#65626a]">
             No products created yet.
           </div>
         )}

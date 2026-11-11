@@ -1,5 +1,5 @@
 /**
- * ZEDOT THEME STORAGE & PERSISTENCE ENGINE
+ * Axes Hub THEME STORAGE & PERSISTENCE ENGINE
  * 
  * Manages active drafts, atomic publishing, revisions history, theme switching,
  * and safe backward-compatible migration from legacy theme_config objects.
@@ -45,7 +45,7 @@ export function migrateLegacyThemeConfig(legacyConfig: any, storeName: string): 
       baseState.globalSettings.colors.accent = legacyConfig.branding.accentColor;
       baseState.globalSettings.colors.primary = legacyConfig.branding.accentColor;
     }
-    baseState.globalSettings.brand.name = storeName || "ZEDOT";
+    baseState.globalSettings.brand.name = storeName || "Axes Hub";
 
     // 2. Preserve hero text into homepage hero section
     const homeSections = baseState.templates.home?.sections || [];

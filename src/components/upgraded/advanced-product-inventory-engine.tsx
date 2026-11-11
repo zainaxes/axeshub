@@ -155,11 +155,11 @@ export function AdvancedProductInventoryEngine() {
   return (
     <div className="space-y-6">
       {/* 1. MEDIA ASSETS GRID & DROPZONE */}
-      <div className="bg-white rounded-xl border border-[#e1e3e5] p-5 shadow-xs">
+      <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-sm font-semibold text-[#202223]">Media Gallery</h3>
-            <p className="text-xs text-[#6d7175]">
+            <h3 className="text-sm font-semibold text-[#1a1917]">Media gallery</h3>
+            <p className="text-xs text-[#5c5952] mt-0.5">
               Upload high-resolution photography, 3D models, or lookbook assets.
             </p>
           </div>
@@ -173,10 +173,10 @@ export function AdvancedProductInventoryEngine() {
           {mediaList.map((media) => (
             <div
               key={media.id}
-              className={`group relative rounded-lg border overflow-hidden bg-[#fafbfc] transition-all aspect-square flex flex-col justify-between ${
+              className={`group relative rounded-lg border overflow-hidden bg-[#f7f6f2] transition-colors aspect-square flex flex-col justify-between ${
                 media.isPrimary
-                  ? "border-[#008060] ring-2 ring-[#008060]/20"
-                  : "border-[#e1e3e5] hover:border-[#8c9196]"
+                  ? "border-[#15803d] ring-2 ring-[#15803d]/20"
+                  : "border-[#e4e2da] hover:border-[#68645b]"
               }`}
             >
               <img
@@ -185,37 +185,39 @@ export function AdvancedProductInventoryEngine() {
                 className="w-full h-full object-cover"
               />
               {media.isPrimary && (
-                <div className="absolute top-1.5 left-1.5 bg-[#008060] text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow">
-                  PRIMARY
+                <div className="absolute top-1.5 left-1.5 bg-[#161513] text-[#efe9de] text-[10px] font-medium px-1.5 py-0.5 rounded">
+                  Primary
                 </div>
               )}
               {/* Overlay Actions */}
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5">
+              <div className="absolute inset-0 bg-[#161513]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5">
                 {!media.isPrimary && (
                   <button
                     onClick={() => handleSetPrimaryMedia(media.id)}
-                    className="p-1.5 bg-white text-[#202223] rounded-md hover:bg-[#f1f2f3] text-xs font-medium shadow"
+                    className="p-1.5 bg-[#fdfcf9] text-[#1a1917] rounded-md hover:bg-[#efeee8] text-xs font-medium"
                     title="Set as Primary"
+                    aria-label="Set as Primary"
                   >
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
                 )}
                 <button
                   onClick={() => handleRemoveMedia(media.id)}
-                  className="p-1.5 bg-white text-[#d72c0d] rounded-md hover:bg-red-50 text-xs shadow"
+                  className="p-1.5 bg-[#fdfcf9] text-[#991b1b] rounded-md hover:bg-[#fef2f2] text-xs"
                   title="Remove"
+                  aria-label="Remove image"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
               </div>
             </div>
           ))}
 
           {/* Upload Drop Target Card */}
-          <label className="border-2 border-dashed border-[#c4cdd5] hover:border-[#008060] rounded-lg aspect-square flex flex-col items-center justify-center p-3 text-center cursor-pointer bg-[#fafbfc] hover:bg-[#f4f6f8] transition-colors">
-            <UploadCloud className="w-5 h-5 text-[#6d7175] mb-1" />
-            <span className="text-[11px] font-medium text-[#202223]">Add Media</span>
-            <span className="text-[9px] text-[#6d7175]">or drop here</span>
+          <label className="border border-dashed border-[#dcd9cf] hover:border-[#1a1917] rounded-lg aspect-square flex flex-col items-center justify-center p-3 text-center cursor-pointer bg-[#f7f6f2] hover:bg-[#efeee8] transition-colors">
+            <UploadCloud className="w-5 h-5 text-[#5c5952] mb-1" strokeWidth={1.5} />
+            <span className="text-[11px] font-medium text-[#1a1917]">Add media</span>
+            <span className="text-[10px] text-[#68645b]">or drop here</span>
             <input
               type="file"
               multiple
@@ -239,12 +241,12 @@ export function AdvancedProductInventoryEngine() {
       </div>
 
       {/* 2. DYNAMIC VARIANT OPTION MATRIX */}
-      <div className="bg-white rounded-xl border border-[#e1e3e5] p-5 shadow-xs">
-        <div className="flex items-center justify-between mb-4">
+      <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="text-sm font-semibold text-[#202223]">Variant Options Matrix</h3>
-            <p className="text-xs text-[#6d7175]">
-              Define options such as size, color, or material to automatically construct SKU permutations.
+            <h3 className="text-sm font-semibold text-[#1a1917]">Variant options matrix</h3>
+            <p className="text-xs text-[#5c5952] mt-0.5">
+              Define options such as size, color, or material to construct SKU permutations.
             </p>
           </div>
           <div className="flex gap-2">
@@ -253,27 +255,27 @@ export function AdvancedProductInventoryEngine() {
               placeholder="e.g. Material"
               value={newOptionName}
               onChange={(e) => setNewOptionName(e.target.value)}
-              className="px-2.5 py-1 text-xs border border-[#e1e3e5] rounded-md focus:border-[#008060] focus:outline-none"
+              className="h-8 px-2.5 text-xs bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] border border-[#dcd9cf] rounded-lg focus:border-[#1a1917] focus:outline-none"
             />
             <button
               onClick={handleAddOptionCategory}
-              className="px-3 py-1 bg-[#f1f2f3] hover:bg-[#e4e5e7] text-[#202223] rounded-md text-xs font-medium flex items-center gap-1 transition-colors"
+              className="h-8 px-3 bg-[#efeee8] hover:bg-[#e8e6de] border border-[#dcd9cf] text-[#1a1917] rounded-lg text-xs font-medium flex items-center gap-1 transition-colors"
             >
-              <Plus className="w-3.5 h-3.5" />
-              Add Option
+              <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+              Add option
             </button>
           </div>
         </div>
 
         {/* Options Row Stack */}
-        <div className="space-y-4 mb-6">
+        <div className="space-y-3 mb-6">
           {options.map((opt, oIdx) => (
-            <div key={oIdx} className="bg-[#fafbfc] border border-[#ebebeb] rounded-lg p-3">
+            <div key={oIdx} className="bg-[#f7f6f2] border border-[#e4e2da] rounded-lg p-3">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-semibold text-[#202223] uppercase tracking-wider">
+                <span className="text-xs font-medium text-[#1a1917]">
                   Option: {opt.name}
                 </span>
-                <span className="text-[11px] text-[#6d7175]">
+                <span className="text-[11px] text-[#5c5952] tabular-nums">
                   {opt.values.length} values
                 </span>
               </div>
@@ -281,12 +283,13 @@ export function AdvancedProductInventoryEngine() {
                 {opt.values.map((v, vIdx) => (
                   <span
                     key={vIdx}
-                    className="inline-flex items-center gap-1.5 bg-white border border-[#c4cdd5] px-2.5 py-1 rounded-md text-xs text-[#202223]"
+                    className="inline-flex items-center gap-1.5 bg-[#fdfcf9] border border-[#dcd9cf] px-2.5 py-1 rounded-md text-xs text-[#1a1917]"
                   >
                     {v}
                     <button
                       onClick={() => handleRemoveOptionValue(oIdx, vIdx)}
-                      className="text-[#8c9196] hover:text-[#d72c0d]"
+                      aria-label={`Remove ${v}`}
+                      className="text-[#68645b] hover:text-[#991b1b]"
                     >
                       ×
                     </button>
@@ -310,13 +313,14 @@ export function AdvancedProductInventoryEngine() {
                         handleAddValueToOption(oIdx);
                       }
                     }}
-                    className="w-24 px-2 py-1 text-xs border border-dashed border-[#c4cdd5] rounded-md focus:border-[#008060] focus:outline-none bg-white"
+                    className="w-28 h-7 px-2 text-xs border border-dashed border-[#dcd9cf] rounded-md focus:border-[#1a1917] focus:outline-none bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b]"
                   />
                   <button
                     onClick={() => handleAddValueToOption(oIdx)}
-                    className="p-1 bg-white border border-[#c4cdd5] rounded-md hover:bg-gray-50 text-[#202223]"
+                    aria-label="Add option value"
+                    className="h-7 w-7 flex items-center justify-center bg-[#fdfcf9] border border-[#dcd9cf] rounded-md hover:bg-[#efeee8] text-[#1a1917]"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3 h-3" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
@@ -325,24 +329,24 @@ export function AdvancedProductInventoryEngine() {
         </div>
 
         {/* INLINE INVENTORY ADJUSTMENT TABLE */}
-        <div className="border border-[#e1e3e5] rounded-lg overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#202223]">
-            <thead className="bg-[#f7f8f9] border-b border-[#e1e3e5] font-semibold text-[#6d7175]">
+        <div className="border border-[#e4e2da] rounded-xl overflow-x-auto">
+          <table className="w-full text-left text-xs text-[#1a1917]">
+            <thead className="bg-[#f7f6f2] border-b border-[#e4e2da] font-medium text-[#5c5952]">
               <tr>
-                <th className="py-2.5 px-3">Permutation Variant</th>
-                <th className="py-2.5 px-3">Price ($)</th>
-                <th className="py-2.5 px-3">SKU Identifier</th>
-                <th className="py-2.5 px-3">Available Stock</th>
-                <th className="py-2.5 px-3 text-right">Fulfillment Status</th>
+                <th className="py-2.5 px-3">Permutation variant</th>
+                <th className="py-2.5 px-3">Price (PKR)</th>
+                <th className="py-2.5 px-3">SKU identifier</th>
+                <th className="py-2.5 px-3">Available stock</th>
+                <th className="py-2.5 px-3 text-right">Fulfillment status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#ebebeb]">
+            <tbody className="divide-y divide-[#e4e2da]">
               {variants.map((v) => (
-                <tr key={v.id} className="hover:bg-[#fafbfc] transition-colors">
-                  <td className="py-3 px-3 font-medium flex items-center gap-2">
-                    <Layers className="w-3.5 h-3.5 text-[#8c9196]" />
+                <tr key={v.id} className="hover:bg-[#f7f6f2]/70 transition-colors">
+                  <td className="py-3 px-3 font-medium flex items-center gap-2 text-[#1a1917]">
+                    <Layers className="w-3.5 h-3.5 text-[#68645b]" strokeWidth={1.5} />
                     {Object.entries(v.combination)
-                      .map(([k, val]) => `${val}`)
+                      .map(([, val]) => `${val}`)
                       .join(" / ")}
                   </td>
                   <td className="py-3 px-3">
@@ -350,17 +354,18 @@ export function AdvancedProductInventoryEngine() {
                       type="text"
                       value={v.price}
                       onChange={(e) => handlePriceChange(v.id, e.target.value)}
-                      className="w-20 px-2 py-1 border border-[#e1e3e5] rounded focus:border-[#008060] focus:outline-none"
+                      className="w-24 h-7 px-2 bg-[#fdfcf9] border border-[#dcd9cf] rounded-md text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
                     />
                   </td>
-                  <td className="py-3 px-3 text-[#6d7175] font-mono text-[11px]">
+                  <td className="py-3 px-3 text-[#5c5952] font-mono text-[11px]">
                     {v.sku}
                   </td>
                   <td className="py-3 px-3">
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => handleInventoryChange(v.id, -1)}
-                        className="w-6 h-6 flex items-center justify-center border border-[#e1e3e5] rounded bg-white hover:bg-gray-100 font-bold"
+                        aria-label="Decrease stock"
+                        className="w-6 h-6 flex items-center justify-center border border-[#dcd9cf] rounded-md bg-[#fdfcf9] hover:bg-[#efeee8] font-medium text-[#1a1917]"
                       >
                         -
                       </button>
@@ -368,11 +373,12 @@ export function AdvancedProductInventoryEngine() {
                         type="number"
                         value={v.inventory}
                         onChange={(e) => handleDirectInventoryInput(v.id, e.target.value)}
-                        className="w-14 text-center px-1 py-1 border border-[#e1e3e5] rounded font-semibold"
+                        className="w-14 h-6 text-center px-1 border border-[#dcd9cf] bg-[#fdfcf9] rounded-md font-mono font-medium tabular-nums text-[#1a1917]"
                       />
                       <button
                         onClick={() => handleInventoryChange(v.id, 1)}
-                        className="w-6 h-6 flex items-center justify-center border border-[#e1e3e5] rounded bg-white hover:bg-gray-100 font-bold text-[#008060]"
+                        aria-label="Increase stock"
+                        className="w-6 h-6 flex items-center justify-center border border-[#dcd9cf] rounded-md bg-[#fdfcf9] hover:bg-[#efeee8] font-medium text-[#15803d]"
                       >
                         +
                       </button>

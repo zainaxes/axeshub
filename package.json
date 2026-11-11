@@ -1,5 +1,5 @@
 {
-  "name": "zedot",
+  "name": "axes-hub",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,40 +7,48 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "deploy:ota": "node scripts/deploy-ota.js"
+    "deploy:ota": "node scripts/deploy-ota.js",
+    "preview:cf": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy:cf": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1133.0",
     "@mediapipe/tasks-vision": "^1.1.0",
     "@medusajs/js-sdk": "^2.21.2",
+    "@odoo/owl": "^2.8.3",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.116.0",
     "@types/nodemailer": "^8.0.2",
-    "grapesjs": "^0.23.6",
+    "grapesjs": "^0.23.9",
     "lottie-web": "^5.13.0",
     "lucide-react": "^1.52.0",
-    "next": "16.3.4",
+    "next": "16.4.6",
     "nodemailer": "^10.1.6",
-    "playwright": "^1.63.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "sharp": "^0.35.4"
+    "sanitize-html": "^2.18.1",
+    "sharp": "^0.35.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@capacitor/android": "^8.5.3",
     "@capacitor/cli": "^8.5.3",
     "@capacitor/core": "^8.5.3",
+    "@opennextjs/cloudflare": "^1.20.16",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
     "accessible-color-contrast": "^0.0.4",
     "axe-core": "^4.14.0",
     "color-contrast-checker": "^2.1.0",
     "eslint": "^9",
-    "eslint-config-next": "16.3.4",
+    "eslint-config-next": "16.4.6",
+    "playwright": "^1.63.0",
     "tailwindcss": "^4.3.3",
     "tailwindcss-colors": "^2.0.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.160.1"
   }
 }

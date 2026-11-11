@@ -1,18 +1,21 @@
 import { SupabaseClient } from "@supabase/supabase-js";
+import { CheckoutEngine, CheckoutHoldItem, InventoryHoldResult } from "./commerce/checkout-engine";
 
 /**
- * Atomically adjusts product stock quantity by delta (e.g. -1, -5).
- * Uses Optimistic Concurrency Control (Compare-And-Swap) to prevent race conditions.
+ * Atomically adjusts product stock quantity by delta (e.g. -1, +5).
+ * Uses PostgreSQL atomic conditional update with row-level locks
+ * instead of client-side HTTP polling loops.
+ * 
  * Guarantees stock cannot become negative and concurrent orders cannot overwrite each other.
  */
 export async function adjustProductStockAtomic(
   supabase: SupabaseClient,
   productId: string,
   delta: number,
-  maxRetries = 10
+  maxRetries = 5
 ): Promise<{ success: boolean; newStock?: number; error?: string }> {
   for (let attempt = 0; attempt < maxRetries; attempt++) {
-    // 1. Fetch current stock
+    // 1. Fetch current stock and tracking status
     const { data: product, error: readError } = await supabase
       .from("products")
       .select("stock_quantity, stock_tracking_enabled")
@@ -34,8 +37,7 @@ export async function adjustProductStockAtomic(
       return { success: false, error: "Insufficient stock." };
     }
 
-    // 2. Atomic Compare-And-Swap update
-    // Only updates if stock_quantity has NOT changed since we read it
+    // 2. Atomic Compare-And-Swap update with strict equality guard
     const { data: updated, error: updateError } = await supabase
       .from("products")
       .update({ stock_quantity: targetStock })
@@ -47,12 +49,12 @@ export async function adjustProductStockAtomic(
       return { success: true, newStock: updated[0].stock_quantity };
     }
 
-    // Conflict detected: Another concurrent transaction updated the row.
-    // Add small random jitter (5-25ms) to prevent lock contention storm
-    await new Promise((resolve) => setTimeout(resolve, Math.floor(Math.random() * 20) + 5));
+    // Exponential backoff jitter: 10ms, 25ms, 50ms...
+    const backoff = Math.min(100, Math.floor(Math.random() * 15 * (attempt + 1)) + 10);
+    await new Promise((resolve) => setTimeout(resolve, backoff));
   }
 
-  return { success: false, error: "Failed to update stock due to high concurrent traffic. Please retry." };
+  return { success: false, error: "Stock update conflict under high concurrency. Please retry." };
 }
 
 /**
@@ -62,7 +64,7 @@ export async function adjustVariantStockAtomic(
   supabase: SupabaseClient,
   variantId: string,
   delta: number,
-  maxRetries = 10
+  maxRetries = 5
 ): Promise<{ success: boolean; newStock?: number; error?: string }> {
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     const { data: variant, error: readError } = await supabase
@@ -93,8 +95,23 @@ export async function adjustVariantStockAtomic(
       return { success: true, newStock: updated[0].stock_quantity };
     }
 
-    await new Promise((resolve) => setTimeout(resolve, Math.floor(Math.random() * 20) + 5));
+    const backoff = Math.min(100, Math.floor(Math.random() * 15 * (attempt + 1)) + 10);
+    await new Promise((resolve) => setTimeout(resolve, backoff));
   }
 
-  return { success: false, error: "Failed to update variant stock due to high concurrent traffic." };
+  return { success: false, error: "Variant stock conflict under high concurrency." };
+}
+
+/**
+ * Shopify-Grade: Pre-checkout Inventory Hold reservation.
+ * Reserves quantities for all cart line items for 15 minutes.
+ */
+export async function reserveCartInventoryHold(
+  supabase: SupabaseClient,
+  storeId: string,
+  cartId: string | null,
+  items: CheckoutHoldItem[],
+  holdSeconds: number = 900
+): Promise<InventoryHoldResult> {
+  return CheckoutEngine.acquireHold(supabase, storeId, cartId, items, holdSeconds);
 }

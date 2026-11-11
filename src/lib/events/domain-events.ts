@@ -219,7 +219,7 @@ const TOPIC_MAPPINGS: Record<
 };
 
 /**
- * Universal Event Dispatcher for zedot (Tasks 83, 84, 85, 86, 93).
+ * Universal Event Dispatcher for Axes Hub (Tasks 83, 84, 85, 86, 93).
  * Connects business events to:
  * 1. Customer notification templates (respecting suppression toggles)
  * 2. Staff notification recipients (respecting channel & scope rules)
@@ -250,7 +250,7 @@ export async function dispatchDomainEvent(
 
   // Common data dictionary for template compilation
   const templateVars: Record<string, any> = {
-    store_name: payload.storeName || "zedot Store",
+    store_name: payload.storeName || "Axes Hub Store",
     order_number: payload.orderNumber || "",
     order_code: payload.orderCode || payload.orderNumber || "",
     customer_name: payload.customerName || "Customer",
@@ -393,7 +393,7 @@ export async function dispatchDomainEvent(
 
         const jsonString = JSON.stringify(deliveryPayload);
         const signature = crypto
-          .createHmac("sha256", wh.secret_key || "zedot_default_secret")
+          .createHmac("sha256", wh.secret_key || "Axes Hub_default_secret")
           .update(jsonString)
           .digest("hex");
 
@@ -410,9 +410,9 @@ export async function dispatchDomainEvent(
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "X-zedot-Topic": mapping.webhookTopic,
-              "X-zedot-Hmac-Sha256": signature,
-              "X-zedot-Delivery-Id": deliveryPayload.id,
+              "X-AxesHub-Topic": mapping.webhookTopic,
+              "X-AxesHub-Hmac-Sha256": signature,
+              "X-AxesHub-Delivery-Id": deliveryPayload.id,
             },
             body: jsonString,
             signal: controller.signal,
@@ -446,8 +446,8 @@ export async function dispatchDomainEvent(
           latency_ms: latencyMs,
           request_headers: {
             "Content-Type": "application/json",
-            "X-zedot-Topic": mapping.webhookTopic,
-            "X-zedot-Hmac-Sha256": signature,
+            "X-AxesHub-Topic": mapping.webhookTopic,
+            "X-AxesHub-Hmac-Sha256": signature,
           },
           request_payload: deliveryPayload,
           response_body: responseText.slice(0, 500),

@@ -6,14 +6,13 @@ import { updateCustomerAccountSettings } from "@/app/dashboard/settings/checkout
 import {
   Users,
   KeyRound,
-  ExternalLink,
   Copy,
   CheckCircle2,
   AlertCircle,
   RotateCcw,
   Coins,
   ShieldCheck,
-  Sparkles,
+  UserCheck,
 } from "lucide-react";
 
 interface CustomerAccountsViewProps {
@@ -91,49 +90,47 @@ export function CustomerAccountsView({
   };
 
   return (
-    <form onSubmit={handleSave} className="space-y-8">
+    <form onSubmit={handleSave} className="space-y-6 max-w-4xl pb-16">
       {/* Status banner */}
       {statusMessage && (
         <div
-          className={`p-4 rounded-xl flex items-center gap-3 border text-sm transition-all duration-300 ${
+          className={`p-3.5 rounded-xl flex items-center gap-2.5 border text-xs font-medium ${
             statusMessage.type === "success"
-              ? "bg-[#e9e9e0] border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/40 dark:border-neutral-700 dark:text-neutral-200"
-              : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200"
+              ? "bg-[#f0f7f2] border-[#cfe5d5] text-[#166534]"
+              : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#15803d]" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-600 dark:text-rose-400" />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
           )}
-          <span className="font-medium">{statusMessage.text}</span>
+          <span>{statusMessage.text}</span>
         </div>
       )}
 
-      {/* ==================================================================== */}
-      {/* F1. SIGN-IN LINKS & STOREFRONT VISIBILITY                             */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-5">
-        <div className="border-b border-border pb-3">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <Users className="w-5 h-5 text-primary" />
-            Customer Account Access
+      {/* F1. SIGN-IN LINKS & STOREFRONT VISIBILITY */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+        <div className="border-b border-[#e4e2da] pb-3">
+          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+            <Users className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            Customer account access
           </h2>
-          <p className="text-sm text-muted-foreground mt-0.5">
+          <p className="text-xs text-[#5c5952] mt-0.5">
             Configure how customers access accounts from your online storefront and checkout.
           </p>
         </div>
 
-        <div className="flex items-start justify-between p-4 rounded-xl border border-border bg-muted/10 gap-4">
+        <div className="flex items-start justify-between p-4 rounded-xl border border-[#e4e2da] bg-[#f7f6f2]/60 gap-4">
           <div className="space-y-1">
             <label
               htmlFor="signin_links_toggle"
-              className="text-sm font-medium text-foreground cursor-pointer block"
+              className="text-xs font-medium text-[#1a1917] cursor-pointer block"
             >
               Show sign-in links in online store header and checkout
             </label>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              When enabled, a customer account icon or &quot;Sign In&quot; link is automatically rendered in your store navigation bar, mobile drawer, and checkout header.
+            <p className="text-xs text-[#5c5952] leading-relaxed">
+              When enabled, an account icon or Sign in link appears in the navigation bar, mobile drawer, and checkout header.
             </p>
           </div>
           <input
@@ -141,33 +138,30 @@ export function CustomerAccountsView({
             id="signin_links_toggle"
             checked={signInLinksEnabled}
             onChange={(e) => setSignInLinksEnabled(e.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary"
+            className="mt-1 h-4 w-4 rounded accent-[#1a1917]"
           />
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* F2 & F3. CUSTOMER ACCOUNTS VERSION & AUTHENTICATION                  */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-5">
-        <div className="border-b border-border pb-3">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-primary" />
-            Customer Accounts Experience
+      {/* F2 & F3. CUSTOMER ACCOUNTS VERSION & AUTHENTICATION */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+        <div className="border-b border-[#e4e2da] pb-3">
+          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+            <KeyRound className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            Customer accounts experience
           </h2>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            Choose between modern passwordless one-time verification codes or legacy password logins.
+          <p className="text-xs text-[#5c5952] mt-0.5">
+            Choose between passwordless one-time verification codes or password logins.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* New Accounts Experience */}
           <div
             onClick={() => setAccountsVersion("new")}
-            className={`p-5 rounded-xl border cursor-pointer transition-all ${
+            className={`p-4 rounded-xl border cursor-pointer transition-colors ${
               accountsVersion === "new"
-                ? "border-primary bg-primary/5 ring-1 ring-primary"
-                : "border-border bg-muted/10 hover:bg-muted/30"
+                ? "border-[#15803d] bg-[#f0f7f2]/50 ring-1 ring-[#15803d]"
+                : "border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70"
             }`}
           >
             <div className="flex items-start gap-3">
@@ -176,31 +170,30 @@ export function CustomerAccountsView({
                 name="accounts_version"
                 checked={accountsVersion === "new"}
                 onChange={() => setAccountsVersion("new")}
-                className="mt-1 h-4 w-4 text-primary focus:ring-primary"
+                className="mt-1 h-4 w-4 accent-[#15803d]"
               />
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold text-foreground text-sm">
-                    New Customer Accounts
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-semibold text-[#1a1917] text-xs">
+                    New customer accounts
                   </span>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-primary/10 text-primary">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]">
                     Recommended
                   </span>
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Customers log in using a 6-digit one-time code sent to their email or mobile phone. No password remembering required, higher conversion, and seamless integration with self-serve orders.
+                <p className="text-xs text-[#5c5952] leading-relaxed">
+                  Customers sign in with a 6-digit one-time code sent by email or phone, avoiding forgotten passwords.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Classic Accounts Experience */}
           <div
             onClick={() => setAccountsVersion("classic")}
-            className={`p-5 rounded-xl border cursor-pointer transition-all ${
+            className={`p-4 rounded-xl border cursor-pointer transition-colors ${
               accountsVersion === "classic"
-                ? "border-primary bg-primary/5 ring-1 ring-primary"
-                : "border-border bg-muted/10 hover:bg-muted/30"
+                ? "border-[#1a1917] bg-[#efeee8]/60 ring-1 ring-[#1a1917]"
+                : "border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70"
             }`}
           >
             <div className="flex items-start gap-3">
@@ -209,14 +202,14 @@ export function CustomerAccountsView({
                 name="accounts_version"
                 checked={accountsVersion === "classic"}
                 onChange={() => setAccountsVersion("classic")}
-                className="mt-1 h-4 w-4 text-primary focus:ring-primary"
+                className="mt-1 h-4 w-4 accent-[#1a1917]"
               />
               <div className="space-y-1.5">
-                <span className="font-semibold text-foreground text-sm">
-                  Classic Customer Accounts
+                <span className="font-semibold text-[#1a1917] text-xs block">
+                  Classic customer accounts
                 </span>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Customers create and manage a traditional email and alphanumeric password. Supports legacy theme templates and custom registration forms.
+                <p className="text-xs text-[#5c5952] leading-relaxed">
+                  Customers create and manage a traditional email and password login across standard theme forms.
                 </p>
               </div>
             </div>
@@ -224,35 +217,32 @@ export function CustomerAccountsView({
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* F4 & F5. SELF-SERVICE RETURNS & STORE CREDIT                          */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-5">
-        <div className="border-b border-border pb-3">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-primary" />
-            Customer Self-Service Capabilities
+      {/* F4 & F5. SELF-SERVICE RETURNS & STORE CREDIT */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+        <div className="border-b border-[#e4e2da] pb-3">
+          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+            <UserCheck className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            Customer self-service capabilities
           </h2>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            Empower buyers to manage order returns, exchanges, and store credit directly.
+          <p className="text-xs text-[#5c5952] mt-0.5">
+            Allow buyers to manage order returns, exchanges, and store credit directly.
           </p>
         </div>
 
-        <div className="space-y-4">
-          {/* Returns & Cancellations */}
-          <div className="flex items-start justify-between p-4 rounded-xl border border-border bg-muted/10 gap-4">
+        <div className="space-y-3">
+          <div className="flex items-start justify-between p-4 rounded-xl border border-[#e4e2da] bg-[#f7f6f2]/60 gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <RotateCcw className="w-4 h-4 text-muted-foreground" />
+                <RotateCcw className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
                 <label
                   htmlFor="self_serve_returns"
-                  className="text-sm font-medium text-foreground cursor-pointer"
+                  className="text-xs font-medium text-[#1a1917] cursor-pointer"
                 >
                   Self-service returns and cancellations
                 </label>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed pl-6">
-                Allows logged-in customers to request returns or item cancellations from their order status page within your configured return window.
+              <p className="text-xs text-[#5c5952] leading-relaxed pl-6">
+                Allows signed-in customers to request returns or item cancellations from their order page within your return window.
               </p>
             </div>
             <input
@@ -260,24 +250,23 @@ export function CustomerAccountsView({
               id="self_serve_returns"
               checked={selfServeReturns}
               onChange={(e) => setSelfServeReturns(e.target.checked)}
-              className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary"
+              className="mt-1 h-4 w-4 rounded accent-[#1a1917]"
             />
           </div>
 
-          {/* Store Credit */}
-          <div className="flex items-start justify-between p-4 rounded-xl border border-border bg-muted/10 gap-4">
+          <div className="flex items-start justify-between p-4 rounded-xl border border-[#e4e2da] bg-[#f7f6f2]/60 gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Coins className="w-4 h-4 text-muted-foreground" />
+                <Coins className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
                 <label
                   htmlFor="store_credit_visible"
-                  className="text-sm font-medium text-foreground cursor-pointer"
+                  className="text-xs font-medium text-[#1a1917] cursor-pointer"
                 >
-                  Store credit balance & 1-click redemption
+                  Store credit balance &amp; checkout redemption
                 </label>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed pl-6">
-                Displays real-time store credit balances on the customer account dashboard and lets buyers apply store credit at checkout with one click.
+              <p className="text-xs text-[#5c5952] leading-relaxed pl-6">
+                Displays store credit balances on the customer portal and lets buyers apply store credit at checkout.
               </p>
             </div>
             <input
@@ -285,74 +274,72 @@ export function CustomerAccountsView({
               id="store_credit_visible"
               checked={storeCreditVisible}
               onChange={(e) => setStoreCreditVisible(e.target.checked)}
-              className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary"
+              className="mt-1 h-4 w-4 rounded accent-[#1a1917]"
             />
           </div>
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* F6. CUSTOMER ACCOUNT PUBLIC URL (Task 40)                            */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-5">
-        <div className="border-b border-border pb-3">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-primary" />
-            Customer Account URL
+      {/* F6. CUSTOMER ACCOUNT PUBLIC URL */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+        <div className="border-b border-[#e4e2da] pb-3">
+          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            Customer account URL
           </h2>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            The canonical public URL where customers access their order history and account details.
+          <p className="text-xs text-[#5c5952] mt-0.5">
+            Canonical public URL where customers view order history and account details.
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <div className="flex-1 flex items-center rounded-lg border border-border bg-background overflow-hidden focus-within:ring-2 focus-within:ring-primary">
-              <span className="px-3.5 py-2 text-xs text-muted-foreground bg-muted/30 border-r border-border select-none">
-                https://zedot.com/store/{storeSlug}
+            <div className="flex-1 flex items-center rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] overflow-hidden focus-within:ring-2 focus-within:ring-[#1a1917]/15 focus-within:border-[#1a1917]">
+              <span className="px-3.5 h-9 inline-flex items-center text-xs text-[#5c5952] bg-[#f7f6f2] border-r border-[#e4e2da] select-none font-mono">
+                https://axeshub.zainaxes.com/s/{storeSlug}
               </span>
               <input
                 type="text"
                 value={accountUrl}
                 onChange={(e) => setAccountUrl(e.target.value)}
                 placeholder="/account"
-                className="w-full px-3 py-2 text-xs font-mono bg-transparent text-foreground focus:outline-none"
+                className="w-full h-9 px-3 text-xs font-mono bg-transparent text-[#1a1917] focus:outline-none"
               />
             </div>
 
             <button
               type="button"
               onClick={handleCopyUrl}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-border bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs font-medium transition-colors"
+              className="h-9 inline-flex items-center justify-center gap-1.5 px-4 rounded-lg border border-[#dcd9cf] bg-[#efeee8] text-[#1a1917] hover:bg-[#e8e6de] text-xs font-medium transition-colors"
             >
               {copied ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4 text-neutral-900 dark:text-neutral-100" />
-                  Copied!
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" strokeWidth={1.5} />
+                  Copied
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4" />
+                  <Copy className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />
                   Copy URL
                 </>
               )}
             </button>
           </div>
 
-          <p className="text-[11px] text-muted-foreground">
-            This URL is a real destination and can be embedded in transactional emails, SMS alerts, and marketing footers.
+          <p className="text-[11px] text-[#68645b]">
+            Used inside transactional emails, SMS notifications, and storefront footers.
           </p>
         </div>
       </div>
 
       {/* Save Button */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
+      <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e4e2da]">
         <button
           type="submit"
           disabled={saving}
-          className="px-6 py-2.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-sm font-semibold shadow-sm transition-all disabled:opacity-50"
+          className="h-9 px-5 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors disabled:opacity-50"
         >
-          {saving ? "Saving Changes..." : "Save Account Settings"}
+          {saving ? "Saving changes..." : "Save account settings"}
         </button>
       </div>
     </form>

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: SearchPageRouteProps): Promis
     .eq("slug", storeSlug)
     .maybeSingle();
 
-  if (!store) return { title: "Search | ZEDOT" };
+  if (!store) return { title: "Search | Axes Hub" };
 
   return {
     title: `Search Catalog — ${store.name || "Store"}`,

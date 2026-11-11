@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { Activity, Plus, Trash2, X } from "lucide-react";
 import { createAutomationRule, toggleAutomationActive, deleteAutomationRule } from "./actions";
 import type { AutomationRule, AutomationTriggerEvent, AutomationChannel } from "@/lib/types";
 
@@ -68,124 +69,122 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
 
   return (
     <div className="space-y-6">
-      {/* Top Header */}
+      {/* Top header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#111111]">Marketing Automations &amp; Recovery</h1>
-          <p className="text-xs text-[#55554e]">
-            Event-driven abandoned checkout recovery, automated order status notifications, and customer win-backs.
+          <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Marketing automations &amp; recovery</h1>
+          <p className="text-xs text-[#5c5952] mt-0.5">
+            Event-driven abandoned checkout recovery, automated order status updates, and customer follow-ups.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/orders/abandoned"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d8d8cc] bg-white px-3 py-2 text-xs font-semibold text-[#111111] hover:bg-[#f1f1eb] transition-colors shadow-2xs"
+            className="h-9 inline-flex items-center gap-1.5 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors tabular-nums"
           >
-            <span>View Abandoned ({abandonedCount})</span>
+            <span>View abandoned ({abandonedCount})</span>
           </Link>
           <button
             onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#222222] transition-colors shadow-xs"
+            className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
           >
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
-            <span>New Flow</span>
+            <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>New flow</span>
           </button>
         </div>
       </div>
 
-      {/* Metrics Summary Strip */}
+      {/* Metrics summary strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
-          <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">Active Automated Flows</div>
-          <div className="text-lg font-bold text-[#111111] mt-0.5">
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
+          <div className="text-xs font-medium text-[#5c5952]">Active automated flows</div>
+          <div className="text-xl font-semibold font-mono text-[#1a1917] mt-1 tabular-nums">
             {rules.filter((r) => r.is_active).length}
           </div>
         </div>
-        <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
-          <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">Unrecovered Carts</div>
-          <div className="text-lg font-bold text-amber-700 mt-0.5">{abandonedCount}</div>
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
+          <div className="text-xs font-medium text-[#5c5952]">Unrecovered checkouts</div>
+          <div className="text-xl font-semibold font-mono text-[#b45309] mt-1 tabular-nums">{abandonedCount}</div>
         </div>
-        <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
-          <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">Recovery Channel</div>
-          <div className="text-lg font-bold text-[#111111] mt-0.5">Direct WhatsApp &amp; Email</div>
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
+          <div className="text-xs font-medium text-[#5c5952]">Recovery channels</div>
+          <div className="text-base font-medium text-[#1a1917] mt-1.5">WhatsApp &amp; Email</div>
         </div>
       </div>
 
-      {/* Automations Table */}
-      <div className="rounded-xl border border-[#e2e2d9] bg-white overflow-hidden shadow-2xs">
+      {/* Automations table */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
         {rules.length === 0 ? (
-          <div className="p-8 text-center">
-            <div className="w-10 h-10 mx-auto rounded-lg bg-[#f1f1eb] flex items-center justify-center text-[#55554e] mb-3">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-              </svg>
+          <div className="p-10 text-center">
+            <div className="w-11 h-11 mx-auto rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#5c5952] mb-3">
+              <Activity className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="text-sm font-semibold text-[#111111]">No automated marketing flows active</h3>
-            <p className="text-xs text-[#55554e] mt-1 max-w-sm mx-auto">
-              Set up automated notifications for abandoned cart recovery, order dispatch notifications, and post-purchase follow-ups.
+            <h2 className="text-sm font-semibold text-[#1a1917]">No automated marketing flows active</h2>
+            <p className="text-xs text-[#5c5952] mt-1.5 max-w-sm mx-auto leading-relaxed">
+              Set up automated rules for abandoned checkout recovery, dispatch updates, and post-purchase follow-ups.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#e2e2d9] bg-[#f8f8f6] text-[#55554e] font-semibold">
-                  <th className="py-2.5 px-4">Trigger Event</th>
-                  <th className="py-2.5 px-4">Channel</th>
-                  <th className="py-2.5 px-4">Delay</th>
-                  <th className="py-2.5 px-4">Message Snippet</th>
-                  <th className="py-2.5 px-4">Status</th>
-                  <th className="py-2.5 px-4 text-right">Actions</th>
+                <tr className="border-b border-[#e4e2da] bg-[#f7f6f2] text-[#5c5952] font-medium">
+                  <th className="py-3 px-4">Trigger event</th>
+                  <th className="py-3 px-4">Channel</th>
+                  <th className="py-3 px-4">Delay</th>
+                  <th className="py-3 px-4">Message snippet</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e2e2d9]">
+              <tbody className="divide-y divide-[#e4e2da]">
                 {rules.map((rule) => (
-                  <tr key={rule.id} className="hover:bg-[#fafaf7] transition-colors">
-                    <td className="py-3 px-4 font-semibold text-[#111111]">
-                      {rule.trigger_event === "abandoned_checkout" && "Abandoned Checkout Recovery"}
-                      {rule.trigger_event === "order_created" && "Order Confirmation"}
-                      {rule.trigger_event === "order_shipped" && "Dispatched & Tracking Update"}
-                      {rule.trigger_event === "order_delivered" && "Delivered & Review Request"}
-                      {rule.trigger_event === "customer_registered" && "Welcome New Customer"}
+                  <tr key={rule.id} className="hover:bg-[#f7f6f2]/70 transition-colors">
+                    <td className="py-3.5 px-4 font-medium text-[#1a1917]">
+                      {rule.trigger_event === "abandoned_checkout" && "Abandoned checkout recovery"}
+                      {rule.trigger_event === "order_created" && "Order confirmation"}
+                      {rule.trigger_event === "order_shipped" && "Dispatched & tracking update"}
+                      {rule.trigger_event === "order_delivered" && "Delivered & review request"}
+                      {rule.trigger_event === "customer_registered" && "Welcome new customer"}
                     </td>
-                    <td className="py-3 px-4">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#f1f1eb] text-[#333330] border border-[#d8d8cc]">
-                        {rule.channel === "whatsapp_link" && "1-Click WhatsApp"}
-                        {rule.channel === "email" && "Email Notification"}
-                        {rule.channel === "webhook" && "Outbound Webhook"}
+                    <td className="py-3.5 px-4">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] text-[#1a1917] border border-[#e4e2da]">
+                        {rule.channel === "whatsapp_link" && "WhatsApp link"}
+                        {rule.channel === "email" && "Email notification"}
+                        {rule.channel === "webhook" && "Outbound webhook"}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-[#333330]">
+                    <td className="py-3.5 px-4 text-[#5c5952] font-mono tabular-nums">
                       {rule.delay_minutes === 0 ? "Immediate" : `${rule.delay_minutes} min`}
                     </td>
-                    <td className="py-3 px-4 text-[#55554e] max-w-xs truncate">
+                    <td className="py-3.5 px-4 text-[#5c5952] max-w-xs truncate">
                       {rule.template_body}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-4">
                       <button
                         onClick={() => handleToggle(rule)}
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium border transition-colors ${
                           rule.is_active
-                            ? "bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb]"
-                            : "bg-gray-100 text-gray-600 border border-gray-200"
+                            ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+                            : "bg-[#efeee8] text-[#5c5952] border-[#e4e2da]"
                         }`}
                       >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            rule.is_active ? "bg-[#15803d]" : "bg-[#68645b]"
+                          }`}
+                        />
                         {rule.is_active ? "Active" : "Paused"}
                       </button>
                     </td>
-                    <td className="py-3 px-4 text-right">
+                    <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => handleDelete(rule.id)}
-                        className="text-[#888880] hover:text-red-700 transition-colors p-1"
+                        className="text-[#68645b] hover:text-[#991b1b] hover:bg-[#fef2f2] transition-colors p-1.5 rounded-md"
                         title="Delete rule"
+                        aria-label="Delete rule"
                       >
-                        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <polyline points="3 6 5 6 21 6" />
-                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                        </svg>
+                        <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                       </button>
                     </td>
                   </tr>
@@ -198,110 +197,118 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-lg rounded-xl border border-[#d8d8cc] bg-white p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e2e2d9] pb-3">
-              <h3 className="text-sm font-bold text-[#111111]">Create Marketing Automation Flow</h3>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          onClick={() => setShowModal(false)}
+        >
+          <div
+            className="w-full max-w-lg rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
+              <h3 className="text-sm font-semibold text-[#1a1917]">Create marketing automation flow</h3>
               <button
+                type="button"
                 onClick={() => setShowModal(false)}
-                className="text-[#666660] hover:text-[#111111] p-1 text-sm"
+                aria-label="Close modal"
+                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
               >
-                ✕
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               {error && (
-                <div className="rounded-lg bg-red-50 border border-red-200 p-2.5 text-red-700">
+                <div className="rounded-lg bg-[#fef2f2] border border-[#fecaca] p-2.5 text-[#991b1b]">
                   {error}
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#111111] mb-1">Trigger Event</label>
+                  <label className="block font-medium text-[#1a1917] mb-1.5">Trigger event</label>
                   <select
                     value={triggerEvent}
                     onChange={(e) => setTriggerEvent(e.target.value as AutomationTriggerEvent)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none bg-white"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] px-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none bg-[#fdfcf9]"
                   >
-                    <option value="abandoned_checkout">Abandoned Checkout</option>
-                    <option value="order_created">Order Placed</option>
-                    <option value="order_shipped">Order Dispatched</option>
-                    <option value="order_delivered">Order Delivered</option>
-                    <option value="customer_registered">Customer Account Created</option>
+                    <option value="abandoned_checkout">Abandoned checkout</option>
+                    <option value="order_created">Order placed</option>
+                    <option value="order_shipped">Order dispatched</option>
+                    <option value="order_delivered">Order delivered</option>
+                    <option value="customer_registered">Customer account created</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#111111] mb-1">Dispatch Channel</label>
+                  <label className="block font-medium text-[#1a1917] mb-1.5">Dispatch channel</label>
                   <select
                     value={channel}
                     onChange={(e) => setChannel(e.target.value as AutomationChannel)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none bg-white"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] px-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none bg-[#fdfcf9]"
                   >
-                    <option value="whatsapp_link">1-Click WhatsApp Direct</option>
-                    <option value="email">Email Notification</option>
-                    <option value="webhook">Outbound Webhook</option>
+                    <option value="whatsapp_link">Direct WhatsApp link</option>
+                    <option value="email">Email notification</option>
+                    <option value="webhook">Outbound webhook</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-[#111111] mb-1">Delay After Event (Minutes)</label>
+                <label className="block font-medium text-[#1a1917] mb-1.5">Delay after event (minutes)</label>
                 <input
                   type="number"
                   min="0"
                   value={delayMinutes}
                   onChange={(e) => setDelayMinutes(Number(e.target.value))}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none"
+                  className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] outline-none"
                 />
-                <span className="text-[11px] text-[#666660] mt-0.5 block">
+                <span className="text-[11px] text-[#68645b] mt-1 block">
                   Set to 0 for instant dispatch, or 30-60 min for abandoned checkout recovery.
                 </span>
               </div>
 
               {channel === "email" && (
                 <div>
-                  <label className="block font-semibold text-[#111111] mb-1">Email Subject</label>
+                  <label className="block font-medium text-[#1a1917] mb-1.5">Email subject</label>
                   <input
                     type="text"
-                    placeholder="Did you forget something?"
+                    placeholder="Complete your order"
                     value={templateSubject}
                     onChange={(e) => setTemplateSubject(e.target.value)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-[#111111] outline-none"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] outline-none"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block font-semibold text-[#111111] mb-1">Message Template</label>
+                <label className="block font-medium text-[#1a1917] mb-1.5">Message template</label>
                 <textarea
                   rows={4}
                   required
                   value={templateBody}
                   onChange={(e) => setTemplateBody(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] p-3 text-xs focus:border-[#111111] outline-none font-mono"
+                  className="w-full rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] p-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none font-mono"
                 />
-                <span className="text-[11px] text-[#666660] mt-0.5 block">
+                <span className="text-[11px] text-[#68645b] mt-1 block">
                   Available tags: <code>{"{{customer_name}}"}</code>, <code>{"{{store_name}}"}</code>, <code>{"{{order_code}}"}</code>, <code>{"{{total_amount}}"}</code>
                 </span>
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#e2e2d9] pt-3">
+              <div className="flex items-center justify-end gap-2 border-t border-[#e4e2da] pt-3">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="rounded-lg border border-[#d8d8cc] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111] hover:bg-[#f1f1eb]"
+                  className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#222222] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 transition-colors"
                 >
-                  {loading ? "Saving..." : "Save Flow"}
+                  {loading ? "Saving..." : "Save flow"}
                 </button>
               </div>
             </form>

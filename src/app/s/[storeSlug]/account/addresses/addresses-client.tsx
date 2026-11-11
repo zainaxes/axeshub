@@ -149,7 +149,7 @@ export function AddressesClient({
 
         <button
           onClick={handleOpenAdd}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white rounded-lg transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium text-[#fdfcf9] rounded-lg transition-colors hover:opacity-90 cursor-pointer"
           style={{ backgroundColor: globalSettings.colors.primary }}
         >
           <Plus className="w-4 h-4" />
@@ -198,22 +198,22 @@ export function AddressesClient({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleOpenEdit(addr)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-neutral-700 hover:text-neutral-950 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1a1917] hover:text-[#5c5952] cursor-pointer"
                   >
-                    <Edit3 className="w-3.5 h-3.5" /> Edit
+                    <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} /> Edit
                   </button>
                   <button
                     onClick={() => handleDelete(addr.id)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-800 ml-3 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#991b1b] hover:opacity-80 ml-3 cursor-pointer"
                   >
-                    <Trash2 className="w-3.5 h-3.5" /> Delete
+                    <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} /> Delete
                   </button>
                 </div>
 
                 {!addr.is_default && (
                   <button
                     onClick={() => handleSetDefault(addr.id)}
-                    className="text-xs font-bold text-neutral-500 hover:text-neutral-900 underline cursor-pointer"
+                    className="text-xs font-medium text-[#5c5952] hover:text-[#1a1917] underline underline-offset-4 cursor-pointer"
                   >
                     Set as default
                   </button>
@@ -223,95 +223,95 @@ export function AddressesClient({
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-neutral-200 p-12 text-center shadow-xs">
-          <MapPin className="w-10 h-10 text-neutral-700 mx-auto mb-3" />
-          <h3 className="text-sm font-bold text-neutral-900">No addresses saved yet</h3>
-          <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
-            Add your primary shipping address to enjoy faster checkout across all your devices.
+        <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-12 text-center">
+          <MapPin className="w-8 h-8 text-[#68645b] mx-auto mb-3" strokeWidth={1.5} />
+          <h3 className="text-sm font-semibold text-[#1a1917]">No addresses saved yet</h3>
+          <p className="text-xs text-[#5c5952] mt-1 max-w-sm mx-auto leading-relaxed">
+            Add your primary shipping address for faster checkout across your devices.
           </p>
           <button
             onClick={handleOpenAdd}
-            className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white rounded-lg transition-colors cursor-pointer"
-            style={{ backgroundColor: globalSettings.colors.primary }}
+            className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-[#fdfcf9] rounded-lg transition-colors hover:opacity-90 cursor-pointer"
+            style={{ backgroundColor: globalSettings.colors.primary || "#1a1917" }}
           >
-            <Plus className="w-4 h-4" /> Add Delivery Address
+            <Plus className="w-4 h-4" strokeWidth={1.5} /> Add delivery address
           </button>
         </div>
       )}
 
       {/* Add / Edit Address Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-4 border-b border-neutral-100 mb-4">
-              <h3 className="text-base font-bold text-neutral-900">
-                {editingId ? "Edit Address" : "Add New Delivery Address"}
+        <div className="fixed inset-0 z-50 bg-[#161513]/60 flex items-center justify-center p-4">
+          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl max-w-md w-full p-6">
+            <div className="flex items-center justify-between pb-4 border-b border-[#e4e2da] mb-4">
+              <h3 className="text-base font-semibold text-[#1a1917]">
+                {editingId ? "Edit address" : "Add delivery address"}
               </h3>
               <button
                 onClick={() => setShowModal(false)}
-                className="p-1 text-neutral-600 hover:text-neutral-700 cursor-pointer"
+                className="p-1 text-[#5c5952] hover:text-[#1a1917] cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleSave} className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-neutral-700 uppercase mb-1">
-                    First Name
+                  <label className="block text-xs font-medium text-[#5c5952] mb-1">
+                    First name
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.first_name}
                     onChange={(e) => setFormData({ ...formData, first_name: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                    className="w-full px-3 py-2 text-[13px] bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] rounded-lg focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-neutral-700 uppercase mb-1">
-                    Last Name
+                  <label className="block text-xs font-medium text-[#5c5952] mb-1">
+                    Last name
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.last_name}
                     onChange={(e) => setFormData({ ...formData, last_name: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                    className="w-full px-3 py-2 text-[13px] bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] rounded-lg focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-neutral-700 uppercase mb-1">
-                  Street Address
+                <label className="block text-xs font-medium text-[#5c5952] mb-1">
+                  Street address
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="House / Street / Area"
+                  placeholder="House, street, and area"
                   value={formData.address1}
                   onChange={(e) => setFormData({ ...formData, address1: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                  className="w-full px-3 py-2 text-[13px] bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] rounded-lg focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-neutral-700 uppercase mb-1">
-                  Apartment, Suite (Optional)
+                <label className="block text-xs font-medium text-[#5c5952] mb-1">
+                  Apartment or suite (optional)
                 </label>
                 <input
                   type="text"
                   value={formData.address2}
                   onChange={(e) => setFormData({ ...formData, address2: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                  className="w-full px-3 py-2 text-[13px] bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] rounded-lg focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-neutral-700 uppercase mb-1">
+                  <label className="block text-xs font-medium text-[#5c5952] mb-1">
                     City
                   </label>
                   <input
@@ -319,43 +319,43 @@ export function AddressesClient({
                     required
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                    className="w-full px-3 py-2 text-[13px] bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] rounded-lg focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-neutral-700 uppercase mb-1">
+                  <label className="block text-xs font-medium text-[#5c5952] mb-1">
                     Province
                   </label>
                   <input
                     type="text"
                     value={formData.province}
                     onChange={(e) => setFormData({ ...formData, province: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                    className="w-full px-3 py-2 text-[13px] bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] rounded-lg focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-neutral-700 uppercase mb-1">
-                    Postal Code
+                  <label className="block text-xs font-medium text-[#5c5952] mb-1">
+                    Postal code
                   </label>
                   <input
                     type="text"
                     value={formData.postal_code}
                     onChange={(e) => setFormData({ ...formData, postal_code: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                    className="w-full px-3 py-2 text-[13px] bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] rounded-lg focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-neutral-700 uppercase mb-1">
+                  <label className="block text-xs font-medium text-[#5c5952] mb-1">
                     Phone
                   </label>
                   <input
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950"
+                    className="w-full px-3 py-2 text-[13px] bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] rounded-lg focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
               </div>
@@ -366,9 +366,9 @@ export function AddressesClient({
                   id="chkDefault"
                   checked={formData.is_default}
                   onChange={(e) => setFormData({ ...formData, is_default: e.target.checked })}
-                  className="rounded border-neutral-300 text-neutral-900 focus:ring-0"
+                  className="rounded border-[#dcd9cf] accent-[#1a1917] focus:ring-0"
                 />
-                <label htmlFor="chkDefault" className="text-xs text-neutral-700 cursor-pointer">
+                <label htmlFor="chkDefault" className="text-xs text-[#5c5952] cursor-pointer">
                   Set as default delivery address
                 </label>
               </div>
@@ -377,17 +377,17 @@ export function AddressesClient({
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-neutral-600 bg-neutral-100 hover:bg-neutral-200 rounded-lg cursor-pointer"
+                  className="flex-1 py-2 text-[13px] font-medium text-[#1a1917] bg-[#efeee8] hover:bg-[#e8e6de] border border-[#dcd9cf] rounded-lg cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-white rounded-lg transition-colors cursor-pointer disabled:opacity-50"
-                  style={{ backgroundColor: globalSettings.colors.primary }}
+                  className="flex-1 py-2 text-[13px] font-medium text-[#fdfcf9] rounded-lg transition-colors hover:opacity-90 cursor-pointer disabled:opacity-50"
+                  style={{ backgroundColor: globalSettings.colors.primary || "#1a1917" }}
                 >
-                  {loading ? "Saving..." : "Save Address"}
+                  {loading ? "Saving..." : "Save address"}
                 </button>
               </div>
             </form>

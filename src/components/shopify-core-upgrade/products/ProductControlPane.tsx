@@ -10,6 +10,7 @@ import {
   deleteProductImage,
 } from '@/app/dashboard/products/image-actions';
 import { compressImageInBrowser } from '@/lib/client-image-compressor';
+import { ContextualSaveBar } from '@/components/ui/contextual-save-bar';
 import type { Product, ProductVariant, ProductImage, Category } from '@/lib/types';
 
 interface MediaItem {
@@ -26,6 +27,7 @@ interface ProductControlPaneProps {
   images?: (ProductImage & { url: string })[];
   categories?: Category[];
   mode?: 'create' | 'edit';
+  currencyCode?: string;
 }
 
 export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
@@ -34,21 +36,32 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
   images = [],
   categories = [],
   mode = 'create',
+  currencyCode = 'PKR',
 }) => {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const normalizeStatus = (raw?: string | null): 'published' | 'draft' =>
+    raw === 'draft' ? 'draft' : 'published';
+
   // Form states
   const [title, setTitle] = useState(product?.name ?? '');
   const [description, setDescription] = useState(product?.description ?? '');
-  const [status, setStatus] = useState<'active' | 'draft'>(
-    (product?.status as 'active' | 'draft') ?? 'active'
+  const [status, setStatus] = useState<'published' | 'draft'>(normalizeStatus(product?.status));
+  const [price, setPrice] = useState(product?.price !== undefined && product?.price !== null ? String(product.price) : '');
+  const [salePrice, setSalePrice] = useState(product?.sale_price !== undefined && product?.sale_price !== null ? String(product.sale_price) : '');
+  const [sku, setSku] = useState(product?.sku ?? '');
+  const [barcode, setBarcode] = useState(product?.barcode ?? '');
+  const [stockQuantity, setStockQuantity] = useState(
+    product?.stock_quantity !== undefined && product?.stock_quantity !== null ? String(product.stock_quantity) : '0'
   );
-  const [price, setPrice] = useState(product?.price?.toString() ?? '29.00');
-  const [sku, setSku] = useState(product?.sku ?? 'PROD');
-  const [productType, setProductType] = useState(product?.product_type ?? 'Apparel');
-  const [vendor, setVendor] = useState(product?.vendor ?? 'My Store');
+  const [weight, setWeight] = useState(
+    product?.weight !== undefined && product?.weight !== null ? String(product.weight) : '0.5'
+  );
+  const [productType, setProductType] = useState(product?.product_type ?? '');
+  const [vendor, setVendor] = useState(product?.vendor ?? '');
   const [categoryId, setCategoryId] = useState(product?.category_id ?? (categories[0]?.id || ''));
+  const [enableVariants, setEnableVariants] = useState(variants.length > 0);
 
   // Media state
   const initialMedia: MediaItem[] = images.map((img) => ({
@@ -63,7 +76,8 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
   // Variants state from matrix
   const [generatedVariants, setGeneratedVariants] = useState<GeneratedVariant[]>([]);
 
-  // Feedback states
+  // Feedback & Dirty states
+  const [isDirty, setIsDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -118,27 +132,42 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
     setSaving(true);
 
     try {
-      const parsedVariants = generatedVariants.map((v) => ({
-        id: undefined,
-        name: v.title,
-        stockQuantity: v.inventoryQuantity || 0,
-        costPerItem: null,
-        sku: v.sku?.trim() || null,
-        barcode: null,
-      }));
+      const existingVariantByTitle = new Map(
+        variants.map((ev) => [ev.name.toLowerCase().trim(), ev.id])
+      );
+      const parsedVariants = enableVariants
+        ? generatedVariants.map((v) => {
+            const cleanTitle = v.title.toLowerCase().trim();
+            const matchedId =
+              v.id && !v.id.startsWith('var_') ? v.id : existingVariantByTitle.get(cleanTitle);
+            return {
+              id: matchedId,
+              name: v.title,
+              stockQuantity: v.inventoryQuantity || 0,
+              costPerItem: null,
+              sku: v.sku?.trim() || null,
+              barcode: null,
+            };
+          })
+        : [];
 
+      const manualStock = Math.max(0, parseInt(stockQuantity, 10) || 0);
       const computedStock =
         parsedVariants.length > 0
           ? parsedVariants.reduce((sum, v) => sum + v.stockQuantity, 0)
-          : 10;
+          : manualStock;
+
+      const parsedPrice = parseFloat(price) || 0;
+      const parsedSalePrice = salePrice.trim() ? parseFloat(salePrice) : null;
+      const parsedWeight = parseFloat(weight);
 
       const payload = {
         name: title.trim(),
-        price: parseFloat(price) || 0,
-        salePrice: null,
+        price: parsedPrice,
+        salePrice: parsedSalePrice !== null && !isNaN(parsedSalePrice) ? parsedSalePrice : null,
         costPerItem: null,
         sku: sku.trim() || null,
-        barcode: null,
+        barcode: barcode.trim() || null,
         categoryId: categoryId || null,
         description: description.trim() || null,
         overview: null,
@@ -152,7 +181,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
         publishingChannels: ['Online Store', 'Point of Sale'],
         catalogs: [],
         shippingRequired: true,
-        weight: 0.5,
+        weight: !isNaN(parsedWeight) && parsedWeight >= 0 ? parsedWeight : 0.5,
         weightUnit: 'kg',
         tags: [],
         collections: ['Home page'],
@@ -218,35 +247,36 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
     <div className="max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
       {/* Messages */}
       {errorMessage && (
-        <div className="p-4 bg-[#fed3d3] border border-[#d82c0d] text-[#8a1f11] text-xs font-semibold rounded-lg">
+        <div className="p-3.5 bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] text-xs font-medium rounded-xl">
           {errorMessage}
         </div>
       )}
       {successMessage && (
-        <div className="p-4 bg-[#aee9d1] border border-[#008060] text-[#005e46] text-xs font-semibold rounded-lg">
+        <div className="p-3.5 bg-[#f0f7f2] border border-[#cfe5d5] text-[#166534] text-xs font-medium rounded-xl">
           {successMessage}
         </div>
       )}
 
-      {/* Top Header Bar */}
-      <div className="flex items-center justify-between">
+      {/* Top header bar */}
+      <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <h1 className="text-xl font-bold text-[#202223]">{title || 'Unsaved Product'}</h1>
+          <h1 className="text-lg font-semibold text-[#1a1917] tracking-tight">{title || 'Unsaved product'}</h1>
           <span
-            className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${
-              status === 'active'
-                ? 'bg-[#aee9d1] text-[#005e46]'
-                : 'bg-[#ffd79d] text-[#5c3b00]'
+            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-md capitalize border ${
+              status === 'published'
+                ? 'bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]'
+                : 'bg-[#fef3c7] text-[#92400e] border-[#fde68a]'
             }`}
           >
-            {status.toUpperCase()}
+            <span className={`w-1.5 h-1.5 rounded-full ${status === 'published' ? 'bg-[#15803d]' : 'bg-[#d97706]'}`} />
+            {status}
           </span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => router.push('/dashboard/products')}
-            className="px-3.5 py-2 text-xs font-semibold border border-[#c9cccf] bg-white text-[#202223] rounded shadow-sm hover:bg-[#f6f6f7]"
+            className="h-9 px-3.5 text-xs font-medium border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] rounded-lg hover:bg-[#efeee8] transition-colors"
           >
             Discard
           </button>
@@ -254,54 +284,54 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
             type="button"
             onClick={() => handleSaveProduct()}
             disabled={saving}
-            className="px-4 py-2 text-xs font-semibold bg-[#008060] hover:bg-[#006e52] text-white rounded shadow-sm transition disabled:opacity-50"
+            className="h-9 px-4 text-xs font-medium bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] rounded-lg transition-colors disabled:opacity-50"
           >
-            {saving ? 'Saving...' : mode === 'create' ? 'Save Product' : 'Update Product'}
+            {saving ? 'Saving...' : mode === 'create' ? 'Save product' : 'Update product'}
           </button>
         </div>
       </div>
 
-      {/* Main Split-Column Layout */}
+      {/* Main split-column layout */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column: 2/3 Main Content */}
+        {/* Left column: 2/3 main content */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Card 1: Title & Description */}
-          <div className="bg-white border border-[#e1e3e5] rounded-lg p-5 shadow-sm space-y-4">
+          {/* Card 1: Title & description */}
+          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#202223] mb-1">Title</label>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Title</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Classic Crewneck T-Shirt"
-                className="w-full border border-[#c9cccf] rounded px-3 py-2 text-sm focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                placeholder="e.g. Classic crewneck shirt"
+                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] focus:ring-2 focus:ring-[#1a1917]/15 focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#202223] mb-1">Description</label>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Description</label>
               <textarea
                 rows={5}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Product description, materials, details..."
-                className="w-full border border-[#c9cccf] rounded px-3 py-2 text-sm focus:ring-2 focus:ring-[#458fff] focus:outline-none resize-y"
+                className="w-full bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 py-2 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] focus:ring-2 focus:ring-[#1a1917]/15 focus:outline-none resize-y"
               />
             </div>
           </div>
 
-          {/* Card 2: Media Management Grid with Real Uploads & Drag & Drop */}
-          <div className="bg-white border border-[#e1e3e5] rounded-lg p-5 shadow-sm space-y-4">
+          {/* Card 2: Media management grid */}
+          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-4">
             <div className="flex justify-between items-center">
               <div>
-                <h3 className="text-base font-semibold text-[#202223]">Media</h3>
-                <p className="text-xs text-[#6d7175]">
-                  Reorder images by dragging. First image serves as the product cover hero.
+                <h2 className="text-sm font-semibold text-[#1a1917]">Media</h2>
+                <p className="text-xs text-[#5c5952] mt-0.5">
+                  Reorder images by dragging. The first image serves as the product cover.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="text-xs font-semibold text-[#008060] hover:underline inline-flex items-center gap-1"
+                className="text-xs font-medium text-[#1a1917] hover:underline inline-flex items-center gap-1"
               >
                 <PlusIcon size={14} /> Add files
               </button>
@@ -315,16 +345,16 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
               />
             </div>
 
-            {/* Media Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {/* Media grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
               {mediaList.map((item, idx) => (
                 <div
                   key={item.id}
                   draggable
                   onDragStart={() => handleDragStart(idx)}
                   onDragOver={(e) => handleDragOver(e, idx)}
-                  className={`group relative rounded-lg border border-[#e1e3e5] overflow-hidden bg-[#f6f6f7] aspect-square flex items-center justify-center cursor-move transition-transform ${
-                    draggedIdx === idx ? 'scale-95 opacity-50' : 'hover:shadow-md'
+                  className={`group relative rounded-lg border border-[#e4e2da] overflow-hidden bg-[#f7f6f2] aspect-square flex items-center justify-center cursor-move transition-opacity ${
+                    draggedIdx === idx ? 'opacity-45' : ''
                   }`}
                 >
                   <img
@@ -334,96 +364,201 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                   />
                   {/* Badge for cover image */}
                   {idx === 0 && (
-                    <span className="absolute top-2 left-2 bg-[#202223]/80 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                    <span className="absolute top-2 left-2 bg-[#161513] text-[#efe9de] text-[10px] font-medium px-2 py-0.5 rounded-md">
                       Cover
                     </span>
                   )}
-                  {/* Hover Overlay Actions */}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                    <span className="text-white p-1 hover:bg-white/20 rounded cursor-grab">
-                      <DragHandleIcon size={18} />
+                  {/* Hover overlay actions */}
+                  <div className="absolute inset-0 bg-[#161513]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                    <span className="text-[#efe9de] p-1 hover:bg-[#262421] rounded cursor-grab">
+                      <DragHandleIcon size={16} />
                     </span>
                     <button
                       type="button"
                       onClick={() => handleRemoveMedia(item)}
-                      className="text-white p-1 hover:bg-white/20 rounded transition"
+                      className="text-[#efe9de] p-1 hover:bg-[#991b1b] rounded transition-colors"
                       title="Delete image"
+                      aria-label="Delete image"
                     >
-                      <DeleteIcon size={18} />
+                      <DeleteIcon size={16} />
                     </button>
                   </div>
                 </div>
               ))}
 
-              {/* Upload Dropzone */}
+              {/* Upload dropzone */}
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-[#c9cccf] hover:border-[#008060] rounded-lg aspect-square flex flex-col items-center justify-center p-3 text-center cursor-pointer transition bg-[#fcfcfd]"
+                className="border border-dashed border-[#dcd9cf] hover:border-[#1a1917] rounded-lg aspect-square flex flex-col items-center justify-center p-3 text-center cursor-pointer transition-colors bg-[#f7f6f2]"
               >
-                <PlusIcon size={24} className="text-[#6d7175]" />
-                <span className="text-xs font-medium text-[#202223] mt-2">Upload photo</span>
-                <span className="text-[10px] text-[#8c9196]">PNG, JPG, WebP</span>
+                <PlusIcon size={20} className="text-[#5c5952]" />
+                <span className="text-xs font-medium text-[#1a1917] mt-2">Upload photo</span>
+                <span className="text-[11px] text-[#68645b]">PNG, JPG, WebP</span>
               </div>
             </div>
           </div>
 
-          {/* Card 3: Dynamic Variant Matrix Engine */}
-          <VariantInventoryMatrix
-            basePrice={price}
-            baseSku={sku}
-            onChange={(vars) => setGeneratedVariants(vars)}
-          />
+          {/* Card 3: Variant options & inventory */}
+          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h2 className="text-sm font-semibold text-[#1a1917]">Options & variants</h2>
+                <p className="text-xs text-[#5c5952] mt-0.5">
+                  Enable when this product comes in multiple options such as size or color.
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-[#1a1917] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={enableVariants}
+                  onChange={(e) => {
+                    setEnableVariants(e.target.checked);
+                    setIsDirty(true);
+                  }}
+                  className="h-4 w-4 accent-[#1a1917]"
+                />
+                <span>Has variants</span>
+              </label>
+            </div>
+            {enableVariants && (
+              <VariantInventoryMatrix
+                basePrice={price || '0'}
+                baseSku={sku || 'PROD'}
+                initialVariants={variants}
+                onChange={(vars) => setGeneratedVariants(vars)}
+              />
+            )}
+          </div>
         </div>
 
-        {/* Right Column: 1/3 Meta & Organization Cards */}
+        {/* Right column: 1/3 meta & organization cards */}
         <div className="space-y-6">
-          {/* Status Card */}
-          <div className="bg-white border border-[#e1e3e5] rounded-lg p-5 shadow-sm space-y-3">
-            <h3 className="text-sm font-semibold text-[#202223]">Product Status</h3>
+          {/* Status card */}
+          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#1a1917]">Product status</h2>
             <select
               value={status}
-              onChange={(e) => setStatus(e.target.value as any)}
-              className="w-full border border-[#c9cccf] rounded px-3 py-2 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+              onChange={(e) => {
+                setStatus(e.target.value as 'published' | 'draft');
+                setIsDirty(true);
+              }}
+              className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
             >
-              <option value="active">Active (Available on sales channels)</option>
-              <option value="draft">Draft (Hidden from storefront)</option>
+              <option value="published">Published (live on storefront & channels)</option>
+              <option value="draft">Draft (hidden from storefront)</option>
             </select>
           </div>
 
-          {/* Base Pricing Card */}
-          <div className="bg-white border border-[#e1e3e5] rounded-lg p-5 shadow-sm space-y-3">
-            <h3 className="text-sm font-semibold text-[#202223]">Base Pricing</h3>
+          {/* Pricing, SKU & inventory card */}
+          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#1a1917]">Pricing & inventory</h2>
             <div>
-              <label className="block text-xs font-medium text-[#202223] mb-1">Base Price ($)</label>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
+                Regular price ({currencyCode})
+              </label>
               <input
                 type="number"
                 step="0.01"
+                min="0"
+                placeholder="0.00"
                 value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                className="w-full border border-[#c9cccf] rounded px-3 py-1.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                onChange={(e) => {
+                  setPrice(e.target.value);
+                  setIsDirty(true);
+                }}
+                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#202223] mb-1">Base SKU</label>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
+                Sale / compare-at price ({currencyCode}, optional)
+              </label>
               <input
-                type="text"
-                value={sku}
-                onChange={(e) => setSku(e.target.value)}
-                className="w-full border border-[#c9cccf] rounded px-3 py-1.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                type="number"
+                step="0.01"
+                min="0"
+                placeholder="Leave blank if not on sale"
+                value={salePrice}
+                onChange={(e) => {
+                  setSalePrice(e.target.value);
+                  setIsDirty(true);
+                }}
+                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+              />
+            </div>
+            {!enableVariants && (
+              <div>
+                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Available stock quantity</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={stockQuantity}
+                  onChange={(e) => {
+                    setStockQuantity(e.target.value);
+                    setIsDirty(true);
+                  }}
+                  className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+                />
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">SKU</label>
+                <input
+                  type="text"
+                  placeholder="Optional"
+                  value={sku}
+                  onChange={(e) => {
+                    setSku(e.target.value);
+                    setIsDirty(true);
+                  }}
+                  className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Barcode</label>
+                <input
+                  type="text"
+                  placeholder="Optional"
+                  value={barcode}
+                  onChange={(e) => {
+                    setBarcode(e.target.value);
+                    setIsDirty(true);
+                  }}
+                  className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Shipping weight (kg)</label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                value={weight}
+                onChange={(e) => {
+                  setWeight(e.target.value);
+                  setIsDirty(true);
+                }}
+                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
               />
             </div>
           </div>
 
-          {/* Category & Organization Card */}
-          <div className="bg-white border border-[#e1e3e5] rounded-lg p-5 shadow-sm space-y-4">
-            <h3 className="text-sm font-semibold text-[#202223]">Product Organization</h3>
+          {/* Category & organization card */}
+          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-4">
+            <h2 className="text-sm font-semibold text-[#1a1917]">Product organization</h2>
             <div>
-              <label className="block text-xs font-medium text-[#202223] mb-1">Category</label>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Category</label>
               <select
                 value={categoryId}
-                onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full border border-[#c9cccf] rounded px-3 py-1.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                onChange={(e) => {
+                  setCategoryId(e.target.value);
+                  setIsDirty(true);
+                }}
+                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
               >
+                <option value="">Uncategorized</option>
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
@@ -432,26 +567,44 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#202223] mb-1">Product Type</label>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Product type</label>
               <input
                 type="text"
+                placeholder="e.g. Footwear, Electronics"
                 value={productType}
-                onChange={(e) => setProductType(e.target.value)}
-                className="w-full border border-[#c9cccf] rounded px-3 py-1.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                onChange={(e) => {
+                  setProductType(e.target.value);
+                  setIsDirty(true);
+                }}
+                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#202223] mb-1">Vendor / Brand</label>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Vendor / brand</label>
               <input
                 type="text"
+                placeholder="Brand or supplier name"
                 value={vendor}
-                onChange={(e) => setVendor(e.target.value)}
-                className="w-full border border-[#c9cccf] rounded px-3 py-1.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                onChange={(e) => {
+                  setVendor(e.target.value);
+                  setIsDirty(true);
+                }}
+                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
               />
             </div>
           </div>
         </div>
       </div>
+      <ContextualSaveBar
+        isDirty={isDirty}
+        isSaving={saving}
+        message="Unsaved product changes"
+        onSave={() => handleSaveProduct()}
+        onDiscard={() => {
+          setIsDirty(false);
+          router.refresh();
+        }}
+      />
     </div>
   );
 };

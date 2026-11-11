@@ -13,9 +13,7 @@ export * from './feedback/Toast';
 // Module A: Product & Inventory Engine
 export * from './products/VariantInventoryMatrix';
 export * from './products/ProductControlPane';
-
-// Module B: Theme Customizer Engine
-export * from './customizer/ThemeCustomizerEngine';
+export * from './products/PolarisProductIndexTable';
 
 // Module C: Checkout & Order Orchestration
 export * from './checkout/CheckoutFunnel';

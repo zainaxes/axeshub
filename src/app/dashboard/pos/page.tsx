@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { redirect } from "next/navigation";
+import { Store, Smartphone, Calendar, ArrowRight } from "lucide-react";
 
 import type { Metadata } from "next";
 
@@ -18,7 +19,6 @@ export default async function PointOfSalePage() {
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch POS specific orders or aggregate
   const { data: posOrders } = await supabase
     .from("orders")
     .select("total_price, discount_amount, created_at")
@@ -27,151 +27,138 @@ export default async function PointOfSalePage() {
     .limit(50);
 
   const grossSales = (posOrders || []).reduce((acc, o) => acc + (Number(o.total_price) || 0), 0);
-  const discountsTotal = (posOrders || []).reduce((acc, o) => acc + (Number(o.discount_amount) || 0), 0);
+  const discountsTotal = (posOrders || []).reduce(
+    (acc, o) => acc + (Number(o.discount_amount) || 0),
+    0
+  );
   const ordersCount = (posOrders || []).length;
 
   return (
-    <div className="space-y-6">
-      {/* Top Header matching Screenshot (156) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold text-sm">
-            🛍️
+    <div className="space-y-6 text-[#1a1917]">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e4e2da]">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#efeee8] border border-[#e4e2da] text-[#5c5952] flex items-center justify-center shrink-0">
+            <Store className="w-5 h-5 stroke-[1.5]" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-neutral-900 tracking-tight">Point of Sale</h1>
-            <p className="text-xs text-neutral-500">Sell in person at retail locations, pop-ups, and markets</p>
+            <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#1a1917]">
+              Point of sale
+            </h1>
+            <p className="text-xs text-[#68645b] mt-1">
+              In-person retail registers, cash sessions, and barcode sales
+            </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/pos/register-sessions"
-            className="px-3 py-1.5 text-xs font-medium text-neutral-700 bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors shadow-2xs"
+            className="inline-flex items-center h-9 px-3 text-xs font-medium text-[#1a1917] bg-[#fdfcf9] border border-[#dcd9cf] hover:bg-[#efeee8] rounded-lg transition-colors"
           >
             Register sessions
           </Link>
           <Link
             href="/dashboard/pos/devices"
-            className="px-3 py-1.5 text-xs font-medium text-neutral-700 bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors shadow-2xs"
+            className="inline-flex items-center h-9 px-3 text-xs font-medium text-[#1a1917] bg-[#fdfcf9] border border-[#dcd9cf] hover:bg-[#efeee8] rounded-lg transition-colors"
           >
             Devices
           </Link>
           <Link
             href="/dashboard/pos/settings"
-            className="px-3 py-1.5 text-xs font-medium text-neutral-700 bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors shadow-2xs"
+            className="inline-flex items-center h-9 px-3 text-xs font-medium text-[#1a1917] bg-[#fdfcf9] border border-[#dcd9cf] hover:bg-[#efeee8] rounded-lg transition-colors"
           >
             Settings
           </Link>
         </div>
       </div>
 
-      {/* Sleek Dark QR Code Banner complying with strict green ban */}
-      <div className="rounded-2xl bg-[#111111] text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-neutral-800 shadow-md">
-        <div className="text-center md:text-left space-y-2">
-          <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-xl mx-auto md:mx-0">
-            📱
+      {/* POS Companion App Banner */}
+      <div className="rounded-2xl bg-[#161513] text-[#efe9de] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-[rgba(239,233,222,0.12)]">
+        <div className="space-y-2 max-w-lg">
+          <div className="w-9 h-9 rounded-lg bg-[#262421] border border-[rgba(239,233,222,0.14)] flex items-center justify-center text-[#efe9de]">
+            <Smartphone className="w-4 h-4 stroke-[1.5]" />
           </div>
-          <h2 className="text-xl font-bold text-white tracking-tight">
-            Sign in and start selling with ZEDOT POS
+          <h2 className="text-xl font-medium tracking-[-0.01em] text-[#efe9de]">
+            Sign in and sell in store with Axes Hub POS
           </h2>
-          <p className="text-xs text-neutral-700 max-w-md">
-            Scan the QR code with your phone or tablet to download the ZEDOT POS companion app. Commerce, Built In — all in-store transactions synchronize live with your store.
+          <p className="text-xs text-[#b0a99d] leading-relaxed">
+            Scan the QR code with your phone or tablet to install the Axes Hub POS companion APK. Every register transaction syncs with your central stock ledger.
           </p>
         </div>
 
-        <a 
-          href="https://pub-2d74ef5720014a50b17f3a9a5cf2be0a.r2.dev/updates/zedot-manager.apk"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-white p-3 rounded-2xl shadow-xl shrink-0 flex flex-col items-center hover:scale-105 transition-transform"
-          title="Click or scan to download ZEDOT APK"
+        <Link
+          href="/dashboard/pos/devices"
+          className="bg-[#fdfcf9] p-4 rounded-xl border border-[#e4e2da] shrink-0 flex flex-col items-center hover:bg-[#efeee8] transition-colors min-w-[148px]"
         >
-          {/* Stylized QR Code Visual */}
-          <div className="w-28 h-28 bg-neutral-950 rounded-lg p-2 flex flex-col justify-between">
-            <div className="flex justify-between">
-              <div className="w-7 h-7 bg-white rounded-xs p-1 flex items-center justify-center">
-                <div className="w-3.5 h-3.5 bg-neutral-950 rounded-2xs" />
-              </div>
-              <div className="w-7 h-7 bg-white rounded-xs p-1 flex items-center justify-center">
-                <div className="w-3.5 h-3.5 bg-neutral-950 rounded-2xs" />
-              </div>
-            </div>
-            <div className="flex items-center justify-center">
-              <span className="text-[9px] font-bold text-[#e9e9e0] font-mono">ZEDOT</span>
-            </div>
-            <div className="flex justify-between">
-              <div className="w-7 h-7 bg-white rounded-xs p-1 flex items-center justify-center">
-                <div className="w-3.5 h-3.5 bg-neutral-950 rounded-2xs" />
-              </div>
-              <div className="w-4 h-4 bg-white/70 rounded-xs" />
-            </div>
+          <div className="w-12 h-12 rounded-xl bg-[#161513] text-[#efe9de] flex items-center justify-center mb-2">
+            <Store className="w-5 h-5 stroke-[1.5]" />
           </div>
-          <span className="text-[10px] font-semibold text-neutral-800 mt-2">Tap / Scan to install</span>
-        </a>
+          <span className="text-xs font-medium text-[#1a1917]">
+            Pair POS Device
+          </span>
+          <span className="text-[11px] text-[#68645b] mt-0.5">
+            Manage terminals
+          </span>
+        </Link>
       </div>
 
-      {/* Analytics Card matching Screenshot (156) */}
-      <div className="rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-2xs space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-neutral-900 uppercase tracking-wider">Analytics</span>
-          </div>
-          <div className="text-xs font-medium text-neutral-600 bg-neutral-100 px-2.5 py-1 rounded-md border border-neutral-200">
-            📅 Last 30 days
-          </div>
+      {/* Register Analytics */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#e4e2da]">
+          <h2 className="text-sm font-medium text-[#1a1917]">Retail sales summary</h2>
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#5c5952] bg-[#f7f6f2] px-2.5 py-1 rounded-md border border-[#e4e2da]">
+            <Calendar className="w-3.5 h-3.5 stroke-[1.5]" />
+            <span>Last 30 days</span>
+          </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="p-3 rounded-xl bg-neutral-50/80 border border-neutral-200/70">
-            <div className="text-[11px] font-medium text-neutral-500">Gross sales</div>
-            <div className="text-base font-bold text-neutral-900 font-mono mt-0.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="p-4 rounded-xl bg-[#f7f6f2] border border-[#e4e2da]">
+            <div className="text-xs text-[#68645b]">Gross sales</div>
+            <div className="text-lg font-medium text-[#1a1917] font-mono tabular-nums mt-1">
               PKR {grossSales.toLocaleString()}
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-neutral-50/80 border border-neutral-200/70">
-            <div className="text-[11px] font-medium text-neutral-500">Orders</div>
-            <div className="text-base font-bold text-neutral-900 font-mono mt-0.5">
+          <div className="p-4 rounded-xl bg-[#f7f6f2] border border-[#e4e2da]">
+            <div className="text-xs text-[#68645b]">Orders</div>
+            <div className="text-lg font-medium text-[#1a1917] font-mono tabular-nums mt-1">
               {ordersCount}
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-neutral-50/80 border border-neutral-200/70">
-            <div className="text-[11px] font-medium text-neutral-500">Discounts</div>
-            <div className="text-base font-bold text-neutral-900 font-mono mt-0.5">
+          <div className="p-4 rounded-xl bg-[#f7f6f2] border border-[#e4e2da]">
+            <div className="text-xs text-[#68645b]">Discounts</div>
+            <div className="text-lg font-medium text-[#1a1917] font-mono tabular-nums mt-1">
               PKR {discountsTotal.toLocaleString()}
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-neutral-50/80 border border-neutral-200/70">
-            <div className="text-[11px] font-medium text-neutral-500">Returns</div>
-            <div className="text-base font-bold text-neutral-900 font-mono mt-0.5">
+          <div className="p-4 rounded-xl bg-[#f7f6f2] border border-[#e4e2da]">
+            <div className="text-xs text-[#68645b]">Returns</div>
+            <div className="text-lg font-medium text-[#1a1917] font-mono tabular-nums mt-1">
               PKR 0
             </div>
           </div>
         </div>
       </div>
 
-      {/* Recommended for You Banner matching Screenshot (156) */}
-      <div className="rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-neutral-100 flex items-center justify-center text-2xl shrink-0">
-            👥
-          </div>
-          <div>
-            <h3 className="text-xs font-bold text-neutral-900">What&apos;s new in ZEDOT POS</h3>
-            <p className="text-[11px] text-neutral-500">
-              Stay current on retail releases, hardware compatibility, and cash tracking workflows.
-            </p>
-          </div>
+      {/* Hardware & Cash Settings Shortcut */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="space-y-0.5">
+          <h3 className="text-sm font-medium text-[#1a1917]">Register and cash drawer controls</h3>
+          <p className="text-xs text-[#5c5952]">
+            Manage retail staff permissions, physical branches, and cash float reason codes.
+          </p>
         </div>
 
         <Link
           href="/dashboard/pos/settings"
-          className="px-3.5 py-1.5 text-xs font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 rounded-lg transition-colors shrink-0"
+          className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-medium text-[#1a1917] bg-[#fdfcf9] border border-[#dcd9cf] hover:bg-[#efeee8] rounded-lg transition-colors shrink-0"
         >
-          See the latest
+          <span>Configure POS</span>
+          <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" />
         </Link>
       </div>
     </div>

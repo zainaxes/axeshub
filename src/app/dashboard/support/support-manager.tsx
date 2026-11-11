@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { MessageSquare, Trash2, X } from "lucide-react";
 import { updateTicketStatus, deleteSupportTicket } from "./actions";
 import type { SupportTicket, TicketStatus } from "@/lib/types";
 
@@ -64,39 +65,39 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#111111]">Customer Support &amp; Inquiries</h1>
-          <p className="text-xs text-[#55554e]">
-            Unified inbox for order questions, shipping inquiries, and 1-click WhatsApp customer support.
+          <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Customer support &amp; inquiries</h1>
+          <p className="text-xs text-[#5c5952] mt-0.5">
+            Unified inbox for order questions, shipping inquiries, and direct WhatsApp customer support.
           </p>
         </div>
       </div>
 
-      {/* Metrics Strip */}
+      {/* Metrics strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
-          <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">Open Inquiries</div>
-          <div className="text-lg font-bold text-amber-700 mt-0.5">{openCount} Pending</div>
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
+          <div className="text-xs font-medium text-[#5c5952]">Open inquiries</div>
+          <div className="text-xl font-semibold font-mono text-[#b45309] mt-1 tabular-nums">{openCount} pending</div>
         </div>
-        <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
-          <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">Total Received</div>
-          <div className="text-lg font-bold text-[#111111] mt-0.5">{tickets.length} Tickets</div>
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
+          <div className="text-xs font-medium text-[#5c5952]">Total received</div>
+          <div className="text-xl font-semibold font-mono text-[#1a1917] mt-1 tabular-nums">{tickets.length} tickets</div>
         </div>
-        <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
-          <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">Resolution Channel</div>
-          <div className="text-lg font-bold text-[#111111] mt-0.5">1-Click WhatsApp Direct</div>
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
+          <div className="text-xs font-medium text-[#5c5952]">Resolution channel</div>
+          <div className="text-base font-medium text-[#1a1917] mt-1.5">Direct WhatsApp dispatch</div>
         </div>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="flex items-center gap-1.5 border-b border-[#e2e2d9] pb-3">
+      {/* Filter tabs */}
+      <div className="flex items-center gap-1.5 border-b border-[#e4e2da] pb-3 flex-wrap">
         {["all", "open", "in_progress", "resolved", "closed"].map((st) => (
           <button
             key={st}
             onClick={() => handleFilter(st)}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg capitalize transition-colors ${
+            className={`h-8 px-3 text-xs font-medium rounded-lg capitalize transition-colors ${
               currentStatus === st
-                ? "bg-[#111111] text-white"
-                : "bg-white text-[#55554e] hover:bg-[#f1f1eb] border border-[#d8d8cc]"
+                ? "bg-[#1a1917] text-[#fdfcf9]"
+                : "bg-[#fdfcf9] text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8] border border-[#dcd9cf]"
             }`}
           >
             {st.replace("_", " ")}
@@ -104,102 +105,106 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
         ))}
       </div>
 
-      {/* Tickets Table */}
-      <div className="rounded-xl border border-[#e2e2d9] bg-white overflow-hidden shadow-2xs">
+      {/* Tickets table */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
         {tickets.length === 0 ? (
-          <div className="p-8 text-center">
-            <h3 className="text-sm font-semibold text-[#111111]">No support tickets found</h3>
-            <p className="text-xs text-[#55554e] mt-1">
-              Customer inquiries submitted via your website contact form or order tracking portal will appear here.
+          <div className="p-10 text-center">
+            <h2 className="text-sm font-semibold text-[#1a1917]">No support tickets found</h2>
+            <p className="text-xs text-[#5c5952] mt-1.5 max-w-sm mx-auto leading-relaxed">
+              Customer inquiries submitted via your website contact form or order tracking portal appear here.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#e2e2d9] bg-[#f8f8f6] text-[#55554e] font-semibold">
-                  <th className="py-2.5 px-4">Ticket</th>
-                  <th className="py-2.5 px-4">Customer</th>
-                  <th className="py-2.5 px-4">Subject &amp; Message</th>
-                  <th className="py-2.5 px-4">Priority</th>
-                  <th className="py-2.5 px-4">Status</th>
-                  <th className="py-2.5 px-4 text-right">Actions</th>
+                <tr className="border-b border-[#e4e2da] bg-[#f7f6f2] text-[#5c5952] font-medium">
+                  <th className="py-3 px-4">Ticket</th>
+                  <th className="py-3 px-4">Customer</th>
+                  <th className="py-3 px-4">Subject &amp; message</th>
+                  <th className="py-3 px-4">Priority</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e2e2d9]">
+              <tbody className="divide-y divide-[#e4e2da]">
                 {tickets.map((t) => (
-                  <tr key={t.id} className="hover:bg-[#fafaf7] transition-colors">
-                    <td className="py-3 px-4 font-mono font-bold text-[#111111]">
+                  <tr key={t.id} className="hover:bg-[#f7f6f2]/70 transition-colors">
+                    <td className="py-3.5 px-4 font-mono font-medium text-[#1a1917] tabular-nums">
                       #{t.ticket_number}
                       {t.order_code && (
-                        <div className="text-[10px] text-[#666660] font-normal">
-                          Order: {t.order_code}
+                        <div className="text-[11px] text-[#68645b] font-normal mt-0.5">
+                          Order {t.order_code}
                         </div>
                       )}
                     </td>
-                    <td className="py-3 px-4">
-                      <div className="font-semibold text-[#111111]">{t.customer_name}</div>
-                      <div className="text-[11px] text-[#55554e] font-mono">{t.customer_phone}</div>
+                    <td className="py-3.5 px-4">
+                      <div className="font-medium text-[#1a1917]">{t.customer_name}</div>
+                      <div className="text-[11px] text-[#68645b] font-mono tabular-nums mt-0.5">{t.customer_phone}</div>
                     </td>
-                    <td className="py-3 px-4 max-w-sm">
-                      <div className="font-semibold text-[#111111]">{t.subject}</div>
-                      <div className="text-[11px] text-[#55554e] line-clamp-2">{t.message}</div>
+                    <td className="py-3.5 px-4 max-w-sm">
+                      <div className="font-medium text-[#1a1917]">{t.subject}</div>
+                      <div className="text-[11px] text-[#5c5952] line-clamp-2 mt-0.5">{t.message}</div>
                       {t.merchant_notes && (
-                        <div className="mt-1 text-[10px] bg-[#f1f1eb] p-1 rounded text-[#333330]">
+                        <div className="mt-1.5 text-[11px] bg-[#f7f6f2] border border-[#e4e2da] p-1.5 rounded-md text-[#1a1917]">
                           Note: {t.merchant_notes}
                         </div>
                       )}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-4">
                       <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold capitalize ${
+                        className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium capitalize border ${
                           t.priority === "urgent"
-                            ? "bg-red-50 text-red-800 border border-red-200"
+                            ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
                             : t.priority === "low"
-                            ? "bg-gray-100 text-gray-700"
-                            : "bg-blue-50 text-blue-800 border border-blue-200"
+                            ? "bg-[#efeee8] text-[#5c5952] border-[#e4e2da]"
+                            : "bg-[#f7f6f2] text-[#1a1917] border-[#dcd9cf]"
                         }`}
                       >
                         {t.priority}
                       </span>
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-4">
                       <select
                         value={t.status}
                         onChange={(e) => handleStatusChange(t.id, e.target.value as TicketStatus)}
-                        className="rounded-md border border-[#d8d8cc] bg-white px-2 py-1 text-xs text-[#111111] font-medium outline-none capitalize"
+                        className="h-7 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] px-2 text-xs text-[#1a1917] font-medium outline-none capitalize focus:border-[#1a1917]"
                       >
                         <option value="open">Open</option>
-                        <option value="in_progress">In Progress</option>
+                        <option value="in_progress">In progress</option>
                         <option value="resolved">Resolved</option>
                         <option value="closed">Closed</option>
                       </select>
                     </td>
-                    <td className="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                      <a
-                        href={getWhatsAppSupportUrl(t)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded bg-[#e9e9e0] px-2.5 py-1 text-[11px] font-semibold text-[#111111] border border-[#d6d6cb] hover:bg-[#deded4] transition-colors"
-                      >
-                        WhatsApp
-                      </a>
-                      <button
-                        onClick={() => {
-                          setSelectedTicket(t);
-                          setMerchantNotes(t.merchant_notes || "");
-                        }}
-                        className="rounded border border-[#d8d8cc] bg-white px-2 py-1 text-[11px] font-semibold text-[#111111] hover:bg-[#f1f1eb]"
-                      >
-                        Notes
-                      </button>
-                      <button
-                        onClick={() => handleDelete(t.id)}
-                        className="text-[#888880] hover:text-red-700 p-1"
-                        title="Delete ticket"
-                      >
-                        ✕
-                      </button>
+                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <a
+                          href={getWhatsAppSupportUrl(t)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-md bg-[#1a1917] px-2.5 py-1 text-[11px] font-medium text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
+                        >
+                          <MessageSquare className="w-3 h-3" strokeWidth={1.5} />
+                          WhatsApp
+                        </a>
+                        <button
+                          onClick={() => {
+                            setSelectedTicket(t);
+                            setMerchantNotes(t.merchant_notes || "");
+                          }}
+                          className="rounded-md border border-[#dcd9cf] bg-[#fdfcf9] px-2 py-1 text-[11px] font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+                        >
+                          Notes
+                        </button>
+                        <button
+                          onClick={() => handleDelete(t.id)}
+                          className="text-[#68645b] hover:text-[#991b1b] hover:bg-[#fef2f2] p-1.5 rounded-md transition-colors"
+                          title="Delete ticket"
+                          aria-label="Delete ticket"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -209,45 +214,56 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
         )}
       </div>
 
-      {/* Notes Modal */}
+      {/* Notes modal */}
       {selectedTicket && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-sm rounded-xl border border-[#d8d8cc] bg-white p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e2e2d9] pb-3">
-              <h3 className="text-sm font-bold text-[#111111]">Internal Staff Notes</h3>
-              <button onClick={() => setSelectedTicket(null)} className="text-[#666660] hover:text-[#111111]">
-                ✕
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          onClick={() => setSelectedTicket(null)}
+        >
+          <div
+            className="w-full max-w-sm rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
+              <h3 className="text-sm font-semibold text-[#1a1917]">Internal staff notes</h3>
+              <button
+                type="button"
+                onClick={() => setSelectedTicket(null)}
+                aria-label="Close modal"
+                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
+              >
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleSaveNotes} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-[#111111] mb-1">
-                  Ticket #{selectedTicket.ticket_number} Notes
+                <label className="block font-medium text-[#1a1917] mb-1.5 tabular-nums">
+                  Ticket #{selectedTicket.ticket_number} notes
                 </label>
                 <textarea
                   rows={4}
                   value={merchantNotes}
                   onChange={(e) => setMerchantNotes(e.target.value)}
                   placeholder="Record internal customer history or return authorization details..."
-                  className="w-full rounded-lg border border-[#d8d8cc] p-3 text-xs focus:border-[#111111] outline-none"
+                  className="w-full rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] p-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#e2e2d9] pt-3">
+              <div className="flex items-center justify-end gap-2 border-t border-[#e4e2da] pt-3">
                 <button
                   type="button"
                   onClick={() => setSelectedTicket(null)}
-                  className="rounded-lg border border-[#d8d8cc] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111]"
+                  className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#222222] transition-colors"
+                  className="h-8 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 transition-colors"
                 >
-                  {loading ? "Saving..." : "Save Notes"}
+                  {loading ? "Saving..." : "Save notes"}
                 </button>
               </div>
             </form>

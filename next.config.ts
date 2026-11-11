@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -24,6 +25,42 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
     ],
+  },
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/index.htm", destination: "/", permanent: true },
+      { source: "/instructions.html", destination: "/", permanent: true },
+      { source: "/features.html", destination: "/features", permanent: true },
+      { source: "/project.html", destination: "/features", permanent: true },
+      { source: "/architecture.html", destination: "/architecture", permanent: true },
+      { source: "/service.html", destination: "/architecture", permanent: true },
+      { source: "/pricing.html", destination: "/pricing", permanent: true },
+      { source: "/product.html", destination: "/pricing", permanent: true },
+      { source: "/product", destination: "/pricing", permanent: true },
+      { source: "/about.html", destination: "/about", permanent: true },
+      { source: "/contact.html", destination: "/contact", permanent: true },
+      { source: "/blog.html", destination: "/blog", permanent: true },
+      { source: "/login.html", destination: "/login", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return {
+      afterFiles: [
+        { source: "/", destination: "/site/index.html" },
+        { source: "/features", destination: "/site/features.html" },
+        { source: "/architecture", destination: "/site/architecture.html" },
+        { source: "/pricing", destination: "/site/pricing.html" },
+        { source: "/about", destination: "/site/about.html" },
+        { source: "/contact", destination: "/site/contact.html" },
+        { source: "/blog", destination: "/site/blog.html" },
+        { source: "/work/command-os", destination: "/site/work/flowgrid.html" },
+        { source: "/work/axes-builder", destination: "/site/work/uxora.html" },
+        { source: "/work/storefront-engine", destination: "/site/work/e-m-dsgn.html" },
+        { source: "/work/:slug", destination: "/site/work/:slug.html" },
+        { source: "/blog/:slug", destination: "/site/blog/:slug.html" },
+      ],
+    };
   },
 };
 

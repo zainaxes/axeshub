@@ -81,13 +81,13 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
                   You have {cartLines.length} item{cartLines.length > 1 ? "s" : ""} waiting in your cart
                 </h2>
                 <p className="text-xs text-amber-700 mt-0.5">
-                  Synchronized across your devices • Subtotal: Rs {Number(cartSubtotal).toLocaleString()} PKR
+                  Synchronized across your devices — Subtotal: PKR {Number(cartSubtotal).toLocaleString()}
                 </p>
               </div>
             </div>
             <Link
               href={`/s/${storeSlug}/cart`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-900 text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-amber-950 transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1a1917] text-[#fdfcf9] text-xs font-medium rounded-lg hover:bg-[#2e2c28] transition-colors self-start sm:self-auto"
             >
               Resume Cart
               <ArrowRight className="w-3.5 h-3.5" />
@@ -98,17 +98,17 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
         {/* Quick Summary Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Recent Order Card */}
-          <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs">
-            <div className="flex items-center justify-between pb-4 border-b border-neutral-100">
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-6">
+            <div className="flex items-center justify-between pb-4 border-b border-[#e4e2da]">
               <div className="flex items-center gap-2">
-                <Package className="w-4 h-4 text-neutral-500" />
-                <h3 className="text-sm font-bold text-neutral-900 uppercase tracking-wide">
-                  Most Recent Order
+                <Package className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+                <h3 className="text-[13px] font-semibold text-[#1a1917]">
+                  Most recent order
                 </h3>
               </div>
               <Link
                 href={`/s/${storeSlug}/account/orders`}
-                className="text-xs font-semibold text-neutral-500 hover:text-neutral-900"
+                className="text-xs font-medium text-[#5c5952] hover:text-[#1a1917]"
               >
                 View all ({orders.length})
               </Link>
@@ -118,18 +118,18 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
               <div className="pt-4 space-y-3">
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="font-mono text-sm font-bold text-neutral-900">
+                    <span className="font-mono text-sm font-semibold text-[#1a1917] tabular-nums">
                       {recentOrder.order_number || recentOrder.order_code || "#ORDER"}
                     </span>
-                    <p className="text-xs text-neutral-500 mt-0.5">
+                    <p className="text-xs text-[#5c5952] mt-0.5">
                       Placed on {new Date(recentOrder.created_at).toLocaleDateString()}
                     </p>
                   </div>
                   <span
-                    className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold uppercase ${
+                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border capitalize ${
                       recentOrder.fulfillment_status === "fulfilled"
-                        ? "bg-neutral-100 text-neutral-800 border border-neutral-300"
-                        : "bg-blue-50 text-blue-700 border border-blue-200"
+                        ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+                        : "bg-[#efeee8] text-[#1a1917] border-[#dcd9cf]"
                     }`}
                   >
                     {recentOrder.fulfillment_status || "Processing"}
@@ -137,47 +137,47 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
                 </div>
 
                 <div className="pt-2 flex justify-between items-center text-xs">
-                  <span className="text-neutral-500">Total Price</span>
-                  <span className="font-mono font-bold text-neutral-900">
-                    Rs {Number(recentOrder.total_price).toLocaleString()} PKR
+                  <span className="text-[#5c5952]">Total</span>
+                  <span className="font-mono font-semibold text-[#1a1917] tabular-nums">
+                    PKR {Number(recentOrder.total_price).toLocaleString()}
                   </span>
                 </div>
 
                 <Link
                   href={`/s/${storeSlug}/account/orders/${recentOrder.id}`}
-                  className="mt-2 block w-full text-center py-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 text-xs font-bold uppercase tracking-wider rounded-lg transition-colors"
+                  className="mt-2 block w-full text-center py-2 bg-[#efeee8] hover:bg-[#e8e6de] border border-[#dcd9cf] text-[#1a1917] text-xs font-medium rounded-lg transition-colors"
                 >
-                  Order Details & Tracking
+                  Order details &amp; tracking
                 </Link>
               </div>
             ) : (
-              <div className="py-8 text-center text-xs text-neutral-500">
-                <Clock className="w-8 h-8 text-neutral-700 mx-auto mb-2" />
+              <div className="py-8 text-center text-xs text-[#5c5952]">
+                <Clock className="w-7 h-7 text-[#68645b] mx-auto mb-2" strokeWidth={1.5} />
                 No orders placed yet.
               </div>
             )}
           </div>
 
           {/* Default Address Summary Card */}
-          <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs">
-            <div className="flex items-center justify-between pb-4 border-b border-neutral-100">
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-6">
+            <div className="flex items-center justify-between pb-4 border-b border-[#e4e2da]">
               <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-neutral-500" />
-                <h3 className="text-sm font-bold text-neutral-900 uppercase tracking-wide">
-                  Default Address
+                <MapPin className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+                <h3 className="text-[13px] font-semibold text-[#1a1917]">
+                  Default address
                 </h3>
               </div>
               <Link
                 href={`/s/${storeSlug}/account/addresses`}
-                className="text-xs font-semibold text-neutral-500 hover:text-neutral-900"
+                className="text-xs font-medium text-[#5c5952] hover:text-[#1a1917]"
               >
                 Manage ({addresses.length})
               </Link>
             </div>
 
             {defaultAddress ? (
-              <div className="pt-4 space-y-2 text-xs text-neutral-600">
-                <p className="font-bold text-neutral-900 text-sm">
+              <div className="pt-4 space-y-1.5 text-xs text-[#5c5952]">
+                <p className="font-semibold text-[#1a1917] text-sm">
                   {defaultAddress.first_name} {defaultAddress.last_name}
                 </p>
                 <p>{defaultAddress.address1}</p>
@@ -186,15 +186,15 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
                   {defaultAddress.city}, {defaultAddress.province || ""} {defaultAddress.postal_code || ""}
                 </p>
                 <p>{defaultAddress.country}</p>
-                {defaultAddress.phone && <p className="text-neutral-500">Phone: {defaultAddress.phone}</p>}
+                {defaultAddress.phone && <p className="text-[#68645b]">Phone: {defaultAddress.phone}</p>}
               </div>
             ) : (
-              <div className="py-8 text-center text-xs text-neutral-500">
-                <MapPin className="w-8 h-8 text-neutral-700 mx-auto mb-2" />
+              <div className="py-8 text-center text-xs text-[#5c5952]">
+                <MapPin className="w-7 h-7 text-[#68645b] mx-auto mb-2" strokeWidth={1.5} />
                 No saved address yet.
                 <Link
                   href={`/s/${storeSlug}/account/addresses`}
-                  className="mt-3 block text-neutral-950 font-bold underline"
+                  className="mt-3 block text-[#1a1917] font-medium underline underline-offset-4"
                 >
                   Add a delivery address
                 </Link>
@@ -204,10 +204,10 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
         </div>
 
         {/* Security & Multi-Tenant Isolation Guarantee Card */}
-        <div className="bg-white rounded-xl border border-neutral-200 p-5 shadow-xs flex items-center gap-3 text-xs text-neutral-500">
-          <CheckCircle2 className="w-5 h-5 text-neutral-900 shrink-0" />
+        <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-4 flex items-center gap-3 text-xs text-[#5c5952]">
+          <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0" strokeWidth={1.5} />
           <span>
-            Your customer profile and cart are secured and scoped exclusively to <strong>{store.name}</strong>. Cross-device sync ensures seamless cart recovery when signed in.
+            Your customer profile and cart are secured and scoped exclusively to <strong className="font-medium text-[#1a1917]">{store.name}</strong>. Cross-device sync keeps your cart available when signed in.
           </span>
         </div>
       </div>

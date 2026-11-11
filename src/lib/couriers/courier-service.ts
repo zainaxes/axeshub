@@ -1,13 +1,11 @@
+import { CurrencyEngine } from "@/lib/commerce/currency";
 import type { CourierProvider, ShipmentBookingRequest, ShipmentBookingResponse } from "./types";
 
 /**
- * ZEDOT Unified Courier Logistics Engine ($0 App Tax)
- * Directly orchestrates courier booking, airway bill generation, and customer tracking links.
+ * Axes Hub Unified Courier Logistics Engine
+ * Connects directly to configured carrier APIs or accepts explicit manual AWB tracking numbers.
  */
 export class CourierLogisticsService {
-  /**
-   * Generates public live tracking URL for any carrier
-   */
   static getTrackingUrl(provider: CourierProvider, trackingNumber: string): string {
     const cleanNumber = trackingNumber.trim();
     switch (provider) {
@@ -20,22 +18,39 @@ export class CourierLogisticsService {
       case "tcs":
         return `https://www.tcsexpress.com/tracking?consignmentNo=${encodeURIComponent(cleanNumber)}`;
       default:
-        return `https://trax.pk/tracking?cn=${encodeURIComponent(cleanNumber)}`;
+        return "";
     }
   }
 
-  /**
-   * Books a shipment with the chosen courier provider
-   */
   static async bookShipment(req: ShipmentBookingRequest): Promise<ShipmentBookingResponse> {
     const provider: CourierProvider = req.provider || "trax";
 
-    // 1. Check for provider specific environment API credentials
+    if (req.manualTrackingNumber && req.manualTrackingNumber.trim()) {
+      const tracking = req.manualTrackingNumber.trim();
+      return {
+        success: true,
+        provider,
+        trackingNumber: tracking,
+        courierBookingId: tracking,
+        trackingUrl: this.getTrackingUrl(provider, tracking),
+        message: `Manual AWB ${tracking} recorded for ${provider.toUpperCase()}`,
+      };
+    }
+
     const traxKey = process.env.TRAX_API_KEY;
     const postexKey = process.env.POSTEX_API_KEY;
 
-    // Direct API Booking for Trax if live key configured
-    if (provider === "trax" && traxKey) {
+    if (provider === "trax") {
+      if (!traxKey) {
+        return {
+          success: false,
+          provider,
+          trackingNumber: "",
+          trackingUrl: "",
+          message: "Trax API credentials are not configured.",
+          error: "TRAX_API_KEY is not configured. Add credentials or enter a manual tracking number.",
+        };
+      }
       try {
         const traxRes = await fetch("https://sonic.trax.pk/api/v1/shipment/create_rfq", {
           method: "POST",
@@ -44,7 +59,7 @@ export class CourierLogisticsService {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            service_type_id: 1, // Standard Delivery
+            service_type_id: 1,
             pickup_address_id: process.env.TRAX_PICKUP_ID || "1",
             information_display: "yes",
             consignee_name: req.customerName,
@@ -57,12 +72,12 @@ export class CourierLogisticsService {
             item_quantity: req.pieces || 1,
             item_price: req.codAmount,
             charges_mode: "cod",
-            special_instructions: req.remarks || "Fragile - Handle with care",
+            special_instructions: req.remarks || "Handle with care",
           }),
         });
 
-        const data = await traxRes.json();
-        if (data.status === 0 && data.tracking_number) {
+        const data = await traxRes.json().catch(() => ({}));
+        if (traxRes.ok && data.status === 0 && data.tracking_number) {
           return {
             success: true,
             provider: "trax",
@@ -73,13 +88,38 @@ export class CourierLogisticsService {
             rawResponse: data,
           };
         }
-      } catch (traxErr) {
-        console.warn("[CourierService] Trax API network error, falling back to instant AWB:", traxErr);
+        return {
+          success: false,
+          provider,
+          trackingNumber: "",
+          trackingUrl: "",
+          message: data?.message || "Trax API rejected consignment booking.",
+          error: data?.message || `Trax API error (${traxRes.status}). Enter a manual tracking number if booked offline.`,
+          rawResponse: data,
+        };
+      } catch (err: any) {
+        return {
+          success: false,
+          provider,
+          trackingNumber: "",
+          trackingUrl: "",
+          message: "Unable to reach Trax courier API.",
+          error: err?.message || "Network error contacting Trax API.",
+        };
       }
     }
 
-    // Direct API Booking for PostEx if live key configured
-    if (provider === "postex" && postexKey) {
+    if (provider === "postex") {
+      if (!postexKey) {
+        return {
+          success: false,
+          provider,
+          trackingNumber: "",
+          trackingUrl: "",
+          message: "PostEx API credentials are not configured.",
+          error: "POSTEX_API_KEY is not configured. Add credentials or enter a manual tracking number.",
+        };
+      }
       try {
         const postexRes = await fetch("https://api.postex.pk/services/integration/api/order/v1/create-order", {
           method: "POST",
@@ -99,8 +139,8 @@ export class CourierLogisticsService {
           }),
         });
 
-        const pData = await postexRes.json();
-        if (pData.statusCode === "200" && pData.dist?.trackingNumber) {
+        const pData = await postexRes.json().catch(() => ({}));
+        if (postexRes.ok && pData.statusCode === "200" && pData.dist?.trackingNumber) {
           const tNum = String(pData.dist.trackingNumber);
           return {
             success: true,
@@ -112,30 +152,37 @@ export class CourierLogisticsService {
             rawResponse: pData,
           };
         }
-      } catch (postexErr) {
-        console.warn("[CourierService] PostEx API network error, falling back to instant AWB:", postexErr);
+        return {
+          success: false,
+          provider,
+          trackingNumber: "",
+          trackingUrl: "",
+          message: pData?.statusMessage || "PostEx API rejected booking.",
+          error: pData?.statusMessage || `PostEx API error (${postexRes.status}). Enter a manual tracking number if booked offline.`,
+          rawResponse: pData,
+        };
+      } catch (err: any) {
+        return {
+          success: false,
+          provider,
+          trackingNumber: "",
+          trackingUrl: "",
+          message: "Unable to reach PostEx courier API.",
+          error: err?.message || "Network error contacting PostEx API.",
+        };
       }
     }
 
-    // High-speed Instant AWB generator (Direct merchant fulfillment without external delay)
-    const timestampPart = Date.now().toString().slice(-6);
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const prefix = provider === "trax" ? "TRX" : provider === "postex" ? "PEX" : provider === "leopards" ? "LEO" : "TCS";
-    const generatedTracking = `${prefix}-${timestampPart}${randomSuffix}`;
-
     return {
-      success: true,
+      success: false,
       provider,
-      trackingNumber: generatedTracking,
-      courierBookingId: `BOOK-${Date.now()}`,
-      trackingUrl: this.getTrackingUrl(provider, generatedTracking),
-      message: `Consignment AWB generated for ${provider.toUpperCase()}`,
+      trackingNumber: "",
+      trackingUrl: "",
+      message: `${provider.toUpperCase()} requires a manual tracking number.`,
+      error: `Direct API booking is not available for ${provider.toUpperCase()}. Provide the manual AWB tracking number from your carrier portal.`,
     };
   }
 
-  /**
-   * Generates WhatsApp message pre-filled with dispatch and live tracking details
-   */
   static generateDispatchedWhatsAppUrl(params: {
     customerName: string;
     customerPhone: string;
@@ -144,34 +191,41 @@ export class CourierLogisticsService {
     courierName: string;
     trackingNumber: string;
     totalAmount: number;
+    currency?: string;
   }): string {
     const rawPhone = params.customerPhone.replace(/\D/g, "");
     const formattedPhone = rawPhone.startsWith("0") ? "92" + rawPhone.slice(1) : rawPhone;
-    const trackingUrl = this.getTrackingUrl(
-      params.courierName.toLowerCase().includes("postex")
-        ? "postex"
-        : params.courierName.toLowerCase().includes("leopard")
+    const lowerCourier = params.courierName.toLowerCase();
+    const provider: CourierProvider = lowerCourier.includes("postex")
+      ? "postex"
+      : lowerCourier.includes("leopard")
         ? "leopards"
-        : params.courierName.toLowerCase().includes("tcs")
-        ? "tcs"
-        : "trax",
-      params.trackingNumber
+        : lowerCourier.includes("tcs")
+          ? "tcs"
+          : lowerCourier.includes("trax")
+            ? "trax"
+            : "manual";
+    const trackingUrl = this.getTrackingUrl(provider, params.trackingNumber);
+    const amountFormatted = CurrencyEngine.formatMoney(
+      params.totalAmount,
+      params.currency || "PKR",
+      { showCurrencyCode: true }
     );
 
-    const message = `
-Assalam-o-Alaikum ${params.customerName}! 🚚
-
-Great news! Your order *#${params.orderCode}* from *${params.storeName}* has been dispatched.
-
-📦 *Courier:* ${params.courierName.toUpperCase()}
-🏷️ *Tracking ID:* ${params.trackingNumber}
-💰 *Payable Amount:* Rs. ${params.totalAmount.toLocaleString()}
-
-🔗 *Live Tracking Link:*
-${trackingUrl}
-
-Please keep the exact amount ready upon delivery. Thank you for shopping with us!
-    `.trim();
+    const message = [
+      `Hi ${params.customerName},`,
+      ``,
+      `Your order *${params.orderCode}* from *${params.storeName}* has been dispatched.`,
+      ``,
+      `Courier: ${params.courierName.toUpperCase()}`,
+      `Tracking ID: ${params.trackingNumber}`,
+      `Order Total: ${amountFormatted}`,
+      trackingUrl ? `Tracking Link: ${trackingUrl}` : null,
+      ``,
+      `Thank you for shopping with ${params.storeName}.`,
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
 
     return `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
   }

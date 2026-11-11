@@ -395,7 +395,7 @@ export async function dispatchOrderWithCourier(
     trackingUrl: trackingUrl,
   }).catch(() => {});
 
-  const storeName = order.stores?.name || "ZEDOT Store";
+  const storeName = order.stores?.name || "Axes Hub Store";
   const whatsappUrl = CourierLogisticsService.generateDispatchedWhatsAppUrl({
     customerName: order.customer_name,
     customerPhone: order.customer_phone,

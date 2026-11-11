@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { provisionStoreSubdomain, STORE_BASE_DOMAIN } from "@/lib/domains/cloudflare";
+import { isDigitsOnlyPhone, isPasswordValid } from "@/lib/validation/auth-inputs";
 
 export const dynamic = "force-dynamic";
 
@@ -26,8 +28,17 @@ export async function POST(req: NextRequest) {
     if (!rawEmail || !rawEmail.includes("@")) {
       return NextResponse.json({ error: "A valid email address is required." }, { status: 400 });
     }
-    if (!password || password.length < 6) {
-      return NextResponse.json({ error: "Password must be at least 6 characters long." }, { status: 400 });
+    if (!password || !isPasswordValid(String(password))) {
+      return NextResponse.json(
+        { error: "Password does not meet complexity requirements." },
+        { status: 400 }
+      );
+    }
+    if (whatsappNumber && !isDigitsOnlyPhone(String(whatsappNumber).trim())) {
+      return NextResponse.json(
+        { error: "Phone number must contain numbers only." },
+        { status: 400 }
+      );
     }
 
     const email = rawEmail.trim().toLowerCase();
@@ -105,26 +116,13 @@ export async function POST(req: NextRequest) {
         featuredProductId: null
       },
       branding: {
-        accentColor: "#00e575",
+        accentColor: "#1a1917",
         badgeText: "OFFICIAL STORE"
       },
       socialProof: {
-        enabled: true,
+        enabled: false,
         badge: "VERIFIED CUSTOMER REVIEWS",
-        reviews: [
-          {
-            name: "Zain A.",
-            city: "Lahore",
-            rating: 5,
-            comment: "Fast delivery, exactly as pictured. 10/10 experience!"
-          },
-          {
-            name: "Sarah K.",
-            city: "Karachi",
-            rating: 5,
-            comment: "Loved the quality and instant WhatsApp order updates."
-          }
-        ]
+        reviews: []
       }
     };
 
@@ -157,7 +155,8 @@ export async function POST(req: NextRequest) {
       console.warn("[Register] Profile link notice:", profileError.message);
     }
 
-    // 6. Complete registration without sample or demo data
+    // 6. Provision subdomain routing on Cloudflare DNS when configured
+    const domainResult = await provisionStoreSubdomain(newStore.slug);
 
     return NextResponse.json({
       success: true,
@@ -170,7 +169,9 @@ export async function POST(req: NextRequest) {
         id: userId,
         email
       },
-      storefrontUrl: `/s/${newStore.slug}`
+      storefrontUrl: `/s/${newStore.slug}`,
+      liveUrl: `https://${newStore.slug}.${STORE_BASE_DOMAIN}`,
+      domainStatus: domainResult,
     });
   } catch (error: any) {
     console.error("[Register] Error:", error);

@@ -1,5 +1,5 @@
 /**
- * ZEDOT THEME ENGINE — CORE TYPE DEFINITIONS
+ * Axes Hub THEME ENGINE — CORE TYPE DEFINITIONS
  * 
  * Formal architecture for commerce-native theme definitions, presets,
  * templates, sections, blocks, settings schemas, and dynamic data bindings.

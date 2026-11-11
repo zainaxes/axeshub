@@ -29,9 +29,9 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
   );
   const [apiKey, setApiKey] = useState("");
   const [modelId, setModelId] = useState(
-    initialConfig.modelId === "gemini-2.5-flash"
-      ? "gemini-3.8-flash"
-      : (initialConfig.modelId || "gemini-3.8-flash")
+    initialConfig.modelId === "gemini-3.8-flash"
+      ? "gemini-2.5-flash"
+      : (initialConfig.modelId || "gemini-2.5-flash")
   );
   const [requireHighRisk, setRequireHighRisk] = useState(initialConfig.requireHighRiskConfirmation);
   const [voiceEnabled, setVoiceEnabled] = useState(initialConfig.voiceEnabled);
@@ -87,10 +87,10 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-4xl">
       {/* Operating Mode Selector */}
-      <div className="bg-white border border-[#E1E3E5] rounded-xl p-5 shadow-2xs space-y-4">
+      <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-lg p-5 space-y-4">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900">Zed Operating Mode</h3>
-          <p className="text-xs text-zinc-500 mt-0.5">
+          <h3 className="text-sm font-semibold text-[#1a1917]">Zed operating mode</h3>
+          <p className="text-xs text-[#5c5952] mt-0.5">
             Choose whether Zed operates with the built-in deterministic engine or your custom AI provider.
           </p>
         </div>
@@ -102,31 +102,31 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
               setMode("mode_a_local");
               setProviderId("local");
             }}
-            className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
+            className={`p-4 rounded-lg border cursor-pointer transition-colors ${
               mode === "mode_a_local"
-                ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/40"
-                : "border-zinc-200 hover:border-zinc-300 bg-white"
+                ? "border-[#1a1917] bg-[#efeee8]"
+                : "border-[#dcd9cf] hover:border-[#5c5952] bg-[#fdfcf9]"
             }`}
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 flex items-center justify-center">
-                  <Cpu className="w-4 h-4" />
+                <div className="w-8 h-8 rounded-md bg-[#efeee8] border border-[#e4e2da] text-[#1a1917] flex items-center justify-center">
+                  <Cpu className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-zinc-900">Mode A — Deterministic</h4>
-                  <span className="text-[10px] bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 font-semibold px-1.5 py-0.2 rounded font-mono">
-                    Zero AI Key Required
+                  <h4 className="text-xs font-semibold text-[#1a1917]">Mode A — Deterministic</h4>
+                  <span className="text-[10px] bg-[#f7f6f2] border border-[#e4e2da] text-[#5c5952] font-medium px-1.5 py-0.5 rounded font-mono inline-block mt-0.5">
+                    Zero AI key required
                   </span>
                 </div>
               </div>
               {mode === "mode_a_local" && (
-                <div className="w-5 h-5 rounded-full bg-neutral-900 dark:bg-neutral-100 text-white flex items-center justify-center">
-                  <Check className="w-3 h-3" />
+                <div className="w-5 h-5 rounded-full bg-[#1a1917] text-[#fdfcf9] flex items-center justify-center">
+                  <Check className="w-3 h-3" strokeWidth={1.5} />
                 </div>
               )}
             </div>
-            <p className="text-xs text-zinc-600 mt-3 leading-relaxed">
+            <p className="text-xs text-[#5c5952] mt-3 leading-relaxed">
               100% offline-ready deterministic slot filler. Directly runs stock updates, order fulfillment, refunds, and analytics with zero token fees or latency.
             </p>
           </div>
@@ -137,31 +137,31 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
               setMode("mode_b_byok");
               if (providerId === "local") setProviderId("gemini");
             }}
-            className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
+            className={`p-4 rounded-lg border cursor-pointer transition-colors ${
               mode === "mode_b_byok"
-                ? "border-neutral-900 dark:border-neutral-100 bg-[#e9e9e0]/40"
-                : "border-zinc-200 hover:border-zinc-300 bg-white"
+                ? "border-[#1a1917] bg-[#efeee8]"
+                : "border-[#dcd9cf] hover:border-[#5c5952] bg-[#fdfcf9]"
             }`}
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-700 flex items-center justify-center">
-                  <Cloud className="w-4 h-4" />
+                <div className="w-8 h-8 rounded-md bg-[#efeee8] border border-[#e4e2da] text-[#5c5952] flex items-center justify-center">
+                  <Cloud className="w-4 h-4" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-zinc-900">Mode B — Bring Your Own Key (BYOK)</h4>
-                  <span className="text-[10px] bg-zinc-100 text-zinc-700 font-semibold px-1.5 py-0.2 rounded font-mono">
+                  <h4 className="text-xs font-semibold text-[#1a1917]">Mode B — Bring Your Own Key (BYOK)</h4>
+                  <span className="text-[10px] bg-[#f7f6f2] border border-[#e4e2da] text-[#5c5952] font-medium px-1.5 py-0.5 rounded font-mono inline-block mt-0.5">
                     Google Gemini / OpenAI
                   </span>
                 </div>
               </div>
               {mode === "mode_b_byok" && (
-                <div className="w-5 h-5 rounded-full bg-neutral-900 dark:bg-neutral-100 text-white flex items-center justify-center">
-                  <Check className="w-3 h-3" />
+                <div className="w-5 h-5 rounded-full bg-[#1a1917] text-[#fdfcf9] flex items-center justify-center">
+                  <Check className="w-3 h-3" strokeWidth={1.5} />
                 </div>
               )}
             </div>
-            <p className="text-xs text-zinc-600 mt-3 leading-relaxed">
+            <p className="text-xs text-[#5c5952] mt-3 leading-relaxed">
               Connect your own AI API key for conversational language understanding. Automatically falls back to Mode A if provider goes offline.
             </p>
           </div>
@@ -170,26 +170,31 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
 
       {/* BYOK Configuration Form */}
       {mode === "mode_b_byok" && (
-        <div className="bg-white border border-[#E1E3E5] rounded-xl p-5 shadow-2xs space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-lg p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-zinc-900">Provider Credentials</h3>
-              <p className="text-xs text-zinc-500 mt-0.5">
+              <h3 className="text-sm font-semibold text-[#1a1917]">Provider credentials</h3>
+              <p className="text-xs text-[#5c5952] mt-0.5">
                 Your key is stored securely and never displayed in client logs.
               </p>
             </div>
-            <span className="text-xs text-zinc-500 font-mono">
-              Status: {initialConfig.hasKeyConfigured ? "● Key Configured" : "⚪ No Key Saved"}
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#5c5952] font-mono">
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  initialConfig.hasKeyConfigured ? "bg-[#15803d]" : "bg-[#68645b]"
+                }`}
+              />
+              {initialConfig.hasKeyConfigured ? "Key configured" : "No key saved"}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             <div>
-              <label className="block text-xs font-medium text-zinc-700 mb-1">AI Provider</label>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1">AI provider</label>
               <select
                 value={providerId}
                 onChange={(e) => setProviderId(e.target.value as any)}
-                className="w-full px-3 py-2 border border-zinc-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900"
+                className="w-full px-3 py-2 border border-[#dcd9cf] rounded-md text-xs bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
               >
                 <option value="gemini">Google Gemini (Recommended)</option>
                 <option value="openai">OpenAI</option>
@@ -198,20 +203,20 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-zinc-700 mb-1">Model ID</label>
+              <label className="block text-xs font-medium text-[#1a1917] mb-1">Model ID</label>
               <input
                 type="text"
                 value={modelId}
                 onChange={(e) => setModelId(e.target.value)}
-                placeholder="e.g. gemini-3.8-flash"
-                className="w-full px-3 py-2 border border-zinc-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-neutral-900"
+                placeholder="e.g. gemini-2.5-flash"
+                className="w-full px-3 py-2 border border-[#dcd9cf] rounded-md text-xs font-mono bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-700 mb-1">
-              AI Provider Key {initialConfig.maskedKey && <span className="text-zinc-700 font-mono">({initialConfig.maskedKey})</span>}
+            <label className="block text-xs font-medium text-[#1a1917] mb-1">
+              AI provider key {initialConfig.maskedKey && <span className="text-[#5c5952] font-mono">({initialConfig.maskedKey})</span>}
             </label>
             <div className="flex gap-2">
               <input
@@ -219,31 +224,31 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder={initialConfig.hasKeyConfigured ? "Enter new key to replace existing" : "AIzaSy..."}
-                className="flex-1 px-3 py-2 border border-zinc-300 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-neutral-900"
+                className="flex-1 px-3 py-2 border border-[#dcd9cf] rounded-md text-xs font-mono bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
               />
               <button
                 type="button"
                 onClick={handleTestKey}
                 disabled={!apiKey || isTesting}
-                className="px-3 py-2 bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 rounded-lg text-xs font-medium text-zinc-700 disabled:opacity-50 transition-colors flex items-center gap-1.5"
+                className="px-3 py-2 bg-[#efeee8] hover:bg-[#e8e6de] border border-[#dcd9cf] rounded-md text-xs font-medium text-[#1a1917] disabled:opacity-50 transition-colors flex items-center gap-1.5"
               >
-                {isTesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Key className="w-3.5 h-3.5" />}
-                Test Connection
+                {isTesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} /> : <Key className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />}
+                Test connection
               </button>
             </div>
 
             {testResult && (
               <div
-                className={`mt-2 p-2.5 rounded-lg text-xs flex items-center gap-2 ${
+                className={`mt-2 p-2.5 rounded-md text-xs flex items-center gap-2 border ${
                   testResult.success
-                    ? "bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 border border-[#d6d6cb]"
-                    : "bg-red-50 text-red-800 border border-red-200"
+                    ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+                    : "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
                 }`}
               >
                 {testResult.success ? (
-                  <CheckCircle2 className="w-4 h-4 text-neutral-900 dark:text-neutral-100 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0" strokeWidth={1.5} />
                 ) : (
-                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-[#991b1b] shrink-0" strokeWidth={1.5} />
                 )}
                 <span>{testResult.message}</span>
               </div>
@@ -253,10 +258,10 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
       )}
 
       {/* Safety & Execution Governance */}
-      <div className="bg-white border border-[#E1E3E5] rounded-xl p-5 shadow-2xs space-y-4">
+      <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-lg p-5 space-y-4">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900">Safety & Voice Controls</h3>
-          <p className="text-xs text-zinc-500 mt-0.5">
+          <h3 className="text-sm font-semibold text-[#1a1917]">Safety and voice controls</h3>
+          <p className="text-xs text-[#5c5952] mt-0.5">
             Enforce confirmation gates on destructive mutations and manage voice recognition.
           </p>
         </div>
@@ -267,13 +272,13 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
               type="checkbox"
               checked={requireHighRisk}
               onChange={(e) => setRequireHighRisk(e.target.checked)}
-              className="mt-0.5 rounded border-zinc-300 text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
+              className="mt-0.5 rounded border-[#dcd9cf] accent-[#1a1917]"
             />
             <div>
-              <span className="text-xs font-medium text-zinc-900">
+              <span className="text-xs font-medium text-[#1a1917]">
                 Require confirmation for high-risk operations
               </span>
-              <p className="text-[11px] text-zinc-500">
+              <p className="text-[11px] text-[#5c5952]">
                 Mandates an interactive confirmation prompt for financial refunds, order cancellations, and bulk catalog edits.
               </p>
             </div>
@@ -284,13 +289,13 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
               type="checkbox"
               checked={voiceEnabled}
               onChange={(e) => setVoiceEnabled(e.target.checked)}
-              className="mt-0.5 rounded border-zinc-300 text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
+              className="mt-0.5 rounded border-[#dcd9cf] accent-[#1a1917]"
             />
             <div>
-              <span className="text-xs font-medium text-zinc-900">
+              <span className="text-xs font-medium text-[#1a1917]">
                 Enable Web Speech browser voice recognition
               </span>
-              <p className="text-[11px] text-zinc-500">
+              <p className="text-[11px] text-[#5c5952]">
                 Allows microphone input in the Zed drawer using client-side speech recognition.
               </p>
             </div>
@@ -300,16 +305,16 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
 
       {statusMessage && (
         <div
-          className={`p-3 rounded-lg text-xs flex items-center gap-2 ${
+          className={`p-3 rounded-md text-xs flex items-center gap-2 border ${
             statusMessage.type === "success"
-              ? "bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 border border-[#d6d6cb]"
-              : "bg-red-50 text-red-800 border border-red-200"
+              ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+              : "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 text-neutral-900 dark:text-neutral-100 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-[#991b1b] shrink-0" strokeWidth={1.5} />
           )}
           <span>{statusMessage.text}</span>
         </div>
@@ -320,10 +325,10 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
         <button
           type="submit"
           disabled={isSaving}
-          className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-100 dark:hover:bg-neutral-200 disabled:opacity-50 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5"
+          className="px-4 py-2 bg-[#1a1917] hover:bg-[#2c2a27] disabled:opacity-50 text-[#fdfcf9] rounded-md text-xs font-medium transition-colors flex items-center gap-1.5"
         >
-          {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
-          Save Settings
+          {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} /> : <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.5} />}
+          Save settings
         </button>
       </div>
     </form>

@@ -1,70 +1,282 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { CheckIcon, AlertCircleIcon } from '../icons/PolarisIcons';
 import { OrderTimelineStepper } from './OrderTimelineStepper';
+import type { StoreManualPaymentMethod } from '@/lib/settings/checkout-payment-types';
+import { sanitizeDigitsOnly } from '@/lib/validation/auth-inputs';
 
-interface CartItem {
+export interface CheckoutCartItem {
   id: string;
+  productId?: string;
+  variantId?: string;
   name: string;
-  variant: string;
+  variant?: string;
   price: number;
   quantity: number;
-  imageUrl: string;
+  imageUrl?: string;
 }
 
-export const CheckoutFunnel: React.FC = () => {
+export interface CheckoutShippingConfig {
+  deliveryFee: number;
+  freeShippingEnabled: boolean;
+  freeShippingThreshold: number | null;
+  estimatedDays: string;
+}
+
+export interface CheckoutInitialCustomer {
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  postalCode?: string;
+}
+
+export interface CheckoutFunnelProps {
+  storeSlug: string;
+  storeName: string;
+  initialItems?: CheckoutCartItem[];
+  currencySymbol?: string;
+  shippingConfig?: CheckoutShippingConfig;
+  manualMethods?: StoreManualPaymentMethod[];
+  initialCustomer?: CheckoutInitialCustomer;
+}
+
+export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
+  storeSlug,
+  storeName,
+  initialItems,
+  currencySymbol = 'PKR',
+  shippingConfig = {
+    deliveryFee: 250,
+    freeShippingEnabled: true,
+    freeShippingThreshold: 3000,
+    estimatedDays: '2-4 Business Days',
+  },
+  manualMethods = [],
+  initialCustomer,
+}) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
 
-  // Form State
-  const [email, setEmail] = useState('merchant.test@shopify.com');
-  const [firstName, setFirstName] = useState('Alex');
-  const [lastName, setLastName] = useState('Vance');
-  const [address, setAddress] = useState('742 Evergreen Terrace');
-  const [city, setCity] = useState('Springfield');
-  const [postalCode, setPostalCode] = useState('97477');
-  const [shippingMethod, setShippingMethod] = useState<'standard' | 'express'>('standard');
-  const [discountCode, setDiscountCode] = useState('');
-  const [appliedDiscount, setAppliedDiscount] = useState<number>(0);
-  const [discountError, setDiscountError] = useState('');
+  const [email, setEmail] = useState(initialCustomer?.email ?? '');
+  const [firstName, setFirstName] = useState(initialCustomer?.firstName ?? '');
+  const [lastName, setLastName] = useState(initialCustomer?.lastName ?? '');
+  const [phone, setPhone] = useState(initialCustomer?.phone ?? '');
+  const [address, setAddress] = useState(initialCustomer?.address ?? '');
+  const [city, setCity] = useState(initialCustomer?.city ?? '');
+  const [postalCode, setPostalCode] = useState(initialCustomer?.postalCode ?? '');
 
-  const cartItems: CartItem[] = [
-    {
-      id: 'c1',
-      name: 'Classic Crewneck T-Shirt',
-      variant: 'Medium / Black',
-      price: 34.0,
-      quantity: 2,
-      imageUrl:
-        'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=200&auto=format&fit=crop&q=60',
-    },
-    {
-      id: 'c2',
-      name: 'Everyday Chino Pant',
-      variant: '32W x 30L / Khaki',
-      price: 68.0,
-      quantity: 1,
-      imageUrl:
-        'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=200&auto=format&fit=crop&q=60',
-    },
-  ];
+  const enabledManualMethods = manualMethods.filter((m) => m.is_enabled);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string>(
+    enabledManualMethods[0]?.type || 'cod'
+  );
+
+  const [cartItems, setCartItems] = useState<CheckoutCartItem[]>(initialItems || []);
+  const [hydrated, setHydrated] = useState(Boolean(initialItems && initialItems.length > 0));
+
+  const [discountCode, setDiscountCode] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string;
+    discountType: string;
+    discountAmount: number;
+  } | null>(null);
+  const [discountError, setDiscountError] = useState('');
+  const [applyingCoupon, setApplyingCoupon] = useState(false);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [confirmedOrder, setConfirmedOrder] = useState<{
+    id: string;
+    orderCode: string;
+    orderNumber: number;
+    paymentStatus?: string;
+  } | null>(null);
+
+  const cartStorageKey = `axeshub_cart_${storeSlug}`;
+
+  useEffect(() => {
+    if (initialItems && initialItems.length > 0) {
+      setCartItems(initialItems);
+      setHydrated(true);
+      return;
+    }
+
+    try {
+      const raw = window.localStorage.getItem(cartStorageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          const mapped: CheckoutCartItem[] = parsed
+            .filter((entry: any) => entry?.product?.id && Number(entry?.quantity) > 0)
+            .map((entry: any) => ({
+              id: `${entry.product.id}-${entry.variantId || 'default'}`,
+              productId: entry.product.id,
+              variantId: entry.variantId || undefined,
+              name: entry.product.name,
+              variant: entry.variantName || undefined,
+              price: Number(entry.product.salePrice || entry.product.price || 0),
+              quantity: Number(entry.quantity || 1),
+              imageUrl: entry.product.images?.[0]?.url || undefined,
+            }));
+          setCartItems(mapped);
+        }
+      }
+    } catch {
+      // Ignore storage read errors
+    } finally {
+      setHydrated(true);
+    }
+  }, [cartStorageKey, initialItems]);
 
   const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const shippingFee = shippingMethod === 'express' ? 15.0 : 5.0;
-  const taxRate = 0.08; // 8% sales tax
-  const discountAmount = appliedDiscount;
-  const taxableAmount = Math.max(0, subtotal - discountAmount);
-  const taxes = taxableAmount * taxRate;
-  const total = taxableAmount + shippingFee + taxes;
+  const qualifiesFreeShipping =
+    Boolean(shippingConfig.freeShippingEnabled) &&
+    shippingConfig.freeShippingThreshold !== null &&
+    shippingConfig.freeShippingThreshold !== undefined &&
+    subtotal >= Number(shippingConfig.freeShippingThreshold);
+  const shippingFee =
+    appliedCoupon?.discountType === 'free_shipping' || qualifiesFreeShipping
+      ? 0
+      : Math.max(0, Number(shippingConfig.deliveryFee ?? 0));
+  const discountAmount = appliedCoupon ? Number(appliedCoupon.discountAmount || 0) : 0;
+  const total = Math.max(0, subtotal - discountAmount) + shippingFee;
 
-  const handleApplyDiscount = () => {
+  const formatAmount = (amount: number) => `${currencySymbol} ${amount.toLocaleString()}`;
+
+  const handleApplyDiscount = async () => {
+    const clean = discountCode.trim().toUpperCase();
     setDiscountError('');
-    if (discountCode.trim().toUpperCase() === 'POLARIS20') {
-      setAppliedDiscount(20.0);
-    } else {
-      setDiscountError('Enter a valid discount code (Try: POLARIS20)');
+    if (!clean) {
+      setDiscountError('Enter a valid promo code.');
+      return;
+    }
+    setApplyingCoupon(true);
+    try {
+      const res = await fetch(`/api/public/${storeSlug}/coupons/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: clean, subtotal }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        setAppliedCoupon(null);
+        setDiscountError(data.error || 'Invalid or expired promo code.');
+      } else {
+        setAppliedCoupon({
+          code: data.code || clean,
+          discountType: data.discountType || 'fixed',
+          discountAmount: Number(data.discountAmount || 0),
+        });
+      }
+    } catch {
+      setDiscountError('Unable to validate promo code right now.');
+    } finally {
+      setApplyingCoupon(false);
     }
   };
+
+  const validateStep1 = (): boolean => {
+    setSubmitError(null);
+    const fullName = `${firstName} ${lastName}`.trim();
+    if (fullName.length < 2) {
+      setSubmitError('Please enter your first and last name.');
+      return false;
+    }
+    if (phone.trim().length < 7) {
+      setSubmitError('Please enter a valid contact phone number.');
+      return false;
+    }
+    if (address.trim().length < 4 || city.trim().length < 2) {
+      setSubmitError('Please enter your complete delivery street address and city.');
+      return false;
+    }
+    return true;
+  };
+
+  const handleCompleteOrder = async () => {
+    if (!validateStep1()) {
+      setStep(1);
+      return;
+    }
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const payload = {
+        customerName: `${firstName} ${lastName}`.trim(),
+        customerEmail: email.trim() || undefined,
+        customerPhone: phone.trim(),
+        shippingAddress: address.trim(),
+        city: city.trim(),
+        postalCode: postalCode.trim() || undefined,
+        paymentMethod: selectedPaymentMethod || 'cod',
+        couponCode: appliedCoupon?.code || undefined,
+        items: cartItems.map((item) => ({
+          productId: item.productId || item.id,
+          variantId: item.variantId || null,
+          variantName: item.variant || null,
+          quantity: item.quantity,
+        })),
+      };
+
+      const res = await fetch(`/api/public/${storeSlug}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Failed to complete order.');
+      }
+
+      const orderSummary = data.order || data;
+      setConfirmedOrder({
+        id: orderSummary.id,
+        orderCode: orderSummary.orderCode || '#ORDER',
+        orderNumber: orderSummary.orderNumber || 1001,
+        paymentStatus: orderSummary.paymentStatus,
+      });
+      try {
+        window.localStorage.removeItem(cartStorageKey);
+      } catch {}
+      setStep(4);
+    } catch (err: any) {
+      setSubmitError(err.message || 'Order placement error.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (hydrated && cartItems.length === 0 && step < 4) {
+    return (
+      <div className="min-h-screen bg-[#ffffff] flex items-center justify-center p-6 font-sans">
+        <div className="max-w-md w-full rounded-2xl border border-[#e1e3e5] bg-[#f6f6f7] p-8 text-center space-y-4">
+          <h1 className="text-xl font-bold text-[#202223]">{storeName} — Checkout</h1>
+          <p className="text-sm text-[#6d7175]">
+            Your shopping cart is currently empty. Add products before proceeding to checkout.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <Link
+              href={`/s/${storeSlug}/shop`}
+              className="px-5 py-2.5 rounded-lg bg-[#1a1917] text-white text-xs font-semibold hover:opacity-90"
+            >
+              Browse Shop
+            </Link>
+            <Link
+              href={`/s/${storeSlug}/cart`}
+              className="px-5 py-2.5 rounded-lg border border-[#c9cccf] bg-white text-[#202223] text-xs font-semibold hover:bg-[#f6f6f7]"
+            >
+              Return to Cart
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const activeManualMethod = enabledManualMethods.find((m) => m.type === selectedPaymentMethod);
 
   return (
     <div className="min-h-screen bg-[#ffffff] font-sans">
@@ -73,9 +285,12 @@ export const CheckoutFunnel: React.FC = () => {
         <div className="lg:col-span-7 p-6 sm:p-10 lg:pr-12 flex flex-col justify-between">
           <div className="space-y-8">
             {/* Logo / Header */}
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-black tracking-widest text-[#202223]">
-                STORE CHECKOUT
+            <div className="flex items-center justify-between gap-2">
+              <Link href={`/s/${storeSlug}`} className="text-lg font-black tracking-tight text-[#202223] hover:opacity-80">
+                {storeName}
+              </Link>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#6d7175]">
+                Secure Checkout
               </span>
             </div>
 
@@ -85,7 +300,7 @@ export const CheckoutFunnel: React.FC = () => {
                 <span
                   onClick={() => setStep(1)}
                   className={`cursor-pointer ${
-                    step >= 1 ? 'font-semibold text-[#008060]' : ''
+                    step >= 1 ? 'font-semibold text-[#1a1917]' : ''
                   }`}
                 >
                   Information
@@ -94,7 +309,7 @@ export const CheckoutFunnel: React.FC = () => {
                 <span
                   onClick={() => step > 1 && setStep(2)}
                   className={`cursor-pointer ${
-                    step >= 2 ? 'font-semibold text-[#008060]' : ''
+                    step >= 2 ? 'font-semibold text-[#1a1917]' : ''
                   }`}
                 >
                   Shipping
@@ -113,13 +328,25 @@ export const CheckoutFunnel: React.FC = () => {
                   <h2 className="text-base font-semibold text-[#202223] mb-3">
                     Contact Information
                   </h2>
-                  <input
-                    type="email"
-                    placeholder="Email address"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
-                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="email"
+                      placeholder="Email address (optional)"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#1a1917] focus:outline-none"
+                    />
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      placeholder="Phone number (required)"
+                      value={phone}
+                      onChange={(e) => setPhone(sanitizeDigitsOnly(e.target.value))}
+                      required
+                      className="w-full border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#1a1917] focus:outline-none"
+                    />
+                  </div>
                 </div>
 
                 <div className="space-y-3">
@@ -130,22 +357,25 @@ export const CheckoutFunnel: React.FC = () => {
                       placeholder="First name"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      className="border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                      required
+                      className="border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#1a1917] focus:outline-none"
                     />
                     <input
                       type="text"
                       placeholder="Last name"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      className="border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                      required
+                      className="border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#1a1917] focus:outline-none"
                     />
                   </div>
                   <input
                     type="text"
-                    placeholder="Address"
+                    placeholder="Street address, apartment, landmark"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    className="w-full border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                    required
+                    className="w-full border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#1a1917] focus:outline-none"
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <input
@@ -153,26 +383,38 @@ export const CheckoutFunnel: React.FC = () => {
                       placeholder="City"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                      required
+                      className="border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#1a1917] focus:outline-none"
                     />
                     <input
                       type="text"
-                      placeholder="Postal code"
+                      placeholder="Postal code (optional)"
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
-                      className="border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#458fff] focus:outline-none"
+                      className="border border-[#c9cccf] rounded p-2.5 text-xs focus:ring-2 focus:ring-[#1a1917] focus:outline-none"
                     />
                   </div>
                 </div>
 
+                {submitError && (
+                  <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-md">
+                    {submitError}
+                  </div>
+                )}
+
                 <div className="pt-4 flex justify-between items-center">
-                  <span className="text-xs text-[#008060] font-medium cursor-pointer hover:underline">
+                  <Link
+                    href={`/s/${storeSlug}/cart`}
+                    className="text-xs text-[#1a1917] font-medium hover:underline"
+                  >
                     &lt; Return to cart
-                  </span>
+                  </Link>
                   <button
                     type="button"
-                    onClick={() => setStep(2)}
-                    className="px-5 py-3 bg-[#008060] hover:bg-[#006e52] text-white text-xs font-semibold rounded shadow-sm transition"
+                    onClick={() => {
+                      if (validateStep1()) setStep(2);
+                    }}
+                    className="px-5 py-3 bg-[#1a1917] hover:bg-[#2c2a27] text-white text-xs font-semibold rounded shadow-sm transition"
                   >
                     Continue to shipping
                   </button>
@@ -184,10 +426,10 @@ export const CheckoutFunnel: React.FC = () => {
             {step === 2 && (
               <div className="space-y-6">
                 <div className="border border-[#e1e3e5] rounded-md divide-y divide-[#e1e3e5] text-xs">
-                  <div className="p-3 flex justify-between">
+                  <div className="p-3 flex justify-between gap-2">
                     <span className="text-[#6d7175]">Ship to:</span>
-                    <span className="text-[#202223] font-medium">{address}, {city}</span>
-                    <button onClick={() => setStep(1)} className="text-[#008060] font-semibold hover:underline">
+                    <span className="text-[#202223] font-medium flex-1 truncate">{address}, {city}</span>
+                    <button onClick={() => setStep(1)} className="text-[#1a1917] font-semibold hover:underline">
                       Change
                     </button>
                   </div>
@@ -195,48 +437,14 @@ export const CheckoutFunnel: React.FC = () => {
 
                 <div className="space-y-3">
                   <h2 className="text-base font-semibold text-[#202223]">Shipping Method</h2>
-                  <div className="border border-[#e1e3e5] rounded-md divide-y divide-[#e1e3e5]">
-                    <label
-                      onClick={() => setShippingMethod('standard')}
-                      className={`p-4 flex items-center justify-between cursor-pointer text-xs ${
-                        shippingMethod === 'standard' ? 'bg-[#f6f6f7]' : 'bg-white'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="radio"
-                          name="shipping"
-                          checked={shippingMethod === 'standard'}
-                          onChange={() => setShippingMethod('standard')}
-                        />
-                        <div>
-                          <div className="font-semibold text-[#202223]">Standard Ground Delivery</div>
-                          <div className="text-[#6d7175]">3 to 5 business days</div>
-                        </div>
-                      </div>
-                      <span className="font-semibold text-[#202223]">$5.00</span>
-                    </label>
-
-                    <label
-                      onClick={() => setShippingMethod('express')}
-                      className={`p-4 flex items-center justify-between cursor-pointer text-xs ${
-                        shippingMethod === 'express' ? 'bg-[#f6f6f7]' : 'bg-white'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="radio"
-                          name="shipping"
-                          checked={shippingMethod === 'express'}
-                          onChange={() => setShippingMethod('express')}
-                        />
-                        <div>
-                          <div className="font-semibold text-[#202223]">Express Priority Air</div>
-                          <div className="text-[#6d7175]">1 to 2 business days</div>
-                        </div>
-                      </div>
-                      <span className="font-semibold text-[#202223]">$15.00</span>
-                    </label>
+                  <div className="border border-[#e1e3e5] rounded-md p-4 flex items-center justify-between text-xs bg-[#f6f6f7]">
+                    <div>
+                      <div className="font-semibold text-[#202223]">Store Standard Courier Delivery</div>
+                      <div className="text-[#6d7175]">Estimated arrival: {shippingConfig.estimatedDays}</div>
+                    </div>
+                    <span className="font-semibold text-[#202223]">
+                      {shippingFee === 0 ? 'FREE' : formatAmount(shippingFee)}
+                    </span>
                   </div>
                 </div>
 
@@ -244,14 +452,14 @@ export const CheckoutFunnel: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="text-xs text-[#008060] font-medium hover:underline"
+                    className="text-xs text-[#1a1917] font-medium hover:underline"
                   >
                     &lt; Return to information
                   </button>
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="px-5 py-3 bg-[#008060] hover:bg-[#006e52] text-white text-xs font-semibold rounded shadow-sm transition"
+                    className="px-5 py-3 bg-[#1a1917] hover:bg-[#2c2a27] text-white text-xs font-semibold rounded shadow-sm transition"
                   >
                     Continue to payment
                   </button>
@@ -259,53 +467,79 @@ export const CheckoutFunnel: React.FC = () => {
               </div>
             )}
 
-            {/* Step 3: Secure Payment Matrix */}
+            {/* Step 3: Configured Payment Methods */}
             {step === 3 && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-base font-semibold text-[#202223] mb-1">Payment</h2>
+                  <h2 className="text-base font-semibold text-[#202223] mb-1">Payment Method</h2>
                   <p className="text-xs text-[#6d7175] mb-4">
-                    All transactions are secure and encrypted with 256-bit SSL.
+                    Select one of the payment methods enabled by {storeName}.
                   </p>
 
-                  <div className="border border-[#e1e3e5] rounded-md p-4 bg-[#fcfcfd] space-y-3">
-                    <input
-                      type="text"
-                      placeholder="Card number"
-                      defaultValue="4242 •••• •••• 4242"
-                      className="w-full border border-[#c9cccf] rounded p-2.5 text-xs bg-white focus:ring-2 focus:ring-[#458fff] focus:outline-none"
-                    />
-                    <div className="grid grid-cols-2 gap-3">
-                      <input
-                        type="text"
-                        placeholder="Expiration (MM/YY)"
-                        defaultValue="12/28"
-                        className="border border-[#c9cccf] rounded p-2.5 text-xs bg-white focus:ring-2 focus:ring-[#458fff] focus:outline-none"
-                      />
-                      <input
-                        type="password"
-                        placeholder="Security code (CVV)"
-                        defaultValue="123"
-                        className="border border-[#c9cccf] rounded p-2.5 text-xs bg-white focus:ring-2 focus:ring-[#458fff] focus:outline-none"
-                      />
-                    </div>
+                  <div className="border border-[#e1e3e5] rounded-md divide-y divide-[#e1e3e5] bg-[#fcfcfd]">
+                    {(enabledManualMethods.length > 0
+                      ? enabledManualMethods
+                      : [
+                          {
+                            id: 'default-cod',
+                            type: 'cod' as const,
+                            name: 'Cash on Delivery (COD)',
+                            additional_details: 'Pay directly to the courier rider on delivery.',
+                            payment_instructions: '',
+                          },
+                        ]
+                    ).map((method) => (
+                      <label
+                        key={method.id}
+                        className="p-4 flex items-start gap-3 cursor-pointer hover:bg-[#f6f6f7]/80 text-xs"
+                      >
+                        <input
+                          type="radio"
+                          name="payment_method"
+                          checked={selectedPaymentMethod === method.type}
+                          onChange={() => setSelectedPaymentMethod(method.type)}
+                          className="mt-0.5 accent-[#1a1917]"
+                        />
+                        <div className="space-y-1">
+                          <div className="font-semibold text-[#202223]">{method.name}</div>
+                          {method.additional_details && (
+                            <div className="text-[#6d7175]">{method.additional_details}</div>
+                          )}
+                        </div>
+                      </label>
+                    ))}
                   </div>
+
+                  {activeManualMethod?.payment_instructions && (
+                    <div className="mt-3 p-3.5 rounded-md border border-[#e1e3e5] bg-[#f6f6f7] text-xs text-[#202223]">
+                      <div className="font-semibold mb-1">Payment Instructions</div>
+                      <p className="text-[#5c5952] leading-relaxed">{activeManualMethod.payment_instructions}</p>
+                    </div>
+                  )}
                 </div>
+
+                {submitError && (
+                  <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-md">
+                    {submitError}
+                  </div>
+                )}
 
                 <div className="pt-4 flex justify-between items-center">
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="text-xs text-[#008060] font-medium hover:underline"
+                    disabled={submitting}
+                    className="text-xs text-[#1a1917] font-medium hover:underline disabled:opacity-50"
                   >
                     &lt; Return to shipping
                   </button>
                   <button
                     type="button"
-                    onClick={() => setStep(4)}
-                    className="px-6 py-3.5 bg-[#008060] hover:bg-[#006e52] text-white text-sm font-bold rounded shadow-md transition"
+                    onClick={handleCompleteOrder}
+                    disabled={submitting}
+                    className="px-6 py-3.5 bg-[#1a1917] hover:bg-[#2c2a27] text-white text-sm font-bold rounded shadow-md transition disabled:opacity-60 flex items-center gap-2"
                   >
-                    Pay ${total.toFixed(2)}
+                    {submitting ? 'Placing Order...' : `Complete Order • ${formatAmount(total)}`}
                   </button>
                 </div>
               </div>
@@ -315,42 +549,51 @@ export const CheckoutFunnel: React.FC = () => {
             {step === 4 && (
               <div className="space-y-6 animate-in fade-in duration-300">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#aee9d1] flex items-center justify-center text-[#005e46]">
+                  <div className="w-10 h-10 rounded-full bg-[#f0f7f2] border border-[#cfe5d5] flex items-center justify-center text-[#166534]">
                     <CheckIcon size={24} />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-[#202223]">Order #ZH-94821 Confirmed</h2>
+                    <h2 className="text-lg font-bold text-[#202223]">
+                      Order {confirmedOrder?.orderCode || '#ORDER'} Confirmed
+                    </h2>
                     <p className="text-xs text-[#6d7175]">
-                      Thank you, {firstName}! We sent a confirmation receipt to {email}.
+                      Thank you, {firstName}! Your order has been submitted to {storeName}.
+                      {email ? ` Confirmation details sent to ${email}.` : ''}
                     </p>
                   </div>
                 </div>
 
-                {/* 4-State Interactive Fulfillment Timeline */}
-                <OrderTimelineStepper currentStage="payment_verified" />
+                <OrderTimelineStepper currentStage="placed" />
 
                 <div className="border border-[#e1e3e5] rounded-lg p-5 bg-[#f6f6f7] text-xs space-y-2">
                   <div className="font-semibold text-[#202223]">Delivery Details:</div>
                   <div className="text-[#6d7175]">
-                    {firstName} {lastName}
+                    {firstName} {lastName} • {phone}
                     <br />
-                    {address}, {city}, {postalCode}
+                    {address}, {city} {postalCode}
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  className="px-4 py-2 border border-[#c9cccf] rounded text-xs font-semibold text-[#202223] hover:bg-[#f6f6f7]"
-                >
-                  Restart Checkout Demo
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href={`/s/${storeSlug}`}
+                    className="px-4 py-2.5 rounded bg-[#1a1917] text-white text-xs font-semibold hover:opacity-90"
+                  >
+                    Continue shopping
+                  </Link>
+                  <Link
+                    href={`/s/${storeSlug}/account/orders`}
+                    className="px-4 py-2.5 border border-[#c9cccf] rounded text-xs font-semibold text-[#202223] hover:bg-[#f6f6f7]"
+                  >
+                    View order history
+                  </Link>
+                </div>
               </div>
             )}
           </div>
 
           <div className="border-t border-[#e1e3e5] pt-6 mt-8 text-[11px] text-[#8c9196]">
-            Refund policy • Shipping policy • Privacy policy • Terms of service
+            {storeName} • Powered by Axes Hub
           </div>
         </div>
 
@@ -361,22 +604,26 @@ export const CheckoutFunnel: React.FC = () => {
             <div className="pb-6 space-y-4">
               {cartItems.map((item) => (
                 <div key={item.id} className="flex items-center gap-4">
-                  <div className="relative w-16 h-16 rounded border border-[#e1e3e5] bg-white overflow-hidden shrink-0">
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      className="w-full h-full object-cover"
-                    />
+                  <div className="relative w-16 h-16 rounded border border-[#e1e3e5] bg-white overflow-hidden shrink-0 flex items-center justify-center text-[10px] text-[#6d7175]">
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span>Item</span>
+                    )}
                     <span className="absolute -top-1 -right-1 bg-[#6d7175] text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">
                       {item.quantity}
                     </span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="text-xs font-semibold text-[#202223] truncate">{item.name}</h4>
-                    <p className="text-[11px] text-[#6d7175]">{item.variant}</p>
+                    {item.variant && <p className="text-[11px] text-[#6d7175]">{item.variant}</p>}
                   </div>
                   <span className="text-xs font-medium text-[#202223]">
-                    ${(item.price * item.quantity).toFixed(2)}
+                    {formatAmount(item.price * item.quantity)}
                   </span>
                 </div>
               ))}
@@ -387,17 +634,18 @@ export const CheckoutFunnel: React.FC = () => {
               <div className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="Discount code or gift card"
+                  placeholder="Promo or discount code"
                   value={discountCode}
-                  onChange={(e) => setDiscountCode(e.target.value)}
-                  className="flex-1 border border-[#c9cccf] rounded bg-white px-3 py-2 text-xs focus:ring-1 focus:ring-[#458fff] focus:outline-none"
+                  onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
+                  className="flex-1 border border-[#c9cccf] rounded bg-white px-3 py-2 text-xs font-mono uppercase focus:ring-1 focus:ring-[#1a1917] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleApplyDiscount}
-                  className="px-4 py-2 bg-[#f1f2f4] hover:bg-[#e4e5e7] text-[#202223] font-semibold text-xs rounded transition"
+                  disabled={applyingCoupon}
+                  className="px-4 py-2 bg-[#f1f2f4] hover:bg-[#e4e5e7] text-[#202223] font-semibold text-xs rounded transition disabled:opacity-50"
                 >
-                  Apply
+                  {applyingCoupon ? '...' : 'Apply'}
                 </button>
               </div>
               {discountError && (
@@ -405,9 +653,13 @@ export const CheckoutFunnel: React.FC = () => {
                   <AlertCircleIcon size={12} /> {discountError}
                 </p>
               )}
-              {appliedDiscount > 0 && (
-                <p className="text-[11px] text-[#008060] font-semibold flex items-center gap-1">
-                  <CheckIcon size={12} /> Code POLARIS20 applied (-${appliedDiscount.toFixed(2)})
+              {appliedCoupon && (
+                <p className="text-[11px] text-[#15803d] font-semibold flex items-center gap-1">
+                  <CheckIcon size={12} /> Code {appliedCoupon.code} applied (
+                  {appliedCoupon.discountType === 'free_shipping'
+                    ? 'Free shipping'
+                    : `-${formatAmount(discountAmount)}`}
+                  )
                 </p>
               )}
             </div>
@@ -416,21 +668,19 @@ export const CheckoutFunnel: React.FC = () => {
             <div className="pt-4 space-y-2 text-xs">
               <div className="flex justify-between text-[#6d7175]">
                 <span>Subtotal</span>
-                <span className="font-medium text-[#202223]">${subtotal.toFixed(2)}</span>
+                <span className="font-medium text-[#202223]">{formatAmount(subtotal)}</span>
               </div>
-              {appliedDiscount > 0 && (
-                <div className="flex justify-between text-[#008060]">
+              {discountAmount > 0 && (
+                <div className="flex justify-between text-[#15803d]">
                   <span>Discount</span>
-                  <span>-${appliedDiscount.toFixed(2)}</span>
+                  <span>-{formatAmount(discountAmount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-[#6d7175]">
                 <span>Shipping</span>
-                <span className="font-medium text-[#202223]">${shippingFee.toFixed(2)}</span>
-              </div>
-              <div className="flex justify-between text-[#6d7175]">
-                <span>Estimated taxes</span>
-                <span className="font-medium text-[#202223]">${taxes.toFixed(2)}</span>
+                <span className="font-medium text-[#202223]">
+                  {shippingFee === 0 ? 'FREE' : formatAmount(shippingFee)}
+                </span>
               </div>
             </div>
 
@@ -438,9 +688,9 @@ export const CheckoutFunnel: React.FC = () => {
             <div className="pt-4 flex justify-between items-baseline">
               <span className="text-sm font-bold text-[#202223]">Total</span>
               <div className="text-right">
-                <span className="text-xs text-[#6d7175] mr-1.5">USD</span>
+                <span className="text-xs text-[#6d7175] mr-1.5">{currencySymbol}</span>
                 <span className="text-xl font-extrabold text-[#202223]">
-                  ${total.toFixed(2)}
+                  {total.toLocaleString()}
                 </span>
               </div>
             </div>

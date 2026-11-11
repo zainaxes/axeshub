@@ -4,6 +4,11 @@ import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
 import { loadStoreCommerceContext } from "@/lib/theme-engine/bindings";
 import { StorefrontTemplate } from "@/components/theme-storefront/storefront-template";
+import Link from "next/link";
+import { renderAxesDocument } from "@/lib/axes-builder/serialization/render-document";
+import { validateAxesDocument } from "@/lib/axes-builder/schema/validation";
+import { getPublishedBuilderPage } from "@/lib/axes-builder/persistence/pages-repository";
+import { GrapesStorefrontPage } from "@/components/storefront/GrapesStorefrontPage";
 
 export const dynamic = "force-dynamic";
 
@@ -17,20 +22,24 @@ export async function generateMetadata({ params }: CmsPageRouteProps): Promise<M
 
   const { data: store } = await supabase
     .from("stores")
-    .select("name, slug, theme_config")
+    .select("id, name, slug")
     .eq("slug", storeSlug)
     .maybeSingle();
 
-  if (!store) return { title: "Page Not Found | ZEDOT" };
+  if (!store) return { title: "Page Not Found | Axes Hub" };
 
-  const formattedTitle = pageSlug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
+  const builderPage = await getPublishedBuilderPage(supabase, store.id, pageSlug);
+
+  const formattedTitle =
+    builderPage?.page_name ||
+    pageSlug
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
 
   return {
     title: `${formattedTitle} — ${store.name || "Store"}`,
-    description: `Official information and policies for ${store.name || "Store"}.`,
+    description: `Official information and storefront page for ${store.name || "Store"}.`,
   };
 }
 
@@ -40,23 +49,72 @@ export default async function LiveCmsContentPage({ params }: CmsPageRouteProps) 
 
   const { data: store } = await supabase
     .from("stores")
-    .select("id, name, slug")
+    .select("id, name, slug, theme_config")
     .eq("slug", storeSlug)
     .maybeSingle();
 
   if (!store) notFound();
 
-  const [{ doc: themeDoc }, commerce] = await Promise.all([
+  const [axesPage, { doc: themeDoc }, commerce] = await Promise.all([
+    getPublishedBuilderPage(supabase, store.id, pageSlug),
     getStoreThemeDocument(store.id, supabase),
     loadStoreCommerceContext(store.id, supabase),
   ]);
+
+  const externalLibraries = Array.isArray((store.theme_config as any)?.axes_store_libraries)
+    ? ((store.theme_config as any).axes_store_libraries as string[])
+    : [];
+
+  // Render published GrapesJS / unconstrained builder page when present
+  if (axesPage && !axesPage.published_document_json && (axesPage.compiled_html || axesPage.html)) {
+    return (
+      <GrapesStorefrontPage
+        storeName={store.name}
+        storeSlug={store.slug}
+        html={axesPage.compiled_html || axesPage.html || ""}
+        css={axesPage.compiled_css || axesPage.css || ""}
+        products={commerce.products as any}
+        externalLibraries={externalLibraries}
+      />
+    );
+  }
+
+  // Render published Axes Builder page when present
+  if (axesPage?.published_document_json) {
+    const validated = validateAxesDocument(axesPage.published_document_json, {
+      allowUnknownBlocks: true,
+    });
+    if (validated.valid && validated.document) {
+      const rendered = renderAxesDocument(validated.document, {
+        products: commerce.products,
+        storeSlug: store.slug,
+      });
+      return (
+        <div className="min-h-screen flex flex-col">
+          <nav className="w-full border-b border-[#e4e2da] bg-[#fdfcf9] px-4 sm:px-6 h-12 flex items-center justify-between text-xs font-medium text-[#1a1917] sticky top-0 z-40">
+            <Link href={`/s/${store.slug}`} className="font-semibold tracking-tight text-sm text-[#1a1917]">
+              {store.name}
+            </Link>
+            <div className="flex items-center gap-4">
+              <Link href={`/s/${store.slug}`} className="hover:underline">Home</Link>
+              <Link href={`/s/${store.slug}/shop`} className="hover:underline">Shop</Link>
+              <Link href={`/s/${store.slug}/cart`} className="hover:underline">Cart</Link>
+              <Link href={`/s/${store.slug}/account`} className="hover:underline">Account</Link>
+            </div>
+          </nav>
+          <style dangerouslySetInnerHTML={{ __html: rendered.css }} />
+          <div className="flex-1" dangerouslySetInnerHTML={{ __html: rendered.html }} />
+        </div>
+      );
+    }
+  }
 
   const formattedTitle = pageSlug
     .split("-")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 
-  // Resolve page template or fallback to CMS content composition
+  // Fallback to existing StorefrontTemplate CMS page composition
   const template =
     themeDoc.published.templates["page"] || {
       id: "page-default",

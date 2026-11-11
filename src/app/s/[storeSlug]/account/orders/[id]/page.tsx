@@ -79,7 +79,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
         <div className="flex items-center justify-between">
           <Link
             href={`/s/${storeSlug}/account/orders`}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-600 hover:text-neutral-950 uppercase tracking-wider transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5c5952] hover:text-[#1a1917] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to All Orders
@@ -101,43 +101,43 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                   Order {order.order_number || order.order_code || "#ORDER"}
                 </h1>
                 <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${
                     isFulfilled
-                      ? "bg-neutral-100 text-neutral-800 border border-neutral-300"
-                      : "bg-amber-50 text-amber-700 border border-amber-200"
+                      ? "bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]"
+                      : "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]"
                   }`}
                 >
                   {order.fulfillment_status || "Processing"}
                 </span>
                 <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${
                     isPaid
-                      ? "bg-blue-50 text-blue-700 border border-blue-200"
-                      : "bg-neutral-100 text-neutral-700 border border-neutral-200"
+                      ? "bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]"
+                      : "bg-[#efeee8] text-[#5c5952] border border-[#dcd9cf]"
                   }`}
                 >
                   {order.payment_status || "Pending"}
                 </span>
               </div>
-              <p className="text-xs text-neutral-500 mt-1">
+              <p className="text-xs text-[#5c5952] mt-1">
                 Placed on {new Date(order.created_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}
               </p>
             </div>
 
             {order.tracking_number && (
               <div className="text-left sm:text-right">
-                <span className="text-xs text-neutral-500 block">Courier Tracking</span>
-                <span className="font-mono text-sm font-bold text-neutral-900">
-                  {order.courier_name || "Courier"} • #{order.tracking_number}
+                <span className="text-xs text-[#5c5952] block">Courier tracking</span>
+                <span className="font-mono text-[13px] font-semibold text-[#1a1917] tabular-nums">
+                  {order.courier_name || "Courier"} — #{order.tracking_number}
                 </span>
                 {order.tracking_url && (
                   <a
                     href={order.tracking_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-neutral-900 hover:text-neutral-800 mt-1"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1a1917] hover:text-[#5c5952] mt-1"
                   >
-                    Track Shipment <ExternalLink className="w-3 h-3" />
+                    Track shipment <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
                   </a>
                 )}
               </div>
@@ -146,36 +146,36 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
 
           {/* Fulfillment Status Progress Strip */}
           <div className="pt-6">
-            <div className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-4">
-              Order Timeline
+            <div className="text-xs font-semibold text-[#5c5952] mb-4">
+              Order timeline
             </div>
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
-              <div className="p-3 bg-neutral-100 rounded-lg border border-neutral-300 text-neutral-900">
-                <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-neutral-900" />
-                <span className="font-bold block">Confirmed</span>
-                <span className="text-[10px] text-neutral-900">Order Received</span>
+              <div className="p-3 bg-[#f0f7f2] rounded-lg border border-[#cfe5d5] text-[#166534]">
+                <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-[#15803d]" strokeWidth={1.5} />
+                <span className="font-semibold block">Confirmed</span>
+                <span className="text-[11px] text-[#166534]">Order received</span>
               </div>
-              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-neutral-100 border-neutral-300 text-neutral-900" : "bg-neutral-50 border-neutral-200 text-neutral-600"}`}>
-                <Package className="w-4 h-4 mx-auto mb-1 text-neutral-500" />
-                <span className="font-bold block">Packed</span>
-                <span className="text-[10px] text-neutral-500">Quality Verified</span>
+              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#f0f7f2] border-[#cfe5d5] text-[#166534]" : "bg-[#efeee8] border-[#e4e2da] text-[#5c5952]"}`}>
+                <Package className={`w-4 h-4 mx-auto mb-1 ${isFulfilled ? "text-[#15803d]" : "text-[#5c5952]"}`} strokeWidth={1.5} />
+                <span className="font-semibold block">Packed</span>
+                <span className="text-[11px]">Quality verified</span>
               </div>
-              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-neutral-100 border-neutral-300 text-neutral-900" : "bg-neutral-50 border-neutral-200 text-neutral-600"}`}>
-                <Truck className="w-4 h-4 mx-auto mb-1 text-neutral-500" />
-                <span className="font-bold block">{isFulfilled ? "Dispatched" : "In Transit"}</span>
-                <span className="text-[10px] text-neutral-500">{order.courier_name || "Courier Assigned"}</span>
+              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#f0f7f2] border-[#cfe5d5] text-[#166534]" : "bg-[#efeee8] border-[#e4e2da] text-[#5c5952]"}`}>
+                <Truck className={`w-4 h-4 mx-auto mb-1 ${isFulfilled ? "text-[#15803d]" : "text-[#5c5952]"}`} strokeWidth={1.5} />
+                <span className="font-semibold block">{isFulfilled ? "Dispatched" : "In transit"}</span>
+                <span className="text-[11px]">{order.courier_name || "Courier assigned"}</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Order Items Breakdown & Commercial Snapshot */}
-        <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs">
-          <h2 className="text-sm font-bold text-neutral-900 uppercase tracking-wider mb-4">
-            Items in this Order ({items.length})
+        <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-6">
+          <h2 className="text-[13px] font-semibold text-[#1a1917] mb-4">
+            Items in this order ({items.length})
           </h2>
 
-          <div className="divide-y divide-neutral-100">
+          <div className="divide-y divide-[#e4e2da]">
             {items.map((item: any) => (
               <div key={item.id} className="py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
@@ -183,55 +183,55 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                     <img
                       src={item.image_url}
                       alt={item.product_name}
-                      className="w-14 h-14 object-cover rounded-lg border border-neutral-200"
+                      className="w-14 h-14 object-cover rounded-lg border border-[#e4e2da]"
                     />
                   ) : (
-                    <div className="w-14 h-14 bg-neutral-100 rounded-lg flex items-center justify-center text-neutral-600">
-                      <Package className="w-6 h-6" />
+                    <div className="w-14 h-14 bg-[#efeee8] border border-[#e4e2da] rounded-lg flex items-center justify-center text-[#5c5952]">
+                      <Package className="w-5 h-5" strokeWidth={1.5} />
                     </div>
                   )}
                   <div>
-                    <h3 className="text-sm font-bold text-neutral-900">
+                    <h3 className="text-sm font-semibold text-[#1a1917]">
                       {item.product_name}
                     </h3>
                     {item.variant_title && (
-                      <p className="text-xs text-neutral-500">{item.variant_title}</p>
+                      <p className="text-xs text-[#5c5952]">{item.variant_title}</p>
                     )}
-                    <p className="text-xs text-neutral-600 mt-0.5">
-                      Qty: {item.quantity} × Rs {Number(item.unit_price).toLocaleString()}
+                    <p className="text-xs text-[#5c5952] mt-0.5 font-mono tabular-nums">
+                      Qty {item.quantity} at PKR {Number(item.unit_price).toLocaleString()}
                     </p>
                   </div>
                 </div>
 
-                <span className="font-mono text-sm font-bold text-neutral-900">
-                  Rs {Number(item.total_price || item.unit_price * item.quantity).toLocaleString()} PKR
+                <span className="font-mono text-sm font-semibold text-[#1a1917] tabular-nums">
+                  PKR {Number(item.total_price || item.unit_price * item.quantity).toLocaleString()}
                 </span>
               </div>
             ))}
           </div>
 
           {/* Pricing Summary */}
-          <div className="pt-6 border-t border-neutral-200 space-y-2 text-xs">
-            <div className="flex justify-between text-neutral-600">
+          <div className="pt-6 border-t border-[#e4e2da] space-y-2 text-xs">
+            <div className="flex justify-between text-[#5c5952]">
               <span>Subtotal</span>
-              <span className="font-mono">Rs {Number(order.subtotal || order.total_price).toLocaleString()} PKR</span>
+              <span className="font-mono tabular-nums text-[#1a1917]">PKR {Number(order.subtotal || order.total_price).toLocaleString()}</span>
             </div>
             {Number(order.discount_amount) > 0 && (
-              <div className="flex justify-between text-neutral-900">
+              <div className="flex justify-between text-[#166534]">
                 <span>Discounts</span>
-                <span className="font-mono">-Rs {Number(order.discount_amount).toLocaleString()} PKR</span>
+                <span className="font-mono tabular-nums">-PKR {Number(order.discount_amount).toLocaleString()}</span>
               </div>
             )}
-            <div className="flex justify-between text-neutral-600">
-              <span>Shipping Fee</span>
-              <span className="font-mono">
-                {Number(order.shipping_fee) > 0 ? `Rs ${Number(order.shipping_fee).toLocaleString()} PKR` : "Free Delivery"}
+            <div className="flex justify-between text-[#5c5952]">
+              <span>Shipping fee</span>
+              <span className="font-mono tabular-nums text-[#1a1917]">
+                {Number(order.shipping_fee) > 0 ? `PKR ${Number(order.shipping_fee).toLocaleString()}` : "Free delivery"}
               </span>
             </div>
-            <div className="flex justify-between text-base font-bold text-neutral-900 pt-3 border-t border-neutral-100">
-              <span>Total Paid / Due</span>
-              <span className="font-mono text-neutral-900">
-                Rs {Number(order.total_price).toLocaleString()} PKR
+            <div className="flex justify-between text-[15px] font-semibold text-[#1a1917] pt-3 border-t border-[#e4e2da]">
+              <span>Total paid / due</span>
+              <span className="font-mono text-[#1a1917] tabular-nums">
+                PKR {Number(order.total_price).toLocaleString()}
               </span>
             </div>
           </div>
@@ -240,38 +240,38 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
         {/* Delivery & Payment Snapshots Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Shipping Address Snapshot */}
-          <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs">
-            <div className="flex items-center gap-2 mb-3 text-neutral-900">
-              <MapPin className="w-4 h-4 text-neutral-500" />
-              <h3 className="text-xs font-bold uppercase tracking-wider">
-                Delivery Address
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-6">
+            <div className="flex items-center gap-2 mb-3 text-[#1a1917]">
+              <MapPin className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+              <h3 className="text-[13px] font-semibold">
+                Delivery address
               </h3>
             </div>
-            <div className="text-xs text-neutral-600 space-y-1">
-              <p className="font-bold text-neutral-900">{order.customer_name}</p>
+            <div className="text-xs text-[#5c5952] space-y-1">
+              <p className="font-semibold text-[#1a1917]">{order.customer_name}</p>
               <p>{order.shipping_address}</p>
               <p>{order.city}, {order.province || ""} {order.postal_code || ""}</p>
-              {order.customer_phone && <p className="text-neutral-500">Phone: {order.customer_phone}</p>}
+              {order.customer_phone && <p className="text-[#68645b]">Phone: {order.customer_phone}</p>}
             </div>
           </div>
 
           {/* Payment Snapshot */}
-          <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs">
-            <div className="flex items-center gap-2 mb-3 text-neutral-900">
-              <CreditCard className="w-4 h-4 text-neutral-500" />
-              <h3 className="text-xs font-bold uppercase tracking-wider">
-                Payment Method
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-6">
+            <div className="flex items-center gap-2 mb-3 text-[#1a1917]">
+              <CreditCard className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+              <h3 className="text-[13px] font-semibold">
+                Payment method
               </h3>
             </div>
-            <div className="text-xs text-neutral-600 space-y-1">
-              <p className="font-bold text-neutral-900 capitalize">
+            <div className="text-xs text-[#5c5952] space-y-1">
+              <p className="font-semibold text-[#1a1917] capitalize">
                 {order.payment_method?.replace(/_/g, " ") || "Cash on Delivery"}
               </p>
-              <p className="text-neutral-500">
-                Payment status: <strong className="text-neutral-800 capitalize">{order.payment_status || "Pending"}</strong>
+              <p className="text-[#5c5952]">
+                Payment status: <strong className="font-medium text-[#1a1917] capitalize">{order.payment_status || "Pending"}</strong>
               </p>
               {order.order_notes && (
-                <p className="text-neutral-500 pt-2 border-t border-neutral-100">
+                <p className="text-[#5c5952] pt-2 border-t border-[#e4e2da]">
                   Notes: &quot;{order.order_notes}&quot;
                 </p>
               )}

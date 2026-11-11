@@ -1,5 +1,5 @@
 /**
- * ZEDOT THEME ENGINE — LINK & ROUTING UTILITIES
+ * Axes Hub THEME ENGINE — LINK & ROUTING UTILITIES
  * 
  * Safely resolves dynamic store link templates (e.g. `/s/[store]/new-drops`)
  * into concrete, valid Next.js App Router paths without bracket syntax errors.

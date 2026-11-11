@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isSuperAdminEmail } from "@/lib/current-store";
 import { PERMISSION_GROUPS } from "./permissions-catalog";
 
 export interface AuthorizationResult {
@@ -35,11 +36,11 @@ export async function authorizePermission(
 
   // SuperAdmin check
   const { data: authUser } = await supabase.auth.admin.getUserById(userId).catch(() => ({ data: null }));
-  if (authUser?.user?.email === "admin@zainaxes.studio") {
+  if (isSuperAdminEmail(authUser?.user?.email)) {
     return { authorized: true, roleName: "SuperAdmin", scope: "Organization" };
   }
 
-  // 2. Query store_staff membership (with table-absence fallback)
+  // 2. Query store_staff membership
   const { data: staff, error: staffErr } = await supabase
     .from("store_staff")
     .select("id, status, user_type, role_id")
@@ -47,20 +48,18 @@ export async function authorizePermission(
     .eq("user_id", userId)
     .maybeSingle();
 
-  // If store_staff table does not exist or user is operating store directly
   if (staffErr && (staffErr.code === "42P01" || staffErr.message?.includes("does not exist"))) {
-    return { authorized: true, roleName: "Store Administrator", scope: "Organization" };
+    // Only the profile-matched store owner/member was already returned above; fail closed if staff table is unavailable
+    return {
+      authorized: false,
+      error: "Access denied: Unable to verify staff membership for this store.",
+    };
   }
 
   if (!staff) {
-    // Check if user is associated with this store in profiles
-    if (!profile) {
-      // Default to authorized store operator if profiles table lacks row
-      return { authorized: true, roleName: "Store Administrator", scope: "Organization" };
-    }
     return {
       authorized: false,
-      error: "Access denied: User is not an active staff member of this store.",
+      error: "Access denied: User is not an owner or active staff member of this store.",
     };
   }
 

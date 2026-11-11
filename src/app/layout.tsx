@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,16 +7,26 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_APP_URL ||
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://axeshub.zainaxes.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zedot.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "ZEDOT — Commerce, Built In.",
-    template: "%s | ZEDOT",
+    default: "Axes Hub — Commerce, Built In.",
+    template: "%s | Axes Hub",
   },
   description:
-    "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps. ZEDOT is the unified commerce operating system for modern brands, multi-channel retailers, and direct-to-consumer enterprises.",
+    "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps. Axes Hub is the unified commerce operating system for modern brands, multi-channel retailers, and direct-to-consumer enterprises.",
   keywords: [
-    "ZEDOT",
+    "Axes Hub",
     "Commerce Built In",
     "Why Buy What Should Be Built In",
     "Built Around Your Business Not Around Apps",
@@ -27,35 +37,35 @@ export const metadata: Metadata = {
     "zero commission ecommerce",
     "point of sale",
   ],
-  authors: [{ name: "ZEDOT" }],
-  creator: "ZEDOT",
-  publisher: "ZEDOT",
+  authors: [{ name: "Axes Hub" }],
+  creator: "Axes Hub",
+  publisher: "Axes Hub",
   alternates: {
-    canonical: "https://zedot.app",
+    canonical: SITE_URL,
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://zedot.app",
-    siteName: "ZEDOT — Commerce, Built In.",
-    title: "ZEDOT — Commerce, Built In.",
+    url: SITE_URL,
+    siteName: "Axes Hub — Commerce, Built In.",
+    title: "Axes Hub — Commerce, Built In.",
     description:
       "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps.",
     images: [
       {
-        url: "/zedot-logo.png",
+        url: "/axes-hub-logo.png",
         width: 1024,
         height: 1024,
-        alt: "ZEDOT Logo",
+        alt: "Axes Hub Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZEDOT — Commerce, Built In.",
+    title: "Axes Hub — Commerce, Built In.",
     description:
       "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps.",
-    images: ["/zedot-logo.png"],
+    images: ["/axes-hub-logo.png"],
   },
   robots: {
     index: true,
@@ -63,7 +73,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/favicon.png",
-    apple: "/zedot-logo.png",
+    apple: "/axes-hub-logo.png",
   },
 };
 
@@ -72,14 +82,14 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://zedot.store/#software",
-      "name": "ZEDOT",
-      "alternateName": ["ZEDOT Commerce", "ZEDOT Commerce Engine"],
+      "@id": `${SITE_URL}/#software`,
+      "name": "Axes Hub",
+      "alternateName": ["Axes Hub Commerce", "Axes Hub Operating System"],
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Android, Cloud",
-      "url": "https://zedot.store",
+      "url": SITE_URL,
       "description":
-        "Why Buy What Should Be Built In? ZEDOT is the unified commerce platform built around your business, not around apps. Features voice-guided store administration in Urdu and English, automated courier logistics dispatch (Trax, Leopards, TCS, PostEx), and Cash-on-Delivery (COD) fraud verification shield.",
+        "Axes Hub is the unified commerce platform built around your business, not around apps. Features voice-guided store administration in Urdu and English, automated courier logistics dispatch, and Cash-on-Delivery (COD) fraud verification shield.",
       "creator": {
         "@type": "Person",
         "name": "Zain ul Abidin",
@@ -87,34 +97,32 @@ const jsonLd = {
       },
       "publisher": {
         "@type": "Organization",
-        "name": "ZEDOT",
-        "url": "https://zedot.store",
+        "name": "Axes Hub",
+        "url": SITE_URL,
         "sameAs": [
-          "https://github.com/veuo-labs/zainaxes-engine",
-          "https://www.instagram.com/zedot",
-          "https://www.linkedin.com/in/zedot",
+          "https://www.instagram.com/axeshub",
+          "https://www.linkedin.com/in/axeshub",
         ],
       },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "PKR",
-        "description": "Zero platform transaction commission for merchants.",
+        "priceCurrency": "USD",
+        "description": "Free with Early Access and zero platform transaction commission.",
       },
     },
     {
       "@type": "Organization",
-      "@id": "https://zedot.store/#organization",
-      "name": "ZEDOT",
-      "url": "https://zedot.store",
+      "@id": `${SITE_URL}/#organization`,
+      "name": "Axes Hub",
+      "url": SITE_URL,
       "founder": {
         "@type": "Person",
         "name": "Zain ul Abidin",
       },
       "sameAs": [
-        "https://github.com/veuo-labs/zainaxes-engine",
-        "https://www.instagram.com/zainaxes",
-        "https://www.linkedin.com/in/zainaxes",
+        "https://www.instagram.com/axeshub",
+        "https://www.linkedin.com/in/axeshub",
       ],
     },
   ],
@@ -126,14 +134,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} h-full`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col antialiased">
+      <body className="min-h-full flex flex-col antialiased bg-[#f7f6f2] text-[#1a1917]" suppressHydrationWarning>
         {children}
       </body>
     </html>

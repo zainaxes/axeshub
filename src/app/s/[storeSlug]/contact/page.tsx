@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ContactPageRouteProps): Promi
     .eq("slug", storeSlug)
     .maybeSingle();
 
-  if (!store) return { title: "Contact Us | ZEDOT" };
+  if (!store) return { title: "Contact Us | Axes Hub" };
 
   return {
     title: `Contact & Client Concierge — ${store.name || "Store"}`,

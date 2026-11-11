@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 import { ProductCard } from "../product-card";
@@ -29,8 +29,8 @@ export function MerchandisingSection({
 
   // 1. Featured Collection Grid
   if (type === "featured-collection") {
-    const heading = settings.heading || "Featured Collection";
-    const subheading = settings.subheading || "Engineered pieces ready for immediate delivery.";
+    const heading = settings.heading || "Featured collection";
+    const subheading = settings.subheading || "Tailored pieces ready for immediate delivery.";
     const limit = Number(settings.productLimit) || 8;
     const desktopCols = settings.columnsDesktop || "4";
 
@@ -49,7 +49,7 @@ export function MerchandisingSection({
     ).slice(0, limit);
 
     return (
-      <section id="catalog" className="w-full py-16 bg-white border-b border-neutral-200">
+      <section id="catalog" className="w-full py-16 bg-[#fdfcf9] border-b border-[#e4e2da]">
         <div
           className="mx-auto px-4 sm:px-6 lg:px-8"
           style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
@@ -58,13 +58,13 @@ export function MerchandisingSection({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
             <div>
               <h2
-                className="text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight"
+                className="text-2xl sm:text-3xl font-semibold text-[#1a1917] tracking-tight"
                 style={{ fontFamily: globalSettings.typography.headingFont }}
               >
                 {heading}
               </h2>
               {subheading && (
-                <p className="text-sm text-neutral-500 mt-1 max-w-xl">{subheading}</p>
+                <p className="text-sm text-[#5c5952] mt-1 max-w-xl">{subheading}</p>
               )}
             </div>
 
@@ -73,10 +73,10 @@ export function MerchandisingSection({
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 <button
                   onClick={() => setActiveCategoryFilter("all")}
-                  className={`text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded transition-colors ${
+                  className={`text-xs font-medium px-3 py-1.5 rounded-md transition-colors tabular-nums ${
                     activeCategoryFilter === "all"
-                      ? "bg-neutral-950 text-white"
-                      : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                      ? "bg-[#1a1917] text-[#fdfcf9]"
+                      : "bg-[#efeee8] text-[#5c5952] hover:bg-[#e8e6de] hover:text-[#1a1917]"
                   }`}
                 >
                   All ({commerce.products.length})
@@ -85,10 +85,10 @@ export function MerchandisingSection({
                   <button
                     key={c.id}
                     onClick={() => setActiveCategoryFilter(c.slug)}
-                    className={`text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded whitespace-nowrap transition-colors ${
+                    className={`text-xs font-medium px-3 py-1.5 rounded-md whitespace-nowrap transition-colors ${
                       activeCategoryFilter === c.slug
-                        ? "bg-neutral-950 text-white"
-                        : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                        ? "bg-[#1a1917] text-[#fdfcf9]"
+                        : "bg-[#efeee8] text-[#5c5952] hover:bg-[#e8e6de] hover:text-[#1a1917]"
                     }`}
                   >
                     {c.name}
@@ -100,7 +100,7 @@ export function MerchandisingSection({
 
           {/* Product Grid */}
           {displayedProducts.length === 0 ? (
-            <div className="py-16 text-center text-neutral-600 border border-dashed border-neutral-200 rounded-lg">
+            <div className="py-16 text-center text-[#5c5952] border border-dashed border-[#dcd9cf] rounded-lg bg-[#f7f6f2]/60">
               No products found in this category.
             </div>
           ) : (
@@ -124,43 +124,44 @@ export function MerchandisingSection({
 
   // 2. New Drops Showcase (Automatic 30-Day Logic)
   if (type === "new-drops-section") {
-    const heading = settings.heading || "Latest Drops";
-    const subheading = settings.subheading || "Curated within the past 30 days.";
+    const heading = settings.heading || "Latest drops";
+    const subheading = settings.subheading || "Released within the past 30 days.";
     const limit = Number(settings.limit) || 6;
     const items = commerce.newDrops.slice(0, limit);
 
     return (
-      <section className="w-full py-16 bg-neutral-950 text-white border-b border-neutral-800">
+      <section className="w-full py-16 bg-[#161513] text-[#efe9de] border-b border-[#262421]">
         <div
           className="mx-auto px-4 sm:px-6 lg:px-8"
           style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
         >
-          <div className="flex items-end justify-between mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span
-                className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase mb-1.5"
+                className="inline-flex items-center gap-1.5 text-xs font-medium mb-1.5"
                 style={{ color: globalSettings.colors.accent }}
               >
                 <span
-                  className="w-2 h-2 rounded-full animate-pulse"
+                  className="w-1.5 h-1.5 rounded-full"
                   style={{ backgroundColor: globalSettings.colors.accent }}
                 />
-                Live Drop Calendar
+                Live drop calendar
               </span>
               <h2
-                className="text-2xl sm:text-3xl font-black text-white tracking-tight"
+                className="text-2xl sm:text-3xl font-semibold text-[#efe9de] tracking-tight"
                 style={{ fontFamily: globalSettings.typography.headingFont }}
               >
                 {heading}
               </h2>
-              {subheading && <p className="text-sm text-neutral-600 mt-1">{subheading}</p>}
+              {subheading && <p className="text-sm text-[#b0a99d] mt-1">{subheading}</p>}
             </div>
 
             <Link
               href={`/s/${storeSlug}/new-drops`}
-              className="text-xs font-bold uppercase tracking-wider text-neutral-700 hover:text-white flex items-center gap-1 transition-colors"
+              className="text-xs font-medium text-[#efe9de] hover:text-white flex items-center gap-1 transition-colors"
             >
-              View Full Drop <ArrowRight className="w-3.5 h-3.5" />
+              <span>View full drop</span>
+              <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
             </Link>
           </div>
 
@@ -188,13 +189,13 @@ export function MerchandisingSection({
   if (!spotlightProd) return null;
 
   return (
-    <section className="w-full py-16 bg-neutral-50 border-b border-neutral-200">
+    <section className="w-full py-16 bg-[#f7f6f2] border-b border-[#e4e2da]">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
       >
-        <div className="bg-white p-6 sm:p-10 rounded-2xl border border-neutral-200 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div className="aspect-[4/5] bg-neutral-100 rounded-xl overflow-hidden">
+        <div className="bg-[#fdfcf9] p-6 sm:p-10 rounded-lg border border-[#e4e2da] grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div className="aspect-[4/5] bg-[#efeee8] rounded-md overflow-hidden border border-[#e4e2da]">
             <img
               src={spotlightProd.images[0]?.url || "https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=600&auto=format&fit=crop"}
               alt={spotlightProd.name}
@@ -204,45 +205,49 @@ export function MerchandisingSection({
 
           <div className="space-y-5">
             <span
-              className="text-xs font-bold tracking-widest uppercase flex items-center gap-1.5"
+              className="text-xs font-medium flex items-center gap-1.5"
               style={{ color: globalSettings.colors.accent }}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              {settings.badge || "FLAGSHIP SELECTION"}
+              <span
+                className="w-1.5 h-1.5 rounded-full"
+                style={{ backgroundColor: globalSettings.colors.accent }}
+              />
+              {settings.badge || "Flagship selection"}
             </span>
 
             <h3
-              className="text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight"
+              className="text-2xl sm:text-3xl font-semibold text-[#1a1917] tracking-tight"
               style={{ fontFamily: globalSettings.typography.headingFont }}
             >
               {settings.customTitle || spotlightProd.name}
             </h3>
 
-            <p className="text-sm text-neutral-600 leading-relaxed">
-              {settings.customDescription || spotlightProd.description || "Calibrated heavyweight piece crafted for lifetime wear."}
+            <p className="text-sm text-[#5c5952] leading-relaxed">
+              {settings.customDescription || spotlightProd.description || "Heavyweight tailored piece built for everyday wear."}
             </p>
 
-            <div className="text-xl font-bold text-neutral-950">
+            <div className="text-xl font-semibold font-mono tabular-nums text-[#1a1917]">
               PKR {(spotlightProd.salePrice || spotlightProd.price).toLocaleString()}
             </div>
 
             <div className="pt-2 flex items-center gap-4">
               <button
                 onClick={() => onAddToCart && onAddToCart(spotlightProd)}
-                className="px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-transform active:scale-95"
+                className="px-7 py-3 text-xs font-medium text-white transition-opacity hover:opacity-90"
                 style={{
                   backgroundColor: globalSettings.colors.primary,
                   borderRadius: `${globalSettings.buttons.borderRadius}px`,
                 }}
               >
-                Add To Bag
+                Add to bag
               </button>
 
               <Link
                 href={`/s/${storeSlug}/products/${spotlightProd.slug}`}
-                className="text-xs font-bold uppercase tracking-wider text-neutral-700 hover:text-neutral-950 flex items-center gap-1"
+                className="text-xs font-medium text-[#5c5952] hover:text-[#1a1917] flex items-center gap-1"
               >
-                View Details <ArrowRight className="w-3.5 h-3.5" />
+                <span>View details</span>
+                <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
               </Link>
             </div>
           </div>

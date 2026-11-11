@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 import { resolveStoreHref } from "@/lib/theme-engine/utils";
@@ -25,9 +25,9 @@ export function HeroSection({
 
   // 1. Full-Bleed Editorial Hero
   if (type === "hero-full-bleed") {
-    const eyebrow = settings.eyebrow || "AUTUMN / WINTER 2026 DROP";
+    const eyebrow = settings.eyebrow || "Autumn / Winter 2026 Collection";
     const heading = settings.heading || "Architectural Caliber Silhouettes";
-    const subheading = settings.subheading || "Engineered heavyweight fabrics and calibrated tailoring.";
+    const subheading = settings.subheading || "Heavyweight fabrics and calibrated tailoring.";
     const desktopImage = settings.desktopImage || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop";
     const overlayStrength = settings.overlayStrength ?? 45;
     const height = settings.height || "large"; // screen | large | medium
@@ -58,7 +58,7 @@ export function HeroSection({
         />
         <div
           className="absolute inset-0 transition-opacity"
-          style={{ backgroundColor: `rgba(0, 0, 0, ${overlayStrength / 100})` }}
+          style={{ backgroundColor: `rgba(22, 21, 19, ${overlayStrength / 100})` }}
         />
 
         {/* Hero Content Container */}
@@ -66,23 +66,22 @@ export function HeroSection({
           className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col justify-center max-w-4xl w-full"
           style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
         >
-          <div className={`flex flex-col ${alignClass} space-y-5 text-white`}>
+          <div className={`flex flex-col ${alignClass} space-y-5 text-[#efe9de]`}>
             {eyebrow && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase px-3 py-1 bg-white/15 backdrop-blur-md rounded-full border border-white/20 text-white/90">
-                <Sparkles className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 bg-[#161513]/85 rounded-full border border-[#3a3632] text-[#efe9de]">
                 {eyebrow}
               </span>
             )}
 
             <h1
-              className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white"
+              className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-white"
               style={{ fontFamily: globalSettings.typography.headingFont }}
             >
               {heading}
             </h1>
 
             {subheading && (
-              <p className="text-sm sm:text-base lg:text-lg text-neutral-200 font-normal max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-base lg:text-lg text-[#efe9de]/90 font-normal max-w-2xl leading-relaxed">
                 {subheading}
               </p>
             )}
@@ -92,17 +91,18 @@ export function HeroSection({
               {settings.primaryCtaText && (
                 <Link
                   href={resolveStoreHref(settings.primaryCtaLink, storeSlug, `/s/${storeSlug}#catalog`)}
-                  className="px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black bg-white hover:bg-neutral-100 transition-transform active:scale-95 shadow-xl flex items-center gap-2"
+                  className="px-6 py-3 text-xs font-medium text-[#1a1917] bg-[#fdfcf9] hover:bg-[#efeee8] transition-colors flex items-center gap-1.5"
                   style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
                 >
-                  {settings.primaryCtaText} <ArrowRight className="w-3.5 h-3.5" />
+                  <span>{settings.primaryCtaText}</span>
+                  <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </Link>
               )}
 
               {settings.secondaryCtaText && (
                 <Link
                   href={resolveStoreHref(settings.secondaryCtaLink, storeSlug, `/s/${storeSlug}/new-drops`)}
-                  className="px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-md transition-transform active:scale-95 flex items-center gap-2"
+                  className="px-6 py-3 text-xs font-medium text-[#efe9de] bg-[#161513]/80 hover:bg-[#161513] border border-[#b0a99d]/40 transition-colors flex items-center gap-2"
                   style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
                 >
                   {settings.secondaryCtaText}
@@ -116,14 +116,14 @@ export function HeroSection({
   }
 
   // 2. Editorial Split Hero
-  const eyebrow = settings.eyebrow || "LIMITED DROP PIECE";
+  const eyebrow = settings.eyebrow || "Seasonal Release";
   const heading = settings.heading || "Architectural Caliber Silhouettes";
-  const bodyText = settings.bodyText || "Crafted without compromise. Precision tailoring, heavyweight cottons, and calibrated seams designed for permanence.";
+  const bodyText = settings.bodyText || "Heavyweight cottons, calibrated seams, and tailored cuts built for everyday durability.";
   const imageSide = settings.imageSide || "right";
   const imageUrl = settings.imageUrl || "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop";
 
   return (
-    <section className="w-full bg-white border-b border-neutral-200 overflow-hidden py-12 lg:py-20">
+    <section className="w-full bg-[#fdfcf9] border-b border-[#e4e2da] overflow-hidden py-12 lg:py-20">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
@@ -132,41 +132,42 @@ export function HeroSection({
           imageSide === "left" ? "lg:grid-flow-dense" : ""
         }`}>
           {/* Text Content */}
-          <div className={`flex flex-col justify-center space-y-6 ${imageSide === "left" ? "lg:col-start-2" : ""}`}>
+          <div className={`flex flex-col justify-center space-y-5 ${imageSide === "left" ? "lg:col-start-2" : ""}`}>
             {eyebrow && (
-              <span className="text-xs font-bold tracking-widest uppercase text-neutral-500">
+              <span className="text-xs font-medium text-[#5c5952]">
                 {eyebrow}
               </span>
             )}
 
             <h1
-              className="text-3xl sm:text-4xl lg:text-5xl font-black text-neutral-950 tracking-tight leading-[1.12]"
+              className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1a1917] tracking-tight leading-[1.12]"
               style={{ fontFamily: globalSettings.typography.headingFont }}
             >
               {heading}
             </h1>
 
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-[#5c5952] leading-relaxed max-w-xl">
               {bodyText}
             </p>
 
             <div className="pt-2">
               <Link
                 href={resolveStoreHref(settings.ctaLink, storeSlug, `/s/${storeSlug}#catalog`)}
-                className="inline-flex items-center gap-2 px-8 py-4 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-transform active:scale-95"
+                className="inline-flex items-center gap-1.5 px-7 py-3.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
                 style={{
                   backgroundColor: globalSettings.colors.primary,
                   borderRadius: `${globalSettings.buttons.borderRadius}px`,
                 }}
               >
-                {settings.ctaText || "Explore The Drop"} <ArrowRight className="w-4 h-4" />
+                <span>{settings.ctaText || "Explore collection"}</span>
+                <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
             </div>
           </div>
 
           {/* Image Stage */}
           <div className={`relative ${imageSide === "left" ? "lg:col-start-1" : ""}`}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-neutral-100 shadow-2xl">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-[#e4e2da] bg-[#efeee8]">
               <img
                 src={imageUrl}
                 alt={heading}

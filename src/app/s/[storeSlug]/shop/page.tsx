@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ShopPageProps): Promise<Metad
     .eq("slug", storeSlug)
     .maybeSingle();
 
-  if (!store) return { title: "Shop Not Found | ZEDOT" };
+  if (!store) return { title: "Shop Not Found | Axes Hub" };
 
   return {
     title: `Shop Departments & Collections — ${store.name || "Store"}`,

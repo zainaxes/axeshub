@@ -1,8 +1,10 @@
 import { getCurrentStoreContext } from "@/lib/current-store";
 import { DashboardTopBar, Sidebar, MobileNav } from "@/components/navigation";
 import { LogoutButton } from "@/components/logout-button";
+import { AxesAgentFloatingWidget } from "@/components/axes-agent/AxesAgentFloatingWidget";
 import Link from "next/link";
 import { exitStoreManagement } from "./admin/stores/actions";
+import { AlertTriangle, ArrowLeft } from "lucide-react";
 
 export default async function DashboardLayout({
   children,
@@ -12,24 +14,30 @@ export default async function DashboardLayout({
   const ctx = await getCurrentStoreContext();
   if (!ctx) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f1f1eb] p-4 text-foreground">
-        <div className="max-w-md w-full rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
-          <div className="w-14 h-14 rounded-2xl bg-neutral-900 p-2 mx-auto mb-4 border border-border shadow-xs flex items-center justify-center">
-            <img src="/zedot-logo.png" alt="ZEDOT" className="w-full h-full object-contain rounded-xl" />
+      <div className="min-h-screen flex items-center justify-center bg-[#f7f6f2] p-6 text-[#1a1917]">
+        <div className="max-w-md w-full rounded-2xl border border-[#e4e2da] bg-[#fdfcf9] p-8 text-center shadow-[0_1px_2px_rgba(26,25,23,0.04)]">
+          <div className="w-12 h-12 rounded-xl bg-[#161513] p-2 mx-auto mb-4 border border-[#e4e2da] flex items-center justify-center">
+            <img
+              src="/axes-hub-logo.png"
+              alt="Axes Hub"
+              className="w-full h-full object-contain rounded-lg"
+            />
           </div>
-          <h2 className="text-xl font-bold text-foreground mb-1">Welcome to ZEDOT</h2>
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Commerce Platform</p>
-          <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-            Your account is authenticated, but no active store is connected yet. Create a new store to access your merchant dashboard:
+          <h1 className="text-xl font-medium tracking-[-0.01em] text-[#1a1917] mb-1">
+            Connect a store to continue
+          </h1>
+          <p className="text-xs text-[#68645b] mb-3">Axes Hub merchant workspace</p>
+          <p className="text-sm text-[#5c5952] mb-6 leading-relaxed">
+            Your account is signed in, and no active store is linked yet. Create a store to enter the dashboard.
           </p>
           <div className="flex flex-col gap-3">
             <Link
               href="/create-store"
-              className="w-full py-2.5 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-sm transition-colors shadow-xs"
+              className="w-full h-10 inline-flex items-center justify-center rounded-lg bg-[#1a1917] hover:bg-[#2e2c28] text-[#fdfcf9] font-medium text-sm transition-colors"
             >
               Create your store
             </Link>
-            <div className="flex justify-center pt-2">
+            <div className="flex justify-center pt-1">
               <LogoutButton />
             </div>
           </div>
@@ -40,48 +48,46 @@ export default async function DashboardLayout({
 
   const isSuperAdmin = ctx.isSuperAdmin;
   const isManagingStore = ctx.isManagingStore;
+  const storeId = ctx.storeId;
   const storeName = ctx.storeName;
   const storeSlug = ctx.storeSlug;
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#f1f1eb]">
-      {/* Full-Width Top Bar (Dark Forest Green near black #091A17 with Search Bar & View Store) */}
+    <div className="flex h-screen flex-col overflow-hidden bg-[#c8c2cf] text-[#101214]">
       <DashboardTopBar
+        storeId={storeId}
         storeName={storeName}
         storeSlug={storeSlug}
         isSuperAdmin={isSuperAdmin}
         isManagingStore={isManagingStore}
       />
 
-      {/* Super Admin Notice Banner if actively managing a client's store */}
       {isSuperAdmin && isManagingStore && (
-        <div className="bg-amber-500/15 border-b border-amber-500/30 px-4 py-1.5 text-xs flex items-center justify-between text-amber-900 shrink-0">
+        <div className="bg-[#f3f3f3] border-b border-black/15 px-6 py-2 text-xs flex items-center justify-between text-[#101214] shrink-0">
           <div className="flex items-center gap-2 font-medium">
-            <span className="flex items-center gap-1.5 font-bold">
-              <svg className="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-                <line x1="12" y1="9" x2="12" y2="13" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
-              </svg>
-              SUPER ADMIN MODE:
+            <AlertTriangle className="w-4 h-4 text-[#101214] stroke-[1.5] shrink-0" />
+            <span>
+              Super admin session: managing <strong className="font-medium text-[#000000]">{storeName}</strong>{" "}
+              <span className="font-mono text-[#65626a]">({storeSlug})</span>
             </span>
-            <span>Managing <strong>{storeName}</strong> (slug: <code>{storeSlug}</code>)</span>
           </div>
-          <form action={async () => {
-            "use server";
-            await exitStoreManagement();
-          }}>
+          <form
+            action={async () => {
+              "use server";
+              await exitStoreManagement();
+            }}
+          >
             <button
               type="submit"
-              className="rounded bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 text-xs font-semibold transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#101214] hover:bg-[#000000] text-[#ffffff] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer"
             >
-              ← Exit to Master Control
+              <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
+              <span>Exit to master control</span>
             </button>
           </form>
         </div>
       )}
 
-      {/* Main Workspace: Sidebar (#e9e9e0) + Rounded Content Canvas */}
       <div className="flex flex-1 overflow-hidden">
         <Sidebar
           isSuperAdmin={isSuperAdmin}
@@ -90,9 +96,8 @@ export default async function DashboardLayout({
           storeSlug={storeSlug}
         />
 
-        {/* Content Area with Shopify-style rounded white surface */}
-        <main className="flex-1 overflow-y-auto p-2 sm:p-3 md:p-4 bg-[#f1f1eb]">
-          <div className="min-h-full rounded-2xl bg-white border border-[#e2e2d9] shadow-xs p-4 sm:p-6 md:p-8">
+        <main className="flex-1 overflow-y-auto p-3 sm:p-4 bg-[#c8c2cf] pb-20 md:pb-4">
+          <div className="min-h-full max-w-[1440px] mx-auto rounded-2xl bg-[#ffffff] border border-black/12 p-5 sm:p-6 lg:p-8">
             {children}
           </div>
         </main>
@@ -103,6 +108,14 @@ export default async function DashboardLayout({
         isManagingStore={isManagingStore}
         storeSlug={storeSlug}
       />
+
+      {(!isSuperAdmin || isManagingStore) && (
+        <AxesAgentFloatingWidget
+          storeName={storeName}
+          storeSlug={storeSlug}
+          userName={ctx.userEmail}
+        />
+      )}
     </div>
   );
 }

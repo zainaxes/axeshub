@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, X, Sparkles, SlidersHorizontal } from "lucide-react";
+import { Search, X, ChevronRight } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 import { PublicProduct } from "@/lib/types";
@@ -19,7 +19,6 @@ interface SearchPageSectionProps {
 }
 
 export function SearchPageSection({
-  settings,
   globalSettings,
   commerce,
   initialQuery = "",
@@ -41,7 +40,7 @@ export function SearchPageSection({
   }, [allProducts, searchQuery]);
 
   return (
-    <section className="w-full py-10 sm:py-16">
+    <section className="w-full py-10 sm:py-16 bg-[#fdfcf9]">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
@@ -49,41 +48,42 @@ export function SearchPageSection({
         {/* Search Input Banner */}
         <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
           <span
-            className="text-xs font-bold uppercase tracking-widest block mb-2"
+            className="text-xs font-medium block mb-2"
             style={{ color: globalSettings.colors.accent }}
           >
-            INTELLIGENT CATALOG SEARCH
+            Catalog search
           </span>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-neutral-900 dark:text-white uppercase mb-6">
-            Find Your Signature Piece
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1a1917] mb-6">
+            Search the catalog
           </h1>
 
           <div className="relative flex items-center">
-            <Search className="w-5 h-5 text-neutral-600 absolute left-4 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#68645b] absolute left-4 pointer-events-none" strokeWidth={1.5} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by silhouette, fabric, color, or article..."
-              className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-neutral-100 dark:bg-neutral-800 border-none text-sm font-medium focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none shadow-xs text-neutral-900 dark:text-white"
+              placeholder="Search by silhouette, fabric, color, or product name..."
+              className="w-full pl-11 pr-10 py-3 rounded-lg bg-[#fdfcf9] border border-[#dcd9cf] text-sm font-medium focus:border-[#1a1917] focus:outline-none text-[#1a1917]"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-4 text-neutral-600 hover:text-neutral-600 dark:hover:text-neutral-200"
+                aria-label="Clear search query"
+                className="absolute right-4 text-[#68645b] hover:text-[#1a1917]"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             )}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-neutral-500">
-            <span className="font-semibold text-neutral-700 dark:text-neutral-700">Trending Queries:</span>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-[#5c5952]">
+            <span className="font-medium text-[#1a1917]">Popular searches:</span>
             {["Hoodie", "Oversized Tee", "Cargo", "Linen Shirt", "Black"].map((tag) => (
               <button
                 key={tag}
                 onClick={() => setSearchQuery(tag)}
-                className="px-2.5 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-700 transition-colors"
+                className="px-2.5 py-1 rounded-full bg-[#efeee8] hover:bg-[#e8e6de] border border-[#dcd9cf] text-[#5c5952] hover:text-[#1a1917] transition-colors"
               >
                 {tag}
               </button>
@@ -92,35 +92,36 @@ export function SearchPageSection({
         </div>
 
         {/* Results Metadata */}
-        <div className="flex items-center justify-between mb-6 pb-3 border-b border-neutral-200 dark:border-neutral-800 text-xs">
-          <span className="text-neutral-500 font-mono">
+        <div className="flex items-center justify-between mb-6 pb-3 border-b border-[#e4e2da] text-xs">
+          <span className="text-[#5c5952] font-mono tabular-nums">
             {searchQuery.trim()
               ? `Found ${results.length} result(s) for "${searchQuery}"`
-              : `Showing ${results.length} curated recommendations`}
+              : `Showing ${results.length} catalog items`}
           </span>
           <Link
             href={`/s/${storeSlug}/products`}
-            className="font-bold text-neutral-900 dark:text-white hover:opacity-75 transition-opacity"
+            className="font-medium text-[#1a1917] hover:underline flex items-center gap-1 transition-colors"
           >
-            Browse All Products →
+            <span>Browse all products</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#68645b]" strokeWidth={1.5} />
           </Link>
         </div>
 
         {/* Results Grid */}
         {results.length === 0 ? (
-          <div className="py-16 text-center bg-neutral-50 dark:bg-neutral-800/40 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 max-w-lg mx-auto">
-            <Search className="w-10 h-10 mx-auto text-neutral-600 mb-3" />
-            <h3 className="text-base font-bold text-neutral-900 dark:text-white">
+          <div className="py-16 text-center bg-[#f7f6f2] rounded-lg border border-dashed border-[#dcd9cf] max-w-lg mx-auto">
+            <Search className="w-10 h-10 mx-auto text-[#68645b] mb-3" strokeWidth={1.5} />
+            <h3 className="text-base font-semibold text-[#1a1917]">
               No matching products found
             </h3>
-            <p className="text-xs text-neutral-500 mt-1 max-w-xs mx-auto">
-              We couldn't find matches for "{searchQuery}". Check the spelling or explore our complete catalog.
+            <p className="text-xs text-[#5c5952] mt-1 max-w-xs mx-auto">
+              We couldn&apos;t find matches for &quot;{searchQuery}&quot;. Check the spelling or explore the full catalog.
             </p>
             <button
               onClick={() => setSearchQuery("")}
-              className="mt-4 px-4 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-lg text-xs font-bold"
+              className="mt-4 px-4 py-2 bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] rounded-md text-xs font-medium transition-colors"
             >
-              Clear Search Query
+              Clear search query
             </button>
           </div>
         ) : (

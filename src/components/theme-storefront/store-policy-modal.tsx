@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, FileText, Loader2 } from "lucide-react";
+import { X, FileText } from "lucide-react";
 
 interface StorePolicyModalProps {
   storeSlug: string;
@@ -45,13 +45,13 @@ export function StorePolicyModal({ storeSlug }: StorePolicyModalProps) {
   return (
     <>
       {/* Footer Policy Links List */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-neutral-600 text-[11px] pt-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-current/70 text-[11px] pt-3">
         {policies.map((pol) => (
           <button
             key={pol.id}
             type="button"
             onClick={() => setActivePolicy(pol)}
-            className="hover:text-white transition-colors underline-offset-4 hover:underline"
+            className="hover:text-current transition-colors underline-offset-4 hover:underline"
           >
             {pol.title}
           </button>
@@ -60,33 +60,34 @@ export function StorePolicyModal({ storeSlug }: StorePolicyModalProps) {
 
       {/* Accessible Policy Viewer Modal */}
       {activePolicy && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-neutral-900 border border-neutral-800 text-neutral-200 rounded-2xl w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161513]/60">
+          <div className="bg-[#fdfcf9] border border-[#dcd9cf] text-[#1a1917] rounded-lg w-full max-w-xl max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#e4e2da]">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-neutral-600" />
-                <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
+                <FileText className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+                <h3 className="text-sm font-semibold text-[#1a1917]">
                   {activePolicy.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setActivePolicy(null)}
-                className="p-1 rounded-lg text-neutral-600 hover:text-white hover:bg-neutral-800 transition-colors"
+                aria-label="Close policy modal"
+                className="p-1.5 rounded-md text-[#68645b] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-4 text-xs text-neutral-700 leading-relaxed font-sans whitespace-pre-wrap">
+            <div className="p-6 overflow-y-auto space-y-4 text-xs text-[#5c5952] leading-relaxed font-sans whitespace-pre-wrap">
               {activePolicy.content || "No detailed terms specified for this policy."}
             </div>
 
-            <div className="px-6 py-3 border-t border-neutral-800 bg-neutral-950 flex justify-end">
+            <div className="px-6 py-3 border-t border-[#e4e2da] bg-[#efeee8]/60 flex justify-end">
               <button
                 type="button"
                 onClick={() => setActivePolicy(null)}
-                className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-neutral-800 text-white hover:bg-neutral-700 transition-colors"
+                className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
               >
                 Close
               </button>

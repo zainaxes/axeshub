@@ -3,7 +3,13 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
 import { loadStoreCommerceContext } from "@/lib/theme-engine/bindings";
+import { VfsEngine } from "@/lib/theme-engine/vfs-engine";
 import { StorefrontTemplate } from "@/components/theme-storefront/storefront-template";
+import Link from "next/link";
+import { renderAxesDocument } from "@/lib/axes-builder/serialization/render-document";
+import { validateAxesDocument } from "@/lib/axes-builder/schema/validation";
+import { getPublishedBuilderPage } from "@/lib/axes-builder/persistence/pages-repository";
+import { GrapesStorefrontPage } from "@/components/storefront/GrapesStorefrontPage";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +28,7 @@ export async function generateMetadata({ params }: StorefrontProps): Promise<Met
     .maybeSingle();
 
   if (!store) {
-    return { title: "Store Not Found | ZEDOT" };
+    return { title: "Store Not Found | Axes Hub" };
   }
 
   const brandName = store.name || "Store";
@@ -43,11 +49,11 @@ export default async function LiveStorefrontPage({ params }: StorefrontProps) {
   const supabase = await createStorefrontClient();
 
   // 1. Resolve Store Slug or Custom Domain to Store ID
-  let store: { id: string; name: string; slug: string } | null = null;
+  let store: { id: string; name: string; slug: string; theme_config?: any } | null = null;
 
   const { data: storeBySlug } = await supabase
     .from("stores")
-    .select("id, name, slug")
+    .select("id, name, slug, theme_config")
     .eq("slug", storeSlug)
     .maybeSingle();
 
@@ -57,7 +63,7 @@ export default async function LiveStorefrontPage({ params }: StorefrontProps) {
     // Check if storeSlug is actually a custom domain lookup
     const { data: storeByDomain } = await supabase
       .from("stores")
-      .select("id, name, slug")
+      .select("id, name, slug, theme_config")
       .filter("theme_config->>custom_domain", "eq", storeSlug.toLowerCase())
       .maybeSingle();
 
@@ -70,13 +76,96 @@ export default async function LiveStorefrontPage({ params }: StorefrontProps) {
     notFound();
   }
 
-  // 2. Load theme document and real commerce data
-  const [{ doc: themeDoc }, commerce] = await Promise.all([
+  const externalLibraries = Array.isArray(store.theme_config?.axes_store_libraries)
+    ? (store.theme_config.axes_store_libraries as string[])
+    : [];
+
+  // 2. Check for a published Axes Builder home page first; otherwise load VFS / StorefrontTemplate
+  const [axesHome, vfsAST, { doc: themeDoc }, commerce] = await Promise.all([
+    getPublishedBuilderPage(supabase, store.id, "home"),
+    VfsEngine.getTemplateAST(supabase, store.id, store.id, "index"),
     getStoreThemeDocument(store.id, supabase),
     loadStoreCommerceContext(store.id, supabase),
   ]);
 
-  const template = themeDoc.published.templates["home"] || Object.values(themeDoc.published.templates)[0];
+  if (axesHome && !axesHome.published_document_json && (axesHome.compiled_html || axesHome.html)) {
+    return (
+      <GrapesStorefrontPage
+        storeName={store.name}
+        storeSlug={store.slug}
+        html={axesHome.compiled_html || axesHome.html || ""}
+        css={axesHome.compiled_css || axesHome.css || ""}
+        products={commerce.products as any}
+        externalLibraries={externalLibraries}
+      />
+    );
+  }
+
+  if (axesHome?.published_document_json) {
+    const validated = validateAxesDocument(axesHome.published_document_json, {
+      allowUnknownBlocks: true,
+    });
+    if (validated.valid && validated.document) {
+      const rendered = renderAxesDocument(validated.document, {
+        products: commerce.products,
+        storeSlug: store.slug,
+      });
+      return (
+        <div className="min-h-screen flex flex-col">
+          <nav className="w-full border-b border-[#e4e2da] bg-[#fdfcf9] px-4 sm:px-6 h-12 flex items-center justify-between text-xs font-medium text-[#1a1917] sticky top-0 z-40">
+            <Link href={`/s/${store.slug}`} className="font-semibold tracking-tight text-sm text-[#1a1917]">
+              {store.name}
+            </Link>
+            <div className="flex items-center gap-4">
+              <Link href={`/s/${store.slug}/shop`} className="hover:underline">Shop</Link>
+              <Link href={`/s/${store.slug}/cart`} className="hover:underline">Cart</Link>
+              <Link href={`/s/${store.slug}/account`} className="hover:underline">Account</Link>
+            </div>
+          </nav>
+          <style dangerouslySetInnerHTML={{ __html: rendered.css }} />
+          <div className="flex-1" dangerouslySetInnerHTML={{ __html: rendered.html }} />
+        </div>
+      );
+    }
+  }
+
+  let template: any = null;
+
+  if (vfsAST && vfsAST.sections && vfsAST.order && vfsAST.order.length > 0) {
+    const rawSections = vfsAST.sections;
+    const sections = vfsAST.order.map((secId) => {
+      const sec = rawSections[secId];
+      if (!sec) return null;
+      const rawBlocks = sec.blocks || {};
+      const blockOrder = Array.isArray(sec.block_order) ? sec.block_order : Object.keys(rawBlocks);
+      const blocks = blockOrder.map((bId) => {
+        const blk = Array.isArray(rawBlocks) ? rawBlocks.find((b: any) => b.id === bId) : (rawBlocks as any)[bId];
+        return {
+          id: bId,
+          type: blk?.type || "block",
+          settings: blk?.settings || {},
+          disabled: Boolean(blk?.disabled),
+        };
+      }).filter(Boolean);
+
+      return {
+        id: secId,
+        type: sec.type,
+        settings: sec.settings || {},
+        blocks,
+        disabled: Boolean(sec.disabled),
+      };
+    }).filter(Boolean);
+
+    template = {
+      id: "index",
+      name: vfsAST.name || "Home",
+      type: "home",
+      sections,
+    };
+  } else {
+    template = themeDoc.published.templates["home"] || Object.values(themeDoc.published.templates)[0];
+  }
 
   // 3. Render the live theme template
   return (

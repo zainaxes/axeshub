@@ -40,32 +40,32 @@ export function ContentSection({
     const [openIdx, setOpenIdx] = useState<number | null>(0);
 
     return (
-      <section className="w-full py-16 bg-neutral-50/60 border-b border-neutral-200">
+      <section className="w-full py-16 bg-[#f7f6f2] border-b border-[#e4e2da]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10">
             <h2
-              className="text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight"
+              className="text-2xl sm:text-3xl font-semibold text-[#1a1917] tracking-tight"
               style={{ fontFamily: globalSettings.typography.headingFont }}
             >
               {heading}
             </h2>
-            {subheading && <p className="text-sm text-neutral-500 mt-1">{subheading}</p>}
+            {subheading && <p className="text-sm text-[#5c5952] mt-1">{subheading}</p>}
           </div>
 
-          <div className="divide-y divide-neutral-200 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+          <div className="divide-y divide-[#e4e2da] bg-[#fdfcf9] rounded-lg border border-[#e4e2da] overflow-hidden">
             {faqs.map((faq, idx) => {
               const isOpen = openIdx === idx;
               return (
-                <div key={idx} className="transition-colors">
+                <div key={idx}>
                   <button
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="w-full py-4 px-6 text-left flex items-center justify-between text-sm font-bold text-neutral-900 hover:bg-neutral-50"
+                    className="w-full py-4 px-6 text-left flex items-center justify-between text-sm font-semibold text-[#1a1917] hover:bg-[#f7f6f2] transition-colors"
                   >
                     <span>{faq.question}</span>
-                    <ChevronDown className={`w-4 h-4 text-neutral-500 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown className={`w-4 h-4 text-[#68645b] transition-transform ${isOpen ? "rotate-180" : ""}`} strokeWidth={1.5} />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5 text-xs sm:text-sm text-neutral-600 leading-relaxed animate-in fade-in">
+                    <div className="px-6 pb-5 text-xs sm:text-sm text-[#5c5952] leading-relaxed">
                       {faq.answer}
                     </div>
                   )}
@@ -80,8 +80,8 @@ export function ContentSection({
 
   // 2. Newsletter / VIP Access
   if (type === "newsletter-signup") {
-    const heading = settings.heading || "Join The Inner Circle";
-    const subheading = settings.subheading || "Receive early access to limited capsule releases, secret discounts, and editorial previews.";
+    const heading = settings.heading || "Join the mailing list";
+    const subheading = settings.subheading || "Receive early access to limited capsule releases and collection previews.";
     const [email, setEmail] = useState("");
     const [subscribed, setSubscribed] = useState(false);
 
@@ -93,45 +93,39 @@ export function ContentSection({
     };
 
     return (
-      <section className="w-full py-20 bg-neutral-950 text-white border-b border-neutral-800 text-center">
+      <section className="w-full py-20 bg-[#161513] text-[#efe9de] border-b border-[#262421] text-center">
         <div className="max-w-xl mx-auto px-4 sm:px-6 space-y-5">
           <h2
-            className="text-2xl sm:text-3xl font-black text-white tracking-tight"
+            className="text-2xl sm:text-3xl font-semibold text-[#efe9de] tracking-tight"
             style={{ fontFamily: globalSettings.typography.headingFont }}
           >
             {heading}
           </h2>
-          <p className="text-sm text-neutral-600 leading-relaxed max-w-md mx-auto">
+          <p className="text-sm text-[#b0a99d] leading-relaxed max-w-md mx-auto">
             {subheading}
           </p>
 
           {subscribed ? (
-            <div
-              className="p-4 rounded-lg border text-xs font-bold"
-              style={{
-                backgroundColor: `${globalSettings.colors.accent}15`,
-                borderColor: `${globalSettings.colors.accent}40`,
-                color: globalSettings.colors.accent,
-              }}
-            >
-              You are now subscribed to private releases. Welcome to the circle.
+            <div className="p-4 rounded-md border border-[#4cc38a]/40 bg-[#1c1a18] text-xs font-medium text-[#4cc38a]">
+              You are now subscribed to collection releases.
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="flex gap-2 max-w-md mx-auto pt-2">
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto pt-2">
               <input
                 type="email"
                 placeholder="Enter your email address..."
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="flex-1 px-4 py-3 text-xs bg-neutral-900 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-white"
+                className="flex-1 px-4 py-2.5 text-xs bg-[#1c1a18] border border-[#3a3632] rounded-md text-[#efe9de] placeholder-[#8e887d] focus:outline-none focus:border-[#efe9de]"
               />
               <button
                 type="submit"
-                className="px-6 py-3 text-xs font-bold uppercase tracking-wider text-black bg-white hover:bg-neutral-200 transition-transform active:scale-95 shrink-0 flex items-center gap-1.5"
+                className="px-5 py-2.5 text-xs font-medium text-[#1a1917] bg-[#fdfcf9] hover:bg-[#efeee8] transition-colors shrink-0 flex items-center justify-center gap-1.5"
                 style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
               >
-                {settings.buttonText || "Subscribe"} <Send className="w-3.5 h-3.5" />
+                <span>{settings.buttonText || "Subscribe"}</span>
+                <Send className="w-3.5 h-3.5" strokeWidth={1.5} />
               </button>
             </form>
           )}
@@ -141,43 +135,44 @@ export function ContentSection({
   }
 
   // 3. Promo Countdown Banner
-  const heading = settings.heading || "SEASONAL ARCHIVE RELEASE";
-  const discountText = settings.discountText || "UP TO 40% OFF SELECT ESSENTIALS";
-  const promoCode = settings.promoCode || "ZEDOT40";
+  const heading = settings.heading || "Seasonal release";
+  const discountText = settings.discountText || "Archive selection available";
+  const promoCode = settings.promoCode || "AXESHUB40";
 
   return (
-    <section className="w-full py-12 bg-neutral-900 text-white border-b border-neutral-800 overflow-hidden">
+    <section className="w-full py-12 bg-[#1c1a18] text-[#efe9de] border-b border-[#262421] overflow-hidden">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
       >
         <div className="space-y-1.5 text-center md:text-left">
           <div
-            className="flex items-center justify-center md:justify-start gap-2 text-xs font-bold uppercase tracking-widest"
+            className="flex items-center justify-center md:justify-start gap-2 text-xs font-medium"
             style={{ color: globalSettings.colors.accent }}
           >
-            <Clock className="w-3.5 h-3.5" /> {heading}
+            <Clock className="w-3.5 h-3.5" strokeWidth={1.5} /> {heading}
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-white">{discountText}</h3>
+          <h3 className="text-xl sm:text-2xl font-semibold text-[#efe9de]">{discountText}</h3>
         </div>
 
         <div className="flex items-center gap-4">
           {promoCode && (
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 border border-white/20 text-xs font-mono font-bold text-white">
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#262421] border border-[#3a3632] text-xs font-mono font-medium text-[#efe9de]">
               <Tag
                 className="w-3.5 h-3.5"
+                strokeWidth={1.5}
                 style={{ color: globalSettings.colors.accent }}
               />
-              <span>CODE: {promoCode}</span>
+              <span>Code: {promoCode}</span>
             </div>
           )}
 
           <a
             href={settings.ctaLink || "#catalog"}
-            className="px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-black bg-white hover:bg-neutral-100 transition-transform active:scale-95 shadow-md"
+            className="px-5 py-2.5 text-xs font-medium text-[#1a1917] bg-[#fdfcf9] hover:bg-[#efeee8] transition-colors"
             style={{ borderRadius: `${globalSettings.buttons.borderRadius}px` }}
           >
-            {settings.ctaText || "Claim Offer"}
+            {settings.ctaText || "Claim offer"}
           </a>
         </div>
       </div>

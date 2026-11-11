@@ -109,37 +109,38 @@ export function PolicyRuleModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-card border border-border rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161513]/50">
+      <div className="bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg w-full max-w-lg shadow-xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e4e2da]">
           <div className="flex items-center gap-2">
-            <Sliders className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
-            <h3 className="text-base font-semibold text-foreground">
-              {rule ? "Edit Policy Rule" : "Add Policy Rule"}
+            <Sliders className="w-5 h-5 text-[#5c5952]" strokeWidth={1.5} />
+            <h3 className="text-base font-semibold text-[#1a1917]">
+              {rule ? "Edit policy rule" : "Add policy rule"}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-muted-foreground hover:text-foreground"
+            aria-label="Close modal"
+            className="p-1.5 rounded-md text-[#68645b] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
         {feedback && (
           <div
-            className={`mx-6 mt-4 p-3 rounded-xl text-xs flex items-center gap-2 border ${
+            className={`mx-6 mt-4 p-3 rounded-md text-xs flex items-center gap-2 border ${
               feedback.type === "success"
-                ? "bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 border-[#d6d6cb]"
-                : "bg-red-50 text-red-800 border-red-200"
+                ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+                : "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
             }`}
           >
             {feedback.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#15803d]" strokeWidth={1.5} />
             ) : (
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+              <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
             )}
             <span>{feedback.message}</span>
           </div>
@@ -147,35 +148,35 @@ export function PolicyRuleModal({
 
         <div className="p-6 space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">Rule Name</label>
+            <label className="text-xs font-medium text-[#1a1917]">Rule name</label>
             <input
               type="text"
               value={ruleName}
               onChange={(e) => setRuleName(e.target.value)}
-              placeholder="e.g. Standard 30-Day Window"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400"
+              placeholder="e.g. Standard 30-day window"
+              className="w-full px-3 py-2 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">Rule Type</label>
+            <label className="text-xs font-medium text-[#1a1917]">Rule type</label>
             <select
               value={ruleType}
               onChange={(e) => setRuleType(e.target.value as PolicyRuleType)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400"
+              className="w-full px-3 py-2 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
             >
-              <option value="return_window">Return Window (Days)</option>
-              <option value="restocking_fee">Restocking Fee</option>
-              <option value="return_shipping_fee">Return Shipping Fee</option>
-              <option value="final_sale">Final Sale / Non-Returnable Category</option>
-              <option value="condition_requirement">Item Condition Requirement</option>
+              <option value="return_window">Return window (Days)</option>
+              <option value="restocking_fee">Restocking fee</option>
+              <option value="return_shipping_fee">Return shipping fee</option>
+              <option value="final_sale">Final sale / Non-returnable category</option>
+              <option value="condition_requirement">Item condition requirement</option>
             </select>
           </div>
 
           {ruleType === "return_window" && (
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-foreground">
-                Return Period Window (Days)
+              <label className="text-xs font-medium text-[#1a1917]">
+                Return period window (days)
               </label>
               <input
                 type="number"
@@ -183,7 +184,7 @@ export function PolicyRuleModal({
                 max={365}
                 value={windowDays}
                 onChange={(e) => setWindowDays(Number(e.target.value))}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400"
+                className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
               />
             </div>
           )}
@@ -191,52 +192,52 @@ export function PolicyRuleModal({
           {(ruleType === "restocking_fee" || ruleType === "return_shipping_fee") && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-foreground">Fee Mode</label>
+                <label className="text-xs font-medium text-[#1a1917]">Fee mode</label>
                 <select
                   value={feeType}
                   onChange={(e) => setFeeType(e.target.value as any)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground"
+                  className="w-full px-3 py-2 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
                 >
                   <option value="free">Free / Waived</option>
                   <option value="percentage">Percentage (%)</option>
-                  <option value="flat">Flat Amount</option>
+                  <option value="flat">Flat amount (PKR)</option>
                 </select>
               </div>
 
               {feeType !== "free" && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-foreground">Fee Value</label>
+                  <label className="text-xs font-medium text-[#1a1917]">Fee value</label>
                   <input
                     type="number"
                     min={0}
                     value={feeAmount}
                     onChange={(e) => setFeeAmount(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground"
+                    className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
                   />
                 </div>
               )}
             </div>
           )}
 
-          <div className="space-y-2 pt-2 border-t border-border">
-            <span className="text-xs font-semibold text-foreground">Mandatory Conditions</span>
+          <div className="space-y-2 pt-2 border-t border-[#e4e2da]">
+            <span className="text-xs font-medium text-[#1a1917]">Mandatory conditions</span>
             <div className="space-y-2">
-              <label className="flex items-center gap-2 text-xs cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[#1a1917] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={requireReceipt}
                   onChange={(e) => setRequireReceipt(e.target.checked)}
-                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
+                  className="rounded border-[#dcd9cf] accent-[#1a1917]"
                 />
                 <span>Require proof of purchase or order number</span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[#1a1917] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={originalPackaging}
                   onChange={(e) => setOriginalPackaging(e.target.checked)}
-                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
+                  className="rounded border-[#dcd9cf] accent-[#1a1917]"
                 />
                 <span>Must be unworn and in original manufacturer packaging</span>
               </label>
@@ -246,9 +247,9 @@ export function PolicyRuleModal({
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
+                  className="rounded border-[#dcd9cf] accent-[#1a1917]"
                 />
-                <span className="font-semibold text-neutral-900 dark:text-neutral-100 dark:text-neutral-700">
+                <span className="font-medium text-[#1a1917]">
                   Rule is active and evaluated during return submissions
                 </span>
               </label>
@@ -257,16 +258,16 @@ export function PolicyRuleModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-border bg-muted/20">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-[#e4e2da] bg-[#efeee8]/50">
           {rule?.id ? (
             <button
               type="button"
               onClick={handleDelete}
               disabled={isDeleting}
-              className="px-3.5 py-1.5 text-xs font-medium text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-xl transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-1.5 text-xs font-medium text-[#991b1b] hover:bg-[#fef2f2] rounded-md transition-colors flex items-center gap-1.5"
             >
-              {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
-              Delete Rule
+              {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} /> : <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />}
+              Delete rule
             </button>
           ) : (
             <div />
@@ -276,7 +277,7 @@ export function PolicyRuleModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-xl border border-border hover:bg-muted"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#e8e6de] transition-colors"
             >
               Cancel
             </button>
@@ -284,10 +285,10 @@ export function PolicyRuleModal({
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-neutral-900 dark:bg-neutral-100 text-white hover:bg-neutral-800 flex items-center gap-1.5"
+              className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
             >
-              {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-              Save Rule
+              {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} /> : <Save className="w-3.5 h-3.5" strokeWidth={1.5} />}
+              Save rule
             </button>
           </div>
         </div>

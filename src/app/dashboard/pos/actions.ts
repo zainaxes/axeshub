@@ -1,5 +1,6 @@
 "use server";
 
+import crypto from "node:crypto";
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { revalidatePath } from "next/cache";
 import type { PosDevice, PosRegisterSession } from "@/lib/types";

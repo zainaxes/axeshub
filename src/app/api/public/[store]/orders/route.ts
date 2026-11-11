@@ -4,7 +4,9 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { resolvePublicImageUrl } from "@/lib/storage";
 import { OrderNotificationService } from "@/lib/notifications/order-notifier";
 import { dispatchDomainEvent } from "@/lib/events/domain-events";
-import { adjustProductStockAtomic } from "@/lib/inventory";
+import { adjustProductStockAtomic, adjustVariantStockAtomic } from "@/lib/inventory";
+import { CheckoutEngine } from "@/lib/commerce/checkout-engine";
+import { CurrencyEngine } from "@/lib/commerce/currency";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +36,7 @@ export async function POST(
   // Resolve store
   const { data: store, error: storeErr } = await supabase
     .from("stores")
-    .select("id, name, slug, whatsapp_number, theme_config, order_id_prefix, order_id_suffix, auto_fulfill_mode, auto_archive_orders, payment_capture_method")
+    .select("id, name, slug, currency, whatsapp_number, theme_config, order_id_prefix, order_id_suffix, auto_fulfill_mode, auto_archive_orders, payment_capture_method")
     .eq("slug", storeSlug)
     .single();
 
@@ -381,6 +383,11 @@ export async function POST(
   const orderCode = `${prefix}${nextOrderNumber}${suffix}`;
 
   // Tasks 34, 35, 36: Payment Capture & Manual Payment Semantics
+  const storeCurrency =
+    ((store as any).currency || tc?.general_settings?.currency || "PKR").toUpperCase();
+  const formatStoreAmount = (val: number) =>
+    CurrencyEngine.formatMoney(Number(val) || 0, storeCurrency, { showCurrencyCode: true });
+
   const isManualPayment = ["cod", "bank_deposit", "bank_transfer", "money_order", "custom"].includes(
     paymentMethod.toLowerCase()
   );
@@ -396,82 +403,134 @@ export async function POST(
     requiresApproval = true;
     initialFulfillment = "unfulfilled"; // Manual payment CANNOT be auto-fulfilled
   } else {
-    // Online electronic gateway
-    const captureMethod = (store as any).payment_capture_method || "automatic";
-    if (captureMethod === "manual") {
-      paymentStatus = "authorized";
-    } else {
-      paymentStatus = "paid";
-    }
-    requiresApproval = false;
-    if (autoFulfill === "all") {
-      initialFulfillment = "fulfilled";
-    }
+    // Public order creation endpoint never marks unverified online payments as paid or auto-fulfilled.
+    // Gateway webhook/verification must confirm settlement before transitioning to paid/fulfilled.
+    paymentStatus = "pending";
+    requiresApproval = true;
+    initialFulfillment = "unfulfilled";
   }
 
-  // Insert Order
-  const { data: newOrder, error: orderInsertErr } = await supabase
-    .from("orders")
-    .insert({
+  // Execute Atomic Order Placement with Inventory Locks & Idempotency
+  const idempotencyHeader = req.headers.get("x-idempotency-key") || req.headers.get("idempotency-key");
+  const orderCommitPayload = {
+    customerName: customerName.trim(),
+    customerPhone: customerPhone ? customerPhone.trim() : null,
+    customerEmail: customerEmail?.trim() || null,
+    shippingAddress: shippingAddress.trim(),
+    city: city.trim(),
+    province: province?.trim() || null,
+    postalCode: postalCode?.trim() || null,
+    orderNotes: orderNotes?.trim() || null,
+    subtotal,
+    shippingFee,
+    discountAmount,
+    tipAmount,
+    totalPrice,
+    paymentMethod,
+    paymentStatus,
+    fulfillmentStatus: initialFulfillment,
+    couponCode: appliedCouponCode,
+    customerProfileId: customerProfileId || null,
+    requiresApproval,
+    manualPaymentApproved: false,
+  };
+
+  let newOrder: any = null;
+
+  // 1. Try single-transaction RPC commitment
+  const commitResult = await CheckoutEngine.commitOrder(
+    supabase,
+    store.id,
+    null,
+    orderCommitPayload,
+    validatedItems.map((vi) => ({
+      productId: vi.productId,
+      variantId: vi.variantId,
+      productName: vi.productName,
+      variantName: vi.variantName,
+      price: vi.price,
+      quantity: vi.quantity,
+      imageUrl: vi.imageUrl,
+      lineTotal: vi.lineTotal,
+      stockTrackingEnabled: vi.stockTrackingEnabled,
+    })),
+    idempotencyHeader || undefined
+  );
+
+  if (commitResult.success && commitResult.orderId) {
+    newOrder = {
+      id: commitResult.orderId,
+      order_number: commitResult.orderNumber,
+      order_code: commitResult.orderCode,
+    };
+  } else {
+    // Fallback: Direct database insert with granular variant stock management
+    const { data: insertedOrder, error: orderInsertErr } = await supabase
+      .from("orders")
+      .insert({
+        store_id: store.id,
+        order_number: nextOrderNumber,
+        order_code: orderCode,
+        customer_name: customerName.trim(),
+        customer_phone: customerPhone ? customerPhone.trim() : null,
+        customer_email: customerEmail?.trim() || null,
+        shipping_address: shippingAddress.trim(),
+        city: city.trim(),
+        province: province?.trim() || null,
+        postal_code: postalCode?.trim() || null,
+        order_notes: orderNotes?.trim() || null,
+        subtotal,
+        shipping_fee: shippingFee,
+        discount_amount: discountAmount,
+        tip_amount: tipAmount,
+        total_price: totalPrice,
+        payment_method: paymentMethod,
+        payment_status: paymentStatus,
+        fulfillment_status: initialFulfillment,
+        coupon_code: appliedCouponCode,
+        customer_profile_id: customerProfileId || null,
+        requires_approval_before_fulfillment: requiresApproval,
+        manual_payment_approved: false,
+      })
+      .select()
+      .single();
+
+    if (orderInsertErr || !insertedOrder) {
+      console.error("Order insert error:", orderInsertErr);
+      return NextResponse.json(
+        { error: "Failed to place order. Please check database configuration." },
+        { status: 500, headers: { "Access-Control-Allow-Origin": "*" } }
+      );
+    }
+
+    newOrder = insertedOrder;
+
+    // Insert Order Items
+    const itemsToInsert = validatedItems.map((vi) => ({
+      order_id: newOrder.id,
       store_id: store.id,
-      order_number: nextOrderNumber,
-      order_code: orderCode,
-      customer_name: customerName.trim(),
-      customer_phone: customerPhone ? customerPhone.trim() : null,
-      customer_email: customerEmail?.trim() || null,
-      shipping_address: shippingAddress.trim(),
-      city: city.trim(),
-      province: province?.trim() || null,
-      postal_code: postalCode?.trim() || null,
-      order_notes: orderNotes?.trim() || null,
-      subtotal,
-      shipping_fee: shippingFee,
-      discount_amount: discountAmount,
-      tip_amount: tipAmount,
-      total_price: totalPrice,
-      payment_method: paymentMethod,
-      payment_status: paymentStatus,
-      fulfillment_status: initialFulfillment,
-      coupon_code: appliedCouponCode,
-      customer_profile_id: customerProfileId || null,
-      requires_approval_before_fulfillment: requiresApproval,
-      manual_payment_approved: false,
-    })
-    .select()
-    .single();
+      product_id: vi.productId,
+      variant_id: vi.variantId,
+      product_name: vi.productName,
+      variant_name: vi.variantName,
+      price: vi.price,
+      quantity: vi.quantity,
+      image_url: vi.imageUrl,
+      line_total: vi.lineTotal,
+    }));
 
+    const { error: itemsInsertErr } = await supabase.from("order_items").insert(itemsToInsert);
+    if (itemsInsertErr) {
+      console.error("Order items insert error:", itemsInsertErr);
+    }
 
-  if (orderInsertErr || !newOrder) {
-    console.error("Order insert error:", orderInsertErr);
-    return NextResponse.json(
-      { error: "Failed to place order. Please check database configuration." },
-      { status: 500, headers: { "Access-Control-Allow-Origin": "*" } }
-    );
-  }
-
-  // Insert Order Items
-  const itemsToInsert = validatedItems.map((vi) => ({
-    order_id: newOrder.id,
-    store_id: store.id,
-    product_id: vi.productId,
-    variant_id: vi.variantId,
-    product_name: vi.productName,
-    variant_name: vi.variantName,
-    price: vi.price,
-    quantity: vi.quantity,
-    image_url: vi.imageUrl,
-    line_total: vi.lineTotal,
-  }));
-
-  const { error: itemsInsertErr } = await supabase.from("order_items").insert(itemsToInsert);
-  if (itemsInsertErr) {
-    console.error("Order items insert error:", itemsInsertErr);
-  }
-
-  // Decrement Stock (Atomic using Optimistic Concurrency Control)
-  for (const vi of validatedItems) {
-    if (vi.stockTrackingEnabled && vi.productId) {
-      await adjustProductStockAtomic(supabase, vi.productId, -vi.quantity);
+    // Decrement Variant or Product Stock atomically
+    for (const vi of validatedItems) {
+      if (vi.variantId) {
+        await adjustVariantStockAtomic(supabase, vi.variantId, -vi.quantity);
+      } else if (vi.stockTrackingEnabled && vi.productId) {
+        await adjustProductStockAtomic(supabase, vi.productId, -vi.quantity);
+      }
     }
   }
 
@@ -491,9 +550,9 @@ export async function POST(
       .eq("id", customerProfileId);
   }
 
-  // 1. Prepare comprehensive notification payload for ZEDOT Mobile App & Owner Dashboard
+  // 1. Prepare comprehensive notification payload for Axes Hub Dashboard
   const itemsSummaryText = validatedItems
-    .map((item, idx) => `${idx + 1}. ${item.productName}${item.variantName ? ` (${item.variantName})` : ""} x ${item.quantity} = $${item.lineTotal}`)
+    .map((item, idx) => `${idx + 1}. ${item.productName}${item.variantName ? ` (${item.variantName})` : ""} x ${item.quantity} = ${formatStoreAmount(item.lineTotal)}`)
     .join("\n");
 
   const comprehensiveNotificationMessage = `New Order Placed: ${orderCode}
@@ -502,8 +561,8 @@ Phone: ${customerPhone.trim()}
 Email: ${customerEmail?.trim() || "Not provided"}
 Address: ${shippingAddress.trim()}, ${city.trim()}${province ? `, ${province.trim()}` : ""}
 Payment Method: ${paymentMethod}
-Subtotal: $${subtotal} | Shipping: $${shippingFee} | Discount: $${discountAmount}
-Total Amount: $${totalPrice}
+Subtotal: ${formatStoreAmount(subtotal)} | Shipping: ${formatStoreAmount(shippingFee)} | Discount: ${formatStoreAmount(discountAmount)}
+Total Amount: ${formatStoreAmount(totalPrice)}
 
 Ordered Products:
 ${itemsSummaryText}`;
@@ -511,23 +570,25 @@ ${itemsSummaryText}`;
   // Insert notification for store owner
   await supabase.from("store_notifications").insert({
     store_id: store.id,
-    title: `⚡ New Order ${orderCode} Received ($${totalPrice})`,
+    title: `⚡ New Order ${orderCode} Received (${formatStoreAmount(totalPrice)})`,
     message: comprehensiveNotificationMessage,
     type: "order_created",
     link: newOrder.id,
     is_read: false,
   });
 
-  // Also broadcast to realtime channel for instant mobile sound and UI alert
+  // Also broadcast strictly on this store's isolated realtime channel
   try {
-    const channel = supabase.channel("zainaxes-owner-live");
+    const channel = supabase.channel(`store-orders-${store.id}`);
     await channel.send({
       type: "broadcast",
       event: "ORDER_CREATED",
       payload: {
         id: newOrder.order_code,
         storeId: store.id,
+        storeSlug: store.slug,
         storeName: store.name,
+        currency: storeCurrency,
         client: {
           name: customerName.trim(),
           business: store.name,
@@ -537,6 +598,7 @@ ${itemsSummaryText}`;
         },
         purchase: {
           plan: store.name,
+          currency: storeCurrency,
           amountDueToday: totalPrice,
           deliveryOptionId: "standard",
           paymentMethod: paymentMethod,
@@ -550,7 +612,7 @@ ${itemsSummaryText}`;
             image: it.imageUrl
           }))
         },
-        status: "Payment Review",
+        status: isManualPayment ? "Pending Payment" : "Awaiting Gateway Confirmation",
         createdAt: newOrder.created_at,
       },
     });

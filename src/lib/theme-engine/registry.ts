@@ -1,7 +1,7 @@
 /**
- * ZEDOT SECTION & BLOCK REGISTRY
+ * Axes Hub SECTION & BLOCK REGISTRY
  * 
- * Formal definitions for all production sections and blocks supported by Zedot themes.
+ * Formal definitions for all production sections and blocks supported by Axes Hub themes.
  */
 
 import { SectionDefinition } from "./types";
@@ -167,7 +167,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
     description: "Bold typography statement celebrating the brand ethos.",
     settings: [
       { id: "quote", type: "textarea", label: "Quote Text", default: "“Luxury is not about excess. It is about precision, restraint, and the confidence to leave what is unnecessary behind.”" },
-      { id: "author", type: "text", label: "Author / Attribution", default: "ZEDOT Design Atelier" },
+      { id: "author", type: "text", label: "Author / Attribution", default: "Axes Hub Design Atelier" },
       { id: "themeMode", type: "select", label: "Color Treatment", default: "dark", options: [{ label: "Dark Noir", value: "dark" }, { label: "Clean Muted", value: "muted" }] },
     ],
   },
@@ -183,7 +183,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
     settings: [
       { id: "heading", type: "text", label: "Promo Heading", default: "SEASONAL ARCHIVE RELEASE" },
       { id: "discountText", type: "text", label: "Discount Offer", default: "UP TO 40% OFF SELECT ESSENTIALS" },
-      { id: "promoCode", type: "text", label: "Voucher Code", default: "ZEDOT40" },
+      { id: "promoCode", type: "text", label: "Voucher Code", default: "AXESHUB40" },
       { id: "targetDate", type: "text", label: "End Date (YYYY-MM-DD)", default: "2026-12-31" },
       { id: "ctaText", type: "text", label: "Button Text", default: "Shop Archive Sale" },
       { id: "ctaLink", type: "text", label: "Button Link", default: "#catalog" },
@@ -278,7 +278,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
     category: "footer",
     description: "Brand links, customer care, policy navigation, social handles, and copyright.",
     settings: [
-      { id: "aboutText", type: "textarea", label: "Brand Summary", default: "ZEDOT delivers architectural silhouettes, curated craftsmanship, and commerce built in." },
+      { id: "aboutText", type: "textarea", label: "Brand Summary", default: "Axes Hub delivers architectural silhouettes, curated craftsmanship, and commerce built in." },
       { id: "col1Title", type: "text", label: "Column 1 Title", default: "Explore" },
       { id: "col1Links", type: "textarea", label: "Column 1 Links", default: "Catalogue, New Drops, Best Sellers, Lookbook" },
       { id: "col2Title", type: "text", label: "Column 2 Title", default: "Client Care" },

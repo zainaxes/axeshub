@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { exitStoreManagement } from "@/app/dashboard/admin/stores/actions";
 import { OrderSoundAlert } from "@/components/order-sound-alert";
 import { LogoutButton } from "@/components/logout-button";
 import { GlobalCommandPalette } from "@/components/global-command-palette";
-import { SidekickDrawer } from "@/components/sidekick-drawer";
+import { AxesAgentTopNotifications } from "@/components/axes-agent/AxesAgentTopNotifications";
 import {
   Home,
   ShoppingBag,
@@ -22,7 +22,6 @@ import {
   Boxes,
   Headphones,
   BarChart3,
-  Zap,
   Globe,
   CreditCard,
   Settings,
@@ -30,99 +29,57 @@ import {
   Search,
   ExternalLink,
   Bell,
-  Sparkles,
   Building2,
   Eye,
+  ArrowLeft,
+  LayoutTemplate,
+  Sliders,
 } from "lucide-react";
 
 interface NavigationProps {
   isSuperAdmin?: boolean;
   isManagingStore?: boolean;
+  storeId?: string;
   storeName?: string;
   storeSlug?: string;
 }
 
 const mainNavItems = [
-  {
-    label: "Home",
-    href: "/dashboard",
-    icon: Home,
-  },
-  {
-    label: "Orders",
-    href: "/dashboard/orders",
-    icon: ShoppingBag,
-  },
-  {
-    label: "Products",
-    href: "/dashboard/products",
-    icon: Tag,
-  },
-  {
-    label: "Categories",
-    href: "/dashboard/categories",
-    icon: FolderTree,
-  },
-  {
-    label: "Customers",
-    href: "/dashboard/customers",
-    icon: Users,
-  },
-  {
-    label: "Discounts",
-    href: "/dashboard/discounts",
-    icon: BadgePercent,
-  },
-  {
-    label: "Upsells",
-    href: "/dashboard/upsells",
-    icon: TrendingUp,
-  },
-  {
-    label: "Reviews",
-    href: "/dashboard/reviews",
-    icon: Star,
-  },
-  {
-    label: "Marketing",
-    href: "/dashboard/marketing",
-    icon: Megaphone,
-  },
-  {
-    label: "Loyalty",
-    href: "/dashboard/loyalty",
-    icon: Award,
-  },
-  {
-    label: "Bundles",
-    href: "/dashboard/bundles",
-    icon: Boxes,
-  },
-  {
-    label: "Support",
-    href: "/dashboard/support",
-    icon: Headphones,
-  },
-  {
-    label: "Analytics",
-    href: "/dashboard/analytics",
-    icon: BarChart3,
-  },
-  {
-    label: "ZED Studio",
-    href: "/dashboard/zed",
-    icon: Zap,
-  },
+  { label: "Home", href: "/dashboard", icon: Home },
+  { label: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
+  { label: "Products", href: "/dashboard/products", icon: Tag },
+  { label: "Categories", href: "/dashboard/categories", icon: FolderTree },
+  { label: "Customers", href: "/dashboard/customers", icon: Users },
+  { label: "Discounts", href: "/dashboard/discounts", icon: BadgePercent },
+  { label: "Upsells", href: "/dashboard/upsells", icon: TrendingUp },
+  { label: "Reviews", href: "/dashboard/reviews", icon: Star },
+  { label: "Marketing", href: "/dashboard/marketing", icon: Megaphone },
+  { label: "Loyalty", href: "/dashboard/loyalty", icon: Award },
+  { label: "Bundles", href: "/dashboard/bundles", icon: Boxes },
+  { label: "Support", href: "/dashboard/support", icon: Headphones },
+  { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
 ];
 
 export function DashboardTopBar({
+  storeId = "",
   storeName = "My Store",
   storeSlug = "",
   isSuperAdmin = false,
   isManagingStore = false,
 }: NavigationProps) {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [isSidekickOpen, setIsSidekickOpen] = useState(false);
+
+  useEffect(() => {
+    function handleShortcut(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, []);
+
   const initials = storeName
     ? storeName
         .split(" ")
@@ -134,122 +91,89 @@ export function DashboardTopBar({
 
   return (
     <>
-      <header className="h-[52px] w-full bg-[#111111] border-b border-[#222222] px-4 flex items-center justify-between text-white shrink-0 z-40 select-none">
-        {/* Left: Logo & Store Switcher */}
-        <div className="flex items-center gap-3 min-w-[200px]">
+      <header className="h-14 w-full bg-[#101214] border-b border-white/10 px-4 flex items-center justify-between text-[#ffffff] shrink-0 z-40 select-none">
+        {/* Left: Logo & Store Identifier */}
+        <div className="flex items-center gap-3 min-w-[180px]">
           <Link
             href={isSuperAdmin && !isManagingStore ? "/dashboard/admin/stores" : "/dashboard"}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 hover:opacity-85 transition-opacity"
           >
-            <div className="w-7 h-7 rounded-full overflow-hidden border border-white/20 flex items-center justify-center shadow-xs">
-              <img src="/zedot-logo.png" alt="ZEDOT" className="w-full h-full object-cover" />
-            </div>
-            <span className="font-semibold text-sm tracking-tight text-white/95 hidden sm:inline">
-              ZEDOT
+            <span className="w-7 h-7 rounded-md overflow-hidden border border-white/15 bg-[#000000] flex items-center justify-center shrink-0">
+              <img src="/axes-hub-logo.png" alt="Axes Hub" className="w-full h-full object-cover" />
+            </span>
+            <span className="font-medium text-sm tracking-[-0.01em] text-[#ffffff] hidden sm:inline">
+              Axes Hub
             </span>
           </Link>
 
-          {/* Store Identifier Pill with static active status dot */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/15 border border-white/15 text-white/90 text-xs font-medium cursor-pointer transition-colors max-w-[160px]">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+          <div className="flex items-center gap-2 h-8 px-2.5 rounded-lg bg-[#1b1e22] border border-white/10 text-[#ffffff] text-xs font-medium max-w-[168px]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#006b6b] shrink-0" />
             <span className="truncate">{storeName}</span>
-            <ChevronDown className="w-3 h-3 text-white/60 ml-0.5 shrink-0" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#9b989f] shrink-0 stroke-[1.5]" />
           </div>
 
           {isSuperAdmin && (
-            <span className="hidden lg:inline-flex items-center rounded bg-white/10 px-2 py-0.5 text-[10px] font-bold text-white border border-white/20">
-              SUPER ADMIN
+            <span className="hidden lg:inline-flex items-center rounded-md bg-[#1b1e22] px-2 py-0.5 text-xs font-normal text-[#c8c2cf] border border-white/10">
+              Super admin
             </span>
           )}
         </div>
 
-        {/* Center: Search Bar */}
+        {/* Center: Search Trigger */}
         <div className="flex-1 max-w-md mx-4 hidden md:block">
           <button
             type="button"
             onClick={() => setIsCommandPaletteOpen(true)}
-            className="relative flex items-center w-full text-left group"
+            className="relative flex items-center w-full h-8 px-3 rounded-lg bg-[#1b1e22] hover:bg-[#23272c] border border-white/10 text-left transition-colors cursor-pointer group"
           >
-            <div className="absolute left-3 text-white/50 group-hover:text-white/80 pointer-events-none transition-colors">
-              <Search className="w-3.5 h-3.5" />
-            </div>
-            <div className="w-full h-8 pl-8 pr-16 text-xs text-white/70 group-hover:text-white bg-white/10 hover:bg-white/15 border border-white/15 focus:border-white/40 rounded-lg flex items-center transition-all shadow-inner">
-              Search orders, products, customers...
-            </div>
-            <div className="absolute right-2 flex items-center pointer-events-none">
-              <kbd className="px-1.5 py-0.5 text-[10px] font-mono text-white/50 bg-white/10 rounded border border-white/15">
-                Ctrl K
-              </kbd>
-            </div>
+            <Search className="w-3.5 h-3.5 text-[#9b989f] group-hover:text-[#ffffff] shrink-0 stroke-[1.5] mr-2" />
+            <span className="text-xs text-[#9b989f] group-hover:text-[#ffffff] flex-1">
+              Search
+            </span>
+            <kbd className="px-1.5 py-0.5 text-[11px] font-mono text-[#c8c2cf] bg-[#000000] rounded border border-white/10">
+              Ctrl K
+            </kbd>
           </button>
         </div>
 
-        {/* Right: Actions, View Store, Alerts, Sidekick, Profile */}
-        <div className="flex items-center gap-2.5 min-w-[200px] justify-end">
-          {/* Sidekick Assistant Trigger */}
-          <button
-            type="button"
-            onClick={() => setIsSidekickOpen(true)}
-            title="Open Zed Store Agent"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition-colors shadow-xs"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span className="hidden lg:inline">Zed</span>
-          </button>
-
-          {/* Prominent "View Store" Button */}
+        {/* Right: View Store, Alerts, Profile */}
+        <div className="flex items-center gap-2 min-w-[180px] justify-end">
           {storeSlug && (
             <a
               href={`/s/${storeSlug}`}
               target="_blank"
               rel="noopener noreferrer"
-              title="Open customer storefront in new tab"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-medium transition-colors shadow-xs"
+              title="Open customer storefront"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#1b1e22] hover:bg-[#23272c] border border-white/10 text-[#ffffff] text-xs font-medium transition-colors"
             >
-              <Eye className="w-3.5 h-3.5 text-white/80" />
+              <Eye className="w-3.5 h-3.5 text-[#c8c2cf] stroke-[1.5]" />
               <span className="hidden sm:inline">View store</span>
-              <ExternalLink className="w-3 h-3 text-white/60 ml-0.5" />
+              <ExternalLink className="w-3 h-3 text-[#9b989f] stroke-[1.5]" />
             </a>
           )}
 
-          {/* Order Audio Sound Alert Indicator */}
-          <OrderSoundAlert storeSlug={storeSlug} />
+          <OrderSoundAlert storeId={storeId} storeSlug={storeSlug} />
 
-          {/* Notification Bell */}
-          <button
-            aria-label="Notifications"
-            className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white/70 hover:text-white transition-colors"
-          >
-            <Bell className="w-4 h-4" />
-          </button>
+          <AxesAgentTopNotifications />
 
-          {/* Store Avatar & Logout */}
-          <div className="flex items-center gap-2 pl-1 border-l border-white/15">
+          <div className="flex items-center gap-2 pl-2 border-l border-white/10">
             <div
               title={storeName}
-              className="w-7 h-7 rounded-full bg-neutral-800 border border-neutral-700 text-white font-bold text-[11px] flex items-center justify-center shadow-xs"
+              className="w-7 h-7 rounded-md bg-[#1b1e22] border border-white/15 text-[#ffffff] font-mono font-medium text-[11px] flex items-center justify-center"
             >
               {initials}
             </div>
-            <div className="hidden sm:block text-xs font-medium text-white/80">
+            <div className="hidden sm:block text-xs text-[#c8c2cf]">
               <LogoutButton />
             </div>
           </div>
         </div>
       </header>
 
-      {/* Global Command Palette Dialog */}
-      <GlobalCommandPalette 
-        isOpen={isCommandPaletteOpen} 
-        onClose={() => setIsCommandPaletteOpen(false)} 
-        storeSlug={storeSlug} 
-      />
-
-      {/* Sidekick AI Drawer */}
-      <SidekickDrawer
-        isOpen={isSidekickOpen}
-        onClose={() => setIsSidekickOpen(false)}
-        storeName={storeName}
+      <GlobalCommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        storeSlug={storeSlug}
       />
     </>
   );
@@ -270,130 +194,183 @@ export function Sidebar({
   }
 
   return (
-    <aside className="hidden md:flex md:w-56 md:flex-col shrink-0 bg-[#f7f7f4] border-r border-border select-none">
-      {/* Super Admin Back Banner */}
+    <aside className="hidden md:flex md:w-60 md:flex-col shrink-0 bg-[#c8c2cf] border-r border-black/12 select-none">
       {isSuperAdmin && isManagingStore && (
-        <div className="p-3 border-b border-border bg-neutral-100/60">
+        <div className="p-3 border-b border-black/12">
           <button
             onClick={handleExit}
-            className="w-full flex items-center gap-1.5 rounded-md border border-border bg-white px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-neutral-50 transition-colors shadow-2xs"
+            className="w-full h-8 flex items-center gap-2 rounded-lg border border-black/15 bg-[#ffffff] px-2.5 text-xs font-medium text-[#101214] hover:bg-[#f3f3f3] transition-colors cursor-pointer"
           >
-            ← Exit to Master Control
+            <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5] text-[#4e4b52]" />
+            <span>Master control</span>
           </button>
         </div>
       )}
 
-      {/* Main Nav Links */}
-      <nav className="flex-1 px-2.5 py-3 space-y-0.5 overflow-y-auto">
-        {/* SUPER ADMIN MASTER VIEW */}
+      <nav className="flex-1 px-3 py-4 overflow-y-auto">
         {isSuperAdmin && !isManagingStore && (
-          <div className="space-y-1 mb-2">
+          <div className="space-y-1 mb-4">
             <Link
               href="/dashboard/admin/stores"
-              className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold bg-neutral-900 text-white transition-colors"
+              className="flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm font-medium bg-[#ffffff] text-[#101214] border border-black/12"
             >
-              <Building2 className="w-4 h-4 text-white" />
-              All Client Stores
+              <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#101214]">
+                <Building2 className="w-4 h-4 stroke-[1.5]" />
+              </span>
+              <span>All client stores</span>
+            </Link>
+            <Link
+              href="/dashboard/admin/errors"
+              className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
+                pathname.startsWith("/dashboard/admin/errors")
+                  ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
+                  : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214]"
+              }`}
+            >
+              <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+                <BarChart3 className="w-4 h-4 stroke-[1.5]" />
+              </span>
+              <span>Error monitor</span>
             </Link>
           </div>
         )}
 
-        {/* Regular Store Nav Items */}
-        {(!isSuperAdmin || isManagingStore) &&
-          mainNavItems.map((item) => {
-            const Icon = item.icon;
-            const isActive =
-              item.href === "/dashboard"
-                ? pathname === "/dashboard"
-                : pathname.startsWith(item.href);
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
-                  isActive
-                    ? "bg-neutral-200/80 text-foreground font-semibold shadow-2xs"
-                    : "text-neutral-700 hover:bg-neutral-200/50 hover:text-foreground font-[450]"
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${isActive ? "text-foreground" : "text-neutral-600"}`} />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-
-        {/* Sales Channels Group */}
         {(!isSuperAdmin || isManagingStore) && (
-          <div className="pt-3 mt-2 border-t border-border">
-            <div className="px-2.5 pb-1 text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+          <div className="space-y-1">
+            {mainNavItems.map((item) => {
+              const Icon = item.icon;
+              const isActive =
+                item.href === "/dashboard"
+                  ? pathname === "/dashboard"
+                  : pathname.startsWith(item.href);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
+                    isActive
+                      ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
+                      : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] font-normal border border-transparent"
+                  }`}
+                >
+                  <span
+                    className={`w-4 h-4 flex items-center justify-center shrink-0 ${
+                      isActive ? "text-[#101214]" : "text-[#4e4b52]"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 stroke-[1.5]" />
+                  </span>
+                  <span className="truncate">{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+
+        {(!isSuperAdmin || isManagingStore) && (
+          <div className="mt-6 pt-4 border-t border-black/12">
+            <div className="px-2.5 mb-2 text-xs font-medium text-[#4e4b52]">
               Sales channels
             </div>
 
-            {/* Online Store & Theme Customizer */}
-            <div className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] text-neutral-700 hover:bg-neutral-200/50 transition-colors group">
-              <Link
-                href="/dashboard/theme"
-                className={`flex items-center gap-2.5 font-[450] flex-1 ${
-                  pathname === "/dashboard/theme" ? "font-semibold text-foreground" : "text-neutral-700 group-hover:text-foreground"
+            <div className="space-y-1">
+              <a
+                href="/builder"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between h-9 rounded-lg px-2.5 text-sm transition-colors text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+                    <LayoutTemplate className="w-4 h-4 stroke-[1.5]" />
+                  </span>
+                  <span className="truncate">Page builder</span>
+                </span>
+                <ExternalLink className="w-3 h-3 shrink-0 text-[#4e4b52]" />
+              </a>
+
+              <div
+                className={`flex items-center justify-between h-9 rounded-lg px-2.5 text-sm transition-colors ${
+                  pathname.startsWith("/dashboard/theme")
+                    ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
+                    : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
                 }`}
               >
-                <Globe className="w-4 h-4 text-neutral-600" />
-                <span>Online Store</span>
-              </Link>
-              {storeSlug && (
-                <a
-                  href={`/s/${storeSlug}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="View live storefront"
-                  className="p-1 rounded hover:bg-neutral-200 text-muted-foreground hover:text-foreground"
+                <Link
+                  href="/dashboard/theme"
+                  className="flex items-center gap-2.5 flex-1 min-w-0"
                 >
-                  <Eye className="w-3.5 h-3.5" />
-                </a>
-              )}
+                  <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+                    <Globe className="w-4 h-4 stroke-[1.5]" />
+                  </span>
+                  <span className="truncate">Online store</span>
+                </Link>
+                {storeSlug && (
+                  <a
+                    href={`/s/${storeSlug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View live storefront"
+                    className="p-1 rounded-md hover:bg-[#f3f3f3] text-[#4e4b52] hover:text-[#101214]"
+                  >
+                    <Eye className="w-3.5 h-3.5 stroke-[1.5]" />
+                  </a>
+                )}
+              </div>
+
+              <Link
+                href="/dashboard/pos"
+                className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
+                  pathname.startsWith("/dashboard/pos")
+                    ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
+                    : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
+                }`}
+              >
+                <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+                  <CreditCard className="w-4 h-4 stroke-[1.5]" />
+                </span>
+                <span className="truncate">Point of sale</span>
+              </Link>
             </div>
-
-            {/* Point of Sale (POS) Channel */}
-            <Link
-              href="/dashboard/pos"
-              className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
-                pathname.startsWith("/dashboard/pos")
-                  ? "bg-neutral-200/80 text-foreground font-semibold shadow-2xs"
-                  : "text-neutral-700 hover:bg-neutral-200/50 hover:text-foreground font-[450]"
-              }`}
-            >
-              <CreditCard className="w-4 h-4 text-neutral-600" />
-              <span>Point of Sale</span>
-            </Link>
-
-            {/* Shopify Polaris Architecture Suite */}
-            <Link
-              href="/shopify-preview"
-              className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
-                pathname === "/shopify-preview"
-                  ? "bg-[#008060] text-white font-semibold shadow-2xs"
-                  : "text-emerald-800 hover:bg-emerald-100/60 font-semibold"
-              }`}
-            >
-              <Sparkles className="w-4 h-4 text-emerald-600" />
-              <span>Polaris Suite ⚡</span>
-            </Link>
           </div>
         )}
       </nav>
 
-      {/* Bottom: Settings */}
-      <div className="p-2 border-t border-border space-y-1">
+      <div className="p-3 border-t border-black/12 space-y-1">
+        {(!isSuperAdmin || isManagingStore) && (
+          <Link
+            href="/dashboard/axes-agent/settings"
+            className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
+              pathname.startsWith("/dashboard/axes-agent/settings")
+                ? "bg-[#101214] text-[#ffffff] font-medium border border-[#101214]"
+                : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
+            }`}
+          >
+            <span
+              className={`w-4 h-4 flex items-center justify-center shrink-0 ${
+                pathname.startsWith("/dashboard/axes-agent/settings")
+                  ? "text-[#ffffff]"
+                  : "text-[#4e4b52]"
+              }`}
+            >
+              <Sliders className="w-4 h-4 stroke-[1.5]" />
+            </span>
+            <span className="truncate">Axes Agent Settings</span>
+          </Link>
+        )}
+
         <Link
           href="/dashboard/settings"
-          className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
-            pathname === "/dashboard/settings"
-              ? "bg-neutral-200/80 text-foreground font-semibold"
-              : "text-neutral-800 hover:bg-neutral-200/50 font-[450]"
+          className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
+            pathname.startsWith("/dashboard/settings")
+              ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
+              : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
           }`}
         >
-          <Settings className="w-4 h-4 text-neutral-700" />
+          <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+            <Settings className="w-4 h-4 stroke-[1.5]" />
+          </span>
           <span>Settings</span>
         </Link>
       </div>
@@ -401,13 +378,11 @@ export function Sidebar({
   );
 }
 
-export function MobileNav({
-  storeSlug = "",
-}: NavigationProps) {
+export function MobileNav({ storeSlug = "" }: NavigationProps) {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t border-neutral-800 bg-[#111111] text-white">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t border-white/10 bg-[#101214] text-[#ffffff]">
       {mainNavItems.slice(0, 5).map((item) => {
         const Icon = item.icon;
         const isActive =
@@ -419,12 +394,12 @@ export function MobileNav({
           <Link
             key={item.href}
             href={item.href}
-            className={`flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium transition-colors ${
-              isActive ? "text-white font-semibold" : "text-white/60 hover:text-white"
+            className={`flex flex-1 flex-col items-center justify-center gap-1 h-14 text-[11px] font-medium transition-colors ${
+              isActive ? "text-[#ffffff]" : "text-[#9b989f] hover:text-[#ffffff]"
             }`}
           >
-            <Icon className="w-4 h-4" />
-            <span className="truncate max-w-[55px]">{item.label}</span>
+            <Icon className="w-4 h-4 stroke-[1.5]" />
+            <span className="truncate max-w-[60px]">{item.label}</span>
           </Link>
         );
       })}
@@ -433,10 +408,10 @@ export function MobileNav({
           href={`/s/${storeSlug}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium text-white/90 hover:text-white"
+          className="flex flex-1 flex-col items-center justify-center gap-1 h-14 text-[11px] font-medium text-[#b0a99d] hover:text-[#efe9de]"
         >
-          <ExternalLink className="w-4 h-4" />
-          <span>Store ↗</span>
+          <ExternalLink className="w-4 h-4 stroke-[1.5]" />
+          <span>Store</span>
         </a>
       )}
     </nav>

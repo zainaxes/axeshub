@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Layers, Compass, TrendingUp } from "lucide-react";
+import { ChevronRight, Layers } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 import { PublicCategory } from "@/lib/types";
@@ -24,40 +24,41 @@ export function ShopSection({
   const storeSlug = commerce.store.slug;
   const categories = commerce.categories || [];
 
-  // ─────────────────────────────────────────────────────────────
   // 1. SHOP HUB HEADER & DEPARTMENT STRIP
-  // ─────────────────────────────────────────────────────────────
   if (type === "shop-hub-header") {
-    const title = settings.title || "Curated Shopping Hub";
+    const title = settings.title || "Curated shopping hub";
     const subtitle = settings.subtitle || "Browse departments, capsule drops, and seasonal collections.";
     const showCampaignBanner = settings.showCampaignBanner !== false;
-    const bannerText = settings.bannerText || "SPRING / SUMMER 2026 CAPSULE AVAILABLE NOW";
+    const bannerText = settings.bannerText || "Spring / Summer 2026 collection available";
 
     return (
-      <section className="w-full py-10 sm:py-16 bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+      <section className="w-full py-10 sm:py-16 bg-[#f7f6f2] border-b border-[#e4e2da]">
         <div
           className="mx-auto px-4 sm:px-6 lg:px-8"
           style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
         >
           {showCampaignBanner && (
             <div
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-4"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-4"
               style={{
                 backgroundColor: `${globalSettings.colors.accent}15`,
                 color: globalSettings.colors.accent,
               }}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <span
+                className="w-1.5 h-1.5 rounded-full"
+                style={{ backgroundColor: globalSettings.colors.accent }}
+              />
               <span>{bannerText}</span>
             </div>
           )}
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
+              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#1a1917]">
                 {title}
               </h1>
-              <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-600 max-w-xl">
+              <p className="mt-2 text-sm sm:text-base text-[#5c5952] max-w-xl">
                 {subtitle}
               </p>
             </div>
@@ -65,10 +66,10 @@ export function ShopSection({
             <div className="flex items-center gap-3">
               <Link
                 href={`/s/${storeSlug}/products`}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md text-xs font-medium bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
               >
-                <span>Browse All Products</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Browse all products</span>
+                <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
               </Link>
             </div>
           </div>
@@ -77,14 +78,12 @@ export function ShopSection({
     );
   }
 
-  // ─────────────────────────────────────────────────────────────
   // 2. DEPARTMENT TILES / CATEGORY SPOTLIGHT
-  // ─────────────────────────────────────────────────────────────
-  const heading = settings.heading || "Featured Departments";
+  const heading = settings.heading || "Featured departments";
   const columns = settings.columns === "3" ? "md:grid-cols-3" : "md:grid-cols-4";
 
   return (
-    <section className="w-full py-12 sm:py-20">
+    <section className="w-full py-12 sm:py-20 bg-[#fdfcf9]">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
@@ -92,36 +91,37 @@ export function ShopSection({
         <div className="flex items-center justify-between mb-8">
           <div>
             <span
-              className="text-xs font-bold uppercase tracking-widest block mb-1"
+              className="text-xs font-medium block mb-1"
               style={{ color: globalSettings.colors.accent }}
             >
-              CURATED SELECTIONS
+              Curated selections
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#1a1917]">
               {heading}
             </h2>
           </div>
           <Link
             href={`/s/${storeSlug}/products`}
-            className="text-xs font-semibold text-neutral-600 dark:text-neutral-600 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1"
+            className="text-xs font-medium text-[#5c5952] hover:text-[#1a1917] flex items-center gap-1 transition-colors"
           >
-            <span>View All</span>
-            <ArrowRight className="w-3 h-3" />
+            <span>View all</span>
+            <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
         {categories.length === 0 ? (
-          <div className="p-8 text-center bg-neutral-50 dark:bg-neutral-800/50 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700">
-            <Layers className="w-10 h-10 mx-auto text-neutral-600 mb-2" />
-            <p className="text-sm font-medium text-neutral-600 dark:text-neutral-700">
+          <div className="p-8 text-center bg-[#f7f6f2] rounded-lg border border-dashed border-[#dcd9cf]">
+            <Layers className="w-10 h-10 mx-auto text-[#68645b] mb-2" strokeWidth={1.5} />
+            <p className="text-sm font-medium text-[#5c5952]">
               No categories configured yet.
             </p>
             <Link
               href={`/s/${storeSlug}/products`}
-              className="mt-3 inline-block text-xs font-bold hover:underline"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-medium hover:underline"
               style={{ color: globalSettings.colors.accent }}
             >
-              Explore all products →
+              <span>Explore all products</span>
+              <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         ) : (
@@ -130,26 +130,26 @@ export function ShopSection({
               <Link
                 key={cat.id}
                 href={`/s/${storeSlug}/collections/${cat.slug}`}
-                className="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-neutral-100 dark:bg-neutral-800 flex flex-col justify-end p-5 transition-transform hover:-translate-y-1 shadow-xs"
+                className="group relative rounded-lg border border-[#e4e2da] overflow-hidden aspect-[4/5] bg-[#efeee8] flex flex-col justify-end p-5 transition-colors"
               >
                 {cat.imageUrl ? (
                   <img
                     src={cat.imageUrl}
                     alt={cat.name}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="absolute inset-0 w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-gradient-to-tr from-neutral-900 via-neutral-800 to-neutral-700" />
+                  <div className="absolute inset-0 bg-[#161513]" />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/85 via-[#161513]/30 to-transparent" />
 
-                <div className="relative z-10 text-white">
-                  <h3 className="text-lg font-bold tracking-tight uppercase group-hover:text-neutral-200 transition-colors">
+                <div className="relative z-10 text-[#efe9de]">
+                  <h3 className="text-lg font-semibold tracking-tight text-white">
                     {cat.name}
                   </h3>
-                  <p className="text-xs text-neutral-700 mt-1 flex items-center gap-1 opacity-90 group-hover:opacity-100">
-                    <span>Shop Collection</span>
-                    <ArrowRight className="w-3 h-3 transform group-hover:translate-x-1 transition-transform" />
+                  <p className="text-xs text-[#efe9de]/90 mt-1 flex items-center gap-1">
+                    <span>Shop collection</span>
+                    <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </p>
                 </div>
               </Link>

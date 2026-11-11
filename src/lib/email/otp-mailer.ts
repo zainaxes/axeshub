@@ -1,5 +1,74 @@
 import nodemailer from "nodemailer";
 
+export interface TransactionalEmailParams {
+  toEmail: string;
+  fromName: string;
+  subject: string;
+  htmlContent: string;
+}
+
+export async function sendTransactionalEmail({
+  toEmail,
+  fromName,
+  subject,
+  htmlContent,
+}: TransactionalEmailParams): Promise<{ delivered: boolean; provider: string; error?: string }> {
+  const fromEmail = process.env.SMTP_FROM_EMAIL || "no-reply@axeshub.zainaxes.com";
+  const smtpPassword = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASSWORD;
+  const resendApiKey = process.env.RESEND_API_KEY;
+
+  if (smtpPassword) {
+    try {
+      const transporter = nodemailer.createTransport({
+        service: process.env.SMTP_SERVICE || "gmail",
+        auth: {
+          user: fromEmail,
+          pass: smtpPassword,
+        },
+      });
+
+      await transporter.sendMail({
+        from: `"${fromName}" <${fromEmail}>`,
+        to: toEmail,
+        subject,
+        html: htmlContent,
+      });
+
+      return { delivered: true, provider: "smtp" };
+    } catch (smtpErr: any) {
+      console.error("[EMAIL] SMTP send error:", smtpErr);
+    }
+  }
+
+  if (resendApiKey) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: `${fromName} <${fromEmail}>`,
+          to: [toEmail],
+          subject,
+          html: htmlContent,
+        }),
+      });
+
+      if (res.ok) {
+        return { delivered: true, provider: "resend" };
+      }
+      const errText = await res.text().catch(() => "");
+      console.warn("[EMAIL] Resend error:", errText);
+    } catch (resendErr: any) {
+      console.warn("[EMAIL] Resend dispatch error:", resendErr?.message);
+    }
+  }
+
+  return { delivered: false, provider: "none", error: "Email transport is not configured." };
+}
+
 interface SendOtpEmailParams {
   toEmail: string;
   storeName: string;
@@ -11,10 +80,6 @@ export async function sendCustomerOtpEmail({
   storeName,
   otpCode,
 }: SendOtpEmailParams): Promise<{ delivered: boolean; provider: string; error?: string }> {
-  const fromEmail = process.env.SMTP_FROM_EMAIL || "help.zyd@gmail.com";
-  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASSWORD;
-  const resendApiKey = process.env.RESEND_API_KEY;
-
   const htmlContent = `
     <!DOCTYPE html>
     <html>
@@ -46,63 +111,17 @@ export async function sendCustomerOtpEmail({
             This verification code is single-use and will expire in 10 minutes. If you did not request this code, you can safely ignore this email.
           </p>
           <div class="footer">
-            Sent by ${fromEmail} • Protected by ZEDOT Polaris System
+            Sent by ${storeName} via Axes Hub
           </div>
         </div>
       </body>
     </html>
   `;
 
-  // 1. Direct Gmail SMTP via Nodemailer
-  if (gmailAppPassword) {
-    try {
-      const transporter = nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-          user: fromEmail,
-          pass: gmailAppPassword,
-        },
-      });
-
-      await transporter.sendMail({
-        from: `"${storeName}" <${fromEmail}>`,
-        to: toEmail,
-        subject: `${otpCode} is your ${storeName} verification code`,
-        html: htmlContent,
-      });
-
-      console.log(`[AUTH-OTP] Sent email to ${toEmail} via Gmail (${fromEmail})`);
-      return { delivered: true, provider: "gmail-smtp" };
-    } catch (smtpErr: any) {
-      console.error("[AUTH-OTP] Gmail SMTP sending error:", smtpErr);
-    }
-  }
-
-  // 2. Resend API
-  if (resendApiKey) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendApiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: `${storeName} <${fromEmail}>`,
-          to: [toEmail],
-          subject: `${otpCode} is your ${storeName} verification code`,
-          html: htmlContent,
-        }),
-      });
-
-      if (res.ok) {
-        return { delivered: true, provider: "resend" };
-      }
-    } catch (resendErr) {
-      console.warn("Resend email delivery failed:", resendErr);
-    }
-  }
-
-  console.warn(`[AUTH-OTP] No SMTP password or API key configured. Email not dispatched to ${toEmail}`);
-  return { delivered: false, provider: "none", error: "SMTP credentials not configured" };
+  return sendTransactionalEmail({
+    toEmail,
+    fromName: storeName,
+    subject: `${otpCode} is your ${storeName} verification code`,
+    htmlContent,
+  });
 }

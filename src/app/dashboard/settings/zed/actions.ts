@@ -18,7 +18,7 @@ const DEFAULT_CONFIG: ZedStoreConfig = {
   mode: "mode_a_local",
   providerId: "local",
   hasKeyConfigured: false,
-  modelId: "gemini-3.8-flash",
+  modelId: "gemini-2.5-flash",
   requireHighRiskConfirmation: true,
   voiceEnabled: true,
 };
@@ -47,7 +47,7 @@ export async function getZedStoreConfig(): Promise<ZedStoreConfig> {
       providerId: zedData.providerId || "local",
       hasKeyConfigured: Boolean(key),
       maskedKey: masked,
-      modelId: zedData.modelId === "gemini-2.5-flash" ? "gemini-3.8-flash" : (zedData.modelId || "gemini-3.8-flash"),
+      modelId: zedData.modelId === "gemini-3.8-flash" ? "gemini-2.5-flash" : (zedData.modelId || "gemini-2.5-flash"),
       requireHighRiskConfirmation: zedData.requireHighRiskConfirmation ?? true,
       voiceEnabled: zedData.voiceEnabled ?? true,
     };
@@ -87,7 +87,7 @@ export async function saveZedStoreConfig(payload: {
       mode: payload.mode,
       providerId: payload.providerId,
       apiKey: payload.mode === "mode_a_local" ? "" : newKey,
-      modelId: payload.modelId === "gemini-2.5-flash" ? "gemini-3.8-flash" : (payload.modelId || "gemini-3.8-flash"),
+      modelId: payload.modelId === "gemini-3.8-flash" ? "gemini-2.5-flash" : (payload.modelId || "gemini-2.5-flash"),
       requireHighRiskConfirmation: payload.requireHighRiskConfirmation ?? true,
       voiceEnabled: payload.voiceEnabled ?? true,
       updated_at: new Date().toISOString(),
@@ -122,54 +122,14 @@ export async function testProviderApiKey(
   providerId: string,
   apiKey: string
 ): Promise<{ success: boolean; latencyMs?: number; message: string }> {
-  if (!apiKey || apiKey.length < 8) {
-    return { success: false, message: "Invalid API key length." };
-  }
-
-  const start = Date.now();
-  try {
-    if (providerId === "gemini") {
-      // Test with gemini-3.8-flash, with automatic fallback to gemini-2.0-flash / gemini-1.5-flash
-      const candidateModels = ["gemini-3.8-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
-      let lastErrText = "";
-      let matchedModel = "";
-
-      for (const model of candidateModels) {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: "ping" }] }],
-              generationConfig: { maxOutputTokens: 2 },
-            }),
-          }
-        );
-
-        if (res.ok) {
-          matchedModel = model;
-          break;
-        } else {
-          lastErrText = await res.text();
-        }
-      }
-
-      const latencyMs = Date.now() - start;
-
-      if (!matchedModel) {
-        return { success: false, latencyMs, message: `Provider error: ${lastErrText}` };
-      }
-
-      return {
-        success: true,
-        latencyMs,
-        message: `Connection successful! Latency: ${latencyMs}ms. Ready for store operations.`,
-      };
-    }
-
-    return { success: true, latencyMs: 120, message: "Provider key verified." };
-  } catch (err: any) {
-    return { success: false, message: `Network error: ${err.message}` };
-  }
+  const { discoverProviderModels } = await import("@/lib/axes-agent/models-discovery");
+  const res = await discoverProviderModels({
+    providerId: providerId as any,
+    apiKey,
+  });
+  return {
+    success: res.success,
+    latencyMs: res.latencyMs,
+    message: res.message,
+  };
 }

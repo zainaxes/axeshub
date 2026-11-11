@@ -2,14 +2,14 @@ import React from "react";
 import Link from "next/link";
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { redirect } from "next/navigation";
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  Users, 
-  MapPin, 
-  Receipt, 
-  Banknote, 
-  Sparkles
+import {
+  ArrowLeft,
+  ChevronRight,
+  Users,
+  MapPin,
+  Receipt,
+  Banknote,
+  ShieldCheck,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -40,41 +40,42 @@ export default async function PosSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F6F7] text-[#1A1A1A]">
+    <div className="min-h-screen bg-[#f7f6f2] text-[#1a1917]">
       {/* Header */}
-      <div className="bg-white border-b border-[#E1E3E5] px-6 py-4">
+      <div className="bg-[#fdfcf9] border-b border-[#e4e2da] px-6 py-4">
         <div className="max-w-4xl mx-auto flex items-center gap-3">
-          <Link 
+          <Link
             href="/dashboard/pos"
-            className="p-1.5 text-zinc-500 hover:text-zinc-800 rounded-lg hover:bg-zinc-100 transition-colors"
+            aria-label="Back to Point of Sale"
+            className="p-1.5 text-[#5c5952] hover:text-[#1a1917] rounded-lg hover:bg-[#efeee8] transition-colors"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
           </Link>
           <div>
-            <h1 className="text-xl font-bold text-zinc-900">Point of Sale settings</h1>
-            <p className="text-xs text-zinc-500">Configure retail staff, physical locations, receipts, and cash drawers</p>
+            <h1 className="text-lg font-semibold tracking-tight text-[#1a1917]">Point of Sale settings</h1>
+            <p className="text-xs text-[#5c5952]">Configure retail staff, physical locations, receipts, and cash drawers</p>
           </div>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-6 py-8 space-y-6">
         {/* Retail staff card */}
-        <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs overflow-hidden">
+        <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] overflow-hidden">
           <div className="p-5 flex items-start justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-9 h-9 rounded-lg bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] flex items-center justify-center shrink-0">
-                <Users className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-lg bg-[#efeee8] text-[#1a1917] border border-[#e4e2da] flex items-center justify-center shrink-0">
+                <Users className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-zinc-900">Retail staff</h3>
-                <p className="text-xs text-zinc-500 mt-1 max-w-lg leading-relaxed">
+                <h2 className="text-sm font-medium text-[#1a1917]">Retail staff</h2>
+                <p className="text-xs text-[#5c5952] mt-1 max-w-lg leading-relaxed">
                   Only staff with Point of Sale access permissions can log in to your retail registers and process in-person sales.
                 </p>
               </div>
             </div>
             <Link
               href="/dashboard/settings"
-              className="px-3 py-1.5 border border-[#D2D5D8] text-zinc-700 hover:bg-zinc-50 rounded-lg text-xs font-semibold shrink-0"
+              className="h-8 inline-flex items-center px-3 border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] rounded-lg text-xs font-medium shrink-0 transition-colors"
             >
               Manage staff
             </Link>
@@ -82,91 +83,93 @@ export default async function PosSettingsPage() {
         </div>
 
         {/* Locations card */}
-        <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs overflow-hidden">
+        <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] overflow-hidden">
           <div className="p-5 flex items-start justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-9 h-9 rounded-lg bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] flex items-center justify-center shrink-0">
-                <MapPin className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-lg bg-[#efeee8] text-[#1a1917] border border-[#e4e2da] flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-zinc-900">Locations</h3>
-                <p className="text-xs text-zinc-500 mt-1 max-w-lg leading-relaxed">
+                <h2 className="text-sm font-medium text-[#1a1917]">Locations</h2>
+                <p className="text-xs text-[#5c5952] mt-1 max-w-lg leading-relaxed">
                   Select which physical store branches use POS to fulfill orders and synchronize on-hand inventory levels in real time.
                 </p>
               </div>
             </div>
             <Link
               href="/dashboard/settings"
-              className="px-3 py-1.5 border border-[#D2D5D8] text-zinc-700 hover:bg-zinc-50 rounded-lg text-xs font-semibold shrink-0"
+              className="h-8 inline-flex items-center px-3 border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] rounded-lg text-xs font-medium shrink-0 transition-colors"
             >
               Manage locations
             </Link>
           </div>
         </div>
 
-        {/* Register & Cash Drawer Controls */}
-        <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#E1E3E5]">
-            <h2 className="text-sm font-semibold text-zinc-900">Register & Hardware Controls</h2>
+        {/* Register & cash drawer controls */}
+        <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#e4e2da]">
+            <h2 className="text-sm font-medium text-[#1a1917]">Register & hardware controls</h2>
           </div>
-          <div className="divide-y divide-[#E1E3E5]">
+          <div className="divide-y divide-[#e4e2da]">
             <Link
               href="/dashboard/pos/settings/cash-management"
-              className="p-5 flex items-center justify-between hover:bg-zinc-50/80 transition-colors group"
+              className="p-5 flex items-center justify-between hover:bg-[#f7f6f2] transition-colors group"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-lg bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] flex items-center justify-center shrink-0">
-                  <Banknote className="w-4 h-4" />
+                <div className="w-9 h-9 rounded-lg bg-[#efeee8] text-[#1a1917] border border-[#e4e2da] flex items-center justify-center shrink-0">
+                  <Banknote className="w-4 h-4" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-zinc-900 group-hover:text-black transition-colors flex items-center gap-2">
+                  <div className="text-sm font-medium text-[#1a1917] flex items-center gap-2">
                     Cash management
                     {settings?.reason_codes_enabled && (
-                      <span className="text-[10px] bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] px-2 py-0.5 rounded-full font-medium">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] bg-[#efeee8] text-[#166534] border border-[#dcd9cf] px-2 py-0.5 rounded-md font-medium">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                         Reason codes enabled
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-zinc-500 mt-0.5">
+                  <p className="text-xs text-[#5c5952] mt-0.5">
                     Track cash drawer balance, float variance, and require reasons for cash drawer openings.
                   </p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-zinc-700 group-hover:text-zinc-600 transition-colors" />
+              <ChevronRight className="w-4 h-4 text-[#68645b] group-hover:text-[#1a1917] transition-colors" strokeWidth={1.5} />
             </Link>
 
             <div className="p-5 flex items-center justify-between">
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-600 flex items-center justify-center shrink-0">
-                  <Receipt className="w-4 h-4" />
+                <div className="w-9 h-9 rounded-lg bg-[#efeee8] text-[#5c5952] border border-[#e4e2da] flex items-center justify-center shrink-0">
+                  <Receipt className="w-4 h-4" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-zinc-900">Printed receipts & customer display</div>
-                  <p className="text-xs text-zinc-500 mt-0.5">
+                  <div className="text-sm font-medium text-[#1a1917]">Printed receipts & customer display</div>
+                  <p className="text-xs text-[#5c5952] mt-0.5">
                     Customize store logo, contact info, return policies, and barcode formats on 80mm thermal receipts.
                   </p>
                 </div>
               </div>
-              <span className="text-xs text-zinc-700 font-medium">Automatic</span>
+              <span className="text-xs text-[#5c5952] font-medium">Automatic</span>
             </div>
           </div>
         </div>
 
-        {/* POS Pro Subscription banner */}
-        <div className="bg-gradient-to-r from-zinc-900 to-zinc-800 rounded-xl p-5 text-white flex items-center justify-between shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-amber-300">
-              <Sparkles className="w-4 h-4" />
+        {/* POS Pro status bar */}
+        <div className="bg-[#161513] border border-[#262421] rounded-xl p-5 text-[#efe9de] flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-9 h-9 rounded-lg bg-[#262421] border border-[#3a3630] flex items-center justify-center text-[#efe9de] shrink-0">
+              <ShieldCheck className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
-              <div className="text-sm font-bold flex items-center gap-2">
-                ZEDOT POS Pro Enabled
-                <span className="text-[10px] bg-white/10 text-white px-2 py-0.5 rounded-full font-medium border border-white/20">
+              <div className="text-sm font-medium text-[#efe9de] flex items-center gap-2.5">
+                Axes Hub POS Pro
+                <span className="inline-flex items-center gap-1.5 text-[11px] bg-[#262421] text-[#efe9de] px-2 py-0.5 rounded-md font-medium border border-[#3a3630]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
                   Active
                 </span>
               </div>
-              <div className="text-xs text-zinc-700 mt-0.5">
-                Unlimited staff PINs, smart inventory counts, retail sales attribution, and custom permissions included.
+              <div className="text-xs text-[#b0a99d] mt-1">
+                Staff PINs, inventory synchronization, retail sales attribution, and register role permissions enabled.
               </div>
             </div>
           </div>

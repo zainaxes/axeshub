@@ -23,11 +23,12 @@ export default async function AnalyticsPage() {
   const storeId = ctx.storeId;
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch orders, order items, products, and store settings
   const [ordersRes, itemsRes, productsRes, storeRes] = await Promise.all([
     supabase
       .from("orders")
-      .select("id, total_price, subtotal, shipping_fee, discount_amount, fulfillment_status, payment_status, customer_phone, customer_email, created_at")
+      .select(
+        "id, total_price, subtotal, shipping_fee, discount_amount, fulfillment_status, payment_status, customer_phone, customer_email, created_at"
+      )
       .eq("store_id", storeId)
       .order("created_at", { ascending: true }),
     supabase
@@ -59,18 +60,53 @@ export default async function AnalyticsPage() {
   });
 
   const nonCancelledOrders = orders.filter((o) => o.fulfillment_status !== "cancelled");
+  const refundedOrders = orders.filter((o) => o.payment_status === "refunded");
+  const totalRefundsAmount = refundedOrders.reduce(
+    (sum, o) => sum + (Number(o.total_price) || 0),
+    0
+  );
   const completedOrders = orders.filter((o) => o.fulfillment_status === "delivered");
   const nonCancelledOrderIds = new Set(nonCancelledOrders.map((o) => o.id));
   const validItems = items.filter((it) => nonCancelledOrderIds.has(it.order_id));
 
   const netSales = nonCancelledOrders.reduce((sum, o) => sum + Number(o.total_price), 0);
-  const totalDiscountAmount = nonCancelledOrders.reduce((sum, o) => sum + (Number(o.discount_amount) || 0), 0);
-  const shippingCharges = nonCancelledOrders.reduce((sum, o) => sum + (Number(o.shipping_fee) || 0), 0);
+  const totalDiscountAmount = nonCancelledOrders.reduce(
+    (sum, o) => sum + (Number(o.discount_amount) || 0),
+    0
+  );
+  const shippingCharges = nonCancelledOrders.reduce(
+    (sum, o) => sum + (Number(o.shipping_fee) || 0),
+    0
+  );
+  const configuredTaxRate = Number(tc.tax_rate || tc.taxes?.defaultRate || 0);
+  const taxesAmount = nonCancelledOrders.reduce((sum, o) => {
+    const subtotalVal = Number(o.subtotal || o.total_price) || 0;
+    return sum + (configuredTaxRate > 0 ? Math.round((subtotalVal * configuredTaxRate) / 100) : 0);
+  }, 0);
   const grossSales = netSales + totalDiscountAmount;
   const totalOrdersCount = nonCancelledOrders.length;
   const averageOrderValue = totalOrdersCount > 0 ? Math.round(netSales / totalOrdersCount) : 0;
 
-  // Calculate real returning customer rate
+  // Build real 14-day revenue & order series from actual store orders
+  const now = new Date();
+  const dayBuckets: Record<string, { label: string; revenue: number; orders: number }> = {};
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const label = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    dayBuckets[key] = { label, revenue: 0, orders: 0 };
+  }
+  for (const o of nonCancelledOrders) {
+    const key = new Date(o.created_at).toISOString().slice(0, 10);
+    if (dayBuckets[key]) {
+      dayBuckets[key].revenue += Number(o.total_price) || 0;
+      dayBuckets[key].orders += 1;
+    }
+  }
+  const dailySeries = Object.values(dayBuckets);
+
+  // Returning customer rate
   const customerOrderCounts: Record<string, number> = {};
   for (const o of nonCancelledOrders) {
     const key = o.customer_phone?.replace(/[^0-9]/g, "") || o.customer_email?.trim().toLowerCase();
@@ -80,22 +116,21 @@ export default async function AnalyticsPage() {
   }
   const distinctCustomers = Object.keys(customerOrderCounts).length;
   const repeatCustomers = Object.values(customerOrderCounts).filter((cnt) => cnt > 1).length;
-  const returningCustomerRate = distinctCustomers > 0 ? Math.round((repeatCustomers / distinctCustomers) * 100) : 0;
+  const returningCustomerRate =
+    distinctCustomers > 0 ? Math.round((repeatCustomers / distinctCustomers) * 100) : 0;
 
-  // Calculate COGS and Gross Profit
   let totalCogs = 0;
   validItems.forEach((it) => {
     if (it.product_id && productCostMap.has(it.product_id)) {
-      totalCogs += (productCostMap.get(it.product_id)! * (it.quantity || 1));
+      totalCogs += productCostMap.get(it.product_id)! * (it.quantity || 1);
     }
   });
   const grossProfit = Math.max(0, netSales - totalCogs);
   const profitMargin = netSales > 0 ? Math.round((grossProfit / netSales) * 100) : 0;
 
-  // Top products calculation
   const productAgg: Record<string, { units: number; revenue: number }> = {};
   validItems.forEach((it) => {
-    const name = it.product_name || "Unknown Piece";
+    const name = it.product_name || "Unknown item";
     if (!productAgg[name]) productAgg[name] = { units: 0, revenue: 0 };
     productAgg[name].units += it.quantity || 1;
     productAgg[name].revenue += Number(it.line_total || it.price * (it.quantity || 1));
@@ -111,9 +146,9 @@ export default async function AnalyticsPage() {
       netSales={netSales}
       grossSales={grossSales}
       totalDiscountAmount={totalDiscountAmount}
-      totalRefundsAmount={0}
+      totalRefundsAmount={totalRefundsAmount}
       shippingCharges={shippingCharges}
-      taxesAmount={0}
+      taxesAmount={taxesAmount}
       totalOrdersCount={totalOrdersCount}
       completedOrdersCount={completedOrders.length}
       returningCustomerRate={returningCustomerRate}
@@ -121,6 +156,7 @@ export default async function AnalyticsPage() {
       grossProfit={grossProfit}
       profitMargin={profitMargin}
       topProducts={topProducts}
+      dailySeries={dailySeries}
       currencySymbol={CURRENCY_SYMBOL}
     />
   );

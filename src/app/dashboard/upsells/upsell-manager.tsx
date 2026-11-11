@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Layers, Plus, Trash2, X } from "lucide-react";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import { createUpsellOffer, toggleUpsellActive, deleteUpsellOffer } from "./actions";
 import type { UpsellOffer, UpsellOfferType, UpsellDiscountType } from "@/lib/types";
@@ -86,76 +87,70 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#111111]">Upsells &amp; Cross-Sells</h1>
-          <p className="text-xs text-[#55554e]">
-            Boost Average Order Value (AOV) with automated add-ons, checkout bumps, and complementary bundles.
+          <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Upsells &amp; cross-sells</h1>
+          <p className="text-xs text-[#5c5952] mt-0.5">
+            Increase average order value with automated add-ons, checkout bumps, and complementary bundles.
           </p>
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 transition-colors shadow-xs"
+          className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
         >
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-          <span>Create Offer</span>
+          <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <span>Create offer</span>
         </button>
       </div>
 
-      {/* Metrics Summary Strip */}
+      {/* Metrics summary strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
-          <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">Active Offers</div>
-          <div className="text-lg font-bold text-[#111111] mt-0.5">
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
+          <div className="text-xs font-medium text-[#5c5952]">Active offers</div>
+          <div className="text-xl font-semibold font-mono text-[#1a1917] mt-1 tabular-nums">
             {offers.filter((o) => o.is_active).length}
           </div>
         </div>
-        <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
-          <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">Total Impressions</div>
-          <div className="text-lg font-bold text-[#111111] mt-0.5">
-            {offers.reduce((acc, o) => acc + (o.impressions_count || 0), 0).toLocaleString()}
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
+          <div className="text-xs font-medium text-[#5c5952]">Total impressions</div>
+          <div className="text-xl font-semibold font-mono text-[#1a1917] mt-1 tabular-nums">
+            {offers.reduce((acc, o) => acc + (o.impressions_count || 0), 0).toLocaleString("en-US")}
           </div>
         </div>
-        <div className="rounded-xl border border-[#e2e2d9] bg-[#fbfbfa] p-3.5">
-          <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider">Conversions</div>
-          <div className="text-lg font-bold text-[#111111] mt-0.5">
-            {offers.reduce((acc, o) => acc + (o.conversions_count || 0), 0).toLocaleString()}
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
+          <div className="text-xs font-medium text-[#5c5952]">Conversions</div>
+          <div className="text-xl font-semibold font-mono text-[#1a1917] mt-1 tabular-nums">
+            {offers.reduce((acc, o) => acc + (o.conversions_count || 0), 0).toLocaleString("en-US")}
           </div>
         </div>
       </div>
 
-      {/* Offers Table */}
-      <div className="rounded-xl border border-[#e2e2d9] bg-white overflow-hidden shadow-2xs">
+      {/* Offers table */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
         {offers.length === 0 ? (
-          <div className="p-8 text-center">
-            <div className="w-10 h-10 mx-auto rounded-lg bg-[#f1f1eb] flex items-center justify-center text-[#55554e] mb-3">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-              </svg>
+          <div className="p-10 text-center">
+            <div className="w-11 h-11 mx-auto rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#5c5952] mb-3">
+              <Layers className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="text-sm font-semibold text-[#111111]">No upsell offers configured</h3>
-            <p className="text-xs text-[#55554e] mt-1 max-w-sm mx-auto">
-              Create product add-ons and checkout bumps to automatically suggest high-margin accessories and bundles.
+            <h2 className="text-sm font-semibold text-[#1a1917]">No upsell offers configured</h2>
+            <p className="text-xs text-[#5c5952] mt-1.5 max-w-sm mx-auto leading-relaxed">
+              Create product add-ons and checkout bumps to suggest accessories and bundles at checkout.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#e2e2d9] bg-[#f8f8f6] text-[#55554e] font-semibold">
-                  <th className="py-2.5 px-4">Offer</th>
-                  <th className="py-2.5 px-4">Type</th>
-                  <th className="py-2.5 px-4">Trigger</th>
-                  <th className="py-2.5 px-4">Offered Item</th>
-                  <th className="py-2.5 px-4">Discount</th>
-                  <th className="py-2.5 px-4">Performance</th>
-                  <th className="py-2.5 px-4">Status</th>
-                  <th className="py-2.5 px-4 text-right">Actions</th>
+                <tr className="border-b border-[#e4e2da] bg-[#f7f6f2] text-[#5c5952] font-medium">
+                  <th className="py-3 px-4">Offer</th>
+                  <th className="py-3 px-4">Type</th>
+                  <th className="py-3 px-4">Trigger</th>
+                  <th className="py-3 px-4">Offered item</th>
+                  <th className="py-3 px-4">Discount</th>
+                  <th className="py-3 px-4">Performance</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e2e2d9]">
+              <tbody className="divide-y divide-[#e4e2da]">
                 {offers.map((offer) => {
                   const convRate =
                     offer.impressions_count > 0
@@ -163,59 +158,62 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
                       : 0;
 
                   return (
-                    <tr key={offer.id} className="hover:bg-[#fafaf7] transition-colors">
-                      <td className="py-3 px-4 font-semibold text-[#111111]">
+                    <tr key={offer.id} className="hover:bg-[#f7f6f2]/70 transition-colors">
+                      <td className="py-3.5 px-4 font-medium text-[#1a1917]">
                         {offer.title}
                         {offer.description && (
-                          <div className="text-[11px] font-normal text-[#666660] truncate max-w-[200px]">
+                          <div className="text-[11px] font-normal text-[#5c5952] truncate max-w-[200px] mt-0.5">
                             {offer.description}
                           </div>
                         )}
                       </td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#f1f1eb] text-[#333330] border border-[#d8d8cc]">
-                          {offer.offer_type === "product_addon" && "Product Page Add-on"}
-                          {offer.offer_type === "checkout_bump" && "Checkout Bump"}
-                          {offer.offer_type === "frequently_bought_together" && "Bought Together"}
+                      <td className="py-3.5 px-4">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] text-[#1a1917] border border-[#e4e2da]">
+                          {offer.offer_type === "product_addon" && "Product add-on"}
+                          {offer.offer_type === "checkout_bump" && "Checkout bump"}
+                          {offer.offer_type === "frequently_bought_together" && "Bought together"}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-[#333330]">
-                        {offer.trigger_product?.name || "All Products"}
+                      <td className="py-3.5 px-4 text-[#5c5952]">
+                        {offer.trigger_product?.name || "All products"}
                       </td>
-                      <td className="py-3 px-4 text-[#111111] font-medium">
+                      <td className="py-3.5 px-4 text-[#1a1917] font-medium">
                         {offer.offer_product?.name || "Product"}
                       </td>
-                      <td className="py-3 px-4 text-[#333330]">
+                      <td className="py-3.5 px-4 text-[#5c5952] tabular-nums">
                         {offer.discount_type === "none" && "No discount"}
                         {offer.discount_type === "percentage" && `${offer.discount_value}% off`}
                         {offer.discount_type === "fixed" && `${CURRENCY_SYMBOL} ${offer.discount_value} off`}
                       </td>
-                      <td className="py-3 px-4">
-                        <span className="font-semibold text-[#111111]">{offer.conversions_count}</span>
-                        <span className="text-[#666660] ml-1">({convRate}%)</span>
+                      <td className="py-3.5 px-4 font-mono tabular-nums">
+                        <span className="font-medium text-[#1a1917]">{offer.conversions_count}</span>
+                        <span className="text-[#68645b] ml-1">({convRate}%)</span>
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         <button
                           onClick={() => handleToggle(offer)}
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium border transition-colors ${
                             offer.is_active
-                              ? "bg-[#e9e9e0] text-neutral-900 border border-[#d6d6cb]"
-                              : "bg-gray-100 text-gray-600 border border-gray-200"
+                              ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+                              : "bg-[#efeee8] text-[#5c5952] border-[#e4e2da]"
                           }`}
                         >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              offer.is_active ? "bg-[#15803d]" : "bg-[#68645b]"
+                            }`}
+                          />
                           {offer.is_active ? "Active" : "Paused"}
                         </button>
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => handleDelete(offer.id)}
-                          className="text-[#888880] hover:text-red-700 transition-colors p-1"
+                          className="text-[#68645b] hover:text-[#991b1b] hover:bg-[#fef2f2] transition-colors p-1.5 rounded-md"
                           title="Delete offer"
+                          aria-label="Delete offer"
                         >
-                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <polyline points="3 6 5 6 21 6" />
-                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                          </svg>
+                          <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                         </button>
                       </td>
                     </tr>
@@ -227,72 +225,80 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
         )}
       </div>
 
-      {/* Create Offer Modal */}
+      {/* Create offer modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-lg rounded-xl border border-[#d8d8cc] bg-white p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e2e2d9] pb-3">
-              <h3 className="text-sm font-bold text-[#111111]">Create Upsell Offer</h3>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          onClick={() => setShowModal(false)}
+        >
+          <div
+            className="w-full max-w-lg rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
+              <h3 className="text-sm font-semibold text-[#1a1917]">Create upsell offer</h3>
               <button
+                type="button"
                 onClick={() => setShowModal(false)}
-                className="text-[#666660] hover:text-[#111111] p-1 text-sm"
+                aria-label="Close modal"
+                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
               >
-                ✕
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               {error && (
-                <div className="rounded-lg bg-red-50 border border-red-200 p-2.5 text-red-700">
+                <div className="rounded-lg bg-[#fef2f2] border border-[#fecaca] p-2.5 text-[#991b1b]">
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="block font-semibold text-[#111111] mb-1">Offer Title</label>
+                <label className="block font-medium text-[#1a1917] mb-1.5">Offer title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Add matching belt for 20% off"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none"
+                  className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-[#111111] mb-1">Subtitle / Callout (Optional)</label>
+                <label className="block font-medium text-[#1a1917] mb-1.5">Subtitle / callout (optional)</label>
                 <input
                   type="text"
                   placeholder="e.g. Frequently bought together with this product"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none"
+                  className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#111111] mb-1">Offer Placement Type</label>
+                  <label className="block font-medium text-[#1a1917] mb-1.5">Offer placement type</label>
                   <select
                     value={offerType}
                     onChange={(e) => setOfferType(e.target.value as UpsellOfferType)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] px-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none bg-[#fdfcf9]"
                   >
-                    <option value="product_addon">Product Page Add-on</option>
-                    <option value="checkout_bump">Checkout Bump</option>
-                    <option value="frequently_bought_together">Frequently Bought Together</option>
+                    <option value="product_addon">Product page add-on</option>
+                    <option value="checkout_bump">Checkout bump</option>
+                    <option value="frequently_bought_together">Frequently bought together</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#111111] mb-1">Trigger Condition</label>
+                  <label className="block font-medium text-[#1a1917] mb-1.5">Trigger condition</label>
                   <select
                     value={triggerProductId}
                     onChange={(e) => setTriggerProductId(e.target.value)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] px-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none bg-[#fdfcf9]"
                   >
-                    <option value="">Any Product (Global)</option>
+                    <option value="">Any product (Global)</option>
                     {products.map((p) => (
                       <option key={p.id} value={p.id}>
                         When viewing: {p.name}
@@ -303,12 +309,12 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
               </div>
 
               <div>
-                <label className="block font-semibold text-[#111111] mb-1">Product to Offer</label>
+                <label className="block font-medium text-[#1a1917] mb-1.5">Product to offer</label>
                 <select
                   required
                   value={offerProductId}
                   onChange={(e) => setOfferProductId(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
+                  className="w-full h-9 rounded-lg border border-[#dcd9cf] px-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none bg-[#fdfcf9]"
                 >
                   <option value="">Select a product...</option>
                   {products.map((p) => (
@@ -321,46 +327,46 @@ export function UpsellManager({ offers, products }: UpsellManagerProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#111111] mb-1">Discount Incentive</label>
+                  <label className="block font-medium text-[#1a1917] mb-1.5">Discount incentive</label>
                   <select
                     value={discountType}
                     onChange={(e) => setDiscountType(e.target.value as UpsellDiscountType)}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] px-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none bg-[#fdfcf9]"
                   >
-                    <option value="percentage">Percentage Off (%)</option>
-                    <option value="fixed">Fixed Amount Off</option>
-                    <option value="none">No Discount (Standard Price)</option>
+                    <option value="percentage">Percentage off (%)</option>
+                    <option value="fixed">Fixed amount off</option>
+                    <option value="none">No discount (standard price)</option>
                   </select>
                 </div>
 
                 {discountType !== "none" && (
                   <div>
-                    <label className="block font-semibold text-[#111111] mb-1">Discount Value</label>
+                    <label className="block font-medium text-[#1a1917] mb-1.5">Discount value</label>
                     <input
                       type="number"
                       min="1"
                       value={discountValue}
                       onChange={(e) => setDiscountValue(Number(e.target.value))}
-                      className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none"
+                      className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] outline-none"
                     />
                   </div>
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#e2e2d9] pt-3">
+              <div className="flex items-center justify-end gap-2 border-t border-[#e4e2da] pt-3">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="rounded-lg border border-[#d8d8cc] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111] hover:bg-[#f1f1eb]"
+                  className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-neutral-800 disabled:opacity-50"
+                  className="h-8 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 transition-colors"
                 >
-                  {loading ? "Creating..." : "Save Offer"}
+                  {loading ? "Creating..." : "Save offer"}
                 </button>
               </div>
             </form>

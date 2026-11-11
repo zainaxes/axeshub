@@ -1,53 +1,46 @@
-/* Shopify Polaris Strict Design System Tokens */
+/* Unified Axes Hub Website Tokens (#c8c2cf, #101214, #000000, #ffffff, #f3f3f3, #006b6b) */
 :root {
-  /* Surfaces */
   --polaris-bg-surface-primary: #ffffff;
-  --polaris-bg-surface-secondary: #f6f6f7;
-  --polaris-bg-surface-tertiary: #f1f2f3;
-  --polaris-bg-surface-hover: #f1f2f4;
-  --polaris-bg-surface-active: #e4e5e7;
-  --polaris-bg-surface-selected: #edeeef;
-  
-  /* Interactive & Actions */
-  --polaris-action-primary: #008060;
-  --polaris-action-primary-hover: #006e52;
-  --polaris-action-primary-active: #005e46;
-  --polaris-action-critical: #d82c0d;
-  --polaris-action-critical-hover: #bc2200;
-  --polaris-focus-ring: #458fff;
+  --polaris-bg-surface-secondary: #f3f3f3;
+  --polaris-bg-surface-tertiary: #c8c2cf;
+  --polaris-bg-surface-hover: #f3f3f3;
+  --polaris-bg-surface-active: #e6e2ec;
+  --polaris-bg-surface-selected: #f3f3f3;
 
-  /* Typography / Text Colors */
-  --polaris-text-primary: #202223;
-  --polaris-text-secondary: #6d7175;
-  --polaris-text-disabled: #8c9196;
-  --polaris-text-critical: #d72c0d;
+  --polaris-action-primary: #101214;
+  --polaris-action-primary-hover: #000000;
+  --polaris-action-primary-active: #000000;
+  --polaris-action-critical: #b91c1c;
+  --polaris-action-critical-hover: #991b1b;
+  --polaris-focus-ring: #101214;
+
+  --polaris-text-primary: #101214;
+  --polaris-text-secondary: #4e4b52;
+  --polaris-text-disabled: #9b989f;
+  --polaris-text-critical: #b91c1c;
   --polaris-text-on-primary: #ffffff;
 
-  /* Status Colors */
-  --polaris-status-success-bg: #aee9d1;
-  --polaris-status-success-text: #005e46;
-  --polaris-status-attention-bg: #ffd79d;
-  --polaris-status-attention-text: #5c3b00;
-  --polaris-status-critical-bg: #fed3d3;
-  --polaris-status-critical-text: #8a1f11;
-  --polaris-status-info-bg: #e0f5f5;
-  --polaris-status-info-text: #005858;
+  --polaris-status-success-bg: #e6f4f4;
+  --polaris-status-success-text: #006b6b;
+  --polaris-status-attention-bg: #fef3c7;
+  --polaris-status-attention-text: #92400e;
+  --polaris-status-critical-bg: #fef2f2;
+  --polaris-status-critical-text: #991b1b;
+  --polaris-status-info-bg: #f3f3f3;
+  --polaris-status-info-text: #101214;
 
-  /* Borders */
-  --polaris-border-subdued: #e1e3e5;
-  --polaris-border-default: #c9cccf;
-  --polaris-border-hover: #8c9196;
-  --polaris-border-radius-card: 8px;
-  --polaris-border-radius-btn: 4px;
-  --polaris-border-radius-badge: 12px;
+  --polaris-border-subdued: rgba(16, 18, 20, 0.12);
+  --polaris-border-default: rgba(16, 18, 20, 0.18);
+  --polaris-border-hover: #9b989f;
+  --polaris-border-radius-card: 12px;
+  --polaris-border-radius-btn: 8px;
+  --polaris-border-radius-badge: 6px;
 
-  /* Elevation Shadows */
-  --polaris-shadow-level-1: 0 1px 0 rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(63, 63, 68, 0.05);
-  --polaris-shadow-level-2: 0 3px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --polaris-shadow-level-3: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(63, 63, 68, 0.05);
-  --polaris-shadow-toast: 0 10px 25px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  --polaris-shadow-level-1: 0 1px 2px rgba(16, 18, 20, 0.05);
+  --polaris-shadow-level-2: 0 4px 12px rgba(16, 18, 20, 0.08);
+  --polaris-shadow-level-3: 0 8px 24px rgba(16, 18, 20, 0.1);
+  --polaris-shadow-toast: 0 8px 24px rgba(16, 18, 20, 0.14);
 
-  /* Spacing Rhythm */
   --polaris-space-1: 4px;
   --polaris-space-2: 8px;
   --polaris-space-3: 12px;
@@ -56,8 +49,7 @@
   --polaris-space-6: 24px;
   --polaris-space-8: 32px;
 
-  /* Font Stack */
-  --polaris-font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --polaris-font-stack: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
 .polaris-surface-card {
@@ -72,11 +64,15 @@
   color: var(--polaris-text-on-primary);
   border-radius: var(--polaris-border-radius-btn);
   font-weight: 500;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .polaris-btn-primary:hover {
   background: var(--polaris-action-primary-hover);
+}
+
+.polaris-btn-primary:active {
+  transform: scale(0.98);
 }
 
 .polaris-btn-primary:focus-visible {
@@ -90,8 +86,7 @@
   border: 1px solid var(--polaris-border-default);
   border-radius: var(--polaris-border-radius-btn);
   font-weight: 500;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .polaris-btn-secondary:hover {
@@ -100,17 +95,6 @@
 }
 
 .polaris-skeleton-pulse {
-  background: linear-gradient(90deg, #f1f2f3 25%, #e4e5e7 50%, #f1f2f3 75%);
-  background-size: 200% 100%;
-  animation: polaris-shimmer 1.5s infinite;
-  border-radius: 4px;
-}
-
-@keyframes polaris-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+  background: #e6e2ec;
+  border-radius: 6px;
 }

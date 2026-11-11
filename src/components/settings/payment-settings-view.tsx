@@ -27,13 +27,12 @@ import {
   Trash2,
   Edit3,
   Clock,
-  ExternalLink,
   Lock,
-  Apple,
+  Smartphone,
   Sliders,
-  DollarSign,
-  HelpCircle,
+  Banknote,
   ShieldAlert,
+  X,
 } from "lucide-react";
 
 interface PaymentSettingsViewProps {
@@ -176,7 +175,7 @@ export function PaymentSettingsView({
       setManualFormName("Bank Deposit / Raast / IBFT");
       setManualFormDetails("Direct transfer to our official bank account or Raast ID.");
       setManualFormInstructions(
-        "Transfer funds to Title: zainaxes Commerce, IBAN: PK36MEZN0000000000000000. Send receipt via WhatsApp."
+        "Enter your store bank account title, IBAN / Raast ID, and transfer confirmation details before enabling."
       );
     } else if (type === "money_order") {
       setManualFormName("Money Order");
@@ -305,39 +304,38 @@ export function PaymentSettingsView({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 max-w-4xl pb-16">
       {/* Status banner */}
       {statusMessage && (
         <div
-          className={`p-4 rounded-xl flex items-center gap-3 border text-sm transition-all duration-300 ${statusMessage.type === "success"
-              ? "bg-[#e9e9e0] border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/40 dark:border-neutral-700 dark:text-neutral-200"
-              : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200"
-            }`}
+          className={`p-3.5 rounded-xl flex items-center gap-2.5 border text-xs font-medium ${
+            statusMessage.type === "success"
+              ? "bg-[#f0f7f2] border-[#cfe5d5] text-[#166534]"
+              : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
+          }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#15803d]" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-600 dark:text-rose-400" />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
           )}
-          <span className="font-medium">{statusMessage.text}</span>
+          <span>{statusMessage.text}</span>
         </div>
       )}
 
-      {/* ==================================================================== */}
-      {/* E1. PAYMENT PROVIDERS (Task 32)                                       */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-4">
+      {/* E1. PAYMENT PROVIDERS */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#e4e2da] pb-4">
           <div>
-            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <CreditCard className="w-5 h-5 text-primary" />
-              Payment Providers
+            <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+              <CreditCard className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+              Payment providers
             </h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
+            <p className="text-xs text-[#5c5952] mt-0.5">
               Connect payment gateways to accept credit cards, debit cards, and local mobile wallets.
             </p>
           </div>
-          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-secondary text-secondary-foreground border border-border">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] self-start sm:self-center">
             PCI-DSS Level 1 Ready
           </span>
         </div>
@@ -348,59 +346,63 @@ export function PaymentSettingsView({
             return (
               <div
                 key={gw.id}
-                className={`p-5 rounded-xl border transition-all duration-200 ${gw.is_enabled
-                    ? "border-primary/40 bg-primary/5 shadow-sm"
-                    : "border-border bg-muted/20 hover:bg-muted/30"
-                  }`}
+                className={`p-4 rounded-xl border transition-colors ${
+                  gw.is_enabled
+                    ? "border-[#15803d] bg-[#f0f7f2]/40"
+                    : "border-[#e4e2da] bg-[#f7f6f2]/60 hover:bg-[#efeee8]/60"
+                }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-foreground text-base">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-[#1a1917] text-sm">
                         {gw.display_name}
                       </span>
                       {gw.is_enabled && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/60 dark:text-neutral-200">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                           Active
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-muted-foreground">
-                      Transaction Fee:{" "}
-                      <span className="font-medium text-foreground">
+                    <p className="text-xs text-[#5c5952] tabular-nums">
+                      Transaction fee:{" "}
+                      <span className="font-mono font-medium text-[#1a1917]">
                         {gw.transaction_fee_rate}% + 0 PKR
                       </span>{" "}
-                      per successful charge
+                      per charge
                     </p>
-                    <p className="text-xs text-muted-foreground flex items-center gap-1.5 pt-1">
+                    <p className="text-xs flex items-center gap-1.5 pt-1">
                       {isConfigured ? (
-                        <span className="text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> API Keys Connected
+                        <span className="text-[#166534] font-medium flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" strokeWidth={1.5} /> API keys connected
                         </span>
                       ) : (
-                        <span className="text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                          <AlertCircle className="w-3.5 h-3.5" /> Credentials Required
+                        <span className="text-[#92400e] font-medium flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 text-[#d97706]" strokeWidth={1.5} /> Credentials required
                         </span>
                       )}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => openGatewayConfig(gw)}
-                      className="p-2 rounded-lg border border-border bg-background hover:bg-muted text-muted-foreground hover:text-foreground text-xs font-medium transition-colors"
-                      title="Configure Credentials"
+                      className="p-2 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-[#5c5952] hover:text-[#1a1917] text-xs font-medium transition-colors"
+                      title="Configure credentials"
+                      aria-label={`Configure ${gw.display_name} credentials`}
                     >
-                      <Sliders className="w-4 h-4" />
+                      <Sliders className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </button>
                     <button
                       type="button"
                       onClick={() => handleToggleGatewayStatus(gw.provider_key, gw.is_enabled)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${gw.is_enabled
-                          ? "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900"
-                          : "bg-primary text-primary-foreground border-transparent hover:opacity-90"
-                        }`}
+                      className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors ${
+                        gw.is_enabled
+                          ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca] hover:bg-[#fee2e2]"
+                          : "bg-[#1a1917] text-[#fdfcf9] border-transparent hover:bg-[#2c2a27]"
+                      }`}
                     >
                       {gw.is_enabled ? "Deactivate" : "Activate"}
                     </button>
@@ -412,53 +414,49 @@ export function PaymentSettingsView({
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* E2. MORE WAYS TO PAY (Task 33)                                        */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-4">
+      {/* E2. MORE WAYS TO PAY */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <Wallet className="w-5 h-5 text-primary" />
-              More Ways to Pay
+            <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+              <Wallet className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+              More ways to pay
             </h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
-              Add offsite checkout integrations, Buy Now Pay Later (BNPL) or alternative payment channels.
+            <p className="text-xs text-[#5c5952] mt-0.5">
+              Add offsite checkout integrations, installment plans, or alternative payment channels.
             </p>
           </div>
           <button
             type="button"
             onClick={() => openCreateManual("custom")}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border text-xs font-medium transition-colors"
+            className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg bg-[#efeee8] text-[#1a1917] hover:bg-[#e8e6de] border border-[#dcd9cf] text-xs font-medium transition-colors self-start sm:self-center"
           >
-            <Plus className="w-4 h-4" />
-            Add Custom Offsite Method
+            <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Add offsite method
           </button>
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* E3. PAYMENT CAPTURE METHOD (Task 34)                                  */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-5">
-        <div className="border-b border-border pb-3">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <DollarSign className="w-5 h-5 text-primary" />
-            Payment Capture Method
+      {/* E3. PAYMENT CAPTURE METHOD */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+        <div className="border-b border-[#e4e2da] pb-3">
+          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+            <Banknote className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            Payment capture method
           </h2>
-          <p className="text-sm text-muted-foreground mt-0.5">
+          <p className="text-xs text-[#5c5952] mt-0.5">
             Select when payment authorization turns into a captured charge on your customer&apos;s statement.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Automatic */}
           <div
             onClick={() => handleSaveCaptureMethod("automatic")}
-            className={`p-4 rounded-xl border cursor-pointer transition-all ${captureMethod === "automatic"
-                ? "border-primary bg-primary/5 ring-1 ring-primary"
-                : "border-border bg-muted/10 hover:bg-muted/30"
-              }`}
+            className={`p-4 rounded-xl border cursor-pointer transition-colors ${
+              captureMethod === "automatic"
+                ? "border-[#15803d] bg-[#f0f7f2]/50 ring-1 ring-[#15803d]"
+                : "border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70"
+            }`}
           >
             <div className="flex items-start gap-3">
               <input
@@ -466,26 +464,27 @@ export function PaymentSettingsView({
                 name="payment_capture"
                 checked={captureMethod === "automatic"}
                 onChange={() => handleSaveCaptureMethod("automatic")}
-                className="mt-1 h-4 w-4 text-primary focus:ring-primary"
+                disabled={savingCapture}
+                className="mt-1 h-4 w-4 accent-[#15803d]"
               />
               <div className="space-y-1">
-                <span className="font-medium text-foreground text-sm block">
+                <span className="font-medium text-[#1a1917] text-xs block">
                   Automatically capture payment for orders
                 </span>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  The customer&apos;s payment method is immediately authorized and charged when the order is placed. Best for physical goods with reliable stock and instant digital products.
+                <p className="text-xs text-[#5c5952] leading-relaxed">
+                  Payment is immediately authorized and charged when the order is placed. Best for stocked inventory and instant digital products.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Manual */}
           <div
             onClick={() => handleSaveCaptureMethod("manual")}
-            className={`p-4 rounded-xl border cursor-pointer transition-all ${captureMethod === "manual"
-                ? "border-primary bg-primary/5 ring-1 ring-primary"
-                : "border-border bg-muted/10 hover:bg-muted/30"
-              }`}
+            className={`p-4 rounded-xl border cursor-pointer transition-colors ${
+              captureMethod === "manual"
+                ? "border-[#15803d] bg-[#f0f7f2]/50 ring-1 ring-[#15803d]"
+                : "border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70"
+            }`}
           >
             <div className="flex items-start gap-3">
               <input
@@ -493,14 +492,15 @@ export function PaymentSettingsView({
                 name="payment_capture"
                 checked={captureMethod === "manual"}
                 onChange={() => handleSaveCaptureMethod("manual")}
-                className="mt-1 h-4 w-4 text-primary focus:ring-primary"
+                disabled={savingCapture}
+                className="mt-1 h-4 w-4 accent-[#15803d]"
               />
               <div className="space-y-1">
-                <span className="font-medium text-foreground text-sm block">
+                <span className="font-medium text-[#1a1917] text-xs block">
                   Manually capture payment for orders
                 </span>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  The payment is authorized at checkout, but not charged until you manually capture the authorization in the orders manager prior to fulfillment.
+                <p className="text-xs text-[#5c5952] leading-relaxed">
+                  Payment is authorized at checkout and captured manually in the orders manager prior to dispatch.
                 </p>
               </div>
             </div>
@@ -508,123 +508,126 @@ export function PaymentSettingsView({
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* E4. MANUAL PAYMENT METHODS (Tasks 35, 36, 37)                         */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-4">
+      {/* E4. MANUAL PAYMENT METHODS */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#e4e2da] pb-4">
           <div>
-            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-primary" />
-              Manual Payment Methods
+            <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+              <Building2 className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+              Manual payment methods
             </h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
-              Payments made outside the online store (Cash on Delivery, Bank Deposit, Money Order).
+            <p className="text-xs text-[#5c5952] mt-0.5">
+              Payments settled outside online card processing (Cash on Delivery, Bank Deposit, Money Order).
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => openCreateManual("cod")}
-              className="px-3 py-1.5 rounded-lg border border-border bg-muted/40 hover:bg-muted text-xs font-medium text-foreground transition-colors"
+              className="h-8 px-3 rounded-lg border border-[#dcd9cf] bg-[#efeee8] hover:bg-[#e8e6de] text-xs font-medium text-[#1a1917] transition-colors"
             >
               + COD
             </button>
             <button
               type="button"
               onClick={() => openCreateManual("bank_deposit")}
-              className="px-3 py-1.5 rounded-lg border border-border bg-muted/40 hover:bg-muted text-xs font-medium text-foreground transition-colors"
+              className="h-8 px-3 rounded-lg border border-[#dcd9cf] bg-[#efeee8] hover:bg-[#e8e6de] text-xs font-medium text-[#1a1917] transition-colors"
             >
-              + Bank Deposit
+              + Bank deposit
             </button>
             <button
               type="button"
               onClick={() => openCreateManual("custom")}
-              className="px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium transition-colors flex items-center gap-1.5"
+              className="h-8 px-3.5 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors flex items-center gap-1.5"
             >
-              <Plus className="w-3.5 h-3.5" />
-              Add Manual Method
+              <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+              Add manual method
             </button>
           </div>
         </div>
 
-        {/* Informational banner on approval-before-fulfillment */}
-        <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/60 dark:border-amber-900/60 dark:bg-amber-950/20 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-3">
-          <ShieldAlert className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+        {/* Informational banner */}
+        <div className="p-3.5 rounded-xl border border-[#fde68a] bg-[#fef3c7] text-xs text-[#92400e] flex items-start gap-2.5">
+          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#d97706]" strokeWidth={1.5} />
           <div className="leading-relaxed">
-            <span className="font-semibold">Fulfillment Enforcement:</span> Orders placed via manual payment methods are marked with payment status <span className="font-mono font-semibold">Pending / Unpaid</span>. By system policy, manually paid orders must be formally approved and marked paid by staff before shipping fulfillment can execute.
+            <span className="font-semibold">Fulfillment policy:</span> Orders placed via manual payment methods carry payment status <span className="font-mono font-medium">Pending / Unpaid</span> until marked paid or dispatched for COD collection.
           </div>
         </div>
 
         {manualMethods.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-border rounded-xl text-muted-foreground text-sm">
-            No manual payment methods configured yet. Click above to add Cash on Delivery or Bank Deposit.
+          <div className="p-8 text-center border border-dashed border-[#dcd9cf] bg-[#f7f6f2] rounded-xl text-[#5c5952] text-xs">
+            No manual payment methods configured yet. Add Cash on Delivery or Bank Deposit above.
           </div>
         ) : (
-          <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
+          <div className="divide-y divide-[#e4e2da] border border-[#e4e2da] rounded-xl overflow-hidden">
             {manualMethods.map((method) => (
               <div
                 key={method.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card hover:bg-muted/10 transition-colors"
+                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#fdfcf9] hover:bg-[#f7f6f2]/70 transition-colors"
               >
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-semibold text-foreground text-sm">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-medium text-[#1a1917] text-sm">
                       {method.name}
                     </span>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-muted text-muted-foreground uppercase tracking-wider">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] text-[#5c5952] border border-[#e4e2da] capitalize">
                       {method.type.replace("_", " ")}
                     </span>
                     {method.is_enabled ? (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#e9e9e0] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800 dark:text-neutral-700">
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                         Enabled
                       </span>
                     ) : (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-700">
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] text-[#5c5952] border border-[#e4e2da]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#68645b]" />
                         Disabled
                       </span>
                     )}
                   </div>
                   {method.additional_details && (
-                    <p className="text-xs text-muted-foreground line-clamp-1">
-                      <span className="font-medium text-foreground">Checkout detail:</span>{" "}
+                    <p className="text-xs text-[#5c5952] line-clamp-1">
+                      <span className="font-medium text-[#1a1917]">Checkout detail:</span>{" "}
                       {method.additional_details}
                     </p>
                   )}
                   {method.payment_instructions && (
-                    <p className="text-xs text-muted-foreground line-clamp-1">
-                      <span className="font-medium text-foreground">Instructions:</span>{" "}
+                    <p className="text-xs text-[#5c5952] line-clamp-1">
+                      <span className="font-medium text-[#1a1917]">Instructions:</span>{" "}
                       {method.payment_instructions}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 self-end sm:self-center">
+                <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
                   <button
                     type="button"
                     onClick={() => handleToggleManualStatus(method)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${method.is_enabled
-                        ? "bg-muted text-foreground border-border hover:bg-muted/80"
-                        : "bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 border-[#d6d6cb] hover:bg-[#e9e9e0] dark:bg-neutral-800/40 dark:text-neutral-700 dark:border-neutral-700"
-                      }`}
+                    className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors ${
+                      method.is_enabled
+                        ? "bg-[#efeee8] text-[#1a1917] border-[#dcd9cf] hover:bg-[#e8e6de]"
+                        : "bg-[#1a1917] text-[#fdfcf9] border-transparent hover:bg-[#2c2a27]"
+                    }`}
                   >
                     {method.is_enabled ? "Deactivate" : "Activate"}
                   </button>
                   <button
                     type="button"
                     onClick={() => openEditManual(method)}
-                    className="p-2 rounded-lg border border-border bg-background hover:bg-muted text-muted-foreground hover:text-foreground text-xs transition-colors"
-                    title="Edit Method"
+                    className="p-1.5 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-[#5c5952] hover:text-[#1a1917] transition-colors"
+                    title="Edit method"
+                    aria-label={`Edit ${method.name}`}
                   >
-                    <Edit3 className="w-4 h-4" />
+                    <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDeleteManual(method.id, method.name)}
-                    className="p-2 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 dark:border-rose-900 dark:hover:bg-rose-950/40 dark:text-rose-400 text-xs transition-colors"
-                    title="Delete Method"
+                    className="p-1.5 rounded-lg border border-[#fecaca] bg-[#fdfcf9] hover:bg-[#fef2f2] text-[#991b1b] transition-colors"
+                    title="Delete method"
+                    aria-label={`Delete ${method.name}`}
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
@@ -633,164 +636,165 @@ export function PaymentSettingsView({
         )}
       </div>
 
-      {/* ==================================================================== */}
-      {/* E5. GIFT CARD EXPIRATION (Task 38)                                    */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-5">
-        <div className="border-b border-border pb-3">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <Clock className="w-5 h-5 text-primary" />
-            Gift Card Expiration
+      {/* E5. GIFT CARD EXPIRATION */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+        <div className="border-b border-[#e4e2da] pb-3">
+          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+            <Clock className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            Gift card expiration
           </h2>
-          <p className="text-sm text-muted-foreground mt-0.5">
+          <p className="text-xs text-[#5c5952] mt-0.5">
             Set whether gift cards expire automatically after issuance.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           <div className="space-y-2">
-            <label className="flex items-center gap-3 p-3 rounded-lg border border-border bg-muted/10 cursor-pointer hover:bg-muted/30">
+            <label className="flex items-center gap-3 p-3 rounded-lg border border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70 cursor-pointer transition-colors">
               <input
                 type="radio"
                 name="gift_card_expiry"
                 checked={giftCardType === "no_expiry"}
                 onChange={() => setGiftCardType("no_expiry")}
-                className="h-4 w-4 text-primary focus:ring-primary"
+                className="h-4 w-4 accent-[#1a1917]"
               />
-              <span className="text-sm font-medium text-foreground">
-                Gift cards never expire (Recommended)
+              <span className="text-xs font-medium text-[#1a1917]">
+                Gift cards never expire (recommended)
               </span>
             </label>
 
-            <label className="flex items-center gap-3 p-3 rounded-lg border border-border bg-muted/10 cursor-pointer hover:bg-muted/30">
+            <label className="flex items-center gap-3 p-3 rounded-lg border border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70 cursor-pointer transition-colors">
               <input
                 type="radio"
                 name="gift_card_expiry"
                 checked={giftCardType === "expires_after_months"}
                 onChange={() => setGiftCardType("expires_after_months")}
-                className="h-4 w-4 text-primary focus:ring-primary"
+                className="h-4 w-4 accent-[#1a1917]"
               />
-              <span className="text-sm font-medium text-foreground">
+              <span className="text-xs font-medium text-[#1a1917]">
                 Gift cards expire after a set period
               </span>
             </label>
           </div>
 
           {giftCardType === "expires_after_months" && (
-            <div className="flex items-center gap-3 pl-7">
-              <span className="text-sm text-muted-foreground">Expires after:</span>
+            <div className="flex items-center gap-2.5 pl-7">
+              <span className="text-xs text-[#5c5952]">Expires after</span>
               <input
                 type="number"
                 min={1}
                 max={120}
                 value={giftCardMonths}
                 onChange={(e) => setGiftCardMonths(Math.max(1, parseInt(e.target.value) || 12))}
-                className="w-24 px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-20 h-8 px-2.5 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono tabular-nums focus:outline-none focus:border-[#1a1917]"
               />
-              <span className="text-sm text-muted-foreground">months from issue date</span>
+              <span className="text-xs text-[#5c5952]">months from issue date</span>
             </div>
           )}
 
-          <div className="pt-2">
+          <div className="pt-1">
             <button
               type="button"
               disabled={savingGiftCard}
               onClick={handleSaveGiftCard}
-              className="px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
             >
-              {savingGiftCard ? "Saving..." : "Save Gift Card Policy"}
+              {savingGiftCard ? "Saving..." : "Save gift card policy"}
             </button>
           </div>
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* E6. APPLE WALLET PASSES (Task 39)                                     */}
-      {/* ==================================================================== */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-5">
-        <div className="border-b border-border pb-3">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <Apple className="w-5 h-5 text-primary" />
-            Apple Wallet Passes
+      {/* E6. APPLE WALLET PASSES */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+        <div className="border-b border-[#e4e2da] pb-3">
+          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
+            <Smartphone className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            Apple Wallet passes
           </h2>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            Allow customers on iOS devices to add digital gift cards and loyalty passes directly to Apple Wallet.
+          <p className="text-xs text-[#5c5952] mt-0.5">
+            Allow customers on iOS devices to save digital gift cards and loyalty passes in Apple Wallet.
           </p>
         </div>
 
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 rounded-xl border border-border bg-muted/10">
+          <div className="flex items-center justify-between p-4 rounded-xl border border-[#e4e2da] bg-[#f7f6f2]/60 gap-4">
             <div className="space-y-0.5">
-              <span className="text-sm font-medium text-foreground block">
-                Enable Apple Wallet Digital Passes
+              <span className="text-xs font-medium text-[#1a1917] block">
+                Apple Wallet digital pass metadata (Upcoming)
               </span>
-              <p className="text-xs text-muted-foreground">
-                Generates a signed .pkpass bundle on order confirmation and customer account pages.
+              <p className="text-xs text-[#5c5952]">
+                Save your Pass Type Identifier in advance. Native Apple .pkpass signing requires server certificate upload support planned for post-Early Access release.
               </p>
             </div>
             <input
               type="checkbox"
               checked={appleWalletEnabled}
               onChange={(e) => setAppleWalletEnabled(e.target.checked)}
-              className="h-4 w-4 rounded border-border text-primary focus:ring-primary"
+              className="h-4 w-4 rounded accent-[#1a1917]"
             />
           </div>
 
           {appleWalletEnabled && (
-            <div className="space-y-2">
-              <label className="text-xs font-medium text-foreground">
-                Apple Pass Type Identifier (pass.com.store.giftcard)
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-[#1a1917] block">
+                Apple Pass Type identifier (pass.com.store.giftcard)
               </label>
               <input
                 type="text"
                 value={applePassTypeId}
                 onChange={(e) => setApplePassTypeId(e.target.value)}
                 placeholder="pass.com.yourstore.giftcard"
-                className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary font-mono"
+                className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-[11px] text-[#68645b]">
                 Requires an active Apple Developer Program certificate uploaded to store assets.
               </p>
             </div>
           )}
 
-          <div className="pt-2">
+          <div>
             <button
               type="button"
               disabled={savingAppleWallet}
               onClick={handleSaveAppleWallet}
-              className="px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
             >
-              {savingAppleWallet ? "Saving..." : "Save Apple Wallet Configuration"}
+              {savingAppleWallet ? "Saving..." : "Save Apple Wallet settings"}
             </button>
           </div>
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* MODAL: Gateway Credentials                                           */}
-      {/* ==================================================================== */}
+      {/* MODAL: Gateway Credentials */}
       {activeGatewayModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-card border border-border rounded-xl shadow-2xl max-w-lg w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-semibold text-foreground text-base flex items-center gap-2">
-                <Lock className="w-4 h-4 text-primary" />
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          onClick={() => setActiveGatewayModal(null)}
+        >
+          <div
+            className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
+              <h3 className="font-semibold text-[#1a1917] text-sm flex items-center gap-2">
+                <Lock className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
                 Configure {activeGatewayModal.display_name}
               </h3>
               <button
                 type="button"
                 onClick={() => setActiveGatewayModal(null)}
-                className="text-muted-foreground hover:text-foreground text-xs"
+                aria-label="Close modal"
+                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
               >
-                ✕
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  API Key / Merchant Identifier
+                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                  API key / Merchant identifier
                 </label>
                 <input
                   type="text"
@@ -799,13 +803,13 @@ export function PaymentSettingsView({
                     setGatewayCredentials({ ...gatewayCredentials, apiKey: e.target.value })
                   }
                   placeholder="e.g. pk_live_... or Merchant ID"
-                  className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Secret Key / Password Hash
+                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                  Secret key / Password hash
                 </label>
                 <input
                   type="password"
@@ -814,13 +818,13 @@ export function PaymentSettingsView({
                     setGatewayCredentials({ ...gatewayCredentials, secretKey: e.target.value })
                   }
                   placeholder="e.g. sk_live_... or Secure Hash"
-                  className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Sub-account / Terminal ID (Optional)
+                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                  Sub-account / Terminal ID (optional)
                 </label>
                 <input
                   type="text"
@@ -829,16 +833,16 @@ export function PaymentSettingsView({
                     setGatewayCredentials({ ...gatewayCredentials, merchantId: e.target.value })
                   }
                   placeholder="Optional terminal identifier"
-                  className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
               <button
                 type="button"
                 onClick={() => setActiveGatewayModal(null)}
-                className="px-4 py-2 rounded-lg border border-border text-foreground hover:bg-muted text-xs font-medium"
+                className="h-8 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] text-xs font-medium transition-colors"
               >
                 Cancel
               </button>
@@ -846,44 +850,49 @@ export function PaymentSettingsView({
                 type="button"
                 disabled={savingGateway}
                 onClick={handleSaveGateway}
-                className="px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium"
+                className="h-8 px-4 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
               >
-                {savingGateway ? "Saving..." : "Save Credentials"}
+                {savingGateway ? "Saving..." : "Save credentials"}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* ==================================================================== */}
-      {/* MODAL: Add / Edit Manual Payment Method                              */}
-      {/* ==================================================================== */}
+      {/* MODAL: Add / Edit Manual Payment Method */}
       {manualModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-card border border-border rounded-xl shadow-2xl max-w-lg w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-semibold text-foreground text-base flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-primary" />
-                {editingManual ? "Edit Manual Payment Method" : "Add Manual Payment Method"}
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          onClick={() => setManualModalOpen(false)}
+        >
+          <div
+            className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
+              <h3 className="font-semibold text-[#1a1917] text-sm flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+                {editingManual ? "Edit manual payment method" : "Add manual payment method"}
               </h3>
               <button
                 type="button"
                 onClick={() => setManualModalOpen(false)}
-                className="text-muted-foreground hover:text-foreground text-xs"
+                aria-label="Close modal"
+                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
               >
-                ✕
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleSaveManualMethod} className="space-y-4">
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Payment Method Type
+                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                  Payment method type
                 </label>
                 <select
                   value={manualFormType}
                   onChange={(e) => setManualFormType(e.target.value as ManualPaymentType)}
-                  className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
                 >
                   <option value="cod">Cash on Delivery (COD)</option>
                   <option value="bank_deposit">Bank Deposit / Raast / IBFT</option>
@@ -893,8 +902,8 @@ export function PaymentSettingsView({
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Display Name (visible to customers at checkout)
+                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                  Display name (visible at checkout)
                 </label>
                 <input
                   type="text"
@@ -902,33 +911,33 @@ export function PaymentSettingsView({
                   value={manualFormName}
                   onChange={(e) => setManualFormName(e.target.value)}
                   placeholder="e.g. Bank Transfer (Meezan Bank / Raast)"
-                  className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Additional Details (shown at checkout step)
+                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                  Additional details (shown at checkout step)
                 </label>
                 <textarea
                   rows={2}
                   value={manualFormDetails}
                   onChange={(e) => setManualFormDetails(e.target.value)}
                   placeholder="Short note explaining this payment method at checkout..."
-                  className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-2 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">
-                  Payment Instructions (displayed on thank you page & order email)
+                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                  Payment instructions (thank-you page &amp; order email)
                 </label>
                 <textarea
                   rows={3}
                   value={manualFormInstructions}
                   onChange={(e) => setManualFormInstructions(e.target.value)}
                   placeholder="Provide bank account details, IBAN, and confirmation instructions..."
-                  className="w-full px-3.5 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-2 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs focus:outline-none focus:border-[#1a1917]"
                 />
               </div>
 
@@ -938,27 +947,27 @@ export function PaymentSettingsView({
                   id="manual_is_enabled"
                   checked={manualFormEnabled}
                   onChange={(e) => setManualFormEnabled(e.target.checked)}
-                  className="h-4 w-4 rounded border-border text-primary focus:ring-primary"
+                  className="h-4 w-4 rounded accent-[#1a1917]"
                 />
-                <label htmlFor="manual_is_enabled" className="text-xs text-foreground cursor-pointer">
+                <label htmlFor="manual_is_enabled" className="text-xs text-[#1a1917] cursor-pointer">
                   Activate this payment method immediately
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
                 <button
                   type="button"
                   onClick={() => setManualModalOpen(false)}
-                  className="px-4 py-2 rounded-lg border border-border text-foreground hover:bg-muted text-xs font-medium"
+                  className="h-8 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] text-xs font-medium transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingManual}
-                  className="px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium"
+                  className="h-8 px-4 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
                 >
-                  {savingManual ? "Saving..." : "Save Payment Method"}
+                  {savingManual ? "Saving..." : "Save payment method"}
                 </button>
               </div>
             </form>

@@ -337,18 +337,15 @@ export async function generatePolicyTemplate(
   overrideStoreId?: string
 ): Promise<{ success: boolean; content?: string; error?: string }> {
   try {
-    let storeId = overrideStoreId;
-    if (!storeId) {
-      try {
-        const ctx = await getCurrentStoreContext();
-        storeId = ctx?.storeId;
-      } catch {
-        // Outside request scope
-      }
+    const ctx = await getCurrentStoreContext();
+    if (!ctx) return { success: false, error: "Unauthorized access" };
+    if (overrideStoreId && !ctx.isSuperAdmin && overrideStoreId !== ctx.storeId) {
+      return { success: false, error: "Unauthorized access to target store" };
     }
+    const storeId = (ctx.isSuperAdmin && overrideStoreId) ? overrideStoreId : ctx.storeId;
     if (!storeId) return { success: false, error: "Unauthorized access" };
 
-    const supabase = createAdminClient();
+    const supabase = await getScopedClient(ctx.isSuperAdmin);
     const { data: store } = await supabase
       .from("stores")
       .select("id, name, theme_config")
@@ -616,18 +613,15 @@ export async function getStorePushPreferences(
   error?: string;
 }> {
   try {
-    let storeId = overrideStoreId;
-    if (!storeId) {
-      try {
-        const ctx = await getCurrentStoreContext();
-        storeId = ctx?.storeId;
-      } catch {
-        // Outside request scope
-      }
+    const ctx = await getCurrentStoreContext();
+    if (!ctx) return { success: false, error: "Unauthorized access" };
+    if (overrideStoreId && !ctx.isSuperAdmin && overrideStoreId !== ctx.storeId) {
+      return { success: false, error: "Unauthorized access to target store" };
     }
+    const storeId = (ctx.isSuperAdmin && overrideStoreId) ? overrideStoreId : ctx.storeId;
     if (!storeId) return { success: false, error: "Unauthorized access" };
 
-    const supabase = createAdminClient();
+    const supabase = await getScopedClient(ctx.isSuperAdmin);
 
     try {
       const { data, error } = await supabase
@@ -726,18 +720,15 @@ export async function getCollaboratorSettings(
   error?: string;
 }> {
   try {
-    let storeId = overrideStoreId;
-    if (!storeId) {
-      try {
-        const ctx = await getCurrentStoreContext();
-        storeId = ctx?.storeId;
-      } catch {
-        // Outside request scope
-      }
+    const ctx = await getCurrentStoreContext();
+    if (!ctx) return { success: false, error: "Unauthorized access" };
+    if (overrideStoreId && !ctx.isSuperAdmin && overrideStoreId !== ctx.storeId) {
+      return { success: false, error: "Unauthorized access to target store" };
     }
+    const storeId = (ctx.isSuperAdmin && overrideStoreId) ? overrideStoreId : ctx.storeId;
     if (!storeId) return { success: false, error: "Unauthorized access" };
 
-    const supabase = createAdminClient();
+    const supabase = await getScopedClient(ctx.isSuperAdmin);
 
     const { data: store } = await supabase
       .from("stores")

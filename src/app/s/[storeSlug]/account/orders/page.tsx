@@ -98,25 +98,25 @@ export default async function CustomerOrdersPage({ params }: OrdersPageProps) {
                           {order.order_number || order.order_code || "#ORDER"}
                         </Link>
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium capitalize ${
                             isFulfilled
-                              ? "bg-neutral-100 text-neutral-800 border border-neutral-300"
-                              : "bg-amber-50 text-amber-700 border border-amber-200"
+                              ? "bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]"
+                              : "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]"
                           }`}
                         >
                           {order.fulfillment_status || "Processing"}
                         </span>
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium capitalize ${
                             isPaid
-                              ? "bg-blue-50 text-blue-700 border border-blue-200"
-                              : "bg-neutral-100 text-neutral-700 border border-neutral-200"
+                              ? "bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]"
+                              : "bg-[#efeee8] text-[#5c5952] border border-[#dcd9cf]"
                           }`}
                         >
                           {order.payment_status || "Pending"}
                         </span>
                       </div>
-                      <p className="text-xs text-neutral-500 mt-1">
+                      <p className="text-xs text-[#5c5952] mt-1">
                         Placed on {new Date(order.created_at).toLocaleDateString("en-US", {
                           year: "numeric",
                           month: "short",
@@ -126,31 +126,31 @@ export default async function CustomerOrdersPage({ params }: OrdersPageProps) {
                     </div>
 
                     <div className="text-left sm:text-right">
-                      <span className="font-mono text-base font-bold text-neutral-900">
-                        Rs {Number(order.total_price).toLocaleString()} PKR
+                      <span className="font-mono text-[15px] font-semibold text-[#1a1917] tabular-nums">
+                        PKR {Number(order.total_price).toLocaleString()}
                       </span>
-                      <p className="text-xs text-neutral-500 mt-0.5 capitalize">
+                      <p className="text-xs text-[#5c5952] mt-0.5 capitalize">
                         {order.payment_method?.replace(/_/g, " ") || "Cash on Delivery"}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-neutral-100 text-xs">
-                    <div className="text-neutral-500">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#e4e2da] text-xs">
+                    <div className="text-[#5c5952]">
                       {order.courier_name && (
                         <span>
-                          Courier: <strong className="text-neutral-700">{order.courier_name}</strong>
-                          {order.tracking_number && ` • Tracking: #${order.tracking_number}`}
+                          Courier: <strong className="font-medium text-[#1a1917]">{order.courier_name}</strong>
+                          {order.tracking_number && ` — Tracking #${order.tracking_number}`}
                         </span>
                       )}
                     </div>
 
                     <Link
                       href={`/s/${storeSlug}/account/orders/${order.id}`}
-                      className="inline-flex items-center gap-1.5 font-bold text-neutral-900 hover:text-neutral-600 transition-colors uppercase tracking-wider text-[11px]"
+                      className="inline-flex items-center gap-1.5 font-medium text-[#1a1917] hover:text-[#5c5952] transition-colors text-xs"
                     >
-                      View Order Details
-                      <ChevronRight className="w-3.5 h-3.5" />
+                      View order details
+                      <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </Link>
                   </div>
                 </div>
@@ -159,17 +159,17 @@ export default async function CustomerOrdersPage({ params }: OrdersPageProps) {
           </div>
         ) : (
           <div className="p-12 text-center">
-            <Package className="w-10 h-10 text-neutral-700 mx-auto mb-3" />
-            <h3 className="text-sm font-bold text-neutral-900">No orders placed yet</h3>
-            <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
+            <Package className="w-8 h-8 text-[#68645b] mx-auto mb-3" strokeWidth={1.5} />
+            <h3 className="text-sm font-semibold text-[#1a1917]">No orders placed yet</h3>
+            <p className="text-xs text-[#5c5952] mt-1 max-w-sm mx-auto leading-relaxed">
               When you purchase items from {store.name}, your tracking updates and invoices will appear here.
             </p>
             <Link
               href={`/s/${storeSlug}/shop`}
-              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white rounded-lg transition-colors"
-              style={{ backgroundColor: globalSettings.colors.primary }}
+              className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-[#fdfcf9] rounded-lg transition-colors hover:opacity-90"
+              style={{ backgroundColor: globalSettings.colors.primary || "#1a1917" }}
             >
-              Start Shopping
+              Start shopping
             </Link>
           </div>
         )}

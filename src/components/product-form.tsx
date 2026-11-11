@@ -649,32 +649,28 @@ export function ProductForm({
 
         {/* Real-time Image Compression & Upload Progress Bar */}
         {uploading && (
-          <div className="mt-3 p-4 rounded-xl border border-primary/25 bg-primary/5 space-y-2.5 transition-all shadow-xs animate-in fade-in duration-200">
-            <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+          <div className="mt-3 p-4 rounded-xl border border-[#e4e2da] bg-[#efeee8] space-y-2.5">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#1a1917]">
               <span className="flex items-center gap-2">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]"></span>
                 <span>{uploadStage || "Compressing & optimizing image..."}</span>
               </span>
-              <span className="font-mono text-primary font-bold">{uploadPercent + "%"}</span>
+              <span className="font-mono text-[#1a1917] tabular-nums">{uploadPercent + "%"}</span>
             </div>
 
-            <div className="w-full bg-muted/80 rounded-full h-2.5 overflow-hidden border border-border/50">
+            <div className="w-full bg-[#dcd9cf] rounded-full h-2 overflow-hidden">
               <div
-                className="bg-primary h-2.5 rounded-full transition-all duration-300 ease-out shadow-xs"
+                className="bg-[#1a1917] h-2 rounded-full transition-[width] duration-300 ease-out"
                 style={{ width: uploadPercent + "%" }}
               ></div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between text-[11px] text-muted-foreground pt-0.5 gap-2">
-              <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
-                <span>âš¡</span>
-                <span>Auto-converting to modern WebP (stripping heavy EXIF/GPS data)</span>
+            <div className="flex flex-wrap items-center justify-between text-[11px] text-[#5c5952] pt-0.5 gap-2">
+              <span className="flex items-center gap-1 text-[#166534] font-medium">
+                <span>Auto-converting to WebP (stripping EXIF/GPS metadata)</span>
               </span>
               {compressionSummary && (
-                <span className="font-semibold text-foreground bg-background px-2 py-0.5 rounded border border-border/60">
+                <span className="font-medium text-[#1a1917] bg-[#fdfcf9] px-2 py-0.5 rounded border border-[#e4e2da]">
                   {compressionSummary}
                 </span>
               )}
@@ -692,24 +688,22 @@ export function ProductForm({
         />
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
-          UNIVERSAL ENGINE: INTERACTIVE 3D MODEL & 360° STUDIO ASSETS
-      ───────────────────────────────────────────────────────────── */}
-      <div className="rounded-2xl border border-border/80 bg-neutral-900/40 p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/50 pb-3">
+      {/* Interactive 3D model and 360 studio assets */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e4e2da] pb-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <RotateCw className="w-4 h-4 text-emerald-500" />
-              <Box className="w-4 h-4 text-amber-500" />
-              <label className="text-sm font-bold text-foreground">
-                3D Models &amp; 360° Studio (Universal Engine)
+              <RotateCw className="w-4 h-4 text-[#15803d]" strokeWidth={1.5} />
+              <Box className="w-4 h-4 text-[#1a1917]" strokeWidth={1.5} />
+              <label className="text-sm font-semibold text-[#1a1917]">
+                3D models &amp; 360 turntable assets
               </label>
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                All Themes
+              <span className="text-[11px] font-medium bg-[#f0f7f2] text-[#166534] px-2 py-0.5 rounded-full border border-[#cfe5d5]">
+                All themes
               </span>
             </div>
-            <p className="text-xs text-muted-foreground">
-              Provide a real 3D model (.glb / .gltf) or a 360° turntable photo sequence to enable interactive 360° viewing across all storefront themes.
+            <p className="text-xs text-[#5c5952]">
+              Provide a 3D model (.glb / .gltf) or a 360 turntable photo sequence for interactive viewing across storefront themes.
             </p>
           </div>
 
@@ -718,24 +712,24 @@ export function ProductForm({
             <button
               type="button"
               onClick={() => setShowStudioPreview(!showStudioPreview)}
-              className="self-start sm:self-auto px-3 py-1.5 text-xs font-semibold rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="self-start sm:self-auto px-3 py-1.5 text-xs font-medium rounded-lg bg-[#1a1917] hover:bg-[#2e2c28] text-[#fdfcf9] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              {showStudioPreview ? "Hide 3D Preview" : "Live 3D/360 Preview"}
+              <Box className="w-3.5 h-3.5" strokeWidth={1.5} />
+              {showStudioPreview ? "Hide 3D preview" : "Live 3D/360 preview"}
             </button>
           )}
         </div>
 
         {/* Live Interactive Preview Box */}
         {showStudioPreview && (
-          <div className="rounded-xl border border-neutral-800 bg-black/60 p-3 space-y-2">
+          <div className="rounded-xl border border-[#262421] bg-[#161513] p-3 space-y-2">
             <div className="flex items-center justify-between px-2">
-              <span className="text-xs font-bold text-neutral-700 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                Storefront Interactive 360° &amp; 3D Studio Preview
+              <span className="text-xs font-semibold text-[#efe9de] flex items-center gap-1.5">
+                <RotateCw className="w-3.5 h-3.5 text-[#4cc38a]" strokeWidth={1.5} />
+                Storefront 360 &amp; 3D preview
               </span>
-              <span className="text-[10px] text-neutral-500">
-                Drag horizontally to rotate turntable • Pinch to zoom
+              <span className="text-[11px] text-[#b0a99d]">
+                Drag horizontally to rotate — pinch to zoom
               </span>
             </div>
             <Product3DViewer
@@ -754,33 +748,33 @@ export function ProductForm({
         )}
 
         {/* Sub-Tabs: 3D Model vs 360° Turntable Sequence */}
-        <div className="flex items-center gap-1 bg-muted/60 p-1 rounded-lg w-fit border border-border/50">
+        <div className="flex items-center gap-1 bg-[#efeee8] p-1 rounded-lg w-fit border border-[#e4e2da]">
           <button
             type="button"
             onClick={() => setActiveMediaTab("3d")}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${activeMediaTab === "3d"
-                ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground"
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${activeMediaTab === "3d"
+                ? "bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf]"
+                : "text-[#5c5952] hover:text-[#1a1917]"
               }`}
           >
-            <Box className="w-3.5 h-3.5 text-amber-500" />
-            3D Model (.glb / .gltf)
+            <Box className="w-3.5 h-3.5 text-[#1a1917]" strokeWidth={1.5} />
+            3D model (.glb / .gltf)
             {(model3dImage || pending3dFile) && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
             )}
           </button>
           <button
             type="button"
             onClick={() => setActiveMediaTab("360")}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${activeMediaTab === "360"
-                ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground"
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${activeMediaTab === "360"
+                ? "bg-[#fdfcf9] text-[#1a1917] border border-[#dcd9cf]"
+                : "text-[#5c5952] hover:text-[#1a1917]"
               }`}
           >
-            <RotateCw className="w-3.5 h-3.5 text-emerald-500" />
-            360° Photo Sequence
+            <RotateCw className="w-3.5 h-3.5 text-[#15803d]" strokeWidth={1.5} />
+            360 photo sequence
             {(images360List.length > 0 || pending360Files.length > 0) && (
-              <span className="text-[10px] px-1.5 py-0.2 bg-emerald-500/20 text-emerald-400 font-bold rounded-full">
+              <span className="text-[10px] px-1.5 py-0.5 bg-[#f0f7f2] border border-[#cfe5d5] text-[#166534] font-mono tabular-nums font-medium rounded-full">
                 {images360List.length || pending360Files.length}
               </span>
             )}
@@ -791,24 +785,24 @@ export function ProductForm({
         {activeMediaTab === "3d" && (
           <div className="space-y-3">
             {model3dImage || pending3dFile ? (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-[#cfe5d5] bg-[#f0f7f2]">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                    <Box className="w-5 h-5 text-emerald-500" />
+                  <div className="w-10 h-10 rounded-lg bg-[#fdfcf9] border border-[#cfe5d5] flex items-center justify-center shrink-0">
+                    <Box className="w-5 h-5 text-[#15803d]" strokeWidth={1.5} />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-foreground">
-                        {pending3dFile ? pending3dFile.name : "3D Model File Attached"}
+                      <span className="text-xs font-semibold text-[#1a1917]">
+                        {pending3dFile ? pending3dFile.name : "3D model attached"}
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded">
-                        Active .GLB
+                      <span className="text-[11px] font-medium text-[#166534] bg-[#fdfcf9] border border-[#cfe5d5] px-2 py-0.5 rounded-full">
+                        Active .glb
                       </span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground truncate max-w-md mt-0.5">
+                    <p className="text-[11px] text-[#5c5952] truncate max-w-md mt-0.5">
                       {pending3dFile
-                        ? `${(pending3dFile.size / (1024 * 1024)).toFixed(2)} MB • Ready to save`
-                        : model3dImage?.url || "Available in 3D & AR Viewer"}
+                        ? `${(pending3dFile.size / (1024 * 1024)).toFixed(2)} MB — ready to save`
+                        : model3dImage?.url || "Available in 3D & AR viewer"}
                     </p>
                   </div>
                 </div>
@@ -818,17 +812,17 @@ export function ProductForm({
                     type="button"
                     onClick={() => modelInputRef.current?.click()}
                     disabled={isUploading3d}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-border bg-background hover:bg-muted text-foreground transition-colors cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-[#1a1917] transition-colors cursor-pointer"
                   >
-                    Replace Model
+                    Replace model
                   </button>
                   <button
                     type="button"
                     onClick={handleDelete3dModel}
                     disabled={isUploading3d}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 transition-colors flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#fecaca] bg-[#fef2f2] hover:opacity-85 text-[#991b1b] transition-colors flex items-center gap-1 cursor-pointer"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                     Delete
                   </button>
                 </div>
@@ -838,17 +832,17 @@ export function ProductForm({
                 {/* File Upload Box */}
                 <div
                   onClick={() => modelInputRef.current?.click()}
-                  className="rounded-xl border-2 border-dashed border-border/80 hover:border-primary/80 bg-background/50 hover:bg-muted/40 p-5 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-2"
+                  className="rounded-xl border border-dashed border-[#dcd9cf] hover:border-[#8e887d] bg-[#efeee8] hover:bg-[#e8e6de] p-5 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-2"
                 >
-                  <div className="w-10 h-10 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
-                    <Upload className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-lg bg-[#fdfcf9] border border-[#e4e2da] flex items-center justify-center text-[#1a1917]">
+                    <Upload className="w-4 h-4" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-foreground block">
-                      {isUploading3d ? "Uploading 3D Model..." : "Upload 3D Model File (.glb, .gltf)"}
+                    <span className="text-xs font-semibold text-[#1a1917] block">
+                      {isUploading3d ? "Uploading 3D model..." : "Upload 3D model (.glb, .gltf)"}
                     </span>
-                    <span className="text-[11px] text-muted-foreground">
-                      Maximum 60MB. WebXR and Apple AR QuickLook compatible.
+                    <span className="text-[11px] text-[#5c5952]">
+                      Maximum 60 MB. WebXR and Apple AR QuickLook compatible.
                     </span>
                   </div>
                 </div>
@@ -856,20 +850,20 @@ export function ProductForm({
                 {/* Or paste CDN URL */}
                 <div className="flex items-center gap-2 pt-1">
                   <div className="relative flex-1">
-                    <LinkIcon className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+                    <LinkIcon className="w-3.5 h-3.5 text-[#68645b] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
                     <input
                       type="url"
                       value={model3dUrlInput}
                       onChange={(e) => setModel3dUrlInput(e.target.value)}
-                      placeholder="Or enter external 3D model CDN URL (e.g. https://.../model.glb)"
-                      className="block w-full rounded-md border border-input bg-background pl-8 pr-3 py-2 text-xs placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
+                      placeholder="Or enter external 3D model CDN URL (https://.../model.glb)"
+                      className="block w-full rounded-lg border border-[#dcd9cf] bg-[#efeee8] text-[#1a1917] pl-8 pr-3 py-2 text-xs placeholder:text-[#68645b] focus:border-[#1a1917] focus:outline-none"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={handleSave3dUrl}
                     disabled={!model3dUrlInput.trim() || isUploading3d}
-                    className="px-3.5 py-2 text-xs font-bold rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 cursor-pointer"
+                    className="px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2e2c28] transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     Save URL
                   </button>
@@ -1456,7 +1450,7 @@ export function ProductForm({
                       : "bg-muted/40 text-muted-foreground border-border hover:bg-muted"
                     }`}
                 >
-                  {col} {active ? "âœ“" : "+"}
+                  {col} {active ? "✓" : "+"}
                 </button>
               );
             })}
@@ -1491,7 +1485,7 @@ export function ProductForm({
             {seoTitle || name || "Product Title"}
           </div>
           <div className="text-emerald-700 dark:text-emerald-400 font-mono text-[11px] truncate">
-            https://store.zainaxes.studio/products/{seoHandle || (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "handle")}
+            https://your-store.zainaxes.com/products/{seoHandle || (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "handle")}
           </div>
           <div className="text-muted-foreground line-clamp-2 text-xs">
             {seoDescription || description || "Add a meta description to see how your product listing might look in search results."}

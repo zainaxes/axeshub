@@ -12,6 +12,23 @@ export interface StoreContext {
   storeSlug: string;
 }
 
+export function isSuperAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  const normalized = email.trim().toLowerCase();
+  const configured = (process.env.SUPERADMIN_EMAILS || process.env.SUPERADMIN_EMAIL || "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+
+  // Retain legacy alias strictly for backward compatibility with existing Supabase RLS policies (migration 006)
+  const allowed = new Set<string>([
+    "admin@axeshub.zainaxes.com",
+    "admin@zainaxes.studio",
+    ...configured,
+  ]);
+  return allowed.has(normalized);
+}
+
 /**
  * Returns the effective store context for the current request.
  * - For regular clients: returns their assigned store.
@@ -33,11 +50,13 @@ export async function getCurrentStoreContext(): Promise<StoreContext | null> {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  const isSuperAdmin = user.email === "admin@zainaxes.studio";
+  const isSuperAdmin = isSuperAdminEmail(user.email);
 
   if (isSuperAdmin) {
     const cookieStore = await cookies();
-    const managedStoreId = cookieStore.get("zainaxes_managed_store_id")?.value;
+    const managedStoreId =
+      cookieStore.get("axeshub_managed_store_id")?.value ||
+      cookieStore.get("zainaxes_managed_store_id")?.value;
 
     if (managedStoreId) {
       const adminClient = createAdminClient();

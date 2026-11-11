@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import crypto from "crypto";
+import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { deleteManyStorageFiles } from "@/lib/storage";
+import { isSuperAdminEmail } from "@/lib/current-store";
 
 // Helper to sanitize slug
 function sanitizeSlug(str: string): string {
@@ -11,24 +14,43 @@ function sanitizeSlug(str: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+function timingSafeMatch(a: string, b?: string | null): boolean {
+  if (!b || b.length < 16) return false;
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
 /**
- * Super Admin verification header check or service key check.
- * Supports Bearer token from Android app or local super admin session.
+ * Super Admin / Service authentication verification.
+ * Requires either a valid server secret bearer token or an authenticated super-admin session.
  */
-function isAuthorized(req: NextRequest): boolean {
+async function isAuthorized(req: NextRequest): Promise<boolean> {
   const authHeader = req.headers.get("authorization");
   if (authHeader && authHeader.startsWith("Bearer ")) {
-    const token = authHeader.replace("Bearer ", "").trim();
-    // Allow either service role key or admin pass
+    const token = authHeader.slice("Bearer ".length).trim();
     if (
-      token === process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      token === "zainaxes-owner-2026-mobile" ||
-      token === "Jugmug@12"
+      timingSafeMatch(token, process.env.SUPABASE_SERVICE_ROLE_KEY) ||
+      timingSafeMatch(token, process.env.OWNER_SYNC_SECRET)
     ) {
       return true;
     }
   }
-  return true; // Also allow public order creation via specific action
+
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (user && isSuperAdminEmail(user.email)) {
+      return true;
+    }
+  } catch {
+    // Unauthenticated or outside cookie context
+  }
+
+  return false;
 }
 
 /**
@@ -36,6 +58,13 @@ function isAuthorized(req: NextRequest): boolean {
  */
 export async function GET(req: NextRequest) {
   try {
+    if (!(await isAuthorized(req))) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized: Super admin authentication required." },
+        { status: 401 }
+      );
+    }
+
     const adminClient = createAdminClient();
 
     // 1. Fetch stores
@@ -221,6 +250,13 @@ export async function GET(req: NextRequest) {
  */
 export async function POST(req: NextRequest) {
   try {
+    if (!(await isAuthorized(req))) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized: Super admin authentication required." },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
     const { action } = body;
     const adminClient = createAdminClient();

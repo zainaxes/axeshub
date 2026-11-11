@@ -1,5 +1,5 @@
 /**
- * zedot SAFE NOTIFICATION TEMPLATE COMPILER (Tasks 84, 92)
+ * Axes Hub SAFE NOTIFICATION TEMPLATE COMPILER (Tasks 84, 92)
  *
  * Implements safe variable interpolation, bracket syntax validation,
  * and graceful fallback recovery to prevent malformed merchant templates

@@ -3,6 +3,7 @@
 import React from "react";
 import { SectionInstance, GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
+import { ThemeSchemaValidator } from "@/lib/theme-engine/schema-validator";
 import { HeaderSection } from "./sections/header-section";
 import { HeroSection } from "./sections/hero-section";
 import { MerchandisingSection } from "./sections/merchandising-section";
@@ -57,18 +58,19 @@ export function SectionRenderer({
 }: SectionRendererProps) {
   if (section.disabled) return null;
 
-  const type = section.type;
+  const rawType = section.type;
+  const type = ThemeSchemaValidator.normalizeType(rawType);
   const settings = section.settings || {};
   const blocks = section.blocks || [];
 
   let content: React.ReactNode = null;
 
   // 1. Header category
-  if (type === "announcement-bar" || type === "main-header") {
+  if (type === "announcement-bar" || type === "announcement" || type === "main-header" || type === "header") {
     content = (
       <HeaderSection
         sectionId={section.id}
-        type={type}
+        type={type === "announcement" || type === "announcement-bar" ? "announcement-bar" : "main-header"}
         settings={settings}
         globalSettings={globalSettings}
         commerce={commerce}
@@ -78,11 +80,11 @@ export function SectionRenderer({
     );
   }
   // 2. Hero category
-  else if (type === "hero-full-bleed" || type === "hero-split") {
+  else if (type === "hero-full-bleed" || type === "hero-split" || type === "hero-banner" || type === "hero") {
     content = (
       <HeroSection
         sectionId={section.id}
-        type={type}
+        type={type === "hero-split" ? "hero-split" : "hero-full-bleed"}
         settings={settings}
         globalSettings={globalSettings}
         commerce={commerce}
@@ -110,7 +112,8 @@ export function SectionRenderer({
   else if (
     type === "image-with-text" ||
     type === "quote-banner" ||
-    type === "collection-list"
+    type === "collection-list" ||
+    type === "rich-text"
   ) {
     content = (
       <EditorialSection
@@ -153,11 +156,11 @@ export function SectionRenderer({
     );
   }
   // 7. Footer
-  else if (type === "site-footer") {
+  else if (type === "site-footer" || type === "footer") {
     content = (
       <FooterSection
         sectionId={section.id}
-        type={type}
+        type="site-footer"
         settings={settings}
         globalSettings={globalSettings}
         commerce={commerce}
@@ -299,18 +302,18 @@ export function SectionRenderer({
         e.stopPropagation();
         if (onSelect) onSelect();
       }}
-      className={`relative group transition-all duration-150 cursor-pointer ${
+      className={`relative group transition-shadow duration-150 cursor-pointer ${
         isSelected
-          ? "ring-2 ring-neutral-900 ring-offset-2 z-20"
-          : "hover:ring-1 hover:ring-neutral-400/50"
+          ? "ring-2 ring-[#1a1917] ring-offset-2 ring-offset-[#f7f6f2] z-20"
+          : "hover:ring-1 hover:ring-[#8e887d]"
       }`}
     >
       {/* Editor Badge Handle */}
       <div
-        className={`absolute top-2 left-2 z-30 px-2 py-0.5 text-[10px] font-mono font-bold tracking-wider rounded uppercase transition-opacity ${
+        className={`absolute top-2 left-2 z-30 px-2 py-0.5 text-[10px] font-mono font-medium rounded border transition-opacity ${
           isSelected
-            ? "bg-neutral-900 text-white opacity-100 shadow-md"
-            : "bg-black/75 text-white/90 opacity-0 group-hover:opacity-100 backdrop-blur-xs"
+            ? "bg-[#161513] text-[#efe9de] border-[#3a3632] opacity-100"
+            : "bg-[#161513]/90 text-[#efe9de] border-[#3a3632] opacity-0 group-hover:opacity-100"
         }`}
       >
         {section.type}

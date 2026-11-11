@@ -3,9 +3,9 @@ import { PlanEntitlements, PlanTier } from "./types";
 export const PLAN_CATALOG: Record<PlanTier, PlanEntitlements> = {
   basic: {
     tier: "basic",
-    name: "Basic",
-    tagline: "Solo entrepreneurs",
-    priceMonthly: 19,
+    name: "Basic — Early Access",
+    tagline: "Free during Early Access · Solo entrepreneurs",
+    priceMonthly: 0,
     originalPriceMonthly: 39,
     staffAccountsLimit: 1,
     aiTokensPerMonth: 50_000,
@@ -21,9 +21,9 @@ export const PLAN_CATALOG: Record<PlanTier, PlanEntitlements> = {
   },
   grow: {
     tier: "grow",
-    name: "Grow",
-    tagline: "Small teams",
-    priceMonthly: 49,
+    name: "Grow — Early Access",
+    tagline: "Free during Early Access · Small teams",
+    priceMonthly: 0,
     originalPriceMonthly: 79,
     staffAccountsLimit: 5,
     aiTokensPerMonth: 250_000,
@@ -39,9 +39,9 @@ export const PLAN_CATALOG: Record<PlanTier, PlanEntitlements> = {
   },
   advanced: {
     tier: "advanced",
-    name: "Advanced",
-    tagline: "Global reach",
-    priceMonthly: 299,
+    name: "Advanced — Early Access",
+    tagline: "Free during Early Access · Global reach",
+    priceMonthly: 0,
     originalPriceMonthly: 399,
     staffAccountsLimit: 15,
     aiTokensPerMonth: 1_000_000,
@@ -57,9 +57,9 @@ export const PLAN_CATALOG: Record<PlanTier, PlanEntitlements> = {
   },
   plus: {
     tier: "plus",
-    name: "Plus",
-    tagline: "Complex businesses",
-    priceMonthly: 2300,
+    name: "Plus — Early Access",
+    tagline: "Free during Early Access · Complex businesses",
+    priceMonthly: 0,
     originalPriceMonthly: 2500,
     staffAccountsLimit: 999, // Unlimited
     aiTokensPerMonth: 10_000_000,

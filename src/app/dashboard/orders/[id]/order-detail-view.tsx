@@ -4,11 +4,25 @@ import { useState } from "react";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import Image from "next/image";
-import { updateFulfillmentStatus, updatePaymentStatus, cancelAndRestockOrder, dispatchOrderWithCourier } from "../actions";
+import {
+  updateFulfillmentStatus,
+  updatePaymentStatus,
+  cancelAndRestockOrder,
+  dispatchOrderWithCourier,
+} from "../actions";
 import { useRouter } from "next/navigation";
 import type { CustomerIntelligence } from "@/lib/types";
 import { CourierLogisticsService } from "@/lib/couriers/courier-service";
 import type { CourierProvider } from "@/lib/couriers/types";
+import {
+  ArrowLeft,
+  Printer,
+  MessageSquare,
+  Truck,
+  CheckCircle2,
+  Image as ImageIcon,
+  ExternalLink,
+} from "lucide-react";
 
 interface OrderDetailProps {
   order: any;
@@ -25,7 +39,6 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
   const [trackingNumber, setTrackingNumber] = useState(order.tracking_number || "");
   const [showShipModal, setShowShipModal] = useState(false);
 
-  // Format clean customer phone for WhatsApp (e.g. 0321... -> 92321...)
   function cleanPhone(phone: string) {
     let p = phone.replace(/[^0-9]/g, "");
     if (p.startsWith("0")) {
@@ -36,24 +49,16 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
 
   function getWhatsAppUrl() {
     const phone = cleanPhone(order.customer_phone);
-    let msg = `Hi ${order.customer_name}! Thank you for ordering from ${storeName}.
-
-`;
-    msg += `*Order Code:* ${order.order_code || "#" + order.order_number}
-`;
-    msg += `*Items:* ${items.map((it) => `${it.quantity}x ${it.product_name}`).join(", ")}
-`;
-    msg += `*Total Amount:* ${CURRENCY_SYMBOL} ${Number(order.total_price).toLocaleString()} (${order.payment_method.toUpperCase()})
-
-`;
+    let msg = `Hi ${order.customer_name}! Thank you for ordering from ${storeName}.\n\n`;
+    msg += `*Order Code:* ${order.order_code || "#" + order.order_number}\n`;
+    msg += `*Items:* ${items.map((it) => `${it.quantity}x ${it.product_name}`).join(", ")}\n`;
+    msg += `*Total Amount:* ${CURRENCY_SYMBOL} ${Number(order.total_price).toLocaleString()} (${order.payment_method.toUpperCase()})\n\n`;
 
     if (order.fulfillment_status === "shipped" && order.tracking_number) {
-      msg += `Your parcel has been dispatched via *${order.courier_name || "Courier"}*.
-`;
-      msg += `Tracking Number: *${order.tracking_number}*
-`;
+      msg += `Your parcel has been dispatched via *${order.courier_name || "Courier"}*.\n`;
+      msg += `Tracking Number: *${order.tracking_number}*\n`;
     } else {
-      msg += `We are preparing your parcel for delivery. We will update you once dispatched!`;
+      msg += `We are preparing your parcel for delivery. We will update you once dispatched.`;
     }
 
     return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
@@ -74,7 +79,11 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
       ? "tcs"
       : "trax";
 
-    const res = await dispatchOrderWithCourier(order.id, provider, customCn || trackingNumber || undefined);
+    const res = await dispatchOrderWithCourier(
+      order.id,
+      provider,
+      customCn || trackingNumber || undefined
+    );
     if (res.success) {
       setShowShipModal(false);
       if (res.whatsappUrl) {
@@ -105,7 +114,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
 
   async function handleCancelOrder() {
     const confirmCancel = confirm(
-      "Are you sure you want to cancel this order? Items will automatically be returned back into product stock."
+      "Cancel this order and return items into product stock?"
     );
     if (!confirmCancel) return;
     setLoading(true);
@@ -119,21 +128,18 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
   }
 
   return (
-    <div className="space-y-6">
-      {/* Top Bar with Back Link, Print, and WhatsApp */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 print:hidden">
+    <div className="space-y-6 text-[#1a1917]">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#e4e2da] print:hidden">
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard/orders"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-input bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-1.5 h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            <span>Back to All Orders</span>
+            <ArrowLeft className="w-3.5 h-3.5 text-[#5c5952] stroke-[1.5]" />
+            <span>Orders</span>
           </Link>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl font-medium tracking-[-0.02em] font-mono tabular-nums text-[#1a1917]">
             Order {order.order_code || `#${order.order_number}`}
           </h1>
         </div>
@@ -141,49 +147,44 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
         <div className="flex items-center gap-2">
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors cursor-pointer"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="6 9 6 2 18 2 18 9" />
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-              <rect x="6" y="14" width="12" height="8" />
-            </svg>
-            <span>Print Courier Label</span>
+            <Printer className="w-3.5 h-3.5 text-[#5c5952] stroke-[1.5]" />
+            <span>Print courier label</span>
           </button>
           <a
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#e9e9e0] px-3.5 py-1.5 text-xs font-semibold text-black hover:opacity-80 transition-colors shadow-sm"
+            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#efeee8] border border-[#dcd9cf] px-3.5 text-xs font-medium text-[#1a1917] hover:bg-[#e8e6de] transition-colors"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
+            <MessageSquare className="w-3.5 h-3.5 text-[#5c5952] stroke-[1.5]" />
             <span>Customer WhatsApp</span>
           </a>
         </div>
       </div>
 
-      {/* Main Grid: Left is Order Items & Actions, Right is Customer Info & Intelligence */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column: 2 Spans */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Order Status Action Banner */}
-          <div className="rounded-xl border border-border bg-card p-5 space-y-4 print:hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+          {/* Status Banner */}
+          <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4 print:hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4e2da] pb-4">
               <div>
-                <div className="text-xs font-semibold uppercase text-muted-foreground">Order Status</div>
-                <div className="flex items-center gap-2 mt-1">
+                <div className="text-xs text-[#68645b]">Order status</div>
+                <div className="flex flex-wrap items-center gap-2 mt-1.5">
                   {order.fulfillment_status === "unfulfilled" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-500">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                      Needs Packing & Dispatch
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#fef3c7] border border-[#fde68a] px-2.5 py-1 text-xs font-medium text-[#92400e]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#b45309]" />
+                      Needs packing and dispatch
                     </span>
                   )}
                   {order.fulfillment_status === "shipped" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-blue-500/15 px-2.5 py-1 text-xs font-bold text-blue-500">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                      Dispatched ({order.courier_name || "Courier"} - {order.tracking_number || "No Tracking"})
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#efeee8] border border-[#e4e2da] px-2.5 py-1 text-xs font-medium text-[#1a1917] font-mono tabular-nums">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#5c5952]" />
+                      <span>
+                        Dispatched ({order.courier_name || "Courier"} ·{" "}
+                        {order.tracking_number || "Pending CN"})
+                      </span>
                       {order.tracking_number && (
                         <a
                           href={CourierLogisticsService.getTrackingUrl(
@@ -198,55 +199,48 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="ml-1 underline font-semibold text-blue-400 hover:text-blue-300"
+                          className="ml-1 inline-flex items-center gap-0.5 underline text-[#166534]"
                         >
-                          Track ↗
+                          <span>Track</span>
+                          <ExternalLink className="w-3 h-3 stroke-[1.5]" />
                         </a>
                       )}
                     </span>
                   )}
                   {order.fulfillment_status === "delivered" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] px-2.5 py-1 text-xs font-bold text-black">
-                      <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                      Delivered & Completed
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#ecfdf3] border border-[#bbf7d0] px-2.5 py-1 text-xs font-medium text-[#166534]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                      Delivered
                     </span>
                   )}
                   {order.fulfillment_status === "cancelled" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-500">
-                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                      Order Cancelled (Items Restocked)
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#fef2f2] border border-[#fecaca] px-2.5 py-1 text-xs font-medium text-[#991b1b]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#b91c1c]" />
+                      Cancelled and restocked
                     </span>
                   )}
 
                   {order.payment_status === "paid" ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] px-2.5 py-1 text-xs font-bold text-black">
-                      <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                      Cash Paid
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#ecfdf3] border border-[#bbf7d0] px-2.5 py-1 text-xs font-medium text-[#166534]">
+                      Cash paid
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-500/15 px-2.5 py-1 text-xs font-bold text-zinc-700">
-                      <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
-                      COD Unpaid
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#efeee8] border border-[#e4e2da] px-2.5 py-1 text-xs font-medium text-[#5c5952]">
+                      COD unpaid
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-2">
                 {order.fulfillment_status === "unfulfilled" && (
                   <button
                     disabled={loading}
                     onClick={() => setShowShipModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#1a1917] px-3.5 text-xs font-medium text-[#fdfcf9] hover:bg-[#2e2c28] transition-colors cursor-pointer"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="1" y="3" width="15" height="13" />
-                      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-                      <circle cx="5.5" cy="18.5" r="2.5" />
-                      <circle cx="18.5" cy="18.5" r="2.5" />
-                    </svg>
-                    <span>Dispatch with Courier</span>
+                    <Truck className="w-3.5 h-3.5 stroke-[1.5]" />
+                    <span>Dispatch with courier</span>
                   </button>
                 )}
 
@@ -263,9 +257,10 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#e9e9e0] px-3.5 py-2 text-xs font-bold text-black hover:opacity-80 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#efeee8] border border-[#dcd9cf] px-3.5 text-xs font-medium text-[#1a1917] hover:bg-[#e8e6de] transition-colors"
                   >
-                    <span>📲 Send WhatsApp Tracking</span>
+                    <MessageSquare className="w-3.5 h-3.5 stroke-[1.5]" />
+                    <span>Send tracking via WhatsApp</span>
                   </a>
                 )}
 
@@ -273,67 +268,72 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   <button
                     disabled={loading}
                     onClick={handleMarkDelivered}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#e9e9e0] px-3.5 py-2 text-xs font-bold text-black hover:opacity-80 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#15803d] hover:bg-[#166534] px-3.5 text-xs font-medium text-[#fdfcf9] transition-colors cursor-pointer"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                      <polyline points="22 4 12 14.01 9 11.01" />
-                    </svg>
-                    <span>Mark as Delivered</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.5]" />
+                    <span>Mark delivered</span>
                   </button>
                 )}
 
                 <button
                   disabled={loading}
                   onClick={handleTogglePayment}
-                  className="rounded-lg border border-input bg-background px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+                  className="h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors cursor-pointer"
                 >
-                  {order.payment_status === "paid" ? "Mark as Unpaid" : "Payment Received (Mark Paid)"}
+                  {order.payment_status === "paid" ? "Mark unpaid" : "Mark paid"}
                 </button>
               </div>
             </div>
 
-            {/* Courier Dispatch Form */}
             {showShipModal && (
-              <form onSubmit={handleMarkShipped} className="rounded-lg border border-blue-500/20 bg-blue-500/5 p-4 space-y-3">
+              <form
+                onSubmit={handleMarkShipped}
+                className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-4 space-y-3"
+              >
                 <div className="flex items-center justify-between">
-                  <div className="text-xs font-bold text-foreground">Select Courier & Consignment ID:</div>
-                  <span className="text-[11px] font-semibold text-black bg-[#e9e9e0] px-1.5 py-0.5 rounded">⚡ 1-Click Auto Dispatch Ready</span>
+                  <div className="text-xs font-medium text-[#1a1917]">
+                    Select courier and consignment ID
+                  </div>
+                  <span className="text-xs font-mono text-[#166534]">Auto AWB ready</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Courier Partner</label>
+                    <label className="text-xs font-medium text-[#5c5952] block mb-1">
+                      Courier partner
+                    </label>
                     <select
                       value={courierName}
                       onChange={(e) => setCourierName(e.target.value)}
-                      className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none"
+                      className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
                     >
                       <option value="Trax">Trax Logistics (Auto AWB)</option>
                       <option value="PostEx">PostEx Express (Auto AWB)</option>
                       <option value="TCS">TCS Express (Auto AWB)</option>
                       <option value="Leopard">Leopard Courier (Auto AWB)</option>
-                      <option value="M&P">M&P Logistics</option>
+                      <option value="M&P">M&amp;P Logistics</option>
                       <option value="DHL">DHL Express</option>
                       <option value="Rider">Rider Delivery</option>
-                      <option value="Self Delivery">Self / In-house Rider</option>
+                      <option value="Self Delivery">In-house rider</option>
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Airway Bill / Tracking CN (Optional)</label>
+                    <label className="text-xs font-medium text-[#5c5952] block mb-1">
+                      Airway bill / CN (optional)
+                    </label>
                     <input
                       type="text"
                       value={trackingNumber}
                       onChange={(e) => setTrackingNumber(e.target.value)}
-                      placeholder="Leave empty for instant auto-generated AWB"
-                      className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none"
+                      placeholder="Auto-generated if empty"
+                      className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-mono text-[#1a1917] placeholder:text-[#68645b] focus:outline-none focus:border-[#1a1917]"
                     />
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/50">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#e4e2da]">
                   <button
                     type="button"
                     onClick={() => setShowShipModal(false)}
-                    className="px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
+                    className="h-8 px-3 text-xs font-medium text-[#5c5952] hover:text-[#1a1917] cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -342,17 +342,17 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                       type="button"
                       disabled={loading}
                       onClick={() => handleAutoDispatchCourier()}
-                      className="rounded-md bg-[#e9e9e0] px-3 py-1.5 text-xs font-bold text-black hover:opacity-90 shadow-sm transition-opacity"
+                      className="h-8 rounded-lg bg-[#1a1917] px-3.5 text-xs font-medium text-[#fdfcf9] hover:bg-[#2e2c28] transition-colors cursor-pointer"
                     >
-                      ⚡ 1-Click Auto AWB & Dispatch
+                      Generate AWB and dispatch
                     </button>
                     {trackingNumber.trim() && (
                       <button
                         type="submit"
                         disabled={loading}
-                        className="rounded-md bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-700 transition-colors"
+                        className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3.5 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors cursor-pointer"
                       >
-                        Save Custom CN
+                        Save custom CN
                       </button>
                     )}
                   </div>
@@ -361,17 +361,17 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
             )}
           </div>
 
-          {/* Items Purchased Card */}
-          <div className="rounded-xl border border-border bg-card p-5 space-y-4">
-            <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
-              Items in this Order ({items.length})
+          {/* Line Items */}
+          <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+            <h2 className="text-sm font-medium text-[#1a1917]">
+              Items ({items.length})
             </h2>
 
-            <div className="divide-y divide-border">
+            <div className="divide-y divide-[#e4e2da]">
               {items.map((it) => (
                 <div key={it.id} className="py-3 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="relative w-12 h-14 rounded bg-muted/50 border border-border overflow-hidden flex-shrink-0">
+                    <div className="relative w-12 h-12 rounded-lg bg-[#f7f6f2] border border-[#e4e2da] overflow-hidden shrink-0">
                       {it.image_url ? (
                         <Image
                           src={it.image_url}
@@ -380,245 +380,249 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                           className="object-contain p-1"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-xs text-muted-foreground">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                            <circle cx="8.5" cy="8.5" r="1.5" />
-                            <polyline points="21 15 16 10 5 21" />
-                          </svg>
+                        <div className="w-full h-full flex items-center justify-center text-[#68645b]">
+                          <ImageIcon className="w-4 h-4 stroke-[1.5]" />
                         </div>
                       )}
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-foreground">{it.product_name}</div>
+                      <div className="text-xs font-medium text-[#1a1917]">{it.product_name}</div>
                       {it.variant_name && (
-                        <div className="text-[11px] text-muted-foreground">Option: {it.variant_name}</div>
+                        <div className="text-[11px] text-[#68645b]">Option: {it.variant_name}</div>
                       )}
-                      <div className="text-[11px] text-muted-foreground mt-0.5">
+                      <div className="text-[11px] font-mono text-[#68645b] mt-0.5 tabular-nums">
                         {CURRENCY_SYMBOL} {Number(it.price).toLocaleString()} × {it.quantity}
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-right">
-                    <div className="text-xs font-bold text-foreground">
-                      {CURRENCY_SYMBOL} {Number(it.line_total || it.price * it.quantity).toLocaleString()}
-                    </div>
+                  <div className="text-right font-mono text-xs font-medium text-[#1a1917] tabular-nums">
+                    {CURRENCY_SYMBOL}{" "}
+                    {Number(it.line_total || it.price * it.quantity).toLocaleString()}
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Financial Summary */}
-            <div className="border-t border-border pt-3 space-y-1.5 text-xs">
-              <div className="flex items-center justify-between text-muted-foreground">
+            <div className="border-t border-[#e4e2da] pt-3 space-y-2 text-xs">
+              <div className="flex items-center justify-between text-[#5c5952]">
                 <span>Subtotal</span>
-                <span>{CURRENCY_SYMBOL} {Number(order.subtotal || order.total_price).toLocaleString()}</span>
+                <span className="font-mono tabular-nums">
+                  {CURRENCY_SYMBOL} {Number(order.subtotal || order.total_price).toLocaleString()}
+                </span>
               </div>
               {order.discount_amount > 0 && (
-                <div className="flex items-center justify-between font-medium">
-                  <span className="text-black bg-[#e9e9e0] px-1.5 py-0.5 rounded font-bold text-[10px]">Promo Discount ({order.coupon_code || "COUPON"})</span>
-                  <span>- {CURRENCY_SYMBOL} {Number(order.discount_amount).toLocaleString()}</span>
+                <div className="flex items-center justify-between text-[#166534]">
+                  <span>Discount ({order.coupon_code || "Coupon"})</span>
+                  <span className="font-mono tabular-nums">
+                    -{CURRENCY_SYMBOL} {Number(order.discount_amount).toLocaleString()}
+                  </span>
                 </div>
               )}
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span>Shipping Fee</span>
-                <span>{order.shipping_fee > 0 ? `${CURRENCY_SYMBOL} ${order.shipping_fee}` : "FREE DELIVERY"}</span>
+              <div className="flex items-center justify-between text-[#5c5952]">
+                <span>Shipping</span>
+                <span className="font-mono tabular-nums">
+                  {order.shipping_fee > 0
+                    ? `${CURRENCY_SYMBOL} ${order.shipping_fee}`
+                    : "Free delivery"}
+                </span>
               </div>
-              <div className="flex items-center justify-between text-sm font-bold text-foreground pt-2 border-t border-border">
-                <span>Total Amount to Collect (COD)</span>
-                <span className="text-primary">{CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}</span>
+              <div className="flex items-center justify-between text-sm font-medium text-[#1a1917] pt-2 border-t border-[#e4e2da]">
+                <span>Total to collect</span>
+                <span className="font-mono tabular-nums">
+                  {CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Cancel Order Action */}
           {order.fulfillment_status !== "cancelled" && (
-            <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-4 flex items-center justify-between print:hidden">
+            <div className="rounded-xl border border-[#fecaca] bg-[#fef2f2] p-4 flex items-center justify-between gap-4 print:hidden">
               <div>
-                <div className="text-xs font-bold text-destructive">Cancel this Order?</div>
-                <div className="text-[11px] text-muted-foreground">
-                  Marks order as cancelled and automatically returns inventory back into product stock.
+                <div className="text-xs font-medium text-[#991b1b]">Cancel order</div>
+                <div className="text-xs text-[#7f1d1d] mt-0.5">
+                  Marks order cancelled and returns items to product inventory.
                 </div>
               </div>
               <button
                 onClick={handleCancelOrder}
                 disabled={loading}
-                className="rounded-lg border border-destructive/30 bg-background px-3 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive hover:text-destructive-foreground transition-colors"
+                className="h-8 rounded-lg border border-[#fecaca] bg-[#fdfcf9] px-3 text-xs font-medium text-[#991b1b] hover:bg-[#fee2e2] transition-colors shrink-0 cursor-pointer"
               >
-                Cancel & Restock Items
+                Cancel and restock
               </button>
             </div>
           )}
         </div>
 
-        {/* Right Column: Customer Intelligence & Delivery Details */}
+        {/* Right Column */}
         <div className="space-y-6">
-          {/* Customer Intelligence Card */}
-          <div className="rounded-xl border border-border bg-card p-5 space-y-4 print:hidden">
+          <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4 print:hidden">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
-                Customer Intelligence
-              </h2>
+              <h2 className="text-sm font-medium text-[#1a1917]">Customer profile</h2>
               {intelligence.isVip ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#e9e9e0] px-2 py-0.5 text-[10px] font-bold text-black">
-                  VIP Buyer
+                <span className="rounded-md bg-[#ecfdf3] border border-[#bbf7d0] px-2 py-0.5 text-[11px] font-medium text-[#166534]">
+                  VIP buyer
                 </span>
               ) : intelligence.isHighRisk ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-500">
-                  High Return Risk
+                <span className="rounded-md bg-[#fef2f2] border border-[#fecaca] px-2 py-0.5 text-[11px] font-medium text-[#991b1b]">
+                  High return risk
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                  New Customer
+                <span className="rounded-md bg-[#efeee8] border border-[#e4e2da] px-2 py-0.5 text-[11px] font-medium text-[#5c5952]">
+                  New buyer
                 </span>
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-1 border-t border-border text-xs">
-              <div className="rounded-lg bg-muted/40 p-2.5">
-                <div className="text-[10px] uppercase font-bold text-muted-foreground">Lifetime Orders</div>
-                <div className="text-base font-bold text-foreground mt-0.5">{intelligence.totalOrders}</div>
-                <div className="text-[10px] text-muted-foreground">{intelligence.completedOrders} Delivered</div>
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#e4e2da] text-xs">
+              <div className="rounded-lg bg-[#f7f6f2] border border-[#e4e2da] p-3">
+                <div className="text-[11px] text-[#68645b]">Lifetime orders</div>
+                <div className="text-lg font-medium font-mono tabular-nums text-[#1a1917] mt-0.5">
+                  {intelligence.totalOrders}
+                </div>
+                <div className="text-[11px] text-[#68645b] tabular-nums">
+                  {intelligence.completedOrders} delivered
+                </div>
               </div>
-              <div className="rounded-lg bg-muted/40 p-2.5">
-                <div className="text-[10px] uppercase font-bold text-muted-foreground">Lifetime Spend</div>
-                <div className="text-base font-bold text-foreground mt-0.5">
+              <div className="rounded-lg bg-[#f7f6f2] border border-[#e4e2da] p-3">
+                <div className="text-[11px] text-[#68645b]">Lifetime spend</div>
+                <div className="text-lg font-medium font-mono tabular-nums text-[#1a1917] mt-0.5">
                   {CURRENCY_SYMBOL} {Number(intelligence.totalSpent).toLocaleString()}
                 </div>
-                <div className="text-[10px] text-muted-foreground">Across your store</div>
+                <div className="text-[11px] text-[#68645b]">Store total</div>
               </div>
             </div>
           </div>
 
-          {/* Customer & Address Card */}
-          <div className="rounded-xl border border-border bg-card p-5 space-y-4">
-            <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
-              Customer Details
-            </h2>
+          <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+            <h2 className="text-sm font-medium text-[#1a1917]">Delivery details</h2>
 
             <div className="space-y-3 text-xs">
               <div>
-                <div className="text-muted-foreground text-[11px]">Customer Name</div>
-                <div className="text-sm font-bold text-foreground mt-0.5">{order.customer_name}</div>
+                <div className="text-[#68645b]">Name</div>
+                <div className="text-sm font-medium text-[#1a1917] mt-0.5">
+                  {order.customer_name}
+                </div>
               </div>
 
               <div>
-                <div className="text-muted-foreground text-[11px]">Phone Number</div>
-                <div className="flex items-center gap-2 mt-0.5">
-                  <span className="font-semibold text-foreground text-sm">{order.customer_phone}</span>
+                <div className="text-[#68645b]">Phone</div>
+                <div className="flex items-center gap-3 mt-0.5">
+                  <span className="font-mono font-medium text-[#1a1917] text-sm tabular-nums">
+                    {order.customer_phone}
+                  </span>
                   <a
                     href={`tel:${order.customer_phone}`}
-                    className="text-[11px] text-primary hover:underline"
+                    className="text-xs text-[#166534] hover:underline"
                   >
-                    Call Client
+                    Call
                   </a>
                 </div>
               </div>
 
               {order.customer_email && (
                 <div>
-                  <div className="text-muted-foreground text-[11px]">Email</div>
-                  <div className="font-medium text-foreground">{order.customer_email}</div>
+                  <div className="text-[#68645b]">Email</div>
+                  <div className="text-[#1a1917] mt-0.5">{order.customer_email}</div>
                 </div>
               )}
 
-              <div className="border-t border-border pt-3">
-                <div className="text-muted-foreground text-[11px]">Delivery Address</div>
-                <div className="font-semibold text-foreground mt-0.5 leading-relaxed">
+              <div className="border-t border-[#e4e2da] pt-3">
+                <div className="text-[#68645b]">Address</div>
+                <div className="text-[#1a1917] mt-0.5 leading-relaxed">
                   {order.shipping_address}
                 </div>
-                <div className="font-bold text-foreground mt-1">
-                  {order.city} {order.province ? `, ${order.province}` : ""}
+                <div className="font-medium text-[#1a1917] mt-1">
+                  {order.city}
+                  {order.province ? `, ${order.province}` : ""}
                 </div>
               </div>
 
               {order.order_notes && (
-                <div className="rounded-lg bg-muted/60 p-2.5 text-[11px] text-muted-foreground">
-                  <span className="font-bold text-foreground block mb-0.5">Customer Instructions:</span>
-                  "{order.order_notes}"
+                <div className="rounded-lg bg-[#f7f6f2] border border-[#e4e2da] p-3 text-xs text-[#5c5952]">
+                  <span className="font-medium text-[#1a1917] block mb-0.5">Notes</span>
+                  {order.order_notes}
                 </div>
               )}
 
-              <div className="border-t border-border pt-3">
-                <div className="text-muted-foreground text-[11px]">Payment Method</div>
-                <div className="font-bold uppercase text-foreground mt-0.5">
-                  {order.payment_method === "cod" ? "Cash on Delivery (COD)" : order.payment_method}
+              <div className="border-t border-[#e4e2da] pt-3">
+                <div className="text-[#68645b]">Payment method</div>
+                <div className="font-medium text-[#1a1917] mt-0.5">
+                  {order.payment_method === "cod"
+                    ? "Cash on delivery (COD)"
+                    : order.payment_method}
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Professional 4x6 Thermal Airway Bill Printable Label */}
+          {/* Printable 4x6 Thermal Airway Bill */}
           <div className="hidden print:block border-2 border-black p-4 text-black bg-white rounded font-mono text-xs">
             <div className="border-b-2 border-black pb-2 mb-2 flex justify-between items-center">
               <div>
-                <div className="text-lg font-black">{storeName.toUpperCase()}</div>
-                <div className="text-[10px]">STANDARD COURIER AIRWAY BILL</div>
+                <div className="text-lg font-medium">{storeName}</div>
+                <div className="text-[10px]">Standard courier airway bill</div>
               </div>
               <div className="text-right">
-                <div className="text-sm font-bold">{order.courier_name || "EXPRESS COD"}</div>
-                <div className="text-[10px]">TRACK: {order.tracking_number || "PENDING"}</div>
+                <div className="text-sm font-medium">{order.courier_name || "Express COD"}</div>
+                <div className="text-[10px]">Track: {order.tracking_number || "Pending"}</div>
               </div>
             </div>
 
-            {/* SVG Barcode Representation */}
             <div className="py-2 text-center border-b border-black mb-2">
               <svg className="w-full h-10 mx-auto" viewBox="0 0 200 40">
-                <rect x="10" y="0" width="3" height="35" fill="black" />
-                <rect x="16" y="0" width="2" height="35" fill="black" />
-                <rect x="22" y="0" width="4" height="35" fill="black" />
-                <rect x="30" y="0" width="1" height="35" fill="black" />
-                <rect x="34" y="0" width="3" height="35" fill="black" />
-                <rect x="42" y="0" width="5" height="35" fill="black" />
-                <rect x="52" y="0" width="2" height="35" fill="black" />
-                <rect x="58" y="0" width="4" height="35" fill="black" />
-                <rect x="66" y="0" width="2" height="35" fill="black" />
-                <rect x="72" y="0" width="5" height="35" fill="black" />
-                <rect x="80" y="0" width="1" height="35" fill="black" />
-                <rect x="85" y="0" width="4" height="35" fill="black" />
-                <rect x="94" y="0" width="3" height="35" fill="black" />
-                <rect x="102" y="0" width="2" height="35" fill="black" />
-                <rect x="108" y="0" width="4" height="35" fill="black" />
-                <rect x="116" y="0" width="2" height="35" fill="black" />
-                <rect x="122" y="0" width="3" height="35" fill="black" />
-                <rect x="130" y="0" width="4" height="35" fill="black" />
-                <rect x="140" y="0" width="2" height="35" fill="black" />
-                <rect x="146" y="0" width="5" height="35" fill="black" />
-                <rect x="156" y="0" width="2" height="35" fill="black" />
-                <rect x="164" y="0" width="4" height="35" fill="black" />
-                <rect x="174" y="0" width="2" height="35" fill="black" />
-                <rect x="180" y="0" width="3" height="35" fill="black" />
+                {[10, 16, 22, 30, 34, 42, 52, 58, 66, 72, 80, 85, 94, 102, 108, 116, 122, 130, 140, 146, 156, 164, 174, 180].map(
+                  (x, idx) => (
+                    <rect
+                      key={x}
+                      x={x}
+                      y="0"
+                      width={idx % 3 === 0 ? 4 : 2}
+                      height="35"
+                      fill="black"
+                    />
+                  )
+                )}
               </svg>
-              <div className="text-[10px] tracking-widest font-bold mt-1">
+              <div className="text-[10px] font-medium mt-1">
                 {order.order_code || "#" + order.order_number}
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2 border-b border-black pb-2 mb-2">
               <div>
-                <span className="text-[10px] font-bold block">COLLECT CASH ON DELIVERY:</span>
-                <span className="text-base font-black">{CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}</span>
+                <span className="text-[10px] block">Collect COD:</span>
+                <span className="text-base font-medium">
+                  {CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}
+                </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] font-bold block">DESTINATION CITY:</span>
-                <span className="text-sm font-black">{order.city.toUpperCase()}</span>
+                <span className="text-[10px] block">Destination city:</span>
+                <span className="text-sm font-medium">{order.city}</span>
               </div>
             </div>
 
             <div className="border-b border-black pb-2 mb-2">
-              <span className="text-[10px] font-bold block">SHIP TO (CONSIGNEE):</span>
-              <div className="font-bold">{order.customer_name}</div>
+              <span className="text-[10px] block">Ship to:</span>
+              <div className="font-medium">{order.customer_name}</div>
               <div>{order.customer_phone}</div>
-              <div className="mt-0.5">{order.shipping_address}, {order.city}</div>
+              <div className="mt-0.5">
+                {order.shipping_address}, {order.city}
+              </div>
             </div>
 
             <div className="text-[10px]">
-              <span className="font-bold block mb-0.5">PARCEL CONTENTS:</span>
+              <span className="font-medium block mb-0.5">Contents:</span>
               {items.map((it) => (
                 <div key={it.id} className="flex justify-between">
-                  <span>{it.quantity}x {it.product_name} {it.variant_name ? `(${it.variant_name})` : ""}</span>
-                  <span>{CURRENCY_SYMBOL} {it.line_total}</span>
+                  <span>
+                    {it.quantity}x {it.product_name}{" "}
+                    {it.variant_name ? `(${it.variant_name})` : ""}
+                  </span>
+                  <span>
+                    {CURRENCY_SYMBOL} {it.line_total}
+                  </span>
                 </div>
               ))}
             </div>

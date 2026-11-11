@@ -1,46 +1,46 @@
 import { NextResponse } from "next/server";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createStorefrontClient } from "@/lib/supabase/server";
+import { getPublishedBuilderPage } from "@/lib/axes-builder/persistence/pages-repository";
 
 export async function GET(
   req: Request,
   { params }: { params: Promise<{ store: string }> }
 ) {
   try {
-    const { store } = await params;
-    const storeSlug = store;
+    const { store: storeSlug } = await params;
+    const { searchParams } = new URL(req.url);
+    const pageSlug = (searchParams.get("slug") || "home").toLowerCase().trim();
 
     if (!storeSlug) {
       return NextResponse.json({ error: "Store slug is required" }, { status: 400 });
     }
 
-    const supabase = createAdminClient();
+    const supabase = await createStorefrontClient();
 
-    // 1. Get Store ID from Slug
     const { data: storeData, error: storeError } = await supabase
       .from("stores")
       .select("id")
       .eq("slug", storeSlug)
-      .single();
+      .maybeSingle();
 
     if (storeError || !storeData) {
       return NextResponse.json({ error: "Store not found" }, { status: 404 });
     }
 
-    // 2. Fetch the builder page for this store
-    const { data: pageData, error: pageError } = await supabase
-      .from("builder_pages")
-      .select("html, css")
-      .eq("store_id", storeData.id)
-      .eq("page_slug", "home")
-      .single();
+    const pageData = await getPublishedBuilderPage(supabase, storeData.id, pageSlug);
 
-    if (pageError || !pageData) {
-      return NextResponse.json({ error: "Page not found" }, { status: 404 });
+    if (!pageData) {
+      return NextResponse.json({ error: "Published page not found" }, { status: 404 });
     }
 
-    return NextResponse.json(pageData);
-  } catch (error) {
-    console.error("Error fetching builder page:", error);
+    return NextResponse.json({
+      pageName: pageData.page_name,
+      pageSlug: pageData.page_slug,
+      html: pageData.compiled_html || pageData.html || "",
+      css: pageData.compiled_css || pageData.css || "",
+      publishedAt: pageData.published_at,
+    });
+  } catch {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

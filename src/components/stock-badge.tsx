@@ -8,13 +8,15 @@ interface StockBadgeProps {
 export function StockBadge({ quantity, trackingEnabled }: StockBadgeProps) {
   if (!trackingEnabled) {
     return (
-      <span className="text-xs text-muted-foreground">Not tracked</span>
+      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-normal text-[#68645b] bg-[#efeee8] border border-[#e4e2da]">
+        Not tracked
+      </span>
     );
   }
 
   if (quantity === 0) {
     return (
-      <span className="text-xs px-2 py-0.5 rounded-full bg-red-50 text-red-700 font-medium">
+      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-[#fef2f2] text-[#991b1b] border border-[#fecaca] tabular-nums">
         Out of stock
       </span>
     );
@@ -22,14 +24,14 @@ export function StockBadge({ quantity, trackingEnabled }: StockBadgeProps) {
 
   if (quantity <= LOW_STOCK_THRESHOLD) {
     return (
-      <span className="text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-medium">
+      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-[#fef3c7] text-[#92400e] border border-[#fde68a] tabular-nums">
         Low stock ({quantity})
       </span>
     );
   }
 
   return (
-    <span className="text-xs px-2 py-0.5 rounded-full bg-[#e9e9e0] text-black font-semibold">
+    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-[#efeee8] text-[#1a1917] border border-[#e4e2da] tabular-nums">
       In stock ({quantity})
     </span>
   );

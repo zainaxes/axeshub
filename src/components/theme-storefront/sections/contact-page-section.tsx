@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageSquare, Phone, Mail, Clock, MapPin, Send, CheckCircle2, ShieldCheck } from "lucide-react";
+import { MessageSquare, Mail, Clock, MapPin, Send, CheckCircle2, ShieldCheck } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 
@@ -14,11 +14,9 @@ interface ContactPageSectionProps {
 }
 
 export function ContactPageSection({
-  settings,
   globalSettings,
   commerce,
 }: ContactPageSectionProps) {
-  const storeName = commerce.store.name;
   const storeWhatsapp = (commerce.store as any).whatsappNumber || "923215925249";
   const storeEmail = (commerce.store as any).supportEmail || `care@${commerce.store.slug}.com`;
 
@@ -42,32 +40,32 @@ export function ContactPageSection({
   };
 
   return (
-    <section className="w-full py-12 sm:py-20">
+    <section className="w-full py-12 sm:py-20 bg-[#fdfcf9]">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
       >
         <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
           <span
-            className="text-xs font-bold uppercase tracking-widest block mb-2"
+            className="text-xs font-medium block mb-2"
             style={{ color: globalSettings.colors.accent }}
           >
-            CLIENT CONCIERGE & CARE
+            Client concierge and support
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
-            Get in Touch
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#1a1917]">
+            Get in touch
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-600">
-            Have questions regarding sizing, custom tailoring, urgent dispatch, or exchange requests? Our styling concierge team is ready to assist.
+          <p className="mt-3 text-sm sm:text-base text-[#5c5952]">
+            Have questions regarding sizing, custom tailoring, dispatch timing, or exchanges? Our support team is ready to assist.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Contact Details & Service Hours */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-6">
-              <h2 className="text-lg font-bold text-neutral-900 dark:text-white uppercase tracking-wide">
-                Direct Channels
+            <div className="p-6 sm:p-8 rounded-lg bg-[#f7f6f2] border border-[#e4e2da] space-y-6">
+              <h2 className="text-base font-semibold text-[#1a1917]">
+                Direct channels
               </h2>
 
               <div className="space-y-5 text-xs sm:text-sm">
@@ -75,66 +73,66 @@ export function ContactPageSection({
                   href={`https://wa.me/${storeWhatsapp.replace(/[^0-9]/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3.5 group text-neutral-700 dark:text-neutral-700 hover:opacity-80 transition-opacity"
+                  className="flex items-start gap-3.5 text-[#1a1917] hover:opacity-80 transition-opacity"
                 >
                   <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                    className="w-9 h-9 rounded-md flex items-center justify-center shrink-0"
                     style={{
                       backgroundColor: `${globalSettings.colors.accent}15`,
                       color: globalSettings.colors.accent,
                     }}
                   >
-                    <MessageSquare className="w-4 h-4" />
+                    <MessageSquare className="w-4 h-4" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <div className="font-bold text-neutral-900 dark:text-white group-hover:opacity-80 transition-opacity">
-                      WhatsApp Priority Concierge
+                    <div className="font-semibold text-[#1a1917]">
+                      WhatsApp concierge
                     </div>
-                    <div className="text-neutral-500 font-mono mt-0.5">+{storeWhatsapp}</div>
+                    <div className="text-[#5c5952] font-mono tabular-nums mt-0.5">+{storeWhatsapp}</div>
                   </div>
                 </a>
 
-                <div className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-700">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-700 flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4" />
+                <div className="flex items-start gap-3.5 text-[#1a1917]">
+                  <div className="w-9 h-9 rounded-md bg-[#efeee8] border border-[#dcd9cf] text-[#5c5952] flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <div className="font-bold text-neutral-900 dark:text-white">Email Dispatch</div>
-                    <div className="text-neutral-500 font-mono mt-0.5">{storeEmail}</div>
+                    <div className="font-semibold text-[#1a1917]">Email support</div>
+                    <div className="text-[#5c5952] font-mono mt-0.5">{storeEmail}</div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-700">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-700 flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4" />
+                <div className="flex items-start gap-3.5 text-[#1a1917]">
+                  <div className="w-9 h-9 rounded-md bg-[#efeee8] border border-[#dcd9cf] text-[#5c5952] flex items-center justify-center shrink-0">
+                    <Clock className="w-4 h-4" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <div className="font-bold text-neutral-900 dark:text-white">Operating Schedule</div>
-                    <div className="text-neutral-500 mt-0.5">Monday – Saturday: 10:00 AM – 9:00 PM PKT</div>
+                    <div className="font-semibold text-[#1a1917]">Operating schedule</div>
+                    <div className="text-[#5c5952] mt-0.5">Monday – Saturday: 10:00 AM – 9:00 PM PKT</div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-700">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-700 flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4" />
+                <div className="flex items-start gap-3.5 text-[#1a1917]">
+                  <div className="w-9 h-9 rounded-md bg-[#efeee8] border border-[#dcd9cf] text-[#5c5952] flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <div className="font-bold text-neutral-900 dark:text-white">Atelier Headquarters</div>
-                    <div className="text-neutral-500 mt-0.5">Gulberg III, Main Boulevard, Lahore, Pakistan</div>
+                    <div className="font-semibold text-[#1a1917]">Studio address</div>
+                    <div className="text-[#5c5952] mt-0.5">Gulberg III, Main Boulevard, Lahore, Pakistan</div>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center gap-2 text-xs text-neutral-500">
-                <ShieldCheck className="w-4 h-4 text-neutral-500 shrink-0" />
-                <span>Response guarantee within 3 business hours.</span>
+              <div className="pt-4 border-t border-[#e4e2da] flex items-center gap-2 text-xs text-[#5c5952]">
+                <ShieldCheck className="w-4 h-4 text-[#68645b] shrink-0" strokeWidth={1.5} />
+                <span>Replies within 3 business hours.</span>
               </div>
             </div>
           </div>
 
           {/* Contact Message Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
+            <div className="p-6 sm:p-8 rounded-lg bg-[#fdfcf9] border border-[#e4e2da]">
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
                   <div
@@ -144,13 +142,13 @@ export function ContactPageSection({
                       color: globalSettings.colors.accent,
                     }}
                   >
-                    <CheckCircle2 className="w-8 h-8" />
+                    <CheckCircle2 className="w-7 h-7" strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-xl font-bold text-neutral-900 dark:text-white">
-                    Inquiry Received Successfully
+                  <h3 className="text-xl font-semibold text-[#1a1917]">
+                    Inquiry received
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-500 max-w-md mx-auto">
-                    Thank you, {name}. Our client liaison desk has logged your ticket and will contact you via WhatsApp/Email shortly.
+                  <p className="text-xs sm:text-sm text-[#5c5952] max-w-md mx-auto">
+                    Thank you, {name}. Our support desk has logged your ticket and will contact you via WhatsApp or email shortly.
                   </p>
                   <button
                     onClick={() => {
@@ -160,21 +158,21 @@ export function ContactPageSection({
                       setMessage("");
                       setOrderRef("");
                     }}
-                    className="mt-4 px-4 py-2 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 text-xs font-bold uppercase tracking-wider"
+                    className="mt-4 px-4 py-2 rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
                   >
-                    Send Another Message
+                    Send another message
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <h2 className="text-lg font-bold text-neutral-900 dark:text-white uppercase tracking-wide mb-4">
-                    Send An Inquiry
+                  <h2 className="text-base font-semibold text-[#1a1917] mb-4">
+                    Send an inquiry
                   </h2>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
-                        Full Name *
+                      <label className="block text-xs font-medium text-[#1a1917] mb-1">
+                        Full name <span className="text-[#991b1b]">*</span>
                       </label>
                       <input
                         type="text"
@@ -182,12 +180,12 @@ export function ContactPageSection({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="E.g. Hamza Malik"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:border-[#1a1917] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
-                        Phone / WhatsApp or Email *
+                      <label className="block text-xs font-medium text-[#1a1917] mb-1">
+                        Phone / WhatsApp or email <span className="text-[#991b1b]">*</span>
                       </label>
                       <input
                         type="text"
@@ -195,44 +193,44 @@ export function ContactPageSection({
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         placeholder="0300-1234567 or email@domain.com"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:border-[#1a1917] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
-                        Inquiry Topic
+                      <label className="block text-xs font-medium text-[#1a1917] mb-1">
+                        Inquiry topic
                       </label>
                       <select
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none cursor-pointer"
+                        className="w-full px-3.5 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:border-[#1a1917] focus:outline-none cursor-pointer"
                       >
-                        <option value="general">General Styling Advice</option>
-                        <option value="order">Order Tracking & Dispatch</option>
-                        <option value="exchange">Size Exchange / Return</option>
-                        <option value="wholesale">B2B Wholesale Inquiry</option>
+                        <option value="general">General styling advice</option>
+                        <option value="order">Order tracking &amp; dispatch</option>
+                        <option value="exchange">Size exchange / return</option>
+                        <option value="wholesale">B2B wholesale inquiry</option>
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
-                        Order Number (Optional)
+                      <label className="block text-xs font-medium text-[#1a1917] mb-1">
+                        Order number (optional)
                       </label>
                       <input
                         type="text"
                         value={orderRef}
                         onChange={(e) => setOrderRef(e.target.value)}
                         placeholder="E.g. ZH-1001"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs font-mono focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono focus:border-[#1a1917] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase text-neutral-700 dark:text-neutral-700 mb-1">
-                      Message *
+                    <label className="block text-xs font-medium text-[#1a1917] mb-1">
+                      Message <span className="text-[#991b1b]">*</span>
                     </label>
                     <textarea
                       required
@@ -240,17 +238,17 @@ export function ContactPageSection({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Please detail your question or requirements..."
-                      className="w-full p-3 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:outline-none"
+                      className="w-full p-3 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:border-[#1a1917] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                    className="w-full py-3 px-4 rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 text-xs font-medium flex items-center justify-center gap-2 transition-colors"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>{isSubmitting ? "Transmitting..." : "Submit Inquiry"}</span>
+                    <Send className="w-4 h-4" strokeWidth={1.5} />
+                    <span>{isSubmitting ? "Sending..." : "Submit inquiry"}</span>
                   </button>
                 </form>
               )}

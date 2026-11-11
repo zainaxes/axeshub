@@ -11,7 +11,6 @@ import {
   Box, 
   Image as ImageIcon,
   Layers,
-  Sparkles,
   Smartphone
 } from "lucide-react";
 
@@ -193,24 +192,24 @@ export function Product3DViewer({
   return (
     <div
       ref={containerRef}
-      className={`relative flex flex-col bg-white border border-[#e9e9e0] rounded-2xl overflow-hidden select-none group/viewer text-black font-sans ${className}`}
+      className={`relative flex flex-col bg-[#fdfcf9] border border-[#e4e2da] rounded-lg overflow-hidden select-none group/viewer text-[#1a1917] font-sans ${className}`}
     >
       {/* Top Header Controls / Mode Selector */}
       {showModeTabs && (
         <div className="absolute top-3 inset-x-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
           {/* Mode Switcher Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-white/95 backdrop-blur-md rounded-xl border border-black/15 pointer-events-auto shadow-md">
+          <div className="flex items-center gap-1 p-1 bg-[#fdfcf9] rounded-md border border-[#dcd9cf] pointer-events-auto shadow-sm">
             {hasPhotos && (
               <button
                 type="button"
                 onClick={() => setActiveMode("photos")}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded flex items-center gap-1.5 transition-colors cursor-pointer ${
                   activeMode === "photos"
-                    ? "bg-black text-white shadow-xs"
-                    : "text-black/70 hover:text-black hover:bg-[#e9e9e0]"
+                    ? "bg-[#1a1917] text-[#fdfcf9]"
+                    : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
                 }`}
               >
-                <ImageIcon className="w-3.5 h-3.5" />
+                <ImageIcon className="w-3.5 h-3.5" strokeWidth={1.5} />
                 Photos
               </button>
             )}
@@ -218,16 +217,16 @@ export function Product3DViewer({
             <button
               type="button"
               onClick={() => setActiveMode("spin360")}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded flex items-center gap-1.5 transition-colors cursor-pointer ${
                 activeMode === "spin360"
-                  ? "bg-black text-white shadow-xs"
-                  : "text-black/70 hover:text-black hover:bg-[#e9e9e0]"
+                  ? "bg-[#1a1917] text-[#fdfcf9]"
+                  : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
               }`}
             >
-              <RotateCw className="w-3.5 h-3.5" />
-              360° Spin
+              <RotateCw className="w-3.5 h-3.5" strokeWidth={1.5} />
+              360° spin
               {hasDedicated360 && (
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
               )}
             </button>
 
@@ -235,14 +234,14 @@ export function Product3DViewer({
               <button
                 type="button"
                 onClick={() => setActiveMode("model3d")}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded flex items-center gap-1.5 transition-colors cursor-pointer ${
                   activeMode === "model3d"
-                    ? "bg-black text-white shadow-xs font-bold"
-                    : "text-black/70 hover:text-black hover:bg-[#e9e9e0]"
+                    ? "bg-[#1a1917] text-[#fdfcf9]"
+                    : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
                 }`}
               >
-                <Box className="w-3.5 h-3.5" />
-                3D Model
+                <Box className="w-3.5 h-3.5" strokeWidth={1.5} />
+                3D model
               </button>
             )}
           </div>
@@ -252,20 +251,18 @@ export function Product3DViewer({
             <button
               type="button"
               onClick={toggleFullscreen}
-              aria-label="Toggle Fullscreen"
-              className="p-2 bg-white/95 hover:bg-[#e9e9e0] text-black rounded-xl border border-black/15 shadow-md transition-transform active:scale-95 cursor-pointer"
+              aria-label="Toggle fullscreen"
+              className="p-2 bg-[#fdfcf9] hover:bg-[#efeee8] text-[#1a1917] rounded-md border border-[#dcd9cf] shadow-sm transition-colors cursor-pointer"
             >
-              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              {isFullscreen ? <Minimize2 className="w-4 h-4" strokeWidth={1.5} /> : <Maximize2 className="w-4 h-4" strokeWidth={1.5} />}
             </button>
           </div>
         </div>
       )}
 
-      {/* ───────────────────────────────────────────────────────── */}
-      {/* VIEWPORT STAGE (BRIGHT #e9e9e0 FILL) */}
-      {/* ───────────────────────────────────────────────────────── */}
+      {/* VIEWPORT STAGE */}
       <div
-        className={`relative w-full ${heightClass} flex items-center justify-center overflow-hidden bg-[#e9e9e0]/40`}
+        className={`relative w-full ${heightClass} flex items-center justify-center overflow-hidden bg-[#f7f6f2]`}
         onMouseDown={(e) => handlePointerDown(e.clientX)}
         onMouseMove={(e) => handlePointerMove(e.clientX)}
         onMouseUp={handlePointerUp}
@@ -281,7 +278,7 @@ export function Product3DViewer({
             <img
               src={images[photoIndex]?.url || spinFrames[0] || "https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=800"}
               alt={images[photoIndex]?.altText || productName}
-              className="max-h-full max-w-full object-contain drop-shadow-md transition-all duration-300"
+              className="max-h-full max-w-full object-contain transition-opacity duration-200"
               draggable={false}
             />
 
@@ -293,10 +290,10 @@ export function Product3DViewer({
                     key={idx}
                     type="button"
                     onClick={() => setPhotoIndex(idx)}
-                    className={`w-12 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
+                    className={`w-12 h-12 rounded-md overflow-hidden border transition-colors shrink-0 cursor-pointer ${
                       photoIndex === idx
-                        ? "border-black scale-105 shadow-md"
-                        : "border-black/20 opacity-70 hover:opacity-100"
+                        ? "border-[#1a1917] ring-1 ring-[#1a1917]"
+                        : "border-[#dcd9cf] opacity-75 hover:opacity-100"
                     }`}
                   >
                     <img src={img.url} alt="" className="w-full h-full object-cover" />
@@ -312,7 +309,7 @@ export function Product3DViewer({
           <div className="w-full h-full flex items-center justify-center relative">
             {spinFrames.length > 0 ? (
               <div
-                className="w-full h-full flex items-center justify-center transition-transform duration-75"
+                className="w-full h-full flex items-center justify-center"
                 style={{
                   transform: isSinglePhoto
                     ? `perspective(800px) rotateY(${tiltPerspective.x}deg)`
@@ -322,22 +319,22 @@ export function Product3DViewer({
                 <img
                   src={spinFrames[currentFrame]}
                   alt={`${productName} - 360 view frame ${currentFrame + 1}`}
-                  className="max-h-full max-w-full object-contain pointer-events-none drop-shadow-md"
+                  className="max-h-full max-w-full object-contain pointer-events-none"
                   draggable={false}
                 />
               </div>
             ) : (
-              <div className="text-center text-black/60 text-sm font-medium">
+              <div className="text-center text-[#5c5952] text-sm font-medium">
                 No 360° frames available.
               </div>
             )}
 
             {/* Drag to Rotate Gesture Hint */}
             {!hasInteracted && (
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/10 backdrop-blur-[1px] transition-opacity duration-500">
-                <div className="px-5 py-3 rounded-2xl bg-black text-white flex items-center gap-3 shadow-xl">
-                  <RotateCw className="w-5 h-5 text-white" />
-                  <span className="text-xs font-bold uppercase tracking-wider">
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-[#161513]/15 transition-opacity duration-300">
+                <div className="px-4 py-2.5 rounded-md bg-[#161513] text-[#efe9de] border border-[#262421] flex items-center gap-2.5 shadow-lg">
+                  <RotateCw className="w-4 h-4 text-[#efe9de]" strokeWidth={1.5} />
+                  <span className="text-xs font-medium">
                     Drag horizontally to rotate 360°
                   </span>
                 </div>
@@ -353,27 +350,27 @@ export function Product3DViewer({
                   setIsAutoSpinning((prev) => !prev);
                   setHasInteracted(true);
                 }}
-                className="px-3 py-1.5 bg-black hover:bg-black/85 text-white rounded-xl border border-black flex items-center gap-2 text-xs font-bold uppercase tracking-wider shadow-md pointer-events-auto transition-transform active:scale-95 cursor-pointer"
+                className="px-3 py-1.5 bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] rounded-md border border-[#1a1917] flex items-center gap-1.5 text-xs font-medium pointer-events-auto transition-colors cursor-pointer"
               >
                 {isAutoSpinning ? (
                   <>
-                    <Pause className="w-3.5 h-3.5 text-white" />
+                    <Pause className="w-3.5 h-3.5" strokeWidth={1.5} />
                     Pause
                   </>
                 ) : (
                   <>
-                    <Play className="w-3.5 h-3.5 text-white" />
-                    Auto Spin
+                    <Play className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Auto spin
                   </>
                 )}
               </button>
 
               {/* Rotational Angle Badge */}
-              <div className="px-3.5 py-1.5 bg-white/95 text-black rounded-xl border border-black/20 flex items-center gap-2 text-xs font-mono font-bold shadow-md pointer-events-auto">
-                <span className="text-[10px] text-black font-bold uppercase tracking-widest">360°</span>
-                <span className="text-black/30">|</span>
+              <div className="px-3.5 py-1.5 bg-[#fdfcf9] text-[#1a1917] rounded-md border border-[#dcd9cf] flex items-center gap-2 text-xs font-mono font-medium tabular-nums pointer-events-auto">
+                <span className="text-[11px] font-semibold">360°</span>
+                <span className="text-[#dcd9cf]">|</span>
                 <span>{currentAngle}°</span>
-                <span className="text-black/60">({currentFrame + 1}/{totalFrames})</span>
+                <span className="text-[#68645b]">({currentFrame + 1}/{totalFrames})</span>
               </div>
 
               {/* Step Forward / Backward Micro-Buttons */}
@@ -385,9 +382,9 @@ export function Product3DViewer({
                     setCurrentFrame((prev) => (prev - 1 + totalFrames) % totalFrames);
                     setHasInteracted(true);
                   }}
-                  className="p-2 bg-white/95 hover:bg-[#e9e9e0] text-black rounded-xl border border-black/20 shadow-md cursor-pointer transition-transform active:scale-90"
+                  className="p-2 bg-[#fdfcf9] hover:bg-[#efeee8] text-[#1a1917] rounded-md border border-[#dcd9cf] cursor-pointer transition-colors"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
                 <button
                   type="button"
@@ -396,9 +393,9 @@ export function Product3DViewer({
                     setCurrentFrame((prev) => (prev + 1) % totalFrames);
                     setHasInteracted(true);
                   }}
-                  className="p-2 bg-white/95 hover:bg-[#e9e9e0] text-black rounded-xl border border-black/20 shadow-md cursor-pointer transition-transform active:scale-90"
+                  className="p-2 bg-[#fdfcf9] hover:bg-[#efeee8] text-[#1a1917] rounded-md border border-[#dcd9cf] cursor-pointer transition-colors"
                 >
-                  <RotateCw className="w-3.5 h-3.5" />
+                  <RotateCw className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
               </div>
             </div>
@@ -427,29 +424,29 @@ export function Product3DViewer({
                   outline: "none",
                 }}
               >
-                {/* AR Quick Look Button (Mobile iOS & Android SceneViewer) */}
+                {/* AR Quick Look Button */}
                 <button
                   slot="ar-button"
                   type="button"
-                  className="absolute bottom-4 right-4 px-4 py-2 bg-white text-black font-bold text-xs uppercase tracking-wider rounded-xl shadow-2xl flex items-center gap-2 hover:bg-neutral-200 transition-all cursor-pointer pointer-events-auto z-20"
+                  className="absolute bottom-4 right-4 px-4 py-2 bg-[#fdfcf9] text-[#1a1917] font-medium text-xs rounded-md border border-[#dcd9cf] shadow-sm flex items-center gap-2 hover:bg-[#efeee8] transition-colors cursor-pointer pointer-events-auto z-20"
                 >
-                  <Smartphone className="w-4 h-4" />
+                  <Smartphone className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
                   View in your space (AR)
                 </button>
               </ModelViewer>
             ) : (
-              <div className="flex flex-col items-center justify-center gap-3 text-neutral-600">
-                <div className="w-8 h-8 rounded-full border-2 border-white/20 border-t-amber-400 animate-spin" />
-                <span className="text-xs uppercase tracking-widest font-semibold text-neutral-700">
-                  Loading 3D Engine &amp; Model...
+              <div className="flex flex-col items-center justify-center gap-3 text-[#5c5952]">
+                <div className="w-8 h-8 rounded-full border-2 border-[#dcd9cf] border-t-[#1a1917] animate-spin" />
+                <span className="text-xs font-medium text-[#5c5952]">
+                  Loading 3D model...
                 </span>
               </div>
             )}
 
             {/* 3D Model Badge Overlay */}
-            <div className="absolute bottom-4 left-4 z-20 px-3 py-1.5 bg-black/80 text-amber-400 rounded-xl backdrop-blur-md border border-white/10 flex items-center gap-2 text-xs font-bold tracking-wider uppercase shadow-lg">
-              <Box className="w-3.5 h-3.5" />
-              Interactive 3D Orbit
+            <div className="absolute bottom-4 left-4 z-20 px-3 py-1.5 bg-[#161513] text-[#efe9de] rounded-md border border-[#262421] flex items-center gap-2 text-xs font-medium">
+              <Box className="w-3.5 h-3.5 text-[#b0a99d]" strokeWidth={1.5} />
+              Interactive 3D orbit
             </div>
           </div>
         )}

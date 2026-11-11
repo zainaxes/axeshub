@@ -250,22 +250,69 @@ export async function updateProduct(
       return { success: false, error: "Failed to update product. Please try again." };
     }
 
-    // Sync variants: delete existing, insert new
-    await supabase
+    // Shopify-Grade Variant Reconciliation (Diff-Based Upsert)
+    // Preserves foreign key relationships with orders, carts, and analytics
+    const { data: existingVariants } = await supabase
       .from("product_variants")
-      .delete()
+      .select("id, name, stock_quantity")
       .eq("product_id", productId)
       .eq("store_id", storeId);
 
-    if (data.variants.length > 0) {
-      const variantRows = data.variants.map((v) => ({
-        product_id: productId,
-        store_id: storeId,
-        name: v.name.trim(),
-        stock_quantity: v.stockQuantity,
-      }));
+    const existingMap = new Map((existingVariants || []).map((ev) => [ev.id, ev]));
+    const existingByName = new Map((existingVariants || []).map((ev) => [ev.name.trim().toLowerCase(), ev]));
+    const processedExistingIds = new Set<string>();
 
-      await supabase.from("product_variants").insert(variantRows);
+    if (data.variants.length > 0) {
+      for (const v of data.variants) {
+        const vName = v.name.trim();
+        // Check if matching by explicit ID or existing name
+        const matchedExisting = (v.id && existingMap.get(v.id)) || existingByName.get(vName.toLowerCase());
+
+        if (matchedExisting) {
+          processedExistingIds.add(matchedExisting.id);
+          await supabase
+            .from("product_variants")
+            .update({
+              name: vName,
+              stock_quantity: v.stockQuantity,
+            })
+            .eq("id", matchedExisting.id)
+            .eq("store_id", storeId);
+        } else {
+          await supabase.from("product_variants").insert({
+            product_id: productId,
+            store_id: storeId,
+            name: vName,
+            stock_quantity: v.stockQuantity,
+          });
+        }
+      }
+    }
+
+    // Safely remove variants omitted in form, guarding against foreign key corruption
+    for (const [oldId, oldVar] of existingMap.entries()) {
+      if (!processedExistingIds.has(oldId)) {
+        // Check if referenced in historical orders
+        const { count } = await supabase
+          .from("order_items")
+          .select("id", { count: "exact", head: true })
+          .eq("variant_id", oldId);
+
+        if (count && count > 0) {
+          // Keep row to protect historical orders, set stock to 0
+          await supabase
+            .from("product_variants")
+            .update({ stock_quantity: 0 })
+            .eq("id", oldId);
+        } else {
+          // Unreferenced: Safe to delete
+          await supabase
+            .from("product_variants")
+            .delete()
+            .eq("id", oldId)
+            .eq("store_id", storeId);
+        }
+      }
     }
 
     revalidateProductPaths(ctx?.storeSlug, productId);
@@ -512,5 +559,87 @@ export async function toggleProductStock(
     return { success: false, error: "Failed to toggle stock status." };
   }
 }
+
+/**
+ * Bulk updates the publication status of multiple products in the current store
+ */
+export async function bulkUpdateProductStatusAction(
+  productIds: string[],
+  newStatus: "published" | "draft"
+): Promise<{ success: boolean; count?: number; error?: string }> {
+  try {
+    if (!productIds || productIds.length === 0) {
+      return { success: false, error: "No products selected." };
+    }
+
+    const { storeId, client, ctx } = await getStoreAndClient();
+
+    const { error, count } = await client
+      .from("products")
+      .update({ status: newStatus })
+      .in("id", productIds)
+      .eq("store_id", storeId);
+
+    if (error) throw error;
+
+    revalidateProductPaths(ctx?.storeSlug);
+    return { success: true, count: count ?? productIds.length };
+  } catch (err: any) {
+    console.error("bulkUpdateProductStatusAction error:", err);
+    return { success: false, error: err.message || "Failed to update selected products." };
+  }
+}
+
+/**
+ * Bulk safely deletes/archives multiple products in the current store
+ */
+export async function bulkDeleteProductsAction(
+  productIds: string[]
+): Promise<{ success: boolean; count?: number; error?: string }> {
+  try {
+    if (!productIds || productIds.length === 0) {
+      return { success: false, error: "No products selected." };
+    }
+
+    const { storeId, client, ctx } = await getStoreAndClient();
+
+    // Check if any product has order items referencing it
+    const { data: orderItemRefs } = await client
+      .from("order_items")
+      .select("product_id")
+      .in("product_id", productIds)
+      .limit(100);
+
+    const referencedProductIds = new Set((orderItemRefs || []).map((r) => r.product_id));
+
+    // Products that can be safely hard-deleted (no historical orders)
+    const canDelete = productIds.filter((id) => !referencedProductIds.has(id));
+    // Products that must be archived instead of deleted
+    const mustArchive = productIds.filter((id) => referencedProductIds.has(id));
+
+    if (canDelete.length > 0) {
+      await client
+        .from("products")
+        .delete()
+        .in("id", canDelete)
+        .eq("store_id", storeId);
+    }
+
+    if (mustArchive.length > 0) {
+      await client
+        .from("products")
+        .update({ status: "archived" })
+        .in("id", mustArchive)
+        .eq("store_id", storeId);
+    }
+
+    revalidateProductPaths(ctx?.storeSlug);
+    return { success: true, count: productIds.length };
+  } catch (err: any) {
+    console.error("bulkDeleteProductsAction error:", err);
+    return { success: false, error: err.message || "Failed to delete selected products." };
+  }
+}
+
 
 

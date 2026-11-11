@@ -3,14 +3,12 @@
 import React, { useState } from "react";
 import {
   X,
-  Sparkles,
   Save,
   Loader2,
   CheckCircle2,
   AlertCircle,
   FileText,
   Eye,
-  Check,
 } from "lucide-react";
 import { StorePolicy, PolicyStatus } from "@/lib/settings/privacy-policy-types";
 import {
@@ -111,15 +109,15 @@ export function PolicyEditorModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-card border border-border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161513]/50">
+      <div className="bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg w-full max-w-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-card">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e4e2da] bg-[#fdfcf9]">
           <div className="flex items-center gap-2.5">
-            <FileText className="w-5 h-5 text-neutral-900 dark:text-neutral-100 dark:text-neutral-700" />
+            <FileText className="w-5 h-5 text-[#5c5952]" strokeWidth={1.5} />
             <div>
-              <h2 className="text-base font-semibold text-foreground">{policy.title}</h2>
-              <p className="text-xs text-muted-foreground">
+              <h2 className="text-base font-semibold text-[#1a1917]">{policy.title}</h2>
+              <p className="text-xs text-[#5c5952]">
                 Configure content and publication status for customer storefront display.
               </p>
             </div>
@@ -127,25 +125,26 @@ export function PolicyEditorModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            aria-label="Close modal"
+            className="p-1.5 rounded-md text-[#68645b] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
         {/* Feedback Alert */}
         {feedback && (
           <div
-            className={`mx-6 mt-4 p-3 rounded-xl text-xs flex items-center gap-2 border ${
+            className={`mx-6 mt-4 p-3 rounded-md text-xs flex items-center gap-2 border ${
               feedback.type === "success"
-                ? "bg-[#e9e9e0]/80 border-[#d6d6cb] text-[#111111] dark:text-neutral-200 dark:bg-neutral-800/30 dark:border-neutral-700 dark:text-neutral-700"
-                : "bg-red-50/80 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800/50 dark:text-red-700"
+                ? "bg-[#f0f7f2] border-[#cfe5d5] text-[#166534]"
+                : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
             }`}
           >
             {feedback.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#15803d]" strokeWidth={1.5} />
             ) : (
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+              <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
             )}
             <span>{feedback.message}</span>
           </div>
@@ -154,17 +153,17 @@ export function PolicyEditorModal({
         {/* Form Body */}
         <div className="p-6 space-y-4 overflow-y-auto flex-1">
           {/* Status & Actions Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-muted/40 border border-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-lg bg-[#efeee8]/60 border border-[#e4e2da]">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-foreground">Publication Status</label>
+              <label className="text-xs font-medium text-[#1a1917]">Publication status</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as PolicyStatus)}
-                className="w-full px-3 py-1.5 text-xs rounded-lg border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400 font-medium"
+                className="w-full px-3 py-1.5 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917] font-medium"
               >
                 <option value="no_policy_set">No policy set (Draft / Hidden)</option>
-                <option value="automated">Automated (System Default)</option>
-                <option value="published">Published (Live on Storefront)</option>
+                <option value="automated">Automated (System default)</option>
+                <option value="published">Published (Live on storefront)</option>
               </select>
             </div>
 
@@ -173,27 +172,27 @@ export function PolicyEditorModal({
                 type="button"
                 onClick={handleGenerateTemplate}
                 disabled={isGenerating}
-                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#d6d6cb] bg-[#e9e9e0] text-neutral-900 dark:text-neutral-100 dark:text-neutral-700 hover:bg-neutral-200/40 flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#e8e6de] flex items-center gap-1.5 transition-colors"
                 title="Populate standard legal language"
               >
                 {isGenerating ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
                 ) : (
-                  <Sparkles className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100" />
+                  <FileText className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />
                 )}
-                Auto-generate Template
+                Insert standard template
               </button>
 
               <button
                 type="button"
                 onClick={() => setPreviewMode(!previewMode)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors flex items-center gap-1.5 ${
                   previewMode
-                    ? "bg-neutral-800 text-white border-neutral-700"
-                    : "border-border text-muted-foreground hover:text-foreground hover:bg-muted"
+                    ? "bg-[#1a1917] text-[#fdfcf9] border-[#1a1917]"
+                    : "border-[#dcd9cf] bg-[#fdfcf9] text-[#5c5952] hover:text-[#1a1917] hover:bg-[#e8e6de]"
                 }`}
               >
-                <Eye className="w-3.5 h-3.5" />
+                <Eye className="w-3.5 h-3.5" strokeWidth={1.5} />
                 {previewMode ? "Edit Markdown" : "Preview"}
               </button>
             </div>
@@ -201,31 +200,31 @@ export function PolicyEditorModal({
 
           {/* Title Input */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">Policy Title</label>
+            <label className="text-xs font-medium text-[#1a1917]">Policy title</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400 font-medium"
+              className="w-full px-3 py-2 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917] font-medium"
               placeholder="e.g. Return and refund policy"
             />
           </div>
 
           {/* Content Editor / Preview */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">
-              {previewMode ? "Formatted Preview" : "Policy Content (Markdown supported)"}
+            <label className="text-xs font-medium text-[#1a1917]">
+              {previewMode ? "Formatted preview" : "Policy content (Markdown supported)"}
             </label>
             {previewMode ? (
-              <div className="w-full min-h-[220px] max-h-[300px] overflow-y-auto p-4 rounded-xl border border-border bg-muted/20 text-xs text-foreground prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap leading-relaxed">
-                {content || <span className="text-muted-foreground italic">No content provided yet.</span>}
+              <div className="w-full min-h-[220px] max-h-[300px] overflow-y-auto p-4 rounded-md border border-[#e4e2da] bg-[#f7f6f2] text-xs text-[#1a1917] max-w-none whitespace-pre-wrap leading-relaxed">
+                {content || <span className="text-[#68645b]">No content provided yet.</span>}
               </div>
             ) : (
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 rows={10}
-                className="w-full p-3.5 text-xs font-mono rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-neutral-400 leading-relaxed resize-y"
+                className="w-full p-3.5 text-xs font-mono rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917] leading-relaxed resize-y"
                 placeholder="Enter statutory policy terms, return periods, refund steps..."
               />
             )}
@@ -233,34 +232,34 @@ export function PolicyEditorModal({
 
           {/* Exposure Placement Controls */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <label className="flex items-center gap-2.5 p-3 rounded-xl border border-border hover:bg-muted/30 cursor-pointer text-xs">
+            <label className="flex items-center gap-2.5 p-3 rounded-md border border-[#e4e2da] bg-[#fdfcf9] hover:bg-[#f7f6f2] cursor-pointer text-xs">
               <input
                 type="checkbox"
                 checked={showInFooter}
                 onChange={(e) => setShowInFooter(e.target.checked)}
-                className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
+                className="rounded border-[#dcd9cf] accent-[#1a1917]"
               />
-              <span className="font-medium text-foreground">Show in online store footer</span>
+              <span className="font-medium text-[#1a1917]">Show in online store footer</span>
             </label>
 
-            <label className="flex items-center gap-2.5 p-3 rounded-xl border border-border hover:bg-muted/30 cursor-pointer text-xs">
+            <label className="flex items-center gap-2.5 p-3 rounded-md border border-[#e4e2da] bg-[#fdfcf9] hover:bg-[#f7f6f2] cursor-pointer text-xs">
               <input
                 type="checkbox"
                 checked={showAtCheckout}
                 onChange={(e) => setShowAtCheckout(e.target.checked)}
-                className="rounded border-border text-neutral-900 dark:text-neutral-100 focus:ring-neutral-400"
+                className="rounded border-[#dcd9cf] accent-[#1a1917]"
               />
-              <span className="font-medium text-foreground">Show link at checkout</span>
+              <span className="font-medium text-[#1a1917]">Show link at checkout</span>
             </label>
           </div>
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-border bg-muted/20">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-[#e4e2da] bg-[#efeee8]/50">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium rounded-xl border border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            className="px-4 py-2 text-xs font-medium rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#e8e6de] transition-colors"
           >
             Cancel
           </button>
@@ -269,14 +268,14 @@ export function PolicyEditorModal({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="px-5 py-2 text-xs font-semibold rounded-xl bg-neutral-900 dark:bg-neutral-100 text-white hover:bg-neutral-800 transition-colors flex items-center gap-1.5 shadow-sm"
+            className="px-5 py-2 text-xs font-medium rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 transition-colors flex items-center gap-1.5"
           >
             {isSaving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
             ) : (
-              <Save className="w-3.5 h-3.5" />
+              <Save className="w-3.5 h-3.5" strokeWidth={1.5} />
             )}
-            Save Policy
+            Save policy
           </button>
         </div>
       </div>

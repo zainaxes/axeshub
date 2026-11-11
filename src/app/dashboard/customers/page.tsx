@@ -2,14 +2,7 @@ import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import type { CustomerProfile } from "@/lib/types";
-
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Customers",
-  description: "Customer directory, purchase history, and client profiles.",
-};
+import { ArrowLeft, MessageSquare, ShoppingBag } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -24,20 +17,22 @@ export default async function CustomersDashboardPage() {
   const storeId = ctx.storeId;
   const supabase = await getScopedClient(ctx.isSuperAdmin);
 
-  // Fetch real registered customer profiles
-  const { data: customerData, error } = await supabase
+  const { data: customerData } = await supabase
     .from("customer_profiles")
-    .select("id, name, email, phone, shipping_address, avatar_url, cart_items, last_active_at, created_at")
+    .select(
+      "id, name, email, phone, shipping_address, avatar_url, cart_items, last_active_at, created_at"
+    )
     .eq("store_id", storeId)
     .order("created_at", { ascending: false });
 
-  // Fetch real order metrics for this store to compute verified total spent
   const { data: storeOrders } = await supabase
     .from("orders")
     .select("customer_email, total_price")
     .eq("store_id", storeId);
 
-  const customerOrdersMap = (storeOrders ?? []).reduce<Record<string, { count: number; totalSpent: number }>>((acc, o) => {
+  const customerOrdersMap = (storeOrders ?? []).reduce<
+    Record<string, { count: number; totalSpent: number }>
+  >((acc, o) => {
     if (o.customer_email) {
       const email = o.customer_email.toLowerCase().trim();
       if (!acc[email]) acc[email] = { count: 0, totalSpent: 0 };
@@ -47,34 +42,41 @@ export default async function CustomersDashboardPage() {
     return acc;
   }, {});
 
-  const customers: CustomerProfile[] = (customerData as any) || [];
+  const customers: any[] = customerData || [];
 
   function cleanPhone(phone?: string | null) {
     if (!phone) return "";
     let p = phone.replace(/[^0-9]/g, "");
-    if (p.startsWith("0")) {
-      p = "92" + p.slice(1);
-    }
+    if (p.startsWith("0")) p = "92" + p.slice(1);
     return p;
   }
 
-  function getCartWhatsAppUrl(c: CustomerProfile) {
+  function getCartWhatsAppUrl(c: any) {
     const phone = cleanPhone(c.phone);
     if (!phone) return null;
 
     const items = c.cart_items || [];
-    const itemLines = items.map((it, idx) => `${idx + 1}. ${it.name} (${it.size || "M"}) x ${it.quantity} = Rs. ${(it.price * it.quantity).toLocaleString()}`).join("\n");
-    const subtotal = items.reduce((s, it) => s + (it.price * it.quantity), 0);
+    const itemLines = items
+      .map(
+        (it: any, idx: number) =>
+          `${idx + 1}. ${it.name} (${it.size || "M"}) x ${it.quantity} = ${CURRENCY_SYMBOL} ${(
+            it.price * it.quantity
+          ).toLocaleString()}`
+      )
+      .join("\n");
+    const subtotal = items.reduce((s: number, it: any) => s + it.price * it.quantity, 0);
 
     const msg = [
-      `Hi ${c.name}! 👋`,
+      `Hi ${c.name},`,
       ``,
-      `We noticed you saved the following item${items.length > 1 ? "s" : ""} in your bag at ${ctx?.storeName || "our store"}:`,
+      `We noticed you saved the following item${items.length > 1 ? "s" : ""} in your bag at ${
+        ctx?.storeName || "our store"
+      }:`,
       itemLines || "Your selected items",
       ``,
-      `Total: Rs. ${subtotal.toLocaleString()}`,
+      `Total: ${CURRENCY_SYMBOL} ${subtotal.toLocaleString()}`,
       ``,
-      `Would you like us to confirm delivery and reserve your order right away? Just reply here and we will arrange your dispatch!`,
+      `Reply here if you would like us to confirm delivery.`,
     ].join("\n");
 
     return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
@@ -92,100 +94,106 @@ export default async function CustomersDashboardPage() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-6 text-[#1a1917]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e4e2da]">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Customer Profiles &amp; Live Carts ({customers.length})
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#1a1917] tabular-nums">
+            Customers ({customers.length})
           </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Shoppers who registered directly on <strong>{ctx.storeName}</strong>. View active cart bags and send 1-click WhatsApp checkout reminders.
+          <p className="text-xs text-[#68645b] mt-1">
+            Registered buyers on {ctx.storeName} with order totals and active carts
           </p>
         </div>
       </div>
 
       {customers.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card p-12 text-center">
-          <div className="mx-auto w-12 h-12 rounded-lg bg-muted flex items-center justify-center text-muted-foreground mb-3 text-2xl">
-            👥
+        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-12 text-center space-y-2">
+          <div className="mx-auto w-10 h-10 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#68645b]">
+            <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
           </div>
-          <h3 className="text-base font-semibold text-foreground">No Registered Customers Yet</h3>
-          <p className="text-xs text-muted-foreground max-w-sm mx-auto mt-1">
-            When shoppers create an account on your website, their profile details and active bag items will appear here in real time.
+          <h2 className="text-sm font-medium text-[#1a1917]">No registered customers</h2>
+          <p className="text-xs text-[#68645b] max-w-sm mx-auto">
+            Shoppers who create an account on your storefront will appear here with order history and saved carts.
           </p>
         </div>
       ) : (
-        <div className="rounded-xl border border-border bg-card overflow-hidden">
+        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-border bg-muted/40 font-semibold text-muted-foreground">
+                <tr className="border-b border-[#e4e2da] bg-[#f7f6f2] font-medium text-[#68645b]">
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Contact</th>
-                  <th className="py-3 px-4">Orders &amp; Spent</th>
+                  <th className="py-3 px-4">Orders and spend</th>
                   <th className="py-3 px-4">Address</th>
-                  <th className="py-3 px-4">Active Cart Items</th>
+                  <th className="py-3 px-4">Active cart</th>
                   <th className="py-3 px-4">Joined</th>
-                  <th className="py-3 px-4 text-right">Quick Action</th>
+                  <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-[#e4e2da]">
                 {customers.map((c) => {
-                  const cartCount = (c.cart_items || []).reduce((s, it) => s + (it.quantity || 1), 0);
-                  const cartSubtotal = (c.cart_items || []).reduce((s, it) => s + (it.price * it.quantity), 0);
+                  const cartCount = (c.cart_items || []).reduce(
+                    (s: number, it: any) => s + (it.quantity || 1),
+                    0
+                  );
+                  const cartSubtotal = (c.cart_items || []).reduce(
+                    (s: number, it: any) => s + it.price * it.quantity,
+                    0
+                  );
                   const waReminderUrl = getCartWhatsAppUrl(c);
                   const emailKey = (c.email || "").toLowerCase().trim();
                   const orderMetric = customerOrdersMap[emailKey] || { count: 0, totalSpent: 0 };
 
                   return (
-                    <tr key={c.id} className="hover:bg-muted/30 transition-colors">
+                    <tr key={c.id} className="hover:bg-[#f7f6f2] transition-colors">
                       <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-[#efeee8] border border-[#e4e2da] text-[#1a1917] flex items-center justify-center font-mono font-medium text-xs shrink-0">
                             {c.name.slice(0, 2).toUpperCase()}
                           </div>
                           <div>
                             <Link
                               href={`/dashboard/customers/${c.id}`}
-                              className="font-semibold text-foreground hover:underline"
+                              className="font-medium text-[#1a1917] hover:underline"
                             >
                               {c.name}
                             </Link>
-                            <div className="text-[11px] text-muted-foreground">{c.email}</div>
+                            <div className="text-[11px] text-[#68645b]">{c.email}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 font-mono">
-                        {c.phone || <span className="text-muted-foreground italic">No phone</span>}
+                      <td className="py-3.5 px-4 font-mono tabular-nums text-[#5c5952]">
+                        {c.phone || <span className="text-[#68645b]">Not provided</span>}
                       </td>
-                      <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-[#e9e9e0] text-black border border-black/10">
-                          {orderMetric.count > 0 ? (
-                            <>{orderMetric.count} {orderMetric.count === 1 ? "order" : "orders"} · Rs. {orderMetric.totalSpent.toLocaleString()}</>
-                          ) : (
-                            <>0 orders</>
-                          )}
-                        </span>
+                      <td className="py-3.5 px-4 font-mono tabular-nums text-[#1a1917]">
+                        {orderMetric.count > 0
+                          ? `${orderMetric.count} ${
+                              orderMetric.count === 1 ? "order" : "orders"
+                            } · ${CURRENCY_SYMBOL} ${orderMetric.totalSpent.toLocaleString()}`
+                          : "0 orders"}
                       </td>
-                      <td className="py-3.5 px-4 max-w-[200px] truncate text-muted-foreground">
-                        {c.shipping_address || <span className="italic">Not specified</span>}
+                      <td className="py-3.5 px-4 max-w-[200px] truncate text-[#5c5952]">
+                        {c.shipping_address || "Not specified"}
                       </td>
                       <td className="py-3.5 px-4">
                         {cartCount > 0 ? (
-                          <div className="space-y-1">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#e9e9e0] text-black border border-black/10">
-                              {cartCount} item{cartCount > 1 ? "s" : ""} (Rs. {cartSubtotal.toLocaleString()})
+                          <div className="space-y-0.5">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-[#efeee8] text-[#1a1917] border border-[#e4e2da] tabular-nums">
+                              {cartCount} {cartCount === 1 ? "item" : "items"} · {CURRENCY_SYMBOL}{" "}
+                              {cartSubtotal.toLocaleString()}
                             </span>
-                            <div className="text-[11px] text-muted-foreground max-w-[220px] truncate">
-                              {(c.cart_items || []).map((it) => `${it.name} (x${it.quantity})`).join(", ")}
+                            <div className="text-[11px] text-[#68645b] max-w-[220px] truncate">
+                              {(c.cart_items || [])
+                                .map((it: any) => `${it.name} (x${it.quantity})`)
+                                .join(", ")}
                             </div>
                           </div>
                         ) : (
-                          <span className="text-muted-foreground italic">Cart empty</span>
+                          <span className="text-[#68645b]">Empty</span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-muted-foreground whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-[#68645b] whitespace-nowrap font-mono tabular-nums">
                         {formatDate(c.created_at)}
                       </td>
                       <td className="py-3.5 px-4 text-right">
@@ -194,21 +202,22 @@ export default async function CustomersDashboardPage() {
                             href={waReminderUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] hover:bg-[#deded4] text-black px-3 py-1.5 text-xs font-semibold shadow-xs border border-black/10 transition-colors"
+                            className="inline-flex items-center gap-1.5 h-8 rounded-lg bg-[#efeee8] hover:bg-[#e8e6de] text-[#1a1917] px-3 text-xs font-medium border border-[#dcd9cf] transition-colors"
                           >
-                            <span>💬 Quick WhatsApp</span>
+                            <MessageSquare className="w-3.5 h-3.5 text-[#5c5952] stroke-[1.5]" />
+                            <span>WhatsApp reminder</span>
                           </a>
                         ) : c.phone ? (
                           <a
                             href={`https://wa.me/${cleanPhone(c.phone)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground text-xs"
+                            className="inline-flex items-center gap-1 text-[#5c5952] hover:text-[#1a1917] text-xs"
                           >
                             <span>WhatsApp</span>
                           </a>
                         ) : (
-                          <span className="text-muted-foreground text-[11px]">—</span>
+                          <span className="text-[#68645b]">—</span>
                         )}
                       </td>
                     </tr>

@@ -7,7 +7,7 @@ export function Card({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm ${className}`}
+      className={`rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 text-[#1a1917] shadow-[0_1px_2px_rgba(26,25,23,0.04)] ${className}`}
       {...props}
     >
       {children}
@@ -21,7 +21,7 @@ export function CardHeader({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={`flex flex-col space-y-1.5 pb-4 ${className}`} {...props}>
+    <div className={`flex flex-col space-y-1 pb-4 ${className}`} {...props}>
       {children}
     </div>
   );
@@ -34,7 +34,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={`text-base font-semibold leading-none tracking-tight text-foreground ${className}`}
+      className={`text-base font-medium leading-snug text-[#1a1917] ${className}`}
       {...props}
     >
       {children}
@@ -48,7 +48,7 @@ export function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={`text-xs text-muted-foreground ${className}`} {...props}>
+    <p className={`text-[13px] text-[#5c5952] ${className}`} {...props}>
       {children}
     </p>
   );
@@ -59,5 +59,9 @@ export function CardContent({
   children,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={`pt-0 ${className}`} {...props}>{children}</div>;
+  return (
+    <div className={`pt-0 ${className}`} {...props}>
+      {children}
+    </div>
+  );
 }

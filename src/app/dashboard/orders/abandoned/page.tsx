@@ -1,6 +1,7 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { enforcePermission } from "@/lib/settings/rbac";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
+import { ArrowLeft, MessageSquare, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -67,88 +68,84 @@ export default async function AbandonedOrdersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard/orders"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-input bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            <span>Back to Orders</span>
+            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>Back to orders</span>
           </Link>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">
-            Abandoned Checkouts ({leads.length})
+          <h1 className="text-xl font-semibold tracking-tight text-[#1a1917] tabular-nums">
+            Abandoned checkouts ({leads.length})
           </h1>
         </div>
       </div>
 
-      <div className="rounded-xl border border-border bg-card overflow-hidden">
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
         {leads.length === 0 ? (
           <div className="p-12 text-center">
-            <div className="mx-auto w-12 h-12 rounded-lg bg-muted flex items-center justify-center text-muted-foreground mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <polyline points="16 11 18 13 22 9" />
-              </svg>
+            <div className="mx-auto w-11 h-11 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#5c5952] mb-3">
+              <UserCheck className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="text-base font-semibold text-foreground">No abandoned checkouts</h3>
-            <p className="text-xs text-muted-foreground max-w-sm mx-auto mt-1">
-              When shoppers type their phone number in checkout but exit without confirming, their contact details and bag items will appear here for 1-click recovery!
+            <h2 className="text-sm font-semibold text-[#1a1917]">No abandoned checkouts</h2>
+            <p className="text-xs text-[#5c5952] max-w-sm mx-auto mt-1.5 leading-relaxed">
+              Shoppers who enter a phone number during checkout without confirming their order appear here for WhatsApp recovery.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-border bg-muted/40 text-muted-foreground font-semibold uppercase tracking-wider">
+                <tr className="border-b border-[#e4e2da] bg-[#f7f6f2] text-[#5c5952] font-medium">
                   <th className="py-3 px-4">Date</th>
                   <th className="py-3 px-4">Customer</th>
-                  <th className="py-3 px-4">Items in Bag</th>
-                  <th className="py-3 px-4">Cart Value</th>
+                  <th className="py-3 px-4">Items in bag</th>
+                  <th className="py-3 px-4 text-right">Cart value</th>
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-[#e4e2da]">
                 {leads.map((lead) => {
                   const items = Array.isArray(lead.cart_items) ? lead.cart_items : [];
 
                   return (
-                    <tr key={lead.id} className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3.5 px-4 text-muted-foreground whitespace-nowrap">
+                    <tr key={lead.id} className="hover:bg-[#f7f6f2]/70 transition-colors">
+                      <td className="py-3.5 px-4 text-[#5c5952] whitespace-nowrap tabular-nums">
                         {formatDate(lead.created_at)}
                       </td>
                       <td className="py-3.5 px-4">
-                        <div className="font-semibold text-foreground">{lead.customer_name || "Guest Visitor"}</div>
-                        <div className="text-[11px] text-muted-foreground font-mono">{lead.customer_phone}</div>
+                        <div className="font-medium text-[#1a1917]">{lead.customer_name || "Guest visitor"}</div>
+                        <div className="text-[11px] text-[#68645b] font-mono tabular-nums mt-0.5">{lead.customer_phone}</div>
                       </td>
-                      <td className="py-3.5 px-4 text-foreground">
+                      <td className="py-3.5 px-4 text-[#1a1917]">
                         {items.length > 0 ? (
-                          items.map((it: any, idx: number) => (
-                            <span key={idx} className="inline-block mr-2 text-[11px] bg-muted px-2 py-0.5 rounded">
-                              {it.quantity || 1}x {it.productName || "Piece"}
-                            </span>
-                          ))
+                          <div className="flex flex-wrap gap-1.5">
+                            {items.map((it: any, idx: number) => (
+                              <span
+                                key={idx}
+                                className="inline-block text-[11px] bg-[#efeee8] border border-[#e4e2da] text-[#1a1917] px-2 py-0.5 rounded-md tabular-nums"
+                              >
+                                {it.quantity || 1}x {it.productName || "Piece"}
+                              </span>
+                            ))}
+                          </div>
                         ) : (
-                          <span className="text-muted-foreground">1 item</span>
+                          <span className="text-[#68645b]">1 item</span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 font-bold text-foreground whitespace-nowrap">
-                        {CURRENCY_SYMBOL} {Number(lead.subtotal).toLocaleString()}
+                      <td className="py-3.5 px-4 text-right font-mono font-medium text-[#1a1917] whitespace-nowrap tabular-nums">
+                        {CURRENCY_SYMBOL} {Number(lead.subtotal).toLocaleString("en-US")}
                       </td>
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
                         <a
                           href={getRecoveryWhatsAppUrl(lead)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-md bg-[#e9e9e0] px-3 py-1.5 text-xs font-semibold text-black hover:opacity-80 transition-colors shadow-sm"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1917] px-3 py-1.5 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
                         >
-                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                          </svg>
+                          <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>Recover via WhatsApp</span>
                         </a>
                       </td>

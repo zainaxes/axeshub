@@ -1,0 +1,101 @@
+/* Sleek Studio Dark Overrides for GrapesJS */
+.axes-gjs-studio .gjs-one-bg {
+  background-color: #141416;
+}
+
+.axes-gjs-studio .gjs-two-color {
+  color: #e4e4e7;
+}
+
+.axes-gjs-studio .gjs-three-bg {
+  background-color: #1f1f23;
+}
+
+.axes-gjs-studio .gjs-four-color,
+.axes-gjs-studio .gjs-four-color-h:hover {
+  color: #fbbf24;
+}
+
+.axes-gjs-studio .gjs-cv-canvas {
+  background-color: #1f1f23;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+.axes-gjs-studio .gjs-frame-wrapper {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.axes-gjs-studio .gjs-blocks-cs {
+  padding: 10px;
+}
+
+.axes-gjs-studio .gjs-block-category .gjs-title {
+  background-color: #18181b;
+  border-bottom: 1px solid #27272a;
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 9px 12px;
+}
+
+.axes-gjs-studio .gjs-block {
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 8px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #27272a;
+  background-color: #1c1c20;
+  color: #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.axes-gjs-studio .gjs-block:hover {
+  border-color: #f59e0b;
+  background-color: #232329;
+  color: #ffffff;
+}
+
+.axes-gjs-studio .gjs-sm-sector-title {
+  background-color: #18181b;
+  border-top: 1px solid #27272a;
+  border-bottom: 1px solid #27272a;
+  color: #d4d4d8;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+
+.axes-gjs-studio .gjs-sm-properties {
+  padding: 10px 12px;
+}
+
+.axes-gjs-studio .gjs-field {
+  background-color: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 6px;
+  color: #f4f4f5;
+}
+
+.axes-gjs-studio .gjs-field input,
+.axes-gjs-studio .gjs-field select {
+  color: #f4f4f5;
+  font-size: 12px;
+}
+
+.axes-gjs-studio .gjs-layer-item {
+  font-size: 12px;
+}

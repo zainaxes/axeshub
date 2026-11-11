@@ -38,69 +38,64 @@ export function SettingsNavHeader({
     {
       label: "General",
       href: "/dashboard/settings",
-      icon: <Sliders className="w-4 h-4 shrink-0" />,
+      icon: <Sliders className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
       exact: true,
     },
     {
       label: "Checkout",
       href: "/dashboard/settings/checkout",
-      icon: <ShoppingCart className="w-4 h-4 shrink-0" />,
+      icon: <ShoppingCart className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
       label: "Payments",
       href: "/dashboard/settings/payments",
-      icon: <Wallet className="w-4 h-4 shrink-0" />,
+      icon: <Wallet className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
-      label: "Customer Accounts",
+      label: "Customer accounts",
       href: "/dashboard/settings/customer-accounts",
-      icon: <UserCheck className="w-4 h-4 shrink-0" />,
+      icon: <UserCheck className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
       label: "Notifications",
       href: "/dashboard/settings/notifications",
-      icon: <Bell className="w-4 h-4 shrink-0" />,
+      icon: <Bell className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
       label: "Privacy",
       href: "/dashboard/settings/privacy",
-      icon: <Lock className="w-4 h-4 shrink-0" />,
+      icon: <Lock className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
       label: "Policies",
       href: "/dashboard/settings/policies",
-      icon: <FileText className="w-4 h-4 shrink-0" />,
+      icon: <FileText className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
       label: "Security",
       href: "/dashboard/settings/security",
-      icon: <ShieldCheck className="w-4 h-4 shrink-0" />,
+      icon: <ShieldCheck className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
       exact: true,
     },
     {
-      label: "Plan & Billing",
+      label: "Plan & billing",
       href: "/dashboard/settings/plan",
-      icon: <CreditCard className="w-4 h-4 shrink-0" />,
+      icon: <CreditCard className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
-      label: "Users & Staff",
+      label: "Users & staff",
       href: "/dashboard/settings/users",
-      icon: <Users className="w-4 h-4 shrink-0" />,
+      icon: <Users className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
-      label: "Roles & Permissions",
+      label: "Roles & permissions",
       href: "/dashboard/settings/roles",
-      icon: <Shield className="w-4 h-4 shrink-0" />,
+      icon: <Shield className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
-      label: "Zed Agent & AI",
-      href: "/dashboard/settings/zed",
-      icon: <Zap className="w-4 h-4 shrink-0" />,
-    },
-    {
-      label: "Activity Log",
+      label: "Activity log",
       href: "/dashboard/settings/security/activity",
-      icon: <Clock className="w-4 h-4 shrink-0" />,
+      icon: <Clock className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
   ];
 
@@ -111,29 +106,30 @@ export function SettingsNavHeader({
   return (
     <div className="mb-6 space-y-4">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/70">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e4e2da]">
         <div className="flex items-center gap-3">
           {backHref && (
             <Link
               href={backHref}
-              className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+              className="p-1.5 rounded-lg hover:bg-[#efeee8] text-[#5c5952] hover:text-[#1a1917] transition-colors"
               title="Go back"
+              aria-label="Go back"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             </Link>
           )}
           <div>
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+            <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">
               {title}
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+            <p className="text-xs text-[#5c5952] mt-0.5">
               {subtitle}
             </p>
           </div>
         </div>
       </div>
 
-      {/* Mobile Selector Dropdown (Solves 13-tab scrollability on mobile) */}
+      {/* Mobile Selector Dropdown */}
       <div className="block sm:hidden">
         <label htmlFor="settings-tab-select" className="sr-only">
           Select Settings Section
@@ -143,7 +139,7 @@ export function SettingsNavHeader({
             id="settings-tab-select"
             value={currentTab.href}
             onChange={(e) => router.push(e.target.value)}
-            className="w-full appearance-none rounded-lg border border-border bg-card px-3.5 py-2.5 text-xs font-semibold text-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring pr-9 shadow-2xs"
+            className="w-full h-9 appearance-none rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3.5 text-xs font-medium text-[#1a1917] focus:border-[#1a1917] focus:outline-none pr-9"
           >
             {navTabs.map((tab) => (
               <option key={tab.href} value={tab.href}>
@@ -151,14 +147,14 @@ export function SettingsNavHeader({
               </option>
             ))}
           </select>
-          <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
-            <ChevronDown className="w-4 h-4" />
+          <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#68645b]">
+            <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
           </div>
         </div>
       </div>
 
       {/* Desktop Navigation Tabs */}
-      <div className="hidden sm:flex items-center gap-1 overflow-x-auto pb-1 scrollbar-thin border-b border-border">
+      <div className="hidden sm:flex items-center gap-1 overflow-x-auto pb-1 scrollbar-thin border-b border-[#e4e2da]">
         {navTabs.map((tab) => {
           const isActive = tab.exact
             ? pathname === tab.href
@@ -168,10 +164,10 @@ export function SettingsNavHeader({
             <Link
               key={tab.href}
               href={tab.href}
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-t-md whitespace-nowrap transition-colors border-b-2 -mb-[2px] ${
+              className={`flex items-center gap-2 px-3 py-2 text-xs rounded-t-lg whitespace-nowrap transition-colors border-b-2 -mb-[2px] ${
                 isActive
-                  ? "border-foreground text-foreground bg-secondary font-semibold"
-                  : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                  ? "border-[#1a1917] text-[#1a1917] bg-[#efeee8] font-semibold"
+                  : "border-transparent text-[#5c5952] font-medium hover:text-[#1a1917] hover:bg-[#efeee8]/60"
               }`}
             >
               {tab.icon}

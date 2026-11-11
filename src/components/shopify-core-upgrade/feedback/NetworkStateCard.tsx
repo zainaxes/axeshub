@@ -18,57 +18,53 @@ export const NetworkStateCard: React.FC<NetworkStateCardProps> = ({
 }) => {
   const configs = {
     'no-internet': {
-      icon: <WifiOff className="w-10 h-10 text-[#d82c0d]" />,
-      title: 'No Internet Connection',
+      icon: <WifiOff className="w-5 h-5 text-[#991b1b] stroke-[1.5]" />,
+      title: 'No internet connection',
       description:
-        customMessage ||
-        'Please check your network cables or Wi-Fi settings and try again.',
-      buttonText: 'Check Connection & Retry',
+        customMessage || 'Check your network connection and try again.',
+      buttonText: 'Retry',
     },
     'slow-connection': {
-      icon: <Clock className="w-10 h-10 text-[#5c3b00]" />,
-      title: 'Slow Network Connection',
+      icon: <Clock className="w-5 h-5 text-[#92400e] stroke-[1.5]" />,
+      title: 'Slow network connection',
       description:
-        customMessage ||
-        'It looks like your connection is taking longer than usual. Please wait or retry.',
-      buttonText: 'Retry Request',
+        customMessage || 'Your request is taking longer than expected.',
+      buttonText: 'Retry request',
     },
     'server-error': {
-      icon: <AlertTriangle className="w-10 h-10 text-[#d82c0d]" />,
-      title: 'Unable to Reach Server',
+      icon: <AlertTriangle className="w-5 h-5 text-[#991b1b] stroke-[1.5]" />,
+      title: 'Unable to reach server',
       description:
-        customMessage ||
-        'Our authentication server is temporarily unresponsive. Please try again in a few moments.',
-      buttonText: 'Try Again',
+        customMessage || 'The server did not respond. Try again shortly.',
+      buttonText: 'Try again',
     },
-    'timeout': {
-      icon: <Clock className="w-10 h-10 text-[#5c3b00]" />,
-      title: 'Verification Request Timed Out',
+    timeout: {
+      icon: <Clock className="w-5 h-5 text-[#92400e] stroke-[1.5]" />,
+      title: 'Verification request timed out',
       description:
-        customMessage ||
-        'The verification code request timed out before completing. Please try again.',
-      buttonText: 'Resend Verification Code',
+        customMessage || 'The verification code request timed out. Try again.',
+      buttonText: 'Resend code',
     },
   };
 
   const current = configs[type];
 
   return (
-    <div className="p-6 bg-white border border-[#e1e3e5] rounded-xl shadow-xs text-center space-y-4 max-w-md mx-auto animate-in fade-in duration-200">
-      <div className="w-16 h-16 rounded-full bg-[#f6f6f7] flex items-center justify-center mx-auto">
+    <div className="p-6 bg-[#fdfcf9] border border-[#e4e2da] rounded-xl text-center space-y-4 max-w-md mx-auto">
+      <div className="w-11 h-11 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center mx-auto">
         {current.icon}
       </div>
-      <div>
-        <h3 className="text-base font-bold text-[#202223]">{current.title}</h3>
-        <p className="text-xs text-[#6d7175] mt-1 leading-relaxed">{current.description}</p>
+      <div className="space-y-1">
+        <h3 className="text-sm font-medium text-[#1a1917]">{current.title}</h3>
+        <p className="text-xs text-[#5c5952] leading-relaxed">{current.description}</p>
       </div>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#008060] hover:bg-[#006e52] text-white text-xs font-semibold rounded-lg shadow-xs transition"
+          className="inline-flex items-center gap-2 h-9 px-4 bg-[#1a1917] hover:bg-[#2e2c28] text-[#fdfcf9] text-xs font-medium rounded-lg transition-colors cursor-pointer"
         >
-          <RefreshCw className="w-3.5 h-3.5" />
+          <RefreshCw className="w-3.5 h-3.5 stroke-[1.5]" />
           <span>{current.buttonText}</span>
         </button>
       )}

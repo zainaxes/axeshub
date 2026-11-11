@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Layers, Plus, Trash2, X } from "lucide-react";
 import { createQuantityBreak, toggleQuantityBreak, deleteQuantityBreak } from "./actions";
 import type { QuantityBreak } from "@/lib/types";
 
@@ -61,94 +62,91 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#111111]">Quantity Breaks &amp; Volume Discounts</h1>
-          <p className="text-xs text-[#55554e]">
+          <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Quantity breaks &amp; volume discounts</h1>
+          <p className="text-xs text-[#5c5952] mt-0.5">
             Incentivize multi-item purchases (e.g. Buy 2 save 10%, Buy 3 save 20%) applied automatically to customer carts.
           </p>
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 transition-colors shadow-xs"
+          className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
         >
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-          <span>Add Volume Tier</span>
+          <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <span>Add volume tier</span>
         </button>
       </div>
 
       {/* Table */}
-      <div className="rounded-xl border border-[#e2e2d9] bg-white overflow-hidden shadow-2xs">
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
         {breaks.length === 0 ? (
-          <div className="p-8 text-center">
-            <div className="w-10 h-10 mx-auto rounded-lg bg-[#f1f1eb] flex items-center justify-center text-[#55554e] mb-3">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-              </svg>
+          <div className="p-10 text-center">
+            <div className="w-11 h-11 mx-auto rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#5c5952] mb-3">
+              <Layers className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="text-sm font-semibold text-[#111111]">No quantity breaks configured</h3>
-            <p className="text-xs text-[#55554e] mt-1 max-w-sm mx-auto">
-              Configure volume breaks to automatically apply discounts when customers purchase multiple quantities of your pieces.
+            <h2 className="text-sm font-semibold text-[#1a1917]">No quantity breaks configured</h2>
+            <p className="text-xs text-[#5c5952] mt-1.5 max-w-sm mx-auto leading-relaxed">
+              Configure volume breaks to apply automatic discounts when customers purchase multiple quantities.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#e2e2d9] bg-[#f8f8f6] text-[#55554e] font-semibold">
-                  <th className="py-2.5 px-4">Min Quantity</th>
-                  <th className="py-2.5 px-4">Discount</th>
-                  <th className="py-2.5 px-4">Badge / Promo Tag</th>
-                  <th className="py-2.5 px-4">Target Product</th>
-                  <th className="py-2.5 px-4">Status</th>
-                  <th className="py-2.5 px-4 text-right">Actions</th>
+                <tr className="border-b border-[#e4e2da] bg-[#f7f6f2] text-[#5c5952] font-medium">
+                  <th className="py-3 px-4">Min quantity</th>
+                  <th className="py-3 px-4">Discount</th>
+                  <th className="py-3 px-4">Badge / Promo tag</th>
+                  <th className="py-3 px-4">Target product</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e2e2d9]">
+              <tbody className="divide-y divide-[#e4e2da]">
                 {breaks.map((qb) => (
-                  <tr key={qb.id} className="hover:bg-[#fafaf7] transition-colors">
-                    <td className="py-3 px-4 font-bold text-[#111111]">
+                  <tr key={qb.id} className="hover:bg-[#f7f6f2]/70 transition-colors">
+                    <td className="py-3.5 px-4 font-medium text-[#1a1917] tabular-nums">
                       Buy {qb.min_quantity}+ items
                     </td>
-                    <td className="py-3 px-4 font-semibold text-neutral-900">
+                    <td className="py-3.5 px-4 font-mono font-medium text-[#1a1917] tabular-nums">
                       {qb.discount_percentage}% off
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-4">
                       {qb.badge_label ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-[#e9e9e0] text-neutral-900 border border-[#d6d6cb]">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] text-[#1a1917] border border-[#e4e2da]">
                           {qb.badge_label}
                         </span>
                       ) : (
-                        <span className="text-[#888880] italic">None</span>
+                        <span className="text-[#68645b]">None</span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-[#333330]">
-                      {qb.product?.name || "All Catalog Products (Global)"}
+                    <td className="py-3.5 px-4 text-[#5c5952]">
+                      {qb.product?.name || "All catalog products (Global)"}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-4">
                       <button
                         onClick={() => handleToggle(qb)}
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium border transition-colors ${
                           qb.is_active
-                            ? "bg-[#e9e9e0] text-neutral-900 border border-[#d6d6cb]"
-                            : "bg-gray-100 text-gray-600 border border-gray-200"
+                            ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+                            : "bg-[#efeee8] text-[#5c5952] border-[#e4e2da]"
                         }`}
                       >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            qb.is_active ? "bg-[#15803d]" : "bg-[#68645b]"
+                          }`}
+                        />
                         {qb.is_active ? "Active" : "Paused"}
                       </button>
                     </td>
-                    <td className="py-3 px-4 text-right">
+                    <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => handleDelete(qb.id)}
-                        className="text-[#888880] hover:text-red-700 transition-colors p-1"
+                        className="text-[#68645b] hover:text-[#991b1b] hover:bg-[#fef2f2] transition-colors p-1.5 rounded-md"
                         title="Delete volume tier"
+                        aria-label="Delete volume tier"
                       >
-                        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <polyline points="3 6 5 6 21 6" />
-                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                        </svg>
+                        <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                       </button>
                     </td>
                   </tr>
@@ -161,33 +159,41 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-xl border border-[#d8d8cc] bg-white p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e2e2d9] pb-3">
-              <h3 className="text-sm font-bold text-[#111111]">Create Volume Tier</h3>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          onClick={() => setShowModal(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
+              <h3 className="text-sm font-semibold text-[#1a1917]">Create volume tier</h3>
               <button
+                type="button"
                 onClick={() => setShowModal(false)}
-                className="text-[#666660] hover:text-[#111111] p-1 text-sm"
+                aria-label="Close modal"
+                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
               >
-                ✕
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               {error && (
-                <div className="rounded-lg bg-red-50 border border-red-200 p-2.5 text-red-700">
+                <div className="rounded-lg bg-[#fef2f2] border border-[#fecaca] p-2.5 text-[#991b1b]">
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="block font-semibold text-[#111111] mb-1">Target Product</label>
+                <label className="block font-medium text-[#1a1917] mb-1.5">Target product</label>
                 <select
                   value={productId}
                   onChange={(e) => setProductId(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none bg-white"
+                  className="w-full h-9 rounded-lg border border-[#dcd9cf] px-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none bg-[#fdfcf9]"
                 >
-                  <option value="">All Catalog Products (Global)</option>
+                  <option value="">All catalog products (Global)</option>
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name}
@@ -198,19 +204,19 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#111111] mb-1">Min Quantity</label>
+                  <label className="block font-medium text-[#1a1917] mb-1.5">Min quantity</label>
                   <input
                     type="number"
                     min="2"
                     required
                     value={minQuantity}
                     onChange={(e) => setMinQuantity(Number(e.target.value))}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none font-mono"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none font-mono tabular-nums"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#111111] mb-1">Discount %</label>
+                  <label className="block font-medium text-[#1a1917] mb-1.5">Discount %</label>
                   <input
                     type="number"
                     min="1"
@@ -218,36 +224,36 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                     required
                     value={discountPercentage}
                     onChange={(e) => setDiscountPercentage(Number(e.target.value))}
-                    className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none font-mono"
+                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] focus:border-[#1a1917] outline-none font-mono tabular-nums"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-[#111111] mb-1">Callout Badge (Optional)</label>
+                <label className="block font-medium text-[#1a1917] mb-1.5">Callout badge (optional)</label>
                 <input
                   type="text"
-                  placeholder="e.g. Most Popular or Best Value"
+                  placeholder="e.g. Most popular or Best value"
                   value={badgeLabel}
                   onChange={(e) => setBadgeLabel(e.target.value)}
-                  className="w-full rounded-lg border border-[#d8d8cc] px-3 py-2 text-xs focus:border-neutral-900 outline-none"
+                  className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#e2e2d9] pt-3">
+              <div className="flex items-center justify-end gap-2 border-t border-[#e4e2da] pt-3">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="rounded-lg border border-[#d8d8cc] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111] hover:bg-[#f1f1eb]"
+                  className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-neutral-800 disabled:opacity-50"
+                  className="h-8 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 transition-colors"
                 >
-                  {loading ? "Saving..." : "Save Tier"}
+                  {loading ? "Saving..." : "Save tier"}
                 </button>
               </div>
             </form>

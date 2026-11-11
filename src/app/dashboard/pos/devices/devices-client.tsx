@@ -62,27 +62,28 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F6F7] text-[#1A1A1A]">
-      {/* Top Header */}
-      <div className="bg-white border-b border-[#E1E3E5] px-6 py-4">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
+    <div className="min-h-screen bg-[#f7f6f2] text-[#1a1917]">
+      {/* Top header */}
+      <div className="bg-[#fdfcf9] border-b border-[#e4e2da] px-6 py-4">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Link 
+            <Link
               href="/dashboard/pos"
-              className="p-1.5 text-zinc-500 hover:text-zinc-800 rounded-lg hover:bg-zinc-100 transition-colors"
+              aria-label="Back to Point of Sale"
+              className="p-1.5 text-[#5c5952] hover:text-[#1a1917] rounded-lg hover:bg-[#efeee8] transition-colors"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             </Link>
             <div>
-              <h1 className="text-xl font-bold text-zinc-900">Devices</h1>
-              <p className="text-xs text-zinc-500">Hardware terminals, barcode scanners, and mobile registers</p>
+              <h1 className="text-lg font-semibold tracking-tight text-[#1a1917]">Devices</h1>
+              <p className="text-xs text-[#5c5952]">Hardware terminals, barcode scanners, and mobile registers</p>
             </div>
           </div>
           <button
             onClick={handleOpenAddModal}
-            className="px-4 py-2 bg-[#111111] hover:bg-black text-white rounded-lg text-sm font-semibold flex items-center gap-2 shadow-2xs transition-colors"
+            className="h-9 px-4 bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4" strokeWidth={1.5} />
             Add device
           </button>
         </div>
@@ -90,110 +91,126 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
 
       <div className="max-w-6xl mx-auto px-6 py-8">
         {devices.length === 0 ? (
-          <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs p-12 text-center max-w-xl mx-auto">
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-12 text-center max-w-xl mx-auto">
             {/* Terminal graphic */}
-            <div className="w-20 h-20 rounded-2xl bg-zinc-50 border border-zinc-200 flex items-center justify-center mx-auto mb-5 text-zinc-500 shadow-2xs relative">
-              <Tablet className="w-10 h-10 text-zinc-700" />
-              <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-[#111111] rounded-full flex items-center justify-center text-white ring-2 ring-white">
-                <Wifi className="w-3.5 h-3.5" />
+            <div className="w-16 h-16 rounded-xl bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center mx-auto mb-5 text-[#1a1917] relative">
+              <Tablet className="w-8 h-8 text-[#1a1917]" strokeWidth={1.5} />
+              <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#161513] rounded-md flex items-center justify-center text-[#4cc38a] ring-2 ring-[#fdfcf9]">
+                <Wifi className="w-3 h-3" strokeWidth={1.5} />
               </div>
             </div>
 
-            <h2 className="text-lg font-bold text-zinc-900 mb-2">Manage POS devices</h2>
-            <p className="text-sm text-zinc-600 mb-6 leading-relaxed">
-              Devices appear here when they&apos;re registered to your store and running ZEDOT POS 1.5 or later.
+            <h2 className="text-base font-semibold text-[#1a1917] mb-2">Manage POS devices</h2>
+            <p className="text-xs text-[#5c5952] mb-6 leading-relaxed max-w-sm mx-auto">
+              Devices appear here when registered to your store on Axes Hub POS 1.5 or later.
             </p>
 
             <button
               onClick={handleOpenAddModal}
-              className="px-5 py-2.5 bg-[#111111] hover:bg-black text-white rounded-lg text-sm font-semibold transition-colors shadow-2xs inline-flex items-center gap-2"
+              className="h-9 px-4 bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-2"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4" strokeWidth={1.5} />
               Add device
             </button>
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs overflow-hidden">
-            <div className="p-4 border-b border-[#E1E3E5] flex items-center justify-between">
-              <span className="text-xs font-semibold text-zinc-700">Paired POS Hardware ({devices.length})</span>
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[#e4e2da] bg-[#f7f6f2] flex items-center justify-between">
+              <span className="text-xs font-medium text-[#5c5952] tabular-nums">
+                Paired POS hardware ({devices.length})
+              </span>
             </div>
-            <div className="divide-y divide-[#E1E3E5]">
-              {devices.map((device) => (
-                <div key={device.id} className="p-4 flex items-center justify-between hover:bg-zinc-50 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-600">
-                      {device.device_type === "tablet" ? (
-                        <Tablet className="w-5 h-5" />
-                      ) : device.device_type === "phone" ? (
-                        <Smartphone className="w-5 h-5" />
-                      ) : (
-                        <Monitor className="w-5 h-5" />
-                      )}
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-zinc-900">{device.name}</div>
-                      <div className="text-xs text-zinc-500 capitalize">
-                        {device.device_type} &bull; Last active {device.last_seen_at ? new Date(device.last_seen_at).toLocaleDateString() : "Just now"}
+            <div className="divide-y divide-[#e4e2da]">
+              {devices.map((device) => {
+                const isActive = device.status === "active";
+                return (
+                  <div key={device.id} className="p-4 px-5 flex items-center justify-between hover:bg-[#f7f6f2]/60 transition-colors">
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-9 h-9 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#1a1917]">
+                        {device.device_type === "tablet" ? (
+                          <Tablet className="w-4 h-4" strokeWidth={1.5} />
+                        ) : device.device_type === "phone" ? (
+                          <Smartphone className="w-4 h-4" strokeWidth={1.5} />
+                        ) : (
+                          <Monitor className="w-4 h-4" strokeWidth={1.5} />
+                        )}
+                      </div>
+                      <div>
+                        <div className="text-sm font-medium text-[#1a1917]">{device.name}</div>
+                        <div className="text-xs text-[#5c5952] capitalize tabular-nums">
+                          {device.device_type} · Last active{" "}
+                          {device.last_seen_at ? new Date(device.last_seen_at).toLocaleDateString() : "Just now"}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-center gap-4">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>
-                      {device.status}
-                    </span>
-                    <button 
-                      onClick={() => handleUnpair(device.id)}
-                      className="text-xs text-zinc-700 hover:text-rose-600 font-medium"
-                    >
-                      Unpair
-                    </button>
+                    <div className="flex items-center gap-4">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium capitalize border ${
+                          isActive
+                            ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+                            : "bg-[#efeee8] text-[#5c5952] border-[#e4e2da]"
+                        }`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-[#15803d]" : "bg-[#68645b]"}`}
+                        />
+                        {device.status}
+                      </span>
+                      <button
+                        onClick={() => handleUnpair(device.id)}
+                        className="text-xs text-[#5c5952] hover:text-[#991b1b] font-medium transition-colors"
+                      >
+                        Unpair
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
       </div>
 
-      {/* Add / Pair Device Modal */}
+      {/* Add / pair device modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-2xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl border border-[#E1E3E5] max-w-md w-full p-6 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E1E3E5]">
-              <h3 className="font-semibold text-zinc-900 text-sm">Pair New POS Device</h3>
-              <button 
+        <div className="fixed inset-0 z-50 bg-[#161513]/50 flex items-center justify-center p-4">
+          <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] max-w-md w-full p-6 shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#e4e2da]">
+              <h3 className="font-semibold text-[#1a1917] text-sm">Pair new POS device</h3>
+              <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="text-zinc-700 hover:text-zinc-600 p-1"
+                aria-label="Close modal"
+                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <form onSubmit={handleAddDevice} className="space-y-4 pt-4">
               {errorMsg && (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-700 flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                <div className="p-3 bg-[#fef2f2] border border-[#fecaca] rounded-lg text-xs text-[#991b1b] flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                   {errorMsg}
                 </div>
               )}
 
               {/* Pairing code banner */}
-              <div className="bg-[#fbfbfa] border border-[#d6d6cb] rounded-xl p-4 text-center">
-                <div className="text-[11px] font-semibold text-[#55554e] uppercase tracking-wider mb-1">
-                  One-Time Pairing Passcode
+              <div className="bg-[#f7f6f2] border border-[#e4e2da] rounded-xl p-4 text-center">
+                <div className="text-[11px] font-medium text-[#5c5952] mb-1">
+                  One-time pairing passcode
                 </div>
-                <div className="text-2xl font-mono font-bold text-[#111111] tracking-widest my-1">
+                <div className="text-2xl font-mono font-semibold text-[#1a1917] tabular-nums my-1">
                   {pairingOtp}
                 </div>
-                <div className="text-[11px] text-[#777770] flex items-center justify-center gap-1">
-                  <Clock className="w-3 h-3" /> Valid for 10 minutes on mobile register
+                <div className="text-[11px] text-[#68645b] flex items-center justify-center gap-1.5">
+                  <Clock className="w-3 h-3" strokeWidth={1.5} /> Valid for 10 minutes on mobile register
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-700 mb-1">
+                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
                   Device label / register name
                 </label>
                 <input
@@ -201,69 +218,69 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                   value={deviceName}
                   onChange={(e) => setDeviceName(e.target.value)}
                   placeholder="e.g. Counter 1 iPad"
-                  className="w-full px-3 py-2 border border-[#D2D5D8] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-neutral-900"
+                  className="w-full h-9 px-3 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg text-xs text-[#1a1917] placeholder:text-[#68645b] focus:outline-none focus:ring-2 focus:ring-[#1a1917]/20 focus:border-[#1a1917]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-700 mb-1">
+                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
                   Device hardware type
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
                     onClick={() => setDeviceType("tablet")}
-                    className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-all ${
+                    className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-colors ${
                       deviceType === "tablet"
-                        ? "border-[#111111] bg-[#e9e9e0] text-[#111111] ring-1 ring-[#111111]"
-                        : "border-[#D2D5D8] text-zinc-600 hover:bg-zinc-50"
+                        ? "border-[#1a1917] bg-[#efeee8] text-[#1a1917]"
+                        : "border-[#dcd9cf] bg-[#fdfcf9] text-[#5c5952] hover:bg-[#f7f6f2]"
                     }`}
                   >
-                    <Tablet className="w-4 h-4 mx-auto mb-1" />
+                    <Tablet className="w-4 h-4 mx-auto mb-1" strokeWidth={1.5} />
                     Tablet
                   </button>
                   <button
                     type="button"
                     onClick={() => setDeviceType("terminal")}
-                    className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-all ${
+                    className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-colors ${
                       deviceType === "terminal"
-                        ? "border-[#111111] bg-[#e9e9e0] text-[#111111] ring-1 ring-[#111111]"
-                        : "border-[#D2D5D8] text-zinc-600 hover:bg-zinc-50"
+                        ? "border-[#1a1917] bg-[#efeee8] text-[#1a1917]"
+                        : "border-[#dcd9cf] bg-[#fdfcf9] text-[#5c5952] hover:bg-[#f7f6f2]"
                     }`}
                   >
-                    <Monitor className="w-4 h-4 mx-auto mb-1" />
+                    <Monitor className="w-4 h-4 mx-auto mb-1" strokeWidth={1.5} />
                     Terminal
                   </button>
                   <button
                     type="button"
                     onClick={() => setDeviceType("phone")}
-                    className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-all ${
+                    className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-colors ${
                       deviceType === "phone"
-                        ? "border-[#111111] bg-[#e9e9e0] text-[#111111] ring-1 ring-[#111111]"
-                        : "border-[#D2D5D8] text-zinc-600 hover:bg-zinc-50"
+                        ? "border-[#1a1917] bg-[#efeee8] text-[#1a1917]"
+                        : "border-[#dcd9cf] bg-[#fdfcf9] text-[#5c5952] hover:bg-[#f7f6f2]"
                     }`}
                   >
-                    <Smartphone className="w-4 h-4 mx-auto mb-1" />
+                    <Smartphone className="w-4 h-4 mx-auto mb-1" strokeWidth={1.5} />
                     Phone
                   </button>
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-zinc-100">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#e4e2da]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-3 py-1.5 border border-[#D2D5D8] text-zinc-700 rounded-lg text-xs font-medium hover:bg-zinc-50"
+                  className="h-8 px-3 border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] rounded-lg text-xs font-medium hover:bg-[#efeee8] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-4 py-1.5 bg-[#111111] hover:bg-black text-white rounded-lg text-xs font-semibold disabled:opacity-50"
+                  className="h-8 px-4 bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
                 >
-                  {isPending ? "Pairing..." : "Confirm & Pair"}
+                  {isPending ? "Pairing..." : "Confirm & pair"}
                 </button>
               </div>
             </form>

@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
-import { ArrowUpDown, SlidersHorizontal, Check, X, Search, Sparkles } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
-import { PublicProduct, PublicCategory } from "@/lib/types";
+import { PublicProduct } from "@/lib/types";
 import { ProductCard } from "../product-card";
 
 interface CatalogSectionProps {
@@ -18,7 +17,6 @@ interface CatalogSectionProps {
 }
 
 export function CatalogSection({
-  type,
   settings,
   globalSettings,
   commerce,
@@ -33,7 +31,6 @@ export function CatalogSection({
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [searchFilter, setSearchFilter] = useState<string>("");
 
-  // Filter & sort products client-side for immediate responsive experience
   const filteredProducts = useMemo(() => {
     let list = [...allProducts];
 
@@ -55,66 +52,69 @@ export function CatalogSection({
     } else if (sortBy === "price-desc") {
       list.sort((a, b) => (b.salePrice || b.price) - (a.salePrice || a.price));
     } else if (sortBy === "newest") {
-      list.sort((a, b) => b.name.localeCompare(a.name));
+      list.sort(
+        (a, b) =>
+          new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+      );
     }
 
     return list;
   }, [allProducts, selectedCategory, inStockOnly, searchFilter, sortBy]);
 
   const columns = settings.columns === "3" ? "lg:grid-cols-3" : "lg:grid-cols-4";
-  const title = settings.title || "All Products Catalog";
-  const subtitle = settings.subtitle || "Explore our complete selection of apparel, accessories, and essentials.";
+  const title = settings.title || "All products catalog";
+  const subtitle = settings.subtitle || "Explore our selection of apparel, accessories, and essentials.";
 
   return (
-    <section className="w-full py-10 sm:py-16">
+    <section className="w-full py-10 sm:py-16 bg-[#fdfcf9]">
       <div
         className="mx-auto px-4 sm:px-6 lg:px-8"
         style={{ maxWidth: `${globalSettings.layout.maxContentWidth}px` }}
       >
         {/* Catalog Header */}
-        <div className="mb-8 border-b border-neutral-200 dark:border-neutral-800 pb-6">
+        <div className="mb-8 border-b border-[#e4e2da] pb-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span
-                className="text-xs font-bold uppercase tracking-widest block mb-1"
+                className="text-xs font-medium block mb-1"
                 style={{ color: globalSettings.colors.accent }}
               >
-                COMPLETE CATALOG
+                Catalog
               </span>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-neutral-900 dark:text-white uppercase">
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1a1917]">
                 {title}
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-neutral-600 dark:text-neutral-600">
+              <p className="mt-1 text-xs sm:text-sm text-[#5c5952]">
                 {subtitle}
               </p>
             </div>
-            <div className="text-xs text-neutral-500 font-mono">
-              Showing <span className="font-bold text-neutral-900 dark:text-white">{filteredProducts.length}</span> of {allProducts.length} products
+            <div className="text-xs text-[#5c5952] font-mono tabular-nums">
+              Showing <span className="font-semibold text-[#1a1917]">{filteredProducts.length}</span> of {allProducts.length} products
             </div>
           </div>
 
           {/* Filter & Sort Bar */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-neutral-100 dark:border-neutral-800/60">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#e4e2da]">
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2">
               <button
                 onClick={() => setSelectedCategory("all")}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                   selectedCategory === "all"
-                    ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                    : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-700"
+                    ? "bg-[#1a1917] text-[#fdfcf9]"
+                    : "bg-[#efeee8] text-[#5c5952] hover:bg-[#e8e6de] hover:text-[#1a1917]"
                 }`}
               >
-                All Departments
+                All departments
               </button>
               {categories.map((c) => (
                 <button
                   key={c.id}
                   onClick={() => setSelectedCategory(c.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                     selectedCategory === c.id
-                      ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                      : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-700"
+                      ? "bg-[#1a1917] text-[#fdfcf9]"
+                      : "bg-[#efeee8] text-[#5c5952] hover:bg-[#e8e6de] hover:text-[#1a1917]"
                   }`}
                 >
                   {c.name}
@@ -124,26 +124,26 @@ export function CatalogSection({
 
             {/* Sort & In-Stock Controls */}
             <div className="flex items-center gap-3">
-              <label className="flex items-center gap-1.5 text-xs text-neutral-600 dark:text-neutral-700 cursor-pointer">
+              <label className="flex items-center gap-1.5 text-xs text-[#5c5952] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={inStockOnly}
                   onChange={(e) => setInStockOnly(e.target.checked)}
-                  className="rounded border-neutral-300 text-neutral-900 focus:ring-neutral-900 dark:bg-neutral-800"
+                  className="rounded border-[#dcd9cf] accent-[#1a1917]"
                 />
-                <span>In Stock Only</span>
+                <span>In stock only</span>
               </label>
 
               <div className="relative">
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="pl-3 pr-8 py-1.5 bg-neutral-100 dark:bg-neutral-800 border-none rounded-lg text-xs font-semibold text-neutral-800 dark:text-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-900 cursor-pointer"
+                  className="pl-3 pr-8 py-1.5 bg-[#efeee8] border border-[#dcd9cf] rounded-md text-xs font-medium text-[#1a1917] focus:outline-none focus:border-[#1a1917] cursor-pointer"
                 >
-                  <option value="featured">Featured First</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="newest">Newest Arrivals</option>
+                  <option value="featured">Featured first</option>
+                  <option value="price-asc">Price: Low to high</option>
+                  <option value="price-desc">Price: High to low</option>
+                  <option value="newest">Newest arrivals</option>
                 </select>
               </div>
             </div>
@@ -152,13 +152,13 @@ export function CatalogSection({
 
         {/* Product Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="py-20 text-center bg-neutral-50 dark:bg-neutral-800/40 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700">
-            <SlidersHorizontal className="w-10 h-10 mx-auto text-neutral-600 mb-3" />
-            <h3 className="text-base font-bold text-neutral-900 dark:text-white">
+          <div className="py-20 text-center bg-[#f7f6f2] rounded-lg border border-dashed border-[#dcd9cf]">
+            <SlidersHorizontal className="w-10 h-10 mx-auto text-[#68645b] mb-3" strokeWidth={1.5} />
+            <h3 className="text-base font-semibold text-[#1a1917]">
               No products match your active filters
             </h3>
-            <p className="text-xs text-neutral-500 mt-1">
-              Try resetting the selected department or unchecking "In Stock Only".
+            <p className="text-xs text-[#5c5952] mt-1">
+              Try resetting the selected department or unchecking &quot;In stock only&quot;.
             </p>
             <button
               onClick={() => {
@@ -166,9 +166,9 @@ export function CatalogSection({
                 setInStockOnly(false);
                 setSearchFilter("");
               }}
-              className="mt-4 px-4 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-lg text-xs font-bold"
+              className="mt-4 px-4 py-2 bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] rounded-md text-xs font-medium transition-colors"
             >
-              Reset All Filters
+              Reset all filters
             </button>
           </div>
         ) : (

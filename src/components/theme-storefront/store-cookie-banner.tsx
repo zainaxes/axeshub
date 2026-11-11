@@ -52,29 +52,29 @@ export function StoreCookieBanner({ storeSlug }: StoreCookieBannerProps) {
 
   if (position === "modal") {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-        <div className="bg-neutral-900 border border-neutral-800 text-neutral-200 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl animate-in zoom-in-95 duration-200">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161513]/60">
+        <div className="bg-[#fdfcf9] border border-[#dcd9cf] text-[#1a1917] rounded-lg w-full max-w-md p-6 space-y-4 shadow-xl">
           <div className="flex items-center gap-2.5">
-            <Cookie className="w-5 h-5 text-neutral-600 shrink-0" />
-            <h3 className="text-sm font-semibold text-white">We value your privacy</h3>
+            <Cookie className="w-5 h-5 text-[#5c5952] shrink-0" strokeWidth={1.5} />
+            <h3 className="text-sm font-semibold text-[#1a1917]">We value your privacy</h3>
           </div>
-          <p className="text-xs text-neutral-600 leading-relaxed">
+          <p className="text-xs text-[#5c5952] leading-relaxed">
             {storeName} uses cookies and related technologies to optimize your shopping experience, analyze site traffic, and deliver personalized promotions.
           </p>
           <div className="flex items-center justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => handleConsent(false)}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-xl border border-neutral-700 text-neutral-700 hover:bg-neutral-800 transition-colors"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] transition-colors"
             >
-              Essential Only
+              Essential only
             </button>
             <button
               type="button"
               onClick={() => handleConsent(true)}
-              className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-white text-neutral-900 hover:bg-neutral-200 transition-colors shadow-sm"
+              className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
             >
-              Accept All
+              Accept all
             </button>
           </div>
         </div>
@@ -84,16 +84,16 @@ export function StoreCookieBanner({ storeSlug }: StoreCookieBannerProps) {
 
   return (
     <div
-      className={`fixed left-0 right-0 z-40 p-4 animate-in slide-in-from-bottom duration-300 ${
+      className={`fixed left-0 right-0 z-40 p-4 ${
         position === "top" ? "top-0" : "bottom-0"
       }`}
     >
-      <div className="max-w-4xl mx-auto rounded-2xl bg-neutral-900/95 border border-neutral-800/90 backdrop-blur-md p-4 sm:p-5 shadow-2xl text-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="max-w-4xl mx-auto rounded-lg bg-[#161513] border border-[#262421] p-4 sm:p-5 shadow-xl text-[#efe9de] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <Cookie className="w-5 h-5 text-neutral-600 shrink-0 mt-0.5" />
+          <Cookie className="w-5 h-5 text-[#b0a99d] shrink-0 mt-0.5" strokeWidth={1.5} />
           <div className="space-y-0.5">
-            <h4 className="text-xs font-semibold text-white">Cookie & Privacy Preferences</h4>
-            <p className="text-[11px] text-neutral-600 leading-relaxed max-w-xl">
+            <h4 className="text-xs font-semibold text-[#efe9de]">Cookie and privacy preferences</h4>
+            <p className="text-[11px] text-[#b0a99d] leading-relaxed max-w-xl">
               We use cookies to maintain your shopping bag, analyze traffic, and ensure seamless checkout performance.
             </p>
           </div>
@@ -103,14 +103,14 @@ export function StoreCookieBanner({ storeSlug }: StoreCookieBannerProps) {
           <button
             type="button"
             onClick={() => handleConsent(false)}
-            className="px-3 py-1.5 text-xs font-medium rounded-xl border border-neutral-700 text-neutral-600 hover:text-white hover:bg-neutral-800 transition-colors"
+            className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#3a3632] text-[#efe9de] hover:bg-[#262421] transition-colors"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => handleConsent(true)}
-            className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-white text-neutral-900 hover:bg-neutral-200 transition-colors shadow-sm"
+            className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] transition-colors"
           >
             Accept
           </button>

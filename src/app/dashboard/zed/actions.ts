@@ -28,6 +28,14 @@ export async function sendZedCommand(
   let client: any = null;
 
   if (params.overrideStoreId) {
+    const current = await getCurrentStoreContext();
+    if (!current || (!current.isSuperAdmin && current.storeId !== params.overrideStoreId)) {
+      return {
+        status: "error",
+        message: "Unauthorized: Cannot execute Zed commands against another store.",
+      };
+    }
+
     const adminClient = createAdminClient();
     const { data: store } = await adminClient
       .from("stores")
@@ -44,43 +52,19 @@ export async function sendZedCommand(
       storeId: store.id,
       storeName: store.name,
       storeSlug: store.slug,
-      userId: "system",
-      userEmail: "system@zedot.com",
-      isSuperAdmin: true,
+      userId: current.userId,
+      userEmail: current.userEmail,
+      isSuperAdmin: current.isSuperAdmin,
     };
-    client = adminClient;
+    client = await getScopedClient(current.isSuperAdmin);
   } else {
-    try {
-      storeCtx = await getCurrentStoreContext();
-      if (storeCtx) {
-        client = await getScopedClient(storeCtx.isSuperAdmin);
-      }
-    } catch {
-      // In standalone CLI scripts cookies() is not available
-    }
-
-    if (!storeCtx || !client) {
-      const adminClient = createAdminClient();
-      const { data: store } = await adminClient
-        .from("stores")
-        .select("id, name, slug")
-        .limit(1)
-        .single();
-      if (store) {
-        storeCtx = {
-          storeId: store.id,
-          storeName: store.name,
-          storeSlug: store.slug,
-          userId: "system",
-          userEmail: "system@zedot.com",
-          isSuperAdmin: true,
-        };
-        client = adminClient;
-      }
+    storeCtx = await getCurrentStoreContext();
+    if (storeCtx && storeCtx.storeId) {
+      client = await getScopedClient(storeCtx.isSuperAdmin);
     }
   }
 
-  if (!storeCtx || !client) {
+  if (!storeCtx || !storeCtx.storeId || !client) {
     return {
       status: "error",
       message: "Authentication required. Please sign in to access Zed store agent.",

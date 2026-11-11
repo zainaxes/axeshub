@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { deleteManyStorageFiles } from "@/lib/storage";
+import { isSuperAdminEmail } from "@/lib/current-store";
 
 export interface CreateStoreInput {
   name: string;
@@ -40,7 +41,7 @@ export async function verifySuperAdmin(): Promise<{ isSuperAdmin: boolean; userI
     return { isSuperAdmin: false, userId: null };
   }
 
-  const isSuperAdmin = user.email === "admin@zainaxes.studio";
+  const isSuperAdmin = isSuperAdminEmail(user.email);
   return { isSuperAdmin, userId: user.id };
 }
 
@@ -61,7 +62,9 @@ export async function createClientStore(input: CreateStoreInput) {
   if (!name) return { error: "Store name is required." };
   if (!slug) return { error: "Store slug is required." };
   if (!email || !email.includes("@")) return { error: "A valid client email is required." };
-  if (!password || password.length < 6) return { error: "Password must be at least 6 characters." };
+  if (!password || password.length < 8 || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
+    return { error: "Password must meet all security requirements." };
+  }
 
   const adminClient = createAdminClient();
 
@@ -144,11 +147,12 @@ export async function selectStoreToManage(storeId: string) {
   if (!isSuperAdmin) return { error: "Unauthorized" };
 
   const cookieStore = await cookies();
-  cookieStore.set("zainaxes_managed_store_id", storeId, {
+  cookieStore.set("axeshub_managed_store_id", storeId, {
     path: "/",
     httpOnly: true,
     sameSite: "lax",
   });
+  cookieStore.delete("zainaxes_managed_store_id");
 
   revalidatePath("/dashboard");
   return { success: true };
@@ -159,6 +163,7 @@ export async function selectStoreToManage(storeId: string) {
  */
 export async function exitStoreManagement() {
   const cookieStore = await cookies();
+  cookieStore.delete("axeshub_managed_store_id");
   cookieStore.delete("zainaxes_managed_store_id");
   revalidatePath("/dashboard");
   return { success: true };
@@ -220,7 +225,11 @@ export async function deleteClientStore(storeId: string) {
 
   // If this store was currently being managed by admin, clear cookie
   const cookieStore = await cookies();
-  if (cookieStore.get("zainaxes_managed_store_id")?.value === storeId) {
+  if (
+    cookieStore.get("axeshub_managed_store_id")?.value === storeId ||
+    cookieStore.get("zainaxes_managed_store_id")?.value === storeId
+  ) {
+    cookieStore.delete("axeshub_managed_store_id");
     cookieStore.delete("zainaxes_managed_store_id");
   }
 
@@ -236,8 +245,8 @@ export async function resetClientPassword(userId: string, newPassword: string) {
   const { isSuperAdmin } = await verifySuperAdmin();
   if (!isSuperAdmin) return { error: "Unauthorized" };
 
-  if (!newPassword || newPassword.length < 6) {
-    return { error: "Password must be at least 6 characters." };
+  if (!newPassword || newPassword.length < 8 || !/[A-Z]/.test(newPassword) || !/[0-9]/.test(newPassword) || !/[^A-Za-z0-9]/.test(newPassword)) {
+    return { error: "Password must meet all security requirements." };
   }
 
   const adminClient = createAdminClient();

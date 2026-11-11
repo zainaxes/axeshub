@@ -1,24 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { 
-  BarChart3, 
-  Calendar, 
-  ArrowUpRight, 
-  ArrowDownRight, 
-  TrendingUp, 
-  ShoppingBag, 
-  Users, 
-  CheckCircle2, 
-  Clock, 
-  ChevronDown, 
-  MoreHorizontal,
-  RefreshCw,
-  Sparkles,
-  Layers,
-  ArrowRight
-} from "lucide-react";
-import { LottieAnimation } from "@/components/lottie-animation";
+import { Calendar } from "lucide-react";
+
+interface DailySeriesPoint {
+  label: string;
+  revenue: number;
+  orders: number;
+}
 
 interface AnalyticsClientProps {
   netSales: number;
@@ -34,6 +23,7 @@ interface AnalyticsClientProps {
   grossProfit: number;
   profitMargin: number;
   topProducts: Array<{ name: string; units: number; revenue: number }>;
+  dailySeries: DailySeriesPoint[];
   currencySymbol: string;
 }
 
@@ -51,244 +41,311 @@ export function AnalyticsClient({
   grossProfit,
   profitMargin,
   topProducts,
+  dailySeries,
   currencySymbol,
 }: AnalyticsClientProps) {
-  const [dateRange, setDateRange] = useState("Today");
-  const [comparePeriod, setComparePeriod] = useState("vs. Yesterday (Oct 6)");
-  const [activeTab, setActiveTab] = useState<"summary" | "breakdown" | "channels">("summary");
-  const [showAnimation, setShowAnimation] = useState(true);
+  const [windowDays, setWindowDays] = useState<7 | 14>(14);
 
   const totalSales = netSales + shippingCharges + taxesAmount;
+  const visibleSeries = windowDays === 7 ? dailySeries.slice(-7) : dailySeries;
+  const maxVal = Math.max(1, ...visibleSeries.map((d) => d.revenue));
+  const fulfillmentRate =
+    totalOrdersCount > 0 ? Math.round((completedOrdersCount / totalOrdersCount) * 100) : 0;
+
+  // SVG chart geometry
+  const svgW = 720;
+  const svgH = 260;
+  const padL = 16;
+  const padR = 16;
+  const padT = 20;
+  const padB = 34;
+  const innerW = svgW - padL - padR;
+  const innerH = svgH - padT - padB;
+
+  const points = visibleSeries.map((pt, idx) => {
+    const x =
+      visibleSeries.length > 1
+        ? padL + (idx / (visibleSeries.length - 1)) * innerW
+        : padL + innerW / 2;
+    const y = padT + innerH - (pt.revenue / maxVal) * innerH;
+    return { ...pt, x, y };
+  });
+
+  const linePath = points
+    .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(" ");
+  const areaPath =
+    points.length > 1
+      ? `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${(padT + innerH).toFixed(1)} L ${points[0].x.toFixed(1)} ${(padT + innerH).toFixed(1)} Z`
+      : "";
+
+  const windowRevenue = visibleSeries.reduce((sum, p) => sum + p.revenue, 0);
+  const windowOrders = visibleSeries.reduce((sum, p) => sum + p.orders, 0);
 
   return (
-    <div className="space-y-6 text-[#1A1A1A]">
-      {/* Top Header & Filter Controls Bar */}
-      <div className="bg-white border border-[#E1E3E5] rounded-xl p-4 shadow-2xs">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#e9e9e0] text-[#111111] border border-[#d6d6cb] flex items-center justify-center">
-              <BarChart3 className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-zinc-900">Analytics</h1>
-                <span className="text-[10px] bg-zinc-100 text-zinc-600 px-2 py-0.5 rounded-full font-medium">
-                  Store timezone: GMT+5
-                </span>
-              </div>
-              <p className="text-xs text-zinc-500 mt-0.5 flex items-center gap-1.5" suppressHydrationWarning>
-                <Clock className="w-3 h-3 text-zinc-700" />
-                <span suppressHydrationWarning>Last refreshed: {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-              </p>
-            </div>
+    <div className="space-y-8 text-[#1a1917]">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e4e2da]">
+        <div>
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#1a1917]">
+            Analytics
+          </h1>
+          <p className="text-xs text-[#68645b] mt-1 font-mono tabular-nums">
+            Store timezone: GMT+5 · Currency: {currencySymbol}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="inline-flex items-center p-1 rounded-lg bg-[#efeee8] border border-[#e4e2da]">
+            {([7, 14] as const).map((days) => (
+              <button
+                key={days}
+                type="button"
+                onClick={() => setWindowDays(days)}
+                className={`h-7 px-3 rounded-md text-xs font-medium cursor-pointer transition-colors tabular-nums ${
+                  windowDays === days
+                    ? "bg-[#fdfcf9] text-[#1a1917] border border-[#e4e2da]"
+                    : "text-[#5c5952] hover:text-[#1a1917]"
+                }`}
+              >
+                Last {days} days
+              </button>
+            ))}
           </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Date Range Selector */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-[#D2D5D8] rounded-lg text-xs font-semibold text-zinc-800 shadow-2xs hover:bg-zinc-50 cursor-pointer">
-              <Calendar className="w-3.5 h-3.5 text-zinc-500" />
-              <span>{dateRange}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-zinc-700" />
-            </div>
-
-            {/* Comparison Period Selector */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-[#D2D5D8] rounded-lg text-xs font-medium text-zinc-600 shadow-2xs hover:bg-zinc-50 cursor-pointer">
-              <span>{comparePeriod}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-zinc-700" />
-            </div>
-
-            {/* Currency badge */}
-            <div className="px-2.5 py-1.5 bg-zinc-100 border border-zinc-200 rounded-lg text-xs font-mono font-medium text-zinc-700">
-              PKR ({currencySymbol})
-            </div>
-
-            {/* Actions */}
-            <button
-              onClick={() => setShowAnimation(!showAnimation)}
-              className="px-3 py-1.5 border border-[#D2D5D8] hover:bg-zinc-50 rounded-lg text-xs font-semibold text-zinc-700 flex items-center gap-1.5 transition-colors"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-zinc-900" />
-              {showAnimation ? "Hide animation" : "Show animation"}
-            </button>
-          </div>
+          <span className="inline-flex items-center gap-1.5 h-9 px-3 bg-[#f7f6f2] border border-[#e4e2da] rounded-lg text-xs font-mono text-[#5c5952]">
+            <Calendar className="w-3.5 h-3.5 stroke-[1.5]" />
+            <span>PKR</span>
+          </span>
         </div>
       </div>
 
-      {/* 4 Primary KPI metric cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Gross Sales */}
-        <div className="bg-white p-5 rounded-xl border border-[#E1E3E5] shadow-2xs">
-          <div className="flex items-center justify-between text-zinc-500 text-xs font-medium">
-            <span>Gross sales</span>
-            <span className="text-[11px] text-zinc-700">Total volume</span>
-          </div>
-          <div className="text-2xl font-bold text-zinc-900 mt-2 font-mono">
+      {/* 4 Compact Stat Cards (Numbers Only) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5">
+          <div className="text-xs text-[#68645b]">Gross sales</div>
+          <div className="text-[28px] font-medium text-[#1a1917] mt-2 font-mono tabular-nums leading-none">
             {currencySymbol} {grossSales.toLocaleString()}
           </div>
-          <div className="flex items-center gap-1.5 mt-2 text-xs font-medium text-zinc-900">
-            <ArrowUpRight className="w-3.5 h-3.5" />
-            <span>+12.4% vs previous period</span>
+          <div className="text-xs text-[#5c5952] mt-2 tabular-nums">
+            {totalOrdersCount} non-cancelled orders
           </div>
         </div>
 
-        {/* Returning Customer Rate */}
-        <div className="bg-white p-5 rounded-xl border border-[#E1E3E5] shadow-2xs">
-          <div className="flex items-center justify-between text-zinc-500 text-xs font-medium">
-            <span>Returning customer rate</span>
-            <Users className="w-4 h-4 text-zinc-700" />
+        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5">
+          <div className="text-xs text-[#68645b]">Average order value</div>
+          <div className="text-[28px] font-medium text-[#1a1917] mt-2 font-mono tabular-nums leading-none">
+            {currencySymbol} {averageOrderValue.toLocaleString()}
           </div>
-          <div className="text-2xl font-bold text-zinc-900 mt-2 font-mono">
-            {returningCustomerRate}%
-          </div>
-          <div className="flex items-center gap-1.5 mt-2 text-xs font-medium text-zinc-500">
-            <span>0% vs previous period</span>
+          <div className="text-xs text-[#5c5952] mt-2 tabular-nums">
+            {profitMargin}% gross margin
           </div>
         </div>
 
-        {/* Orders Fulfilled */}
-        <div className="bg-white p-5 rounded-xl border border-[#E1E3E5] shadow-2xs">
-          <div className="flex items-center justify-between text-zinc-500 text-xs font-medium">
-            <span>Orders fulfilled</span>
-            <CheckCircle2 className="w-4 h-4 text-zinc-900" />
-          </div>
-          <div className="text-2xl font-bold text-zinc-900 mt-2 font-mono">
+        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5">
+          <div className="text-xs text-[#68645b]">Orders fulfilled</div>
+          <div className="text-[28px] font-medium text-[#1a1917] mt-2 font-mono tabular-nums leading-none">
             {completedOrdersCount}
           </div>
-          <div className="flex items-center gap-1.5 mt-2 text-xs font-medium text-zinc-900">
-            <span>{totalOrdersCount > 0 ? Math.round((completedOrdersCount / totalOrdersCount) * 100) : 100}% fulfillment rate</span>
+          <div className="text-xs text-[#166534] mt-2 tabular-nums">
+            {fulfillmentRate}% of total orders
           </div>
         </div>
 
-        {/* Total Orders */}
-        <div className="bg-white p-5 rounded-xl border border-[#E1E3E5] shadow-2xs">
-          <div className="flex items-center justify-between text-zinc-500 text-xs font-medium">
-            <span>Total orders</span>
-            <ShoppingBag className="w-4 h-4 text-zinc-700" />
+        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5">
+          <div className="text-xs text-[#68645b]">Returning customers</div>
+          <div className="text-[28px] font-medium text-[#1a1917] mt-2 font-mono tabular-nums leading-none">
+            {returningCustomerRate}%
           </div>
-          <div className="text-2xl font-bold text-zinc-900 mt-2 font-mono">
-            {totalOrdersCount}
-          </div>
-          <div className="flex items-center gap-1.5 mt-2 text-xs font-medium text-zinc-500">
-            <span>Mean checkout spend: {currencySymbol} {averageOrderValue.toLocaleString()}</span>
+          <div className="text-xs text-[#5c5952] mt-2 tabular-nums">
+            Repeat buyer share
           </div>
         </div>
       </div>
 
-      {/* Interactive Sales Chart Card with Lottie Integration */}
-      <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs overflow-hidden">
-        <div className="p-5 border-b border-[#E1E3E5] flex items-center justify-between">
-          <div>
-            <h3 className="text-sm font-bold text-zinc-900">Total sales over time</h3>
-            <p className="text-xs text-zinc-500 mt-0.5">
-              Comparison between current period (Solid) and previous period (Dashed)
-            </p>
-          </div>
-          <div className="flex items-center gap-4 text-xs font-medium">
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-1 bg-[#111111] rounded-full"></span>
-              <span className="text-zinc-700">Today</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-1 bg-zinc-400 rounded-full border-b border-dashed"></span>
-              <span className="text-zinc-500">Yesterday</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="p-6">
-          {showAnimation ? (
-            <div className="w-full max-w-xl mx-auto h-64 flex items-center justify-center">
-              <LottieAnimation 
-                animationPath="/animations/chart.json" 
-                className="w-full h-full max-h-60" 
-              />
-            </div>
-          ) : (
-            <div className="h-48 flex items-center justify-center text-xs text-zinc-700">
-              Interactive timeline trajectory active
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Grid: Total Sales Breakdown Card & Top Performing Products */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Total Sales Breakdown (Shopify-parity ledger) */}
-        <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs p-5 space-y-4">
-          <div className="border-b border-[#E1E3E5] pb-3">
-            <h3 className="text-sm font-bold text-zinc-900">Total sales breakdown</h3>
-            <p className="text-xs text-zinc-500">Gross revenue minus discounts and returns</p>
-          </div>
-
-          <div className="space-y-3 text-xs">
-            <div className="flex items-center justify-between text-zinc-700 py-1">
-              <span>Gross sales</span>
-              <span className="font-mono font-semibold">{currencySymbol} {grossSales.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center justify-between text-rose-600 py-1">
-              <span>Discounts applied</span>
-              <span className="font-mono font-semibold">-{currencySymbol} {totalDiscountAmount.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center justify-between text-rose-600 py-1">
-              <span>Returns &amp; refunds</span>
-              <span className="font-mono font-semibold">-{currencySymbol} {totalRefundsAmount.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center justify-between text-zinc-900 font-semibold py-1.5 border-t border-zinc-100">
-              <span>Net sales</span>
-              <span className="font-mono">{currencySymbol} {netSales.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center justify-between text-zinc-700 py-1">
-              <span>Shipping fees collected</span>
-              <span className="font-mono font-semibold">{currencySymbol} {shippingCharges.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center justify-between text-zinc-700 py-1">
-              <span>Taxes calculated</span>
-              <span className="font-mono font-semibold">{currencySymbol} {taxesAmount.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center justify-between text-[#111111] bg-[#e9e9e0] p-2.5 rounded-lg font-bold text-sm border border-[#d6d6cb] mt-2">
-              <span>Total sales</span>
-              <span className="font-mono">{currencySymbol} {totalSales.toLocaleString()}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Top Products Card */}
-        <div className="bg-white rounded-xl border border-[#E1E3E5] shadow-2xs p-5 space-y-4">
-          <div className="border-b border-[#E1E3E5] pb-3 flex items-center justify-between">
+      {/* Main Chart (2/3 width) + Ranked Product List (1/3 width) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-8 rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 sm:p-6 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e4e2da] pb-4">
             <div>
-              <h3 className="text-sm font-bold text-zinc-900">Top products by revenue</h3>
-              <p className="text-xs text-zinc-500">Best performing pieces across all channels</p>
+              <h2 className="text-base font-medium text-[#1a1917]">
+                Sales over the last {windowDays} days
+              </h2>
+              <p className="text-xs text-[#5c5952] mt-0.5 font-mono tabular-nums">
+                {currencySymbol} {windowRevenue.toLocaleString()} across {windowOrders} orders
+              </p>
             </div>
+            <div className="flex items-center gap-2 text-xs text-[#5c5952]">
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#15803d]" />
+              <span>Daily order revenue</span>
+            </div>
+          </div>
+
+          <div className="w-full">
+            <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-72 overflow-visible">
+              {[0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+                const y = padT + innerH * ratio;
+                return (
+                  <line
+                    key={ratio}
+                    x1={padL}
+                    x2={svgW - padR}
+                    y1={y}
+                    y2={y}
+                    stroke="#e4e2da"
+                    strokeWidth="1"
+                  />
+                );
+              })}
+
+              {areaPath && <path d={areaPath} fill="rgba(21, 128, 61, 0.08)" />}
+              {linePath && (
+                <path
+                  d={linePath}
+                  fill="none"
+                  stroke="#15803d"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              )}
+
+              {points.map((pt, idx) => {
+                const showTick =
+                  windowDays === 7 || idx === 0 || idx === points.length - 1 || idx % 3 === 0;
+                return (
+                  <g key={pt.label}>
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={pt.revenue > 0 ? 3.5 : 2.5}
+                      fill={pt.revenue > 0 ? "#15803d" : "#fdfcf9"}
+                      stroke="#15803d"
+                      strokeWidth="1.5"
+                    />
+                    <title>
+                      {pt.label}: {currencySymbol} {pt.revenue.toLocaleString()} ({pt.orders} orders)
+                    </title>
+                    {showTick && (
+                      <text
+                        x={pt.x}
+                        y={svgH - 10}
+                        textAnchor="middle"
+                        className="fill-[#68645b] text-[10px] font-mono"
+                      >
+                        {pt.label}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </div>
+
+        {/* Ranked Top Products (Narrow List with Thin Progress Bars) */}
+        <div className="lg:col-span-4 rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+          <div className="border-b border-[#e4e2da] pb-3">
+            <h2 className="text-base font-medium text-[#1a1917]">Top products</h2>
+            <p className="text-xs text-[#68645b] mt-0.5">Ranked by net revenue</p>
           </div>
 
           {topProducts.length === 0 ? (
-            <div className="text-center py-12 text-xs text-zinc-700">
-              No product sales recorded yet. Once checkouts occur, your bestsellers will rank here.
+            <div className="py-12 text-center text-xs text-[#68645b]">
+              No product sales recorded yet.
             </div>
           ) : (
-            <div className="divide-y divide-[#E1E3E5]">
+            <div className="space-y-4">
               {topProducts.map((prod, idx) => {
                 const share = netSales > 0 ? Math.round((prod.revenue / netSales) * 100) : 0;
+                const widthPct = Math.max(4, share);
                 return (
-                  <div key={idx} className="py-3 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-3">
-                      <span className="w-5 text-center font-mono font-bold text-zinc-700">#{idx + 1}</span>
-                      <div>
-                        <div className="font-semibold text-zinc-900">{prod.name}</div>
-                        <div className="text-zinc-500 text-[11px]">{prod.units} units sold</div>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-bold text-zinc-900 font-mono">
+                  <div key={prod.name} className="space-y-1.5 text-xs">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-medium text-[#1a1917] truncate">
+                        <span className="font-mono text-[#68645b] mr-1.5">{idx + 1}.</span>
+                        {prod.name}
+                      </span>
+                      <span className="font-mono font-medium text-[#1a1917] tabular-nums shrink-0">
                         {currencySymbol} {prod.revenue.toLocaleString()}
-                      </div>
-                      <div className="text-zinc-700 text-[11px]">{share}% of revenue</div>
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-[#efeee8] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#1a1917]"
+                        style={{ width: `${widthPct}%` }}
+                      />
+                    </div>
+                    <div className="flex justify-between text-[11px] text-[#68645b] font-mono tabular-nums">
+                      <span>{prod.units} units</span>
+                      <span>{share}% of net sales</span>
                     </div>
                   </div>
                 );
               })}
             </div>
           )}
+        </div>
+      </div>
+
+      {/* Total Sales Breakdown Ledger */}
+      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 sm:p-6 max-w-2xl space-y-4">
+        <div className="border-b border-[#e4e2da] pb-3">
+          <h2 className="text-base font-medium text-[#1a1917]">Sales breakdown</h2>
+          <p className="text-xs text-[#68645b] mt-0.5">
+            Gross revenue, adjustments, and net collected total
+          </p>
+        </div>
+
+        <div className="divide-y divide-[#e4e2da] text-xs">
+          <div className="flex items-center justify-between py-2.5 text-[#5c5952]">
+            <span>Gross sales</span>
+            <span className="font-mono font-medium text-[#1a1917] tabular-nums">
+              {currencySymbol} {grossSales.toLocaleString()}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-2.5 text-[#b91c1c]">
+            <span>Discounts</span>
+            <span className="font-mono font-medium tabular-nums">
+              -{currencySymbol} {totalDiscountAmount.toLocaleString()}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-2.5 text-[#b91c1c]">
+            <span>Returns and refunds</span>
+            <span className="font-mono font-medium tabular-nums">
+              -{currencySymbol} {totalRefundsAmount.toLocaleString()}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-2.5 font-medium text-[#1a1917]">
+            <span>Net sales</span>
+            <span className="font-mono tabular-nums">
+              {currencySymbol} {netSales.toLocaleString()}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-2.5 text-[#5c5952]">
+            <span>Shipping fees</span>
+            <span className="font-mono font-medium text-[#1a1917] tabular-nums">
+              {currencySymbol} {shippingCharges.toLocaleString()}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-2.5 text-[#5c5952]">
+            <span>Taxes</span>
+            <span className="font-mono font-medium text-[#1a1917] tabular-nums">
+              {currencySymbol} {taxesAmount.toLocaleString()}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-2.5 text-[#5c5952]">
+            <span>Estimated gross profit</span>
+            <span className="font-mono font-medium text-[#166534] tabular-nums">
+              {currencySymbol} {grossProfit.toLocaleString()}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between bg-[#efeee8] px-4 py-3 rounded-lg border border-[#e4e2da] text-sm font-medium text-[#1a1917]">
+          <span>Total sales</span>
+          <span className="font-mono tabular-nums">
+            {currencySymbol} {totalSales.toLocaleString()}
+          </span>
         </div>
       </div>
     </div>
