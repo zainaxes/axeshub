@@ -33,7 +33,7 @@ export function AxesBuilder({
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-base font-semibold tracking-tight text-[#1a1917]">
+            <h1 className="text-base font-semibold tracking-tight text-[#000000]">
               Axes Builder — {storeName}
             </h1>
             {isDirty && (
@@ -43,7 +43,7 @@ export function AxesBuilder({
               </span>
             )}
           </div>
-          <p className="text-xs text-[#5c5952] mt-0.5">
+          <p className="text-xs text-[#1f1c24] mt-0.5">
             Visual storefront page editor with structured block layout, live catalog binding, and revision-safe publishing.
           </p>
         </div>
@@ -53,7 +53,7 @@ export function AxesBuilder({
             href={`/s/${storeSlug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-8 inline-flex items-center gap-1.5 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+            className="h-8 inline-flex items-center gap-1.5 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
           >
             <span>View storefront</span>
             <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />

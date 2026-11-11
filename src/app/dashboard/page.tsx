@@ -176,14 +176,14 @@ export default async function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-8 text-[#101214]">
+    <div className="space-y-8 text-[#000000]">
       {/* Page Title */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/10">
         <div>
-          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#101214]">
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#000000]">
             {ctx.storeName}
           </h1>
-          <p className="text-xs text-[#65626a] mt-1 font-mono tabular-nums">
+          <p className="text-xs text-[#3d3745] mt-1 font-mono tabular-nums">
             Store overview · {storeCurrency}
           </p>
         </div>
@@ -193,15 +193,15 @@ export default async function DashboardPage() {
               href={`/s/${ctx.storeSlug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#ffffff] border border-black/15 hover:bg-[#f3f3f3] text-xs font-medium text-[#101214] transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#d6d1dc] border border-black/15 hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] transition-colors"
             >
               <span>View live store</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#65626a] stroke-[1.5]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#3d3745] stroke-[1.5]" />
             </a>
           )}
           <Link
             href="/dashboard/products/new"
-            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#101214] hover:bg-[#000000] px-4 text-xs font-medium text-[#ffffff] transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#000000] hover:bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] transition-colors"
           >
             <span>Add product</span>
           </Link>
@@ -214,12 +214,12 @@ export default async function DashboardPage() {
           <Link
             key={s.label}
             href={s.href}
-            className="rounded-xl border border-black/10 bg-[#f3f3f3] hover:bg-[#c8c2cf]/35 p-4 transition-colors"
+            className="rounded-xl border border-black/10 bg-[#bbb4c4] hover:bg-[#c8c2cf]/35 p-4 transition-colors"
           >
-            <div className="text-xs text-[#65626a]">{s.label}</div>
+            <div className="text-xs text-[#3d3745]">{s.label}</div>
             <div
               className={`text-2xl font-medium mt-2 font-mono tabular-nums ${
-                s.warn ? "text-[#b91c1c]" : "text-[#101214]"
+                s.warn ? "text-[#b91c1c]" : "text-[#000000]"
               }`}
             >
               {s.value}
@@ -229,15 +229,15 @@ export default async function DashboardPage() {
       </div>
 
       {/* Axes Agent Operations Bar */}
-      <div className="rounded-xl border border-black/15 bg-[#101214] p-5 text-[#ffffff]">
+      <div className="rounded-xl border border-black/15 bg-[#000000] p-5 text-[#e1dde7]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#1b1e22] border border-white/10 flex items-center justify-center text-[#ffffff] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[#1b1e22] border border-white/10 flex items-center justify-center text-[#e1dde7] shrink-0">
               <Terminal className="w-4 h-4 stroke-[1.5]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-medium text-[#ffffff]">
+                <h2 className="text-sm font-medium text-[#e1dde7]">
                   Axes Agent
                 </h2>
                 <span className="inline-flex items-center gap-1.5 text-[11px] text-[#c8c2cf] font-mono">
@@ -245,7 +245,7 @@ export default async function DashboardPage() {
                   Ready
                 </span>
               </div>
-              <p className="text-xs text-[#9b989f] mt-1">
+              <p className="text-xs text-[#3d3745] mt-1">
                 Floating autonomous agent for store operations and builder edits.
               </p>
             </div>
@@ -253,13 +253,13 @@ export default async function DashboardPage() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/dashboard/axes-agent/settings"
-              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#1b1e22] hover:bg-[#23272c] border border-white/15 text-xs font-medium text-[#ffffff] transition-colors"
+              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#1b1e22] hover:bg-[#1d1a22] border border-white/15 text-xs font-medium text-[#e1dde7] transition-colors"
             >
               Agent settings
             </Link>
             <Link
               href="/dashboard/pos"
-              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#c8c2cf] hover:bg-[#d8d3de] text-xs font-medium text-[#101214] transition-colors"
+              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#c8c2cf] hover:bg-[#d8d3de] text-xs font-medium text-[#000000] transition-colors"
             >
               Open POS
             </Link>
@@ -268,21 +268,21 @@ export default async function DashboardPage() {
       </div>
 
       {/* Setup Guide Checklist */}
-      <div className="rounded-xl border border-black/10 bg-[#ffffff] overflow-hidden">
+      <div className="rounded-xl border border-black/10 bg-[#d6d1dc] overflow-hidden">
         <div className="p-5 border-b border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-base font-medium text-[#101214]">Store setup guide</h2>
+              <h2 className="text-base font-medium text-[#000000]">Store setup guide</h2>
               <span className="text-xs font-mono text-[#006b6b] bg-[#006b6b]/10 border border-[#006b6b]/25 px-2 py-0.5 rounded-md tabular-nums">
                 {completedCount} / {setupTasks.length}
               </span>
             </div>
-            <p className="text-xs text-[#65626a] mt-1">
+              <p className="text-xs text-[#3d3745] mt-1">
               Recommended configuration steps for {ctx.storeName}
             </p>
           </div>
 
-          <div className="w-full sm:w-48 bg-[#f3f3f3] rounded-full h-1.5 overflow-hidden border border-black/10">
+          <div className="w-full sm:w-48 bg-[#bbb4c4] rounded-full h-1.5 overflow-hidden border border-black/10">
             <div
               className="bg-[#006b6b] h-full transition-[width] duration-300"
               style={{ width: `${(completedCount / setupTasks.length) * 100}%` }}
@@ -296,28 +296,28 @@ export default async function DashboardPage() {
             return (
               <div
                 key={task.title}
-                className="px-5 py-3.5 flex items-center justify-between hover:bg-[#f3f3f3] transition-colors gap-4"
+                className="px-5 py-3.5 flex items-center justify-between hover:bg-[#bbb4c4] transition-colors gap-4"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="shrink-0">
                     {task.completed ? (
                       <CheckCircle2 className="w-4 h-4 text-[#006b6b] stroke-[1.5]" />
                     ) : (
-                      <Circle className="w-4 h-4 text-[#9b989f] stroke-[1.5]" />
+                      <Circle className="w-4 h-4 text-[#3d3745] stroke-[1.5]" />
                     )}
                   </div>
-                  <div className="w-8 h-8 rounded-lg bg-[#f3f3f3] border border-black/10 text-[#4e4b52] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#bbb4c4] border border-black/10 text-[#1f1c24] flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4 stroke-[1.5]" />
                   </div>
                   <div className="min-w-0">
                     <h3
                       className={`text-sm font-medium truncate ${
-                        task.completed ? "text-[#9b989f] line-through" : "text-[#101214]"
+                        task.completed ? "text-[#3d3745] line-through" : "text-[#000000]"
                       }`}
                     >
                       {task.title}
                     </h3>
-                    <p className="text-xs text-[#65626a] truncate mt-0.5">{task.desc}</p>
+                    <p className="text-xs text-[#3d3745] truncate mt-0.5">{task.desc}</p>
                   </div>
                 </div>
 
@@ -327,18 +327,18 @@ export default async function DashboardPage() {
                       href={task.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-8 px-3 border border-black/15 bg-[#ffffff] hover:bg-[#f3f3f3] rounded-lg text-xs font-medium text-[#101214] transition-colors inline-flex items-center gap-1.5"
+                      className="h-8 px-3 border border-black/15 bg-[#d6d1dc] hover:bg-[#bbb4c4] rounded-lg text-xs font-medium text-[#000000] transition-colors inline-flex items-center gap-1.5"
                     >
                       <span>View</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-[#65626a] stroke-[1.5]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#3d3745] stroke-[1.5]" />
                     </a>
                   ) : (
                     <Link
                       href={task.href}
-                      className="h-8 px-3 border border-black/15 bg-[#ffffff] hover:bg-[#f3f3f3] rounded-lg text-xs font-medium text-[#101214] transition-colors inline-flex items-center gap-1.5"
+                      className="h-8 px-3 border border-black/15 bg-[#d6d1dc] hover:bg-[#bbb4c4] rounded-lg text-xs font-medium text-[#000000] transition-colors inline-flex items-center gap-1.5"
                     >
                       <span>Configure</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#65626a] stroke-[1.5]" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#3d3745] stroke-[1.5]" />
                     </Link>
                   )}
                 </div>
@@ -349,9 +349,9 @@ export default async function DashboardPage() {
       </div>
 
       {/* Recently Added Products */}
-      <div className="rounded-xl border border-black/10 bg-[#ffffff] overflow-hidden">
+      <div className="rounded-xl border border-black/10 bg-[#d6d1dc] overflow-hidden">
         <div className="px-5 py-3.5 border-b border-black/10 flex items-center justify-between">
-          <h2 className="text-sm font-medium text-[#101214]">Recently added products</h2>
+          <h2 className="text-sm font-medium text-[#000000]">Recently added products</h2>
           <Link
             href="/dashboard/products"
             className="text-xs font-medium text-[#006b6b] hover:underline"
@@ -366,11 +366,11 @@ export default async function DashboardPage() {
               <Link
                 key={p.id}
                 href={`/dashboard/products/${p.id}/edit`}
-                className="px-5 py-3 flex items-center justify-between hover:bg-[#f3f3f3] text-xs transition-colors"
+                className="px-5 py-3 flex items-center justify-between hover:bg-[#bbb4c4] text-xs transition-colors"
               >
                 <div>
-                  <div className="text-sm font-medium text-[#101214]">{p.name}</div>
-                  <div className="text-[#65626a] font-mono tabular-nums mt-0.5">
+                  <div className="text-sm font-medium text-[#000000]">{p.name}</div>
+                  <div className="text-[#3d3745] font-mono tabular-nums mt-0.5">
                     {new Date(p.created_at).toLocaleDateString()} · {CURRENCY_SYMBOL}{" "}
                     {Number(p.price).toLocaleString()}
                   </div>
@@ -383,7 +383,7 @@ export default async function DashboardPage() {
             ))}
           </div>
         ) : (
-          <div className="p-8 text-center text-xs text-[#65626a]">
+          <div className="p-8 text-center text-xs text-[#3d3745]">
             No products created yet.
           </div>
         )}

@@ -13,10 +13,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/architecture", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/pricing", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
-    { path: "/blog", changeFrequency: "weekly" as const, priority: 0.7 },
+    { path: "/blog", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.7 },
-    { path: "/login", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/work/command-os", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/work/axes-builder", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/work/storefront-engine", changeFrequency: "monthly" as const, priority: 0.8 },
+    {
+      path: "/blog/reach-new-heights-enhance-your-workflows-with-cutting-edge-ai",
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    {
+      path: "/blog/transform-your-outcomes-leveraging-ai-for-intelligent-workflow-solutions",
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    {
+      path: "/blog/unleash-incredible-results-transform-your-workflows-with-the-power-of-ai",
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    { path: "/login", changeFrequency: "monthly" as const, priority: 0.6 },
     { path: "/create-store", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/llms.txt", changeFrequency: "weekly" as const, priority: 0.6 },
+    { path: "/openapi.yaml", changeFrequency: "monthly" as const, priority: 0.6 },
   ];
 
   return pages.map((p) => ({

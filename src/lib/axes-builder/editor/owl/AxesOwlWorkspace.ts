@@ -23,6 +23,7 @@ import { renderAxesDocument } from "../../serialization/render-document";
 import { createEmptyAxesDocument } from "../../schema/migrations";
 import { normalizeEmbedUrl, sanitizeRichTextHtml, sanitizeUrl } from "../../serialization/sanitize-html";
 import { findNodeLocation } from "../application/document-ops";
+import { promptDialog } from "@/components/ui/feedback";
 
 interface WorkspaceProps {
   runtimeContext: AxesRuntimeContext;
@@ -1395,8 +1396,13 @@ export class AxesOwlWorkspace extends Component<WorkspaceProps> {
     }
   }
 
-  onCreateNewPage(): void {
-    const rawName = window.prompt("Enter new page title (e.g. Lookbook, About Us):");
+  async onCreateNewPage(): Promise<void> {
+    const rawName = await promptDialog({
+      title: "Create new page",
+      message: "Enter a new storefront page title (for example: Lookbook, About Us).",
+      placeholder: "Lookbook",
+      confirmLabel: "Create page",
+    });
     if (!rawName || !rawName.trim()) return;
     const title = rawName.trim();
     const slug = this.normalizeSlug(title);

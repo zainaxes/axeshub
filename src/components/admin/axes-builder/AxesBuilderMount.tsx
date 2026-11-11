@@ -114,7 +114,7 @@ export function AxesBuilderMount({
           <button
             type="button"
             onClick={() => setMountAttempt((n) => n + 1)}
-            className="px-3 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-semibold hover:bg-neutral-800"
+            className="px-3 py-1.5 rounded-lg bg-[#000000] text-[#e1dde7] text-xs font-semibold hover:bg-neutral-800"
           >
             Retry Initialization
           </button>

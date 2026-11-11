@@ -29,7 +29,7 @@ export async function POST(
 
     const { error } = await admin.from("store_notifications").insert({
       store_id: store.id,
-      type: "store_newsletter",
+      type: "lead_captured",
       title: "Newsletter Subscriber",
       message: `${email} subscribed to store updates.`,
     });
@@ -39,7 +39,10 @@ export async function POST(
     }
 
     return NextResponse.json({ success: true });
-  } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "Server error" }, { status: 500 });
+  } catch (err: unknown) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Server error" },
+      { status: 500 }
+    );
   }
 }

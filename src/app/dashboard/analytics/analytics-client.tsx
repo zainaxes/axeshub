@@ -83,20 +83,20 @@ export function AnalyticsClient({
   const windowOrders = visibleSeries.reduce((sum, p) => sum + p.orders, 0);
 
   return (
-    <div className="space-y-8 text-[#1a1917]">
+    <div className="space-y-8 text-[#000000]">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e4e2da]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#a59cb0]">
         <div>
-          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#1a1917]">
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#000000]">
             Analytics
           </h1>
-          <p className="text-xs text-[#68645b] mt-1 font-mono tabular-nums">
+          <p className="text-xs text-[#3d3745] mt-1 font-mono tabular-nums">
             Store timezone: GMT+5 · Currency: {currencySymbol}
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex items-center p-1 rounded-lg bg-[#efeee8] border border-[#e4e2da]">
+          <div className="inline-flex items-center p-1 rounded-lg bg-[#bbb4c4] border border-[#a59cb0]">
             {([7, 14] as const).map((days) => (
               <button
                 key={days}
@@ -104,15 +104,15 @@ export function AnalyticsClient({
                 onClick={() => setWindowDays(days)}
                 className={`h-7 px-3 rounded-md text-xs font-medium cursor-pointer transition-colors tabular-nums ${
                   windowDays === days
-                    ? "bg-[#fdfcf9] text-[#1a1917] border border-[#e4e2da]"
-                    : "text-[#5c5952] hover:text-[#1a1917]"
+                    ? "bg-[#d6d1dc] text-[#000000] border border-[#a59cb0]"
+                    : "text-[#1f1c24] hover:text-[#000000]"
                 }`}
               >
                 Last {days} days
               </button>
             ))}
           </div>
-          <span className="inline-flex items-center gap-1.5 h-9 px-3 bg-[#f7f6f2] border border-[#e4e2da] rounded-lg text-xs font-mono text-[#5c5952]">
+          <span className="inline-flex items-center gap-1.5 h-9 px-3 bg-[#c8c2cf] border border-[#a59cb0] rounded-lg text-xs font-mono text-[#1f1c24]">
             <Calendar className="w-3.5 h-3.5 stroke-[1.5]" />
             <span>PKR</span>
           </span>
@@ -121,42 +121,42 @@ export function AnalyticsClient({
 
       {/* 4 Compact Stat Cards (Numbers Only) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5">
-          <div className="text-xs text-[#68645b]">Gross sales</div>
-          <div className="text-[28px] font-medium text-[#1a1917] mt-2 font-mono tabular-nums leading-none">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-5">
+          <div className="text-xs text-[#3d3745]">Gross sales</div>
+          <div className="text-[28px] font-medium text-[#000000] mt-2 font-mono tabular-nums leading-none">
             {currencySymbol} {grossSales.toLocaleString()}
           </div>
-          <div className="text-xs text-[#5c5952] mt-2 tabular-nums">
+          <div className="text-xs text-[#1f1c24] mt-2 tabular-nums">
             {totalOrdersCount} non-cancelled orders
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5">
-          <div className="text-xs text-[#68645b]">Average order value</div>
-          <div className="text-[28px] font-medium text-[#1a1917] mt-2 font-mono tabular-nums leading-none">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-5">
+          <div className="text-xs text-[#3d3745]">Average order value</div>
+          <div className="text-[28px] font-medium text-[#000000] mt-2 font-mono tabular-nums leading-none">
             {currencySymbol} {averageOrderValue.toLocaleString()}
           </div>
-          <div className="text-xs text-[#5c5952] mt-2 tabular-nums">
+          <div className="text-xs text-[#1f1c24] mt-2 tabular-nums">
             {profitMargin}% gross margin
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5">
-          <div className="text-xs text-[#68645b]">Orders fulfilled</div>
-          <div className="text-[28px] font-medium text-[#1a1917] mt-2 font-mono tabular-nums leading-none">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-5">
+          <div className="text-xs text-[#3d3745]">Orders fulfilled</div>
+          <div className="text-[28px] font-medium text-[#000000] mt-2 font-mono tabular-nums leading-none">
             {completedOrdersCount}
           </div>
-          <div className="text-xs text-[#166534] mt-2 tabular-nums">
+          <div className="text-xs text-[#005454] mt-2 tabular-nums">
             {fulfillmentRate}% of total orders
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5">
-          <div className="text-xs text-[#68645b]">Returning customers</div>
-          <div className="text-[28px] font-medium text-[#1a1917] mt-2 font-mono tabular-nums leading-none">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-5">
+          <div className="text-xs text-[#3d3745]">Returning customers</div>
+          <div className="text-[28px] font-medium text-[#000000] mt-2 font-mono tabular-nums leading-none">
             {returningCustomerRate}%
           </div>
-          <div className="text-xs text-[#5c5952] mt-2 tabular-nums">
+          <div className="text-xs text-[#1f1c24] mt-2 tabular-nums">
             Repeat buyer share
           </div>
         </div>
@@ -164,17 +164,17 @@ export function AnalyticsClient({
 
       {/* Main Chart (2/3 width) + Ranked Product List (1/3 width) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 sm:p-6 space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e4e2da] pb-4">
+        <div className="lg:col-span-8 rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 sm:p-6 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#a59cb0] pb-4">
             <div>
-              <h2 className="text-base font-medium text-[#1a1917]">
+              <h2 className="text-base font-medium text-[#000000]">
                 Sales over the last {windowDays} days
               </h2>
-              <p className="text-xs text-[#5c5952] mt-0.5 font-mono tabular-nums">
+              <p className="text-xs text-[#1f1c24] mt-0.5 font-mono tabular-nums">
                 {currencySymbol} {windowRevenue.toLocaleString()} across {windowOrders} orders
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs text-[#5c5952]">
+            <div className="flex items-center gap-2 text-xs text-[#1f1c24]">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#15803d]" />
               <span>Daily order revenue</span>
             </div>
@@ -191,7 +191,7 @@ export function AnalyticsClient({
                     x2={svgW - padR}
                     y1={y}
                     y2={y}
-                    stroke="#e4e2da"
+                    stroke="#a59cb0"
                     strokeWidth="1"
                   />
                 );
@@ -218,8 +218,8 @@ export function AnalyticsClient({
                       cx={pt.x}
                       cy={pt.y}
                       r={pt.revenue > 0 ? 3.5 : 2.5}
-                      fill={pt.revenue > 0 ? "#15803d" : "#fdfcf9"}
-                      stroke="#15803d"
+                      fill={pt.revenue > 0 ? "#006b6b" : "#d6d1dc"}
+                      stroke="#006b6b"
                       strokeWidth="1.5"
                     />
                     <title>
@@ -230,7 +230,7 @@ export function AnalyticsClient({
                         x={pt.x}
                         y={svgH - 10}
                         textAnchor="middle"
-                        className="fill-[#68645b] text-[10px] font-mono"
+                        className="fill-[#3d3745] text-[10px] font-mono"
                       >
                         {pt.label}
                       </text>
@@ -243,14 +243,14 @@ export function AnalyticsClient({
         </div>
 
         {/* Ranked Top Products (Narrow List with Thin Progress Bars) */}
-        <div className="lg:col-span-4 rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
-          <div className="border-b border-[#e4e2da] pb-3">
-            <h2 className="text-base font-medium text-[#1a1917]">Top products</h2>
-            <p className="text-xs text-[#68645b] mt-0.5">Ranked by net revenue</p>
+        <div className="lg:col-span-4 rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+          <div className="border-b border-[#a59cb0] pb-3">
+            <h2 className="text-base font-medium text-[#000000]">Top products</h2>
+            <p className="text-xs text-[#3d3745] mt-0.5">Ranked by net revenue</p>
           </div>
 
           {topProducts.length === 0 ? (
-            <div className="py-12 text-center text-xs text-[#68645b]">
+            <div className="py-12 text-center text-xs text-[#3d3745]">
               No product sales recorded yet.
             </div>
           ) : (
@@ -261,21 +261,21 @@ export function AnalyticsClient({
                 return (
                   <div key={prod.name} className="space-y-1.5 text-xs">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-medium text-[#1a1917] truncate">
-                        <span className="font-mono text-[#68645b] mr-1.5">{idx + 1}.</span>
+                      <span className="font-medium text-[#000000] truncate">
+                        <span className="font-mono text-[#3d3745] mr-1.5">{idx + 1}.</span>
                         {prod.name}
                       </span>
-                      <span className="font-mono font-medium text-[#1a1917] tabular-nums shrink-0">
+                      <span className="font-mono font-medium text-[#000000] tabular-nums shrink-0">
                         {currencySymbol} {prod.revenue.toLocaleString()}
                       </span>
                     </div>
-                    <div className="w-full h-1.5 rounded-full bg-[#efeee8] overflow-hidden">
+                    <div className="w-full h-1.5 rounded-full bg-[#bbb4c4] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#1a1917]"
+                        className="h-full rounded-full bg-[#000000]"
                         style={{ width: `${widthPct}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-[#68645b] font-mono tabular-nums">
+                    <div className="flex justify-between text-[11px] text-[#3d3745] font-mono tabular-nums">
                       <span>{prod.units} units</span>
                       <span>{share}% of net sales</span>
                     </div>
@@ -288,18 +288,18 @@ export function AnalyticsClient({
       </div>
 
       {/* Total Sales Breakdown Ledger */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 sm:p-6 max-w-2xl space-y-4">
-        <div className="border-b border-[#e4e2da] pb-3">
-          <h2 className="text-base font-medium text-[#1a1917]">Sales breakdown</h2>
-          <p className="text-xs text-[#68645b] mt-0.5">
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 sm:p-6 max-w-2xl space-y-4">
+          <div className="border-b border-[#a59cb0] pb-3">
+          <h2 className="text-base font-medium text-[#000000]">Sales breakdown</h2>
+          <p className="text-xs text-[#3d3745] mt-0.5">
             Gross revenue, adjustments, and net collected total
           </p>
         </div>
 
-        <div className="divide-y divide-[#e4e2da] text-xs">
-          <div className="flex items-center justify-between py-2.5 text-[#5c5952]">
+        <div className="divide-y divide-[#a59cb0] text-xs">
+          <div className="flex items-center justify-between py-2.5 text-[#1f1c24]">
             <span>Gross sales</span>
-            <span className="font-mono font-medium text-[#1a1917] tabular-nums">
+            <span className="font-mono font-medium text-[#000000] tabular-nums">
               {currencySymbol} {grossSales.toLocaleString()}
             </span>
           </div>
@@ -315,33 +315,33 @@ export function AnalyticsClient({
               -{currencySymbol} {totalRefundsAmount.toLocaleString()}
             </span>
           </div>
-          <div className="flex items-center justify-between py-2.5 font-medium text-[#1a1917]">
+          <div className="flex items-center justify-between py-2.5 font-medium text-[#000000]">
             <span>Net sales</span>
             <span className="font-mono tabular-nums">
               {currencySymbol} {netSales.toLocaleString()}
             </span>
           </div>
-          <div className="flex items-center justify-between py-2.5 text-[#5c5952]">
+          <div className="flex items-center justify-between py-2.5 text-[#1f1c24]">
             <span>Shipping fees</span>
-            <span className="font-mono font-medium text-[#1a1917] tabular-nums">
+            <span className="font-mono font-medium text-[#000000] tabular-nums">
               {currencySymbol} {shippingCharges.toLocaleString()}
             </span>
           </div>
-          <div className="flex items-center justify-between py-2.5 text-[#5c5952]">
+          <div className="flex items-center justify-between py-2.5 text-[#1f1c24]">
             <span>Taxes</span>
-            <span className="font-mono font-medium text-[#1a1917] tabular-nums">
+            <span className="font-mono font-medium text-[#000000] tabular-nums">
               {currencySymbol} {taxesAmount.toLocaleString()}
             </span>
           </div>
-          <div className="flex items-center justify-between py-2.5 text-[#5c5952]">
+          <div className="flex items-center justify-between py-2.5 text-[#1f1c24]">
             <span>Estimated gross profit</span>
-            <span className="font-mono font-medium text-[#166534] tabular-nums">
+            <span className="font-mono font-medium text-[#005454] tabular-nums">
               {currencySymbol} {grossProfit.toLocaleString()}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between bg-[#efeee8] px-4 py-3 rounded-lg border border-[#e4e2da] text-sm font-medium text-[#1a1917]">
+        <div className="flex items-center justify-between bg-[#bbb4c4] px-4 py-3 rounded-lg border border-[#a59cb0] text-sm font-medium text-[#000000]">
           <span>Total sales</span>
           <span className="font-mono tabular-nums">
             {currencySymbol} {totalSales.toLocaleString()}

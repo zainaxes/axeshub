@@ -50,19 +50,19 @@ export const NetworkStateCard: React.FC<NetworkStateCardProps> = ({
   const current = configs[type];
 
   return (
-    <div className="p-6 bg-[#fdfcf9] border border-[#e4e2da] rounded-xl text-center space-y-4 max-w-md mx-auto">
-      <div className="w-11 h-11 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center mx-auto">
+    <div className="p-6 bg-[#d6d1dc] border border-[#a59cb0] rounded-xl text-center space-y-4 max-w-md mx-auto">
+      <div className="w-11 h-11 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center mx-auto">
         {current.icon}
       </div>
       <div className="space-y-1">
-        <h3 className="text-sm font-medium text-[#1a1917]">{current.title}</h3>
-        <p className="text-xs text-[#5c5952] leading-relaxed">{current.description}</p>
+        <h3 className="text-sm font-medium text-[#000000]">{current.title}</h3>
+        <p className="text-xs text-[#1f1c24] leading-relaxed">{current.description}</p>
       </div>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-2 h-9 px-4 bg-[#1a1917] hover:bg-[#2e2c28] text-[#fdfcf9] text-xs font-medium rounded-lg transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 h-9 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] text-xs font-medium rounded-lg transition-colors cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5 stroke-[1.5]" />
           <span>{current.buttonText}</span>

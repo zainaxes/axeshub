@@ -42,7 +42,7 @@ export const Drawer: React.FC<DrawerProps> = ({
     <div className="fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop overlay */}
       <div
-        className="absolute inset-0 bg-[#161513]/50 transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className="absolute inset-0 bg-[#000000]/50 transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
         onClick={onClose}
       />
 
@@ -51,14 +51,14 @@ export const Drawer: React.FC<DrawerProps> = ({
         className="fixed inset-y-0 right-0 flex max-w-full pl-10"
         style={{ width }}
       >
-        <div className="w-full bg-[#fdfcf9] shadow-2xl flex flex-col border-l border-[#e4e2da]">
+        <div className="w-full bg-[#d6d1dc] shadow-2xl flex flex-col border-l border-[#a59cb0]">
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[#e4e2da]">
-            <h2 className="text-base font-semibold text-[#1a1917]">{title}</h2>
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#a59cb0]">
+            <h2 className="text-base font-semibold text-[#000000]">{title}</h2>
             <button
               onClick={onClose}
               aria-label="Close drawer"
-              className="p-1.5 text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8] rounded-lg transition-colors"
+              className="p-1.5 text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] rounded-lg transition-colors"
             >
               <CloseIcon size={18} />
             </button>
@@ -71,7 +71,7 @@ export const Drawer: React.FC<DrawerProps> = ({
 
           {/* Optional Footer */}
           {footer && (
-            <div className="px-6 py-4 border-t border-[#e4e2da] bg-[#f7f6f2] flex justify-end gap-3">
+            <div className="px-6 py-4 border-t border-[#a59cb0] bg-[#c8c2cf] flex justify-end gap-3">
               {footer}
             </div>
           )}

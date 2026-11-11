@@ -24,7 +24,7 @@ export default async function NewProductPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Add product</h1>
+      <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Add product</h1>
       <ProductControlPane categories={categories ?? []} mode="create" currencyCode={currencyCode} />
     </div>
   );

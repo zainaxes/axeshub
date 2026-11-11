@@ -63,7 +63,7 @@ export default async function EditProductPage(
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Edit product</h1>
+      <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Edit product</h1>
       <ProductControlPane
         product={product}
         categories={categories ?? []}

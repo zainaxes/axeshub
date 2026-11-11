@@ -450,7 +450,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
   },
 
   // ─────────────────────────────────────────────────────────────
-  // 18. ZED PRO FLAGSHIP INTERACTIVE ENGINE (11ELEVEN STORE)
+  // 18. ZED PRO FLAGSHIP INTERACTIVE ENGINE (AXES PRO STUDIO)
   // ─────────────────────────────────────────────────────────────
   "zed-pro-engine": {
     type: "zed-pro-engine",
@@ -471,7 +471,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
           { label: "Editorial Store", value: "Store" },
         ],
       },
-      { id: "brandTitle", type: "text", label: "Brand Logo Text Override", default: "11Eleven Store" },
+      { id: "brandTitle", type: "text", label: "Brand Logo Text Override", default: "Axes Hub Boutique" },
       { id: "shippingNotice", type: "text", label: "Demand Notice Callout", default: "Due to high demand please allow 7 weeks for your order to arrive." },
     ],
   },

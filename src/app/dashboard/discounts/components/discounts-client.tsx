@@ -5,6 +5,7 @@ import { Check, Download, Pause, Play, Plus, Scissors, Search, Tag, Trash2 } fro
 import { DiscountTypeModal } from "./discount-type-modal";
 import { toggleDiscountActive, deleteDiscount } from "../actions";
 import type { Discount } from "@/lib/types";
+import { confirmDialog } from "@/components/ui/feedback";
 
 interface DiscountsClientProps {
   discounts: Discount[];
@@ -31,7 +32,13 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this discount?")) return;
+    const ok = await confirmDialog({
+      title: "Delete discount",
+      message: "Are you sure you want to delete this discount?",
+      confirmLabel: "Delete",
+      destructive: true,
+    });
+    if (!ok) return;
     setDiscounts((prev) => prev.filter((d) => d.id !== id));
     await deleteDiscount(id);
   };
@@ -91,12 +98,12 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
       {/* Top header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#efeee8] border border-[#e4e2da] text-[#1a1917] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] text-[#000000] flex items-center justify-center shrink-0">
             <Tag className="w-4 h-4" strokeWidth={1.5} />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-[#1a1917] tracking-tight">Discounts</h1>
-            <p className="text-xs text-[#5c5952] mt-0.5">
+            <h1 className="text-xl font-semibold text-[#000000] tracking-tight">Discounts</h1>
+            <p className="text-xs text-[#1f1c24] mt-0.5">
               Manage automatic discounts and promotional coupon codes
             </p>
           </div>
@@ -107,15 +114,15 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
             type="button"
             onClick={handleExportCsv}
             disabled={filteredDiscounts.length === 0}
-            className="h-9 px-3 text-xs font-medium text-[#1a1917] bg-[#fdfcf9] border border-[#dcd9cf] hover:bg-[#efeee8] disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5"
+            className="h-9 px-3 text-xs font-medium text-[#000000] bg-[#d6d1dc] border border-[#968da3] hover:bg-[#bbb4c4] disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5"
           >
-            <Download className="w-3.5 h-3.5 text-[#5c5952]" strokeWidth={1.5} />
+            <Download className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
             Export
           </button>
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="h-9 px-4 text-xs font-medium text-[#fdfcf9] bg-[#1a1917] hover:bg-[#2c2a27] rounded-lg transition-colors inline-flex items-center gap-1.5"
+            className="h-9 px-4 text-xs font-medium text-[#e1dde7] bg-[#000000] hover:bg-[#1d1a22] rounded-lg transition-colors inline-flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Create discount
@@ -125,23 +132,23 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
 
       {/* Main content area */}
       {discounts.length === 0 ? (
-        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-12 text-center flex flex-col items-center justify-center">
-          <div className="w-16 h-12 mb-4 rounded-lg bg-[#efeee8] border border-dashed border-[#dcd9cf] flex items-center justify-center relative">
-            <span className="text-[11px] font-mono font-medium text-[#1a1917]">% OFF</span>
-            <div className="w-6 h-6 rounded-md bg-[#161513] text-[#efe9de] flex items-center justify-center absolute -top-2 -right-2">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-12 text-center flex flex-col items-center justify-center">
+          <div className="w-16 h-12 mb-4 rounded-lg bg-[#bbb4c4] border border-dashed border-[#968da3] flex items-center justify-center relative">
+            <span className="text-[11px] font-mono font-medium text-[#000000]">% OFF</span>
+            <div className="w-6 h-6 rounded-md bg-[#000000] text-[#e1dde7] flex items-center justify-center absolute -top-2 -right-2">
               <Scissors className="w-3.5 h-3.5" strokeWidth={1.5} />
             </div>
           </div>
-          <h2 className="text-sm font-semibold text-[#1a1917] mb-1.5">
+          <h2 className="text-sm font-semibold text-[#000000] mb-1.5">
             Manage discounts and promotions
           </h2>
-          <p className="text-xs text-[#5c5952] max-w-sm mb-5 leading-relaxed">
+          <p className="text-xs text-[#1f1c24] max-w-sm mb-5 leading-relaxed">
             Create discount codes and automatic discounts that apply at checkout or pair with customer loyalty tiers.
           </p>
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="h-9 px-4 text-xs font-medium text-[#fdfcf9] bg-[#1a1917] hover:bg-[#2c2a27] rounded-lg transition-colors inline-flex items-center gap-1.5"
+            className="h-9 px-4 text-xs font-medium text-[#e1dde7] bg-[#000000] hover:bg-[#1d1a22] rounded-lg transition-colors inline-flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Create discount
@@ -149,17 +156,17 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
         </div>
       ) : (
         /* Populated table view */
-        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
           {/* Search & tabs */}
-          <div className="p-4 border-b border-[#e4e2da] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 border-b border-[#a59cb0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setStatusFilter("ALL")}
                 className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors tabular-nums ${
                   statusFilter === "ALL"
-                    ? "bg-[#1a1917] text-[#fdfcf9]"
-                    : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
+                    ? "bg-[#000000] text-[#e1dde7]"
+                    : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
                 }`}
               >
                 All ({discounts.length})
@@ -169,8 +176,8 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                 onClick={() => setStatusFilter("ACTIVE")}
                 className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors ${
                   statusFilter === "ACTIVE"
-                    ? "bg-[#1a1917] text-[#fdfcf9]"
-                    : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
+                    ? "bg-[#000000] text-[#e1dde7]"
+                    : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
                 }`}
               >
                 Active
@@ -180,8 +187,8 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                 onClick={() => setStatusFilter("EXPIRED")}
                 className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors ${
                   statusFilter === "EXPIRED"
-                    ? "bg-[#1a1917] text-[#fdfcf9]"
-                    : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
+                    ? "bg-[#000000] text-[#e1dde7]"
+                    : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
                 }`}
               >
                 Expired
@@ -189,13 +196,13 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 text-[#68645b] absolute left-3 top-2.5 pointer-events-none" strokeWidth={1.5} />
+              <Search className="w-3.5 h-3.5 text-[#3d3745] absolute left-3 top-2.5 pointer-events-none" strokeWidth={1.5} />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter discounts..."
-                className="w-full h-8 pl-8 pr-3 text-xs bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] border border-[#dcd9cf] rounded-lg outline-none focus:border-[#1a1917] focus:ring-2 focus:ring-[#1a1917]/15 transition-colors"
+                className="w-full h-8 pl-8 pr-3 text-xs bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] border border-[#968da3] rounded-lg outline-none focus:border-[#000000] focus:ring-2 focus:ring-[#000000]/15 transition-colors"
               />
             </div>
           </div>
@@ -203,7 +210,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
           {/* Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f7f6f2] text-[#5c5952] font-medium border-b border-[#e4e2da]">
+              <thead className="bg-[#c8c2cf] text-[#1f1c24] font-medium border-b border-[#a59cb0]">
                 <tr>
                   <th className="py-3 px-4">Title / Code</th>
                   <th className="py-3 px-4">Status</th>
@@ -213,24 +220,24 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e4e2da]">
+              <tbody className="divide-y divide-[#a59cb0]">
                 {filteredDiscounts.map((discount) => {
                   const isExpired = discount.ends_at && new Date(discount.ends_at) < new Date();
                   return (
-                    <tr key={discount.id} className="hover:bg-[#f7f6f2]/70 transition-colors">
+                    <tr key={discount.id} className="hover:bg-[#c8c2cf]/70 transition-colors">
                       <td className="py-3.5 px-4">
-                        <div className="font-medium text-[#1a1917] flex items-center gap-2">
+                        <div className="font-medium text-[#000000] flex items-center gap-2">
                           <span>{discount.title}</span>
                           {discount.code && (
                             <button
                               type="button"
                               onClick={() => handleCopy(discount.code!)}
                               title="Copy code"
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#efeee8] border border-[#e4e2da] hover:bg-[#e8e6de] font-mono text-[11px] text-[#1a1917] transition-colors"
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#bbb4c4] border border-[#a59cb0] hover:bg-[#bbb4c4] font-mono text-[11px] text-[#000000] transition-colors"
                             >
                               {copiedCode === discount.code ? (
                                 <>
-                                  <Check className="w-3 h-3 text-[#15803d]" strokeWidth={1.5} />
+                                  <Check className="w-3 h-3 text-[#005454]" strokeWidth={1.5} />
                                   Copied
                                 </>
                               ) : (
@@ -239,7 +246,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                             </button>
                           )}
                         </div>
-                        <div className="text-[11px] text-[#5c5952] mt-0.5 tabular-nums">
+                        <div className="text-[11px] text-[#1f1c24] mt-0.5 tabular-nums">
                           {discount.value_type === "percentage"
                             ? `${discount.value}% off`
                             : discount.value_type === "fixed_amount"
@@ -249,12 +256,12 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                       </td>
                       <td className="py-3.5 px-4">
                         {isExpired ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] border border-[#e4e2da] text-[#5c5952]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#68645b]" />
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#bbb4c4] border border-[#a59cb0] text-[#1f1c24]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#3d3745]" />
                             Expired
                           </span>
                         ) : discount.is_active ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                             Active
                           </span>
@@ -265,13 +272,13 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                           </span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-[#5c5952]">
+                      <td className="py-3.5 px-4 text-[#1f1c24]">
                         {getFormatType(discount.discount_type)}
                       </td>
-                      <td className="py-3.5 px-4 capitalize text-[#5c5952]">
+                      <td className="py-3.5 px-4 capitalize text-[#1f1c24]">
                         {discount.method}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-mono text-[#1a1917] tabular-nums">
+                      <td className="py-3.5 px-4 text-right font-mono text-[#000000] tabular-nums">
                         {discount.total_usage_count}
                         {discount.usage_limit_total ? ` / ${discount.usage_limit_total}` : ""}
                       </td>
@@ -282,7 +289,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                             onClick={() => handleToggle(discount.id, discount.is_active)}
                             title={discount.is_active ? "Disable" : "Enable"}
                             aria-label={discount.is_active ? "Disable discount" : "Enable discount"}
-                            className="p-1.5 rounded-md text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+                            className="p-1.5 rounded-md text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
                           >
                             {discount.is_active ? (
                               <Pause className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -295,7 +302,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                             onClick={() => handleDelete(discount.id)}
                             title="Delete"
                             aria-label="Delete discount"
-                            className="p-1.5 rounded-md text-[#5c5952] hover:text-[#991b1b] hover:bg-[#fef2f2] transition-colors"
+                            className="p-1.5 rounded-md text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                           </button>

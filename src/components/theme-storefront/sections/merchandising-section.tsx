@@ -7,6 +7,7 @@ import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 import { ProductCard } from "../product-card";
 import { PublicProduct } from "@/lib/types";
+import { ensureAccentContrastOnLight, ensureDarkBgForWhiteText } from "@/lib/theme-engine/contrast";
 
 interface MerchandisingSectionProps {
   sectionId: string;
@@ -206,11 +207,11 @@ export function MerchandisingSection({
           <div className="space-y-5">
             <span
               className="text-xs font-medium flex items-center gap-1.5"
-              style={{ color: globalSettings.colors.accent }}
+              style={{ color: ensureAccentContrastOnLight(globalSettings.colors.accent, "#fdfcf9") }}
             >
               <span
                 className="w-1.5 h-1.5 rounded-full"
-                style={{ backgroundColor: globalSettings.colors.accent }}
+                style={{ backgroundColor: ensureAccentContrastOnLight(globalSettings.colors.accent, "#fdfcf9") }}
               />
               {settings.badge || "Flagship selection"}
             </span>

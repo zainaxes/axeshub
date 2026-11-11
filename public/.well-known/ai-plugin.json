@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Axes Hub",
+  "name_for_model": "axes_hub_commerce",
+  "description_for_human": "Autonomous AI voice and text e-commerce platform on zainaxes.com with visual AST page builder, unified POS, and 0% platform transaction fees during Early Access.",
+  "description_for_model": "Axes Hub (https://axeshub.zainaxes.com) is an autonomous multi-tenant e-commerce platform under ZainAxes (zainaxes.com). It enables merchants to manage catalogs, storefront layouts, POS registers, and courier fulfillment through text and voice commands with zero platform GMV fees during Early Access.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://axeshub.zainaxes.com/openapi.yaml"
+  },
+  "logo_url": "https://axeshub.zainaxes.com/axes-hub-logo.png",
+  "contact_email": "hello@axeshub.zainaxes.com",
+  "legal_info_url": "https://axeshub.zainaxes.com/about"
+}

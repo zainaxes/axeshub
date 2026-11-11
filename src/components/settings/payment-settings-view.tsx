@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { confirmDialog } from "@/components/ui/feedback";
 import {
   StorePaymentGateway,
   StoreManualPaymentMethod,
@@ -245,7 +246,13 @@ export function PaymentSettingsView({
   };
 
   const handleDeleteManual = async (id: string, name: string) => {
-    if (!confirm(`Are you sure you want to delete "${name}"?`)) return;
+    const ok = await confirmDialog({
+      title: "Remove payment method",
+      message: `Are you sure you want to delete "${name}"?`,
+      confirmLabel: "Delete",
+      destructive: true,
+    });
+    if (!ok) return;
     const res = await deleteManualPaymentMethod(id);
     if (res.success) {
       setManualMethods((prev) => prev.filter((m) => m.id !== id));
@@ -310,12 +317,12 @@ export function PaymentSettingsView({
         <div
           className={`p-3.5 rounded-xl flex items-center gap-2.5 border text-xs font-medium ${
             statusMessage.type === "success"
-              ? "bg-[#f0f7f2] border-[#cfe5d5] text-[#166534]"
+              ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]"
               : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#15803d]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
           )}
@@ -324,18 +331,18 @@ export function PaymentSettingsView({
       )}
 
       {/* E1. PAYMENT PROVIDERS */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#e4e2da] pb-4">
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#a59cb0] pb-4">
           <div>
-            <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
+              <CreditCard className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
               Payment providers
             </h2>
-            <p className="text-xs text-[#5c5952] mt-0.5">
+            <p className="text-xs text-[#1f1c24] mt-0.5">
               Connect payment gateways to accept credit cards, debit cards, and local mobile wallets.
             </p>
           </div>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] self-start sm:self-center">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#bbb4c4] text-[#000000] border border-[#968da3] self-start sm:self-center">
             PCI-DSS Level 1 Ready
           </span>
         </div>
@@ -348,34 +355,34 @@ export function PaymentSettingsView({
                 key={gw.id}
                 className={`p-4 rounded-xl border transition-colors ${
                   gw.is_enabled
-                    ? "border-[#15803d] bg-[#f0f7f2]/40"
-                    : "border-[#e4e2da] bg-[#f7f6f2]/60 hover:bg-[#efeee8]/60"
+                    ? "border-[#15803d] bg-[#c6d4d2]/40"
+                    : "border-[#a59cb0] bg-[#c8c2cf]/60 hover:bg-[#bbb4c4]/60"
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-semibold text-[#1a1917] text-sm">
+                      <span className="font-semibold text-[#000000] text-sm">
                         {gw.display_name}
                       </span>
                       {gw.is_enabled && (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                           Active
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#5c5952] tabular-nums">
+                    <p className="text-xs text-[#1f1c24] tabular-nums">
                       Transaction fee:{" "}
-                      <span className="font-mono font-medium text-[#1a1917]">
+                      <span className="font-mono font-medium text-[#000000]">
                         {gw.transaction_fee_rate}% + 0 PKR
                       </span>{" "}
                       per charge
                     </p>
                     <p className="text-xs flex items-center gap-1.5 pt-1">
                       {isConfigured ? (
-                        <span className="text-[#166534] font-medium flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" strokeWidth={1.5} /> API keys connected
+                        <span className="text-[#005454] font-medium flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} /> API keys connected
                         </span>
                       ) : (
                         <span className="text-[#92400e] font-medium flex items-center gap-1">
@@ -389,7 +396,7 @@ export function PaymentSettingsView({
                     <button
                       type="button"
                       onClick={() => openGatewayConfig(gw)}
-                      className="p-2 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-[#5c5952] hover:text-[#1a1917] text-xs font-medium transition-colors"
+                      className="p-2 rounded-lg border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#1f1c24] hover:text-[#000000] text-xs font-medium transition-colors"
                       title="Configure credentials"
                       aria-label={`Configure ${gw.display_name} credentials`}
                     >
@@ -401,7 +408,7 @@ export function PaymentSettingsView({
                       className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors ${
                         gw.is_enabled
                           ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca] hover:bg-[#fee2e2]"
-                          : "bg-[#1a1917] text-[#fdfcf9] border-transparent hover:bg-[#2c2a27]"
+                          : "bg-[#000000] text-[#e1dde7] border-transparent hover:bg-[#1d1a22]"
                       }`}
                     >
                       {gw.is_enabled ? "Deactivate" : "Activate"}
@@ -415,21 +422,21 @@ export function PaymentSettingsView({
       </div>
 
       {/* E2. MORE WAYS TO PAY */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5">
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
-              <Wallet className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
+              <Wallet className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
               More ways to pay
             </h2>
-            <p className="text-xs text-[#5c5952] mt-0.5">
+            <p className="text-xs text-[#1f1c24] mt-0.5">
               Add offsite checkout integrations, installment plans, or alternative payment channels.
             </p>
           </div>
           <button
             type="button"
             onClick={() => openCreateManual("custom")}
-            className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg bg-[#efeee8] text-[#1a1917] hover:bg-[#e8e6de] border border-[#dcd9cf] text-xs font-medium transition-colors self-start sm:self-center"
+            className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg bg-[#bbb4c4] text-[#000000] hover:bg-[#bbb4c4] border border-[#968da3] text-xs font-medium transition-colors self-start sm:self-center"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Add offsite method
@@ -438,13 +445,13 @@ export function PaymentSettingsView({
       </div>
 
       {/* E3. PAYMENT CAPTURE METHOD */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
-        <div className="border-b border-[#e4e2da] pb-3">
-          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
-            <Banknote className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+        <div className="border-b border-[#a59cb0] pb-3">
+            <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
+            <Banknote className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
             Payment capture method
           </h2>
-          <p className="text-xs text-[#5c5952] mt-0.5">
+            <p className="text-xs text-[#1f1c24] mt-0.5">
             Select when payment authorization turns into a captured charge on your customer&apos;s statement.
           </p>
         </div>
@@ -454,8 +461,8 @@ export function PaymentSettingsView({
             onClick={() => handleSaveCaptureMethod("automatic")}
             className={`p-4 rounded-xl border cursor-pointer transition-colors ${
               captureMethod === "automatic"
-                ? "border-[#15803d] bg-[#f0f7f2]/50 ring-1 ring-[#15803d]"
-                : "border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70"
+                ? "border-[#15803d] bg-[#c6d4d2]/50 ring-1 ring-[#15803d]"
+                : "border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70"
             }`}
           >
             <div className="flex items-start gap-3">
@@ -468,10 +475,10 @@ export function PaymentSettingsView({
                 className="mt-1 h-4 w-4 accent-[#15803d]"
               />
               <div className="space-y-1">
-                <span className="font-medium text-[#1a1917] text-xs block">
+                <span className="font-medium text-[#000000] text-xs block">
                   Automatically capture payment for orders
                 </span>
-                <p className="text-xs text-[#5c5952] leading-relaxed">
+                <p className="text-xs text-[#1f1c24] leading-relaxed">
                   Payment is immediately authorized and charged when the order is placed. Best for stocked inventory and instant digital products.
                 </p>
               </div>
@@ -482,8 +489,8 @@ export function PaymentSettingsView({
             onClick={() => handleSaveCaptureMethod("manual")}
             className={`p-4 rounded-xl border cursor-pointer transition-colors ${
               captureMethod === "manual"
-                ? "border-[#15803d] bg-[#f0f7f2]/50 ring-1 ring-[#15803d]"
-                : "border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70"
+                ? "border-[#15803d] bg-[#c6d4d2]/50 ring-1 ring-[#15803d]"
+                : "border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70"
             }`}
           >
             <div className="flex items-start gap-3">
@@ -496,10 +503,10 @@ export function PaymentSettingsView({
                 className="mt-1 h-4 w-4 accent-[#15803d]"
               />
               <div className="space-y-1">
-                <span className="font-medium text-[#1a1917] text-xs block">
+                <span className="font-medium text-[#000000] text-xs block">
                   Manually capture payment for orders
                 </span>
-                <p className="text-xs text-[#5c5952] leading-relaxed">
+                <p className="text-xs text-[#1f1c24] leading-relaxed">
                   Payment is authorized at checkout and captured manually in the orders manager prior to dispatch.
                 </p>
               </div>
@@ -509,14 +516,14 @@ export function PaymentSettingsView({
       </div>
 
       {/* E4. MANUAL PAYMENT METHODS */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#e4e2da] pb-4">
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#a59cb0] pb-4">
           <div>
-            <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
+              <Building2 className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
               Manual payment methods
             </h2>
-            <p className="text-xs text-[#5c5952] mt-0.5">
+            <p className="text-xs text-[#1f1c24] mt-0.5">
               Payments settled outside online card processing (Cash on Delivery, Bank Deposit, Money Order).
             </p>
           </div>
@@ -524,21 +531,21 @@ export function PaymentSettingsView({
             <button
               type="button"
               onClick={() => openCreateManual("cod")}
-              className="h-8 px-3 rounded-lg border border-[#dcd9cf] bg-[#efeee8] hover:bg-[#e8e6de] text-xs font-medium text-[#1a1917] transition-colors"
+              className="h-8 px-3 rounded-lg border border-[#968da3] bg-[#bbb4c4] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] transition-colors"
             >
               + COD
             </button>
             <button
               type="button"
               onClick={() => openCreateManual("bank_deposit")}
-              className="h-8 px-3 rounded-lg border border-[#dcd9cf] bg-[#efeee8] hover:bg-[#e8e6de] text-xs font-medium text-[#1a1917] transition-colors"
+              className="h-8 px-3 rounded-lg border border-[#968da3] bg-[#bbb4c4] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] transition-colors"
             >
               + Bank deposit
             </button>
             <button
               type="button"
               onClick={() => openCreateManual("custom")}
-              className="h-8 px-3.5 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors flex items-center gap-1.5"
+              className="h-8 px-3.5 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
               Add manual method
@@ -555,45 +562,45 @@ export function PaymentSettingsView({
         </div>
 
         {manualMethods.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-[#dcd9cf] bg-[#f7f6f2] rounded-xl text-[#5c5952] text-xs">
+          <div className="p-8 text-center border border-dashed border-[#968da3] bg-[#c8c2cf] rounded-xl text-[#1f1c24] text-xs">
             No manual payment methods configured yet. Add Cash on Delivery or Bank Deposit above.
           </div>
         ) : (
-          <div className="divide-y divide-[#e4e2da] border border-[#e4e2da] rounded-xl overflow-hidden">
+          <div className="divide-y divide-[#a59cb0] border border-[#a59cb0] rounded-xl overflow-hidden">
             {manualMethods.map((method) => (
               <div
                 key={method.id}
-                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#fdfcf9] hover:bg-[#f7f6f2]/70 transition-colors"
+                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#d6d1dc] hover:bg-[#c8c2cf]/70 transition-colors"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-medium text-[#1a1917] text-sm">
+                    <span className="font-medium text-[#000000] text-sm">
                       {method.name}
                     </span>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] text-[#5c5952] border border-[#e4e2da] capitalize">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#bbb4c4] text-[#1f1c24] border border-[#a59cb0] capitalize">
                       {method.type.replace("_", " ")}
                     </span>
                     {method.is_enabled ? (
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#f0f7f2] text-[#166534] border border-[#cfe5d5]">
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                         Enabled
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#efeee8] text-[#5c5952] border border-[#e4e2da]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#68645b]" />
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#3d3745]" />
                         Disabled
                       </span>
                     )}
                   </div>
                   {method.additional_details && (
-                    <p className="text-xs text-[#5c5952] line-clamp-1">
-                      <span className="font-medium text-[#1a1917]">Checkout detail:</span>{" "}
+                    <p className="text-xs text-[#1f1c24] line-clamp-1">
+                      <span className="font-medium text-[#000000]">Checkout detail:</span>{" "}
                       {method.additional_details}
                     </p>
                   )}
                   {method.payment_instructions && (
-                    <p className="text-xs text-[#5c5952] line-clamp-1">
-                      <span className="font-medium text-[#1a1917]">Instructions:</span>{" "}
+                    <p className="text-xs text-[#1f1c24] line-clamp-1">
+                      <span className="font-medium text-[#000000]">Instructions:</span>{" "}
                       {method.payment_instructions}
                     </p>
                   )}
@@ -605,8 +612,8 @@ export function PaymentSettingsView({
                     onClick={() => handleToggleManualStatus(method)}
                     className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors ${
                       method.is_enabled
-                        ? "bg-[#efeee8] text-[#1a1917] border-[#dcd9cf] hover:bg-[#e8e6de]"
-                        : "bg-[#1a1917] text-[#fdfcf9] border-transparent hover:bg-[#2c2a27]"
+                          ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca] hover:bg-[#fee2e2]"
+                          : "bg-[#000000] text-[#e1dde7] border-transparent hover:bg-[#1d1a22]"
                     }`}
                   >
                     {method.is_enabled ? "Deactivate" : "Activate"}
@@ -614,7 +621,7 @@ export function PaymentSettingsView({
                   <button
                     type="button"
                     onClick={() => openEditManual(method)}
-                    className="p-1.5 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-[#5c5952] hover:text-[#1a1917] transition-colors"
+                    className="p-1.5 rounded-lg border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#1f1c24] hover:text-[#000000] transition-colors"
                     title="Edit method"
                     aria-label={`Edit ${method.name}`}
                   >
@@ -623,7 +630,7 @@ export function PaymentSettingsView({
                   <button
                     type="button"
                     onClick={() => handleDeleteManual(method.id, method.name)}
-                    className="p-1.5 rounded-lg border border-[#fecaca] bg-[#fdfcf9] hover:bg-[#fef2f2] text-[#991b1b] transition-colors"
+                    className="p-1.5 rounded-lg border border-[#fecaca] bg-[#d6d1dc] hover:bg-[#fef2f2] text-[#991b1b] transition-colors"
                     title="Delete method"
                     aria-label={`Delete ${method.name}`}
                   >
@@ -637,41 +644,41 @@ export function PaymentSettingsView({
       </div>
 
       {/* E5. GIFT CARD EXPIRATION */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
-        <div className="border-b border-[#e4e2da] pb-3">
-          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+        <div className="border-b border-[#a59cb0] pb-3">
+            <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
+            <Clock className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
             Gift card expiration
           </h2>
-          <p className="text-xs text-[#5c5952] mt-0.5">
+            <p className="text-xs text-[#1f1c24] mt-0.5">
             Set whether gift cards expire automatically after issuance.
           </p>
         </div>
 
         <div className="space-y-3">
           <div className="space-y-2">
-            <label className="flex items-center gap-3 p-3 rounded-lg border border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70 cursor-pointer transition-colors">
+            <label className="flex items-center gap-3 p-3 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70 cursor-pointer transition-colors">
               <input
                 type="radio"
                 name="gift_card_expiry"
                 checked={giftCardType === "no_expiry"}
                 onChange={() => setGiftCardType("no_expiry")}
-                className="h-4 w-4 accent-[#1a1917]"
+                className="h-4 w-4 accent-[#000000]"
               />
-              <span className="text-xs font-medium text-[#1a1917]">
+              <span className="text-xs font-medium text-[#000000]">
                 Gift cards never expire (recommended)
               </span>
             </label>
 
-            <label className="flex items-center gap-3 p-3 rounded-lg border border-[#e4e2da] bg-[#f7f6f2]/50 hover:bg-[#efeee8]/70 cursor-pointer transition-colors">
+            <label className="flex items-center gap-3 p-3 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70 cursor-pointer transition-colors">
               <input
                 type="radio"
                 name="gift_card_expiry"
                 checked={giftCardType === "expires_after_months"}
                 onChange={() => setGiftCardType("expires_after_months")}
-                className="h-4 w-4 accent-[#1a1917]"
+                className="h-4 w-4 accent-[#000000]"
               />
-              <span className="text-xs font-medium text-[#1a1917]">
+              <span className="text-xs font-medium text-[#000000]">
                 Gift cards expire after a set period
               </span>
             </label>
@@ -679,16 +686,16 @@ export function PaymentSettingsView({
 
           {giftCardType === "expires_after_months" && (
             <div className="flex items-center gap-2.5 pl-7">
-              <span className="text-xs text-[#5c5952]">Expires after</span>
+              <span className="text-xs text-[#1f1c24]">Expires after</span>
               <input
                 type="number"
                 min={1}
                 max={120}
                 value={giftCardMonths}
                 onChange={(e) => setGiftCardMonths(Math.max(1, parseInt(e.target.value) || 12))}
-                className="w-20 h-8 px-2.5 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono tabular-nums focus:outline-none focus:border-[#1a1917]"
+                className="w-20 h-8 px-2.5 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs font-mono tabular-nums focus:outline-none focus:border-[#000000]"
               />
-              <span className="text-xs text-[#5c5952]">months from issue date</span>
+              <span className="text-xs text-[#1f1c24]">months from issue date</span>
             </div>
           )}
 
@@ -697,7 +704,7 @@ export function PaymentSettingsView({
               type="button"
               disabled={savingGiftCard}
               onClick={handleSaveGiftCard}
-              className="h-8 px-4 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
             >
               {savingGiftCard ? "Saving..." : "Save gift card policy"}
             </button>
@@ -706,24 +713,24 @@ export function PaymentSettingsView({
       </div>
 
       {/* E6. APPLE WALLET PASSES */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
-        <div className="border-b border-[#e4e2da] pb-3">
-          <h2 className="text-sm font-semibold text-[#1a1917] flex items-center gap-2">
-            <Smartphone className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+        <div className="border-b border-[#a59cb0] pb-3">
+            <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
+            <Smartphone className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
             Apple Wallet passes
           </h2>
-          <p className="text-xs text-[#5c5952] mt-0.5">
+            <p className="text-xs text-[#1f1c24] mt-0.5">
             Allow customers on iOS devices to save digital gift cards and loyalty passes in Apple Wallet.
           </p>
         </div>
 
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 rounded-xl border border-[#e4e2da] bg-[#f7f6f2]/60 gap-4">
+          <div className="flex items-center justify-between p-4 rounded-xl border border-[#a59cb0] bg-[#c8c2cf]/60 gap-4">
             <div className="space-y-0.5">
-              <span className="text-xs font-medium text-[#1a1917] block">
+              <span className="text-xs font-medium text-[#000000] block">
                 Apple Wallet digital pass metadata (Upcoming)
               </span>
-              <p className="text-xs text-[#5c5952]">
+              <p className="text-xs text-[#1f1c24]">
                 Save your Pass Type Identifier in advance. Native Apple .pkpass signing requires server certificate upload support planned for post-Early Access release.
               </p>
             </div>
@@ -731,13 +738,13 @@ export function PaymentSettingsView({
               type="checkbox"
               checked={appleWalletEnabled}
               onChange={(e) => setAppleWalletEnabled(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#1a1917]"
+              className="h-4 w-4 rounded accent-[#000000]"
             />
           </div>
 
           {appleWalletEnabled && (
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#1a1917] block">
+              <label className="text-xs font-medium text-[#000000] block">
                 Apple Pass Type identifier (pass.com.store.giftcard)
               </label>
               <input
@@ -745,9 +752,9 @@ export function PaymentSettingsView({
                 value={applePassTypeId}
                 onChange={(e) => setApplePassTypeId(e.target.value)}
                 placeholder="pass.com.yourstore.giftcard"
-                className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
+                className="w-full h-9 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs font-mono focus:outline-none focus:border-[#000000]"
               />
-              <p className="text-[11px] text-[#68645b]">
+              <p className="text-[11px] text-[#3d3745]">
                 Requires an active Apple Developer Program certificate uploaded to store assets.
               </p>
             </div>
@@ -758,7 +765,7 @@ export function PaymentSettingsView({
               type="button"
               disabled={savingAppleWallet}
               onClick={handleSaveAppleWallet}
-              className="h-8 px-4 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
             >
               {savingAppleWallet ? "Saving..." : "Save Apple Wallet settings"}
             </button>
@@ -769,23 +776,23 @@ export function PaymentSettingsView({
       {/* MODAL: Gateway Credentials */}
       {activeGatewayModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4"
           onClick={() => setActiveGatewayModal(null)}
         >
           <div
-            className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4"
+            className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
-              <h3 className="font-semibold text-[#1a1917] text-sm flex items-center gap-2">
-                <Lock className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+              <h3 className="font-semibold text-[#000000] text-sm flex items-center gap-2">
+                <Lock className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
                 Configure {activeGatewayModal.display_name}
               </h3>
               <button
                 type="button"
                 onClick={() => setActiveGatewayModal(null)}
                 aria-label="Close modal"
-                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
+                className="text-[#1f1c24] hover:text-[#000000] p-1 rounded-md hover:bg-[#bbb4c4] transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -793,7 +800,7 @@ export function PaymentSettingsView({
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                <label className="text-xs font-medium text-[#000000] block mb-1.5">
                   API key / Merchant identifier
                 </label>
                 <input
@@ -803,12 +810,12 @@ export function PaymentSettingsView({
                     setGatewayCredentials({ ...gatewayCredentials, apiKey: e.target.value })
                   }
                   placeholder="e.g. pk_live_... or Merchant ID"
-                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] text-xs font-mono focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                <label className="text-xs font-medium text-[#000000] block mb-1.5">
                   Secret key / Password hash
                 </label>
                 <input
@@ -818,12 +825,12 @@ export function PaymentSettingsView({
                     setGatewayCredentials({ ...gatewayCredentials, secretKey: e.target.value })
                   }
                   placeholder="e.g. sk_live_... or Secure Hash"
-                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] text-xs font-mono focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                <label className="text-xs font-medium text-[#000000] block mb-1.5">
                   Sub-account / Terminal ID (optional)
                 </label>
                 <input
@@ -833,16 +840,16 @@ export function PaymentSettingsView({
                     setGatewayCredentials({ ...gatewayCredentials, merchantId: e.target.value })
                   }
                   placeholder="Optional terminal identifier"
-                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs font-mono focus:outline-none focus:border-[#1a1917]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] text-xs font-mono focus:outline-none focus:border-[#000000]"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
               <button
                 type="button"
                 onClick={() => setActiveGatewayModal(null)}
-                className="h-8 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] text-xs font-medium transition-colors"
+                className="h-8 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] text-xs font-medium transition-colors"
               >
                 Cancel
               </button>
@@ -850,7 +857,7 @@ export function PaymentSettingsView({
                 type="button"
                 disabled={savingGateway}
                 onClick={handleSaveGateway}
-                className="h-8 px-4 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
               >
                 {savingGateway ? "Saving..." : "Save credentials"}
               </button>
@@ -862,23 +869,23 @@ export function PaymentSettingsView({
       {/* MODAL: Add / Edit Manual Payment Method */}
       {manualModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4"
           onClick={() => setManualModalOpen(false)}
         >
           <div
-            className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4"
+            className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
-              <h3 className="font-semibold text-[#1a1917] text-sm flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />
+            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+              <h3 className="font-semibold text-[#000000] text-sm flex items-center gap-2">
+              <Building2 className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
                 {editingManual ? "Edit manual payment method" : "Add manual payment method"}
               </h3>
               <button
                 type="button"
                 onClick={() => setManualModalOpen(false)}
                 aria-label="Close modal"
-                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
+                className="text-[#1f1c24] hover:text-[#000000] p-1 rounded-md hover:bg-[#bbb4c4] transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -886,13 +893,13 @@ export function PaymentSettingsView({
 
             <form onSubmit={handleSaveManualMethod} className="space-y-4">
               <div>
-                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                <label className="text-xs font-medium text-[#000000] block mb-1.5">
                   Payment method type
                 </label>
                 <select
                   value={manualFormType}
                   onChange={(e) => setManualFormType(e.target.value as ManualPaymentType)}
-                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] text-xs focus:outline-none focus:border-[#1a1917]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
                 >
                   <option value="cod">Cash on Delivery (COD)</option>
                   <option value="bank_deposit">Bank Deposit / Raast / IBFT</option>
@@ -902,7 +909,7 @@ export function PaymentSettingsView({
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                <label className="text-xs font-medium text-[#000000] block mb-1.5">
                   Display name (visible at checkout)
                 </label>
                 <input
@@ -911,12 +918,12 @@ export function PaymentSettingsView({
                   value={manualFormName}
                   onChange={(e) => setManualFormName(e.target.value)}
                   placeholder="e.g. Bank Transfer (Meezan Bank / Raast)"
-                  className="w-full h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs focus:outline-none focus:border-[#1a1917]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] text-xs focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                <label className="text-xs font-medium text-[#000000] block mb-1.5">
                   Additional details (shown at checkout step)
                 </label>
                 <textarea
@@ -924,12 +931,12 @@ export function PaymentSettingsView({
                   value={manualFormDetails}
                   onChange={(e) => setManualFormDetails(e.target.value)}
                   placeholder="Short note explaining this payment method at checkout..."
-                  className="w-full px-3 py-2 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs focus:outline-none focus:border-[#1a1917]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] text-xs focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#1a1917] block mb-1.5">
+                <label className="text-xs font-medium text-[#000000] block mb-1.5">
                   Payment instructions (thank-you page &amp; order email)
                 </label>
                 <textarea
@@ -937,7 +944,7 @@ export function PaymentSettingsView({
                   value={manualFormInstructions}
                   onChange={(e) => setManualFormInstructions(e.target.value)}
                   placeholder="Provide bank account details, IBAN, and confirmation instructions..."
-                  className="w-full px-3 py-2 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] text-xs focus:outline-none focus:border-[#1a1917]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] text-xs focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
@@ -947,25 +954,25 @@ export function PaymentSettingsView({
                   id="manual_is_enabled"
                   checked={manualFormEnabled}
                   onChange={(e) => setManualFormEnabled(e.target.checked)}
-                  className="h-4 w-4 rounded accent-[#1a1917]"
+                  className="h-4 w-4 rounded accent-[#000000]"
                 />
-                <label htmlFor="manual_is_enabled" className="text-xs text-[#1a1917] cursor-pointer">
+                <label htmlFor="manual_is_enabled" className="text-xs text-[#000000] cursor-pointer">
                   Activate this payment method immediately
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
                 <button
                   type="button"
                   onClick={() => setManualModalOpen(false)}
-                  className="h-8 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] text-xs font-medium transition-colors"
+                className="h-8 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] text-xs font-medium transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingManual}
-                  className="h-8 px-4 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
                 >
                   {savingManual ? "Saving..." : "Save payment method"}
                 </button>

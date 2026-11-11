@@ -55,23 +55,23 @@ export default async function CustomerSavedItemsPage({ params }: SavedItemsPageP
       customer={customer}
       globalSettings={globalSettings}
     >
-      <div className="bg-[#fdfcf9] rounded-xl border border-[#e4e2da] p-8 text-center">
-        <div className="w-11 h-11 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center mx-auto mb-4 text-[#1a1917]">
+      <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-8 text-center">
+        <div className="w-11 h-11 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center mx-auto mb-4 text-[#000000]">
           <Heart className="w-5 h-5" strokeWidth={1.5} />
         </div>
         <h2
-          className="text-lg font-semibold tracking-tight text-[#1a1917]"
+          className="text-lg font-semibold tracking-tight text-[#000000]"
           style={{ fontFamily: globalSettings.typography.headingFont }}
         >
           Your saved items
         </h2>
-        <p className="text-[13px] text-[#5c5952] mt-1.5 max-w-sm mx-auto leading-relaxed">
+        <p className="text-[13px] text-[#1f1c24] mt-1.5 max-w-sm mx-auto leading-relaxed">
           Save products while browsing {store.name} to retrieve and purchase them later.
         </p>
 
         <Link
           href={`/s/${storeSlug}/products`}
-          className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-[#fdfcf9] rounded-lg transition-colors hover:opacity-90"
+          className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-[#e1dde7] rounded-lg transition-colors hover:opacity-90"
           style={{ backgroundColor: globalSettings.colors.primary || "#1a1917" }}
         >
           <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />

@@ -206,19 +206,19 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Master client control</h1>
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#efeee8] border border-[#e4e2da] px-2 py-0.5 text-[11px] font-medium text-[#1a1917]">
+            <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Master client control</h1>
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#bbb4c4] border border-[#a59cb0] px-2 py-0.5 text-[11px] font-medium text-[#000000]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
               Full admin privileges
             </span>
           </div>
-          <p className="text-xs text-[#5c5952] mt-1">
+          <p className="text-xs text-[#1f1c24] mt-1">
             Manage client stores, inspect store catalogs, or provision new merchant accounts.
           </p>
         </div>
         <button
           onClick={openCreateModal}
-          className="h-9 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
+          className="h-9 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors"
         >
           <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
           Add client store
@@ -227,19 +227,19 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
 
       {/* Stats row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
-          <div className="text-xs font-medium text-[#5c5952]">Active client stores</div>
-          <div className="mt-1 text-2xl font-semibold font-mono text-[#1a1917] tabular-nums">{stores.length}</div>
+        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
+          <div className="text-xs font-medium text-[#1f1c24]">Active client stores</div>
+          <div className="mt-1 text-2xl font-semibold font-mono text-[#000000] tabular-nums">{stores.length}</div>
         </div>
-        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
-          <div className="text-xs font-medium text-[#5c5952]">Total products across stores</div>
-          <div className="mt-1 text-2xl font-semibold font-mono text-[#1a1917] tabular-nums">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
+          <div className="text-xs font-medium text-[#1f1c24]">Total products across stores</div>
+          <div className="mt-1 text-2xl font-semibold font-mono text-[#000000] tabular-nums">
             {stores.reduce((acc, s) => acc + (s.productCount || 0), 0).toLocaleString("en-US")}
           </div>
         </div>
-        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
-          <div className="text-xs font-medium text-[#5c5952]">Auto WebP compression</div>
-          <div className="mt-1.5 flex items-center gap-2 text-lg font-semibold text-[#166534]">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
+          <div className="text-xs font-medium text-[#1f1c24]">Auto WebP compression</div>
+          <div className="mt-1.5 flex items-center gap-2 text-lg font-semibold text-[#005454]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
             Enabled
           </div>
@@ -249,22 +249,22 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
       {/* Search bar */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#68645b] absolute left-3 top-2.5 pointer-events-none" strokeWidth={1.5} />
+          <Search className="w-4 h-4 text-[#3d3745] absolute left-3 top-2.5 pointer-events-none" strokeWidth={1.5} />
           <input
             type="text"
             placeholder="Search stores by name, slug, or client email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] pl-9 pr-4 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:outline-none focus:border-[#1a1917] focus:ring-2 focus:ring-[#1a1917]/15"
+            className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] pl-9 pr-4 text-xs text-[#000000] placeholder:text-[#3d3745] focus:outline-none focus:border-[#000000] focus:ring-2 focus:ring-[#000000]/15"
           />
         </div>
       </div>
 
       {/* Store list table */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#e4e2da] bg-[#f7f6f2] text-xs font-medium text-[#5c5952]">
+            <thead className="border-b border-[#a59cb0] bg-[#c8c2cf] text-xs font-medium text-[#1f1c24]">
               <tr>
                 <th className="px-4 py-3">Store name</th>
                 <th className="px-4 py-3">API slug</th>
@@ -273,31 +273,31 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                 <th className="px-4 py-3 text-right">Master controls</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e4e2da]">
+            <tbody className="divide-y divide-[#a59cb0]">
               {filteredStores.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-[#5c5952]">
+                  <td colSpan={5} className="px-4 py-10 text-center text-[#1f1c24]">
                     No stores found. Click &ldquo;Add client store&rdquo; to provision one.
                   </td>
                 </tr>
               ) : (
                 filteredStores.map((store) => (
-                  <tr key={store.id} className="hover:bg-[#f7f6f2]/70 transition-colors">
-                    <td className="px-4 py-3.5 font-medium text-[#1a1917]">
+                  <tr key={store.id} className="hover:bg-[#c8c2cf]/70 transition-colors">
+                    <td className="px-4 py-3.5 font-medium text-[#000000]">
                       {store.name}
                     </td>
                     <td className="px-4 py-3.5">
-                      <code className="rounded-md bg-[#efeee8] border border-[#e4e2da] px-2 py-0.5 text-[11px] text-[#1a1917] font-mono">
+                      <code className="rounded-md bg-[#bbb4c4] border border-[#a59cb0] px-2 py-0.5 text-[11px] text-[#000000] font-mono">
                         {store.slug}
                       </code>
                     </td>
-                    <td className="px-4 py-3.5 text-[#5c5952]">
+                    <td className="px-4 py-3.5 text-[#1f1c24]">
                       {store.ownerEmail || (
-                        <span className="text-xs text-[#68645b]">No email</span>
+                        <span className="text-xs text-[#3d3745]">No email</span>
                       )}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono tabular-nums text-[#1a1917]">
-                      <span className="inline-flex items-center rounded-md bg-[#efeee8] border border-[#e4e2da] px-2 py-0.5 text-[11px] font-medium">
+                    <td className="px-4 py-3.5 text-right font-mono tabular-nums text-[#000000]">
+                      <span className="inline-flex items-center rounded-md bg-[#bbb4c4] border border-[#a59cb0] px-2 py-0.5 text-[11px] font-medium">
                         {store.productCount ?? 0} items
                       </span>
                     </td>
@@ -308,10 +308,10 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                           type="button"
                           onClick={() => handleManageStore(store.id)}
                           disabled={actionLoadingId === store.id}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-[#dcd9cf] bg-[#efeee8] hover:bg-[#e8e6de] text-[#1a1917] px-2.5 py-1 text-[11px] font-medium transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-[#968da3] bg-[#bbb4c4] hover:bg-[#bbb4c4] text-[#000000] px-2.5 py-1 text-[11px] font-medium transition-colors"
                           title="Open and edit products for this client"
                         >
-                          <Store className="w-3 h-3 text-[#5c5952]" strokeWidth={1.5} />
+                          <Store className="w-3 h-3 text-[#1f1c24]" strokeWidth={1.5} />
                           {actionLoadingId === store.id ? "Opening..." : "Manage products"}
                         </button>
 
@@ -324,7 +324,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                               generateRandomPassword();
                               setResetSuccessMsg(null);
                             }}
-                            className="rounded-md border border-[#dcd9cf] bg-[#fdfcf9] p-1.5 text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+                            className="rounded-md border border-[#968da3] bg-[#d6d1dc] p-1.5 text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
                             title="Reset client login password"
                             aria-label="Reset client login password"
                           >
@@ -344,7 +344,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                             Remove
                           </button>
                         ) : (
-                          <span className="rounded-md bg-[#efeee8] border border-[#e4e2da] px-2.5 py-1 text-[11px] font-medium text-[#5c5952]">
+                          <span className="rounded-md bg-[#bbb4c4] border border-[#a59cb0] px-2.5 py-1 text-[11px] font-medium text-[#1f1c24]">
                             System
                           </span>
                         )}
@@ -361,20 +361,20 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
       {/* Create store modal */}
       {isCreateModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4"
           onClick={() => setIsCreateModalOpen(false)}
         >
           <div
-            className="w-full max-w-lg rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            className="w-full max-w-lg rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
-              <h2 className="text-sm font-semibold text-[#1a1917]">Add new client store</h2>
+            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+              <h2 className="text-sm font-semibold text-[#000000]">Add new client store</h2>
               <button
                 type="button"
                 onClick={() => setIsCreateModalOpen(false)}
                 aria-label="Close modal"
-                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
+                className="text-[#1f1c24] hover:text-[#000000] p-1 rounded-md hover:bg-[#bbb4c4] transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -388,7 +388,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1a1917]">
+                <label className="block font-medium text-[#000000]">
                   Store name <span className="text-[#991b1b]">*</span>
                 </label>
                 <input
@@ -397,12 +397,12 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                   placeholder="e.g. Al-Rehman Fabrics"
                   value={name}
                   onChange={(e) => handleNameChange(e.target.value)}
-                  className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:outline-none focus:border-[#1a1917]"
+                  className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] placeholder:text-[#3d3745] focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1a1917]">
+                <label className="block font-medium text-[#000000]">
                   Store slug (API identifier) <span className="text-[#991b1b]">*</span>
                 </label>
                 <input
@@ -411,17 +411,17 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                   placeholder="al-rehman-fabrics"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-"))}
-                  className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] font-mono placeholder:text-[#68645b] focus:outline-none focus:border-[#1a1917]"
+                  className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] font-mono placeholder:text-[#3d3745] focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
-              <div className="border-t border-[#e4e2da] pt-3 space-y-3">
-                <h3 className="text-xs font-semibold text-[#1a1917]">
+              <div className="border-t border-[#a59cb0] pt-3 space-y-3">
+                <h3 className="text-xs font-semibold text-[#000000]">
                   Client login credentials
                 </h3>
 
                 <div className="space-y-1.5">
-                  <label className="block font-medium text-[#1a1917]">
+                <label className="block font-medium text-[#000000]">
                     Client email <span className="text-[#991b1b]">*</span>
                   </label>
                   <input
@@ -430,19 +430,19 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                     placeholder="client@alrehman.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:outline-none focus:border-[#1a1917]"
+                  className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] placeholder:text-[#3d3745] focus:outline-none focus:border-[#000000]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="block font-medium text-[#1a1917]">
+                <label className="block font-medium text-[#000000]">
                       Password <span className="text-[#991b1b]">*</span>
                     </label>
                     <button
                       type="button"
                       onClick={generateRandomPassword}
-                      className="text-xs text-[#1a1917] font-medium hover:underline"
+                      className="text-xs text-[#000000] font-medium hover:underline"
                     >
                       Regenerate
                     </button>
@@ -452,24 +452,24 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] font-mono focus:outline-none focus:border-[#1a1917]"
+                    className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] font-mono focus:outline-none focus:border-[#000000]"
                   />
                   <PasswordRulesChecklist password={password} />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
-                  className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+                  className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Creating store..." : "Create store & account"}
                 </button>
@@ -482,48 +482,48 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
       {/* Credentials success modal */}
       {createdCredentials && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4"
           onClick={() => setCreatedCredentials(null)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            className="w-full max-w-md rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f0f7f2] border border-[#cfe5d5] text-[#15803d]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#c6d4d2] border border-[#8fb3b0] text-[#005454]">
                 <Check className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-[#1a1917]">Client store created</h3>
-                <p className="text-xs text-[#5c5952]">Account and isolated store profile are ready.</p>
+                <h3 className="text-sm font-semibold text-[#000000]">Client store created</h3>
+                <p className="text-xs text-[#1f1c24]">Account and isolated store profile are ready.</p>
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#e4e2da] bg-[#f7f6f2] p-4 space-y-2 text-xs font-mono">
+            <div className="rounded-lg border border-[#a59cb0] bg-[#c8c2cf] p-4 space-y-2 text-xs font-mono">
               <div>
-                <span className="text-[#5c5952]">Store:</span>{" "}
-                <span className="font-semibold text-[#1a1917]">{createdCredentials.storeName}</span>
+                <span className="text-[#1f1c24]">Store:</span>{" "}
+                <span className="font-semibold text-[#000000]">{createdCredentials.storeName}</span>
               </div>
               <div>
-                <span className="text-[#5c5952]">Login URL:</span>{" "}
-                <span className="text-[#1a1917] break-all">
+                <span className="text-[#1f1c24]">Login URL:</span>{" "}
+                <span className="text-[#000000] break-all">
                   {typeof window !== "undefined" ? `${window.location.origin}/login` : "http://localhost:3000/login"}
                 </span>
               </div>
               <div>
-                <span className="text-[#5c5952]">Email:</span>{" "}
-                <span className="text-[#1a1917]">{createdCredentials.email}</span>
+                <span className="text-[#1f1c24]">Email:</span>{" "}
+                <span className="text-[#000000]">{createdCredentials.email}</span>
               </div>
               <div>
-                <span className="text-[#5c5952]">Password:</span>{" "}
-                <span className="text-[#1a1917] font-semibold">{createdCredentials.password}</span>
+                <span className="text-[#1f1c24]">Password:</span>{" "}
+                <span className="text-[#000000] font-semibold">{createdCredentials.password}</span>
               </div>
             </div>
 
             <button
               type="button"
               onClick={copyCredentialsToClipboard}
-              className="w-full h-9 flex items-center justify-center gap-2 rounded-lg bg-[#1a1917] text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
+              className="w-full h-9 flex items-center justify-center gap-2 rounded-lg bg-[#000000] text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors"
             >
               {copied ? (
                 <>
@@ -541,7 +541,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
             <button
               type="button"
               onClick={() => setCreatedCredentials(null)}
-              className="w-full h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-xs font-medium text-[#5c5952] hover:bg-[#efeee8] hover:text-[#1a1917] transition-colors"
+              className="w-full h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-xs font-medium text-[#1f1c24] hover:bg-[#bbb4c4] hover:text-[#000000] transition-colors"
             >
               Close
             </button>
@@ -552,18 +552,18 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
       {/* Delete confirmation modal */}
       {deleteModalStore && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4"
           onClick={() => setDeleteModalStore(null)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            className="w-full max-w-md rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5 text-[#991b1b] font-semibold text-sm">
               <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               <span>Delete client store: &ldquo;{deleteModalStore.name}&rdquo;?</span>
             </div>
-            <p className="text-xs text-[#5c5952] leading-relaxed">
+            <p className="text-xs text-[#1f1c24] leading-relaxed">
               This action permanently deletes:
               <br />• All products, stock, and categories for this store.
               <br />• All uploaded images from Supabase storage.
@@ -574,11 +574,11 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                 {error}
               </div>
             )}
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
               <button
                 type="button"
                 onClick={() => setDeleteModalStore(null)}
-                className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+                  className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
               >
                 Cancel
               </button>
@@ -586,7 +586,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                 type="button"
                 disabled={loading}
                 onClick={handleDeleteStore}
-                className="h-8 rounded-lg bg-[#991b1b] text-[#fdfcf9] hover:bg-[#7f1d1d] px-4 text-xs font-medium disabled:opacity-50 transition-colors"
+                className="h-8 rounded-lg bg-[#991b1b] text-[#e1dde7] hover:bg-[#7f1d1d] px-4 text-xs font-medium disabled:opacity-50 transition-colors"
               >
                 {loading ? "Deleting..." : "Permanently delete"}
               </button>
@@ -598,31 +598,31 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
       {/* Reset password modal */}
       {resetModalStore && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4"
           onClick={() => setResetModalStore(null)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            className="w-full max-w-md rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div>
-              <h3 className="font-semibold text-sm text-[#1a1917]">
+              <h3 className="font-semibold text-sm text-[#000000]">
                 Reset password for {resetModalStore.name}
               </h3>
-              <p className="text-xs text-[#5c5952] mt-0.5">
-                Client: <code className="font-mono text-[#1a1917]">{resetModalStore.ownerEmail}</code>
+              <p className="text-xs text-[#1f1c24] mt-0.5">
+                Client: <code className="font-mono text-[#000000]">{resetModalStore.ownerEmail}</code>
               </p>
             </div>
 
             {resetSuccessMsg ? (
               <div className="space-y-3">
-                <div className="rounded-lg border border-[#cfe5d5] bg-[#f0f7f2] p-3 text-xs text-[#166534] font-mono">
+                <div className="rounded-lg border border-[#8fb3b0] bg-[#c6d4d2] p-3 text-xs text-[#005454] font-mono">
                   {resetSuccessMsg}
                 </div>
                 <button
                   type="button"
                   onClick={() => setResetModalStore(null)}
-                  className="w-full h-8 rounded-lg bg-[#1a1917] text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] transition-colors"
+                  className="w-full h-8 rounded-lg bg-[#000000] text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors"
                 >
                   Done
                 </button>
@@ -631,11 +631,11 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
               <form onSubmit={handleResetPassword} className="space-y-3 text-xs">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="font-medium text-[#1a1917]">New password</label>
+                    <label className="font-medium text-[#000000]">New password</label>
                     <button
                       type="button"
                       onClick={generateRandomPassword}
-                      className="text-xs font-medium text-[#1a1917] hover:underline"
+                      className="text-xs font-medium text-[#000000] hover:underline"
                     >
                       Regenerate
                     </button>
@@ -645,22 +645,22 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs text-[#1a1917] font-mono focus:outline-none focus:border-[#1a1917]"
+                    className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] font-mono focus:outline-none focus:border-[#000000]"
                   />
                   <PasswordRulesChecklist password={newPassword} />
                 </div>
-                <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
                   <button
                     type="button"
                     onClick={() => setResetModalStore(null)}
-                    className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+                  className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="h-8 rounded-lg bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] px-4 text-xs font-medium disabled:opacity-50 transition-colors"
+                className="h-8 rounded-lg bg-[#991b1b] text-[#e1dde7] hover:bg-[#7f1d1d] px-4 text-xs font-medium disabled:opacity-50 transition-colors"
                   >
                     {loading ? "Updating..." : "Update password"}
                   </button>

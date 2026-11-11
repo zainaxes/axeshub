@@ -21,7 +21,7 @@ export function StockToggleButton({
 
   if (!trackingEnabled) {
     return (
-      <span className="inline-flex items-center text-xs text-[#68645b] px-2 py-0.5 rounded-md bg-[#efeee8] border border-[#e4e2da]">
+      <span className="inline-flex items-center text-xs text-[#3d3745] px-2 py-0.5 rounded-md bg-[#bbb4c4] border border-[#a59cb0]">
         Not tracked
       </span>
     );
@@ -54,11 +54,11 @@ export function StockToggleButton({
         onClick={handleToggle}
         disabled={isPending}
         title="Mark out of stock"
-        className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#efeee8] text-[#1a1917] hover:bg-[#e8e6de] border border-[#e4e2da] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed select-none tabular-nums"
+        className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#bbb4c4] text-[#000000] hover:bg-[#bbb4c4] border border-[#a59cb0] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed select-none tabular-nums"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-[#15803d] shrink-0" />
         <span>In stock ({currentQty})</span>
-        <span className="hidden group-hover:inline text-[11px] text-[#5c5952] ml-0.5">
+        <span className="hidden group-hover:inline text-[11px] text-[#1f1c24] ml-0.5">
           {isPending ? "Updating" : "Mark out"}
         </span>
       </button>

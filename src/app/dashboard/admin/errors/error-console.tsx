@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { StoreError } from "@/lib/types";
+import { confirmDialog } from "@/components/ui/feedback";
 import { ErrorStats, resolveStoreError, resolveAllStoreErrors, getStoreErrors } from "./actions";
 
 interface ErrorConsoleProps {
@@ -57,7 +58,12 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
   }
 
   async function handleResolveAll() {
-    if (!confirm("Are you sure you want to mark all filtered incidents as resolved?")) return;
+    const ok = await confirmDialog({
+      title: "Mark all incidents resolved",
+      message: "Are you sure you want to mark all filtered incidents as resolved?",
+      confirmLabel: "Mark resolved",
+    });
+    if (!ok) return;
     startTransition(async () => {
       await resolveAllStoreErrors(selectedStore);
       setErrors((prev) => prev.map((e) => ({ ...e, is_resolved: true })));
@@ -81,8 +87,8 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Store health &amp; error monitor</h1>
-          <p className="text-xs text-[#5c5952] mt-0.5">
+          <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Store health &amp; error monitor</h1>
+          <p className="text-xs text-[#1f1c24] mt-0.5">
             Incident stream and runtime telemetry across all client storefronts.
           </p>
         </div>
@@ -91,7 +97,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
           <button
             onClick={() => handleFilterChange(selectedStore, selectedSeverity, unresolvedOnly)}
             disabled={isPending}
-            className="h-8 flex items-center gap-1.5 px-3 text-xs font-medium border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] rounded-lg hover:bg-[#efeee8] transition-colors"
+            className="h-8 flex items-center gap-1.5 px-3 text-xs font-medium border border-[#968da3] bg-[#d6d1dc] text-[#000000] rounded-lg hover:bg-[#bbb4c4] transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isPending ? "animate-spin" : ""}`} strokeWidth={1.5} />
             Refresh
@@ -101,7 +107,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
             <button
               onClick={handleResolveAll}
               disabled={isPending}
-              className="h-8 flex items-center gap-1.5 px-3 text-xs font-medium bg-[#1a1917] text-[#fdfcf9] rounded-lg hover:bg-[#2c2a27] transition-colors"
+              className="h-8 flex items-center gap-1.5 px-3 text-xs font-medium bg-[#000000] text-[#e1dde7] rounded-lg hover:bg-[#1d1a22] transition-colors"
             >
               Resolve all
             </button>
@@ -112,60 +118,60 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
       {/* KPI Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* System Health Score */}
-        <div className="border border-[#e4e2da] rounded-xl p-4 bg-[#fdfcf9]">
+        <div className="border border-[#a59cb0] rounded-xl p-4 bg-[#d6d1dc]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#5c5952]">Health index</span>
-            <ShieldCheck className="w-4 h-4 text-[#15803d]" strokeWidth={1.5} />
+            <span className="text-xs font-medium text-[#1f1c24]">Health index</span>
+            <ShieldCheck className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-semibold font-mono text-[#1a1917] tabular-nums">{stats.healthScore}%</span>
-            <span className="text-xs text-[#5c5952]">
+            <span className="text-2xl font-semibold font-mono text-[#000000] tabular-nums">{stats.healthScore}%</span>
+            <span className="text-xs text-[#1f1c24]">
               {stats.healthScore >= 95 ? "Optimal" : stats.healthScore >= 80 ? "Attention needed" : "Degraded"}
             </span>
           </div>
         </div>
 
         {/* Critical Incidents */}
-        <div className="border border-[#e4e2da] rounded-xl p-4 bg-[#fdfcf9]">
+        <div className="border border-[#a59cb0] rounded-xl p-4 bg-[#d6d1dc]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#5c5952]">Critical failures</span>
+            <span className="text-xs font-medium text-[#1f1c24]">Critical failures</span>
             <span className={`w-2 h-2 rounded-full ${stats.criticalCount > 0 ? "bg-[#b91c1c]" : "bg-[#15803d]"}`} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className={`text-2xl font-semibold font-mono tabular-nums ${stats.criticalCount > 0 ? "text-[#991b1b]" : "text-[#1a1917]"}`}>
+            <span className={`text-2xl font-semibold font-mono tabular-nums ${stats.criticalCount > 0 ? "text-[#991b1b]" : "text-[#000000]"}`}>
               {stats.criticalCount}
             </span>
-            <span className="text-xs text-[#5c5952]">unresolved criticals</span>
+            <span className="text-xs text-[#1f1c24]">unresolved criticals</span>
           </div>
         </div>
 
         {/* 24h Incident Volume */}
-        <div className="border border-[#e4e2da] rounded-xl p-4 bg-[#fdfcf9]">
+        <div className="border border-[#a59cb0] rounded-xl p-4 bg-[#d6d1dc]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#5c5952]">24h incidents</span>
-            <Activity className="w-4 h-4 text-[#68645b]" strokeWidth={1.5} />
+            <span className="text-xs font-medium text-[#1f1c24]">24h incidents</span>
+            <Activity className="w-4 h-4 text-[#3d3745]" strokeWidth={1.5} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-semibold font-mono text-[#1a1917] tabular-nums">{stats.total24h}</span>
-            <span className="text-xs text-[#5c5952]">across all stores</span>
+            <span className="text-2xl font-semibold font-mono text-[#000000] tabular-nums">{stats.total24h}</span>
+            <span className="text-xs text-[#1f1c24]">across all stores</span>
           </div>
         </div>
 
         {/* Affected Stores */}
-        <div className="border border-[#e4e2da] rounded-xl p-4 bg-[#fdfcf9]">
+        <div className="border border-[#a59cb0] rounded-xl p-4 bg-[#d6d1dc]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#5c5952]">Affected stores</span>
-            <Building2 className="w-4 h-4 text-[#68645b]" strokeWidth={1.5} />
+            <span className="text-xs font-medium text-[#1f1c24]">Affected stores</span>
+            <Building2 className="w-4 h-4 text-[#3d3745]" strokeWidth={1.5} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-semibold font-mono text-[#1a1917] tabular-nums">{stats.affectedStoresCount}</span>
-            <span className="text-xs text-[#5c5952] tabular-nums">of {stores.length} registered</span>
+            <span className="text-2xl font-semibold font-mono text-[#000000] tabular-nums">{stats.affectedStoresCount}</span>
+            <span className="text-xs text-[#1f1c24] tabular-nums">of {stores.length} registered</span>
           </div>
         </div>
       </div>
 
       {/* Filter toolbar */}
-      <div className="flex flex-col lg:flex-row gap-3 items-start lg:items-center justify-between border border-[#e4e2da] p-3 rounded-xl bg-[#fdfcf9]">
+      <div className="flex flex-col lg:flex-row gap-3 items-start lg:items-center justify-between border border-[#a59cb0] p-3 rounded-xl bg-[#d6d1dc]">
         <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
           {/* Store selector */}
           <select
@@ -175,7 +181,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
               setSelectedStore(val);
               handleFilterChange(val, selectedSeverity, unresolvedOnly);
             }}
-            className="h-8 text-xs border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] px-3 rounded-lg focus:outline-none focus:border-[#1a1917] font-mono"
+            className="h-8 text-xs border border-[#968da3] bg-[#d6d1dc] text-[#000000] px-3 rounded-lg focus:outline-none focus:border-[#000000] font-mono"
           >
             <option value="all">All client stores</option>
             {stores.map((s) => (
@@ -186,7 +192,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
           </select>
 
           {/* Severity tabs */}
-          <div className="flex items-center border border-[#dcd9cf] rounded-lg overflow-hidden bg-[#f7f6f2]">
+          <div className="flex items-center border border-[#968da3] rounded-lg overflow-hidden bg-[#c8c2cf]">
             {["all", "critical", "warning", "info"].map((sev) => (
               <button
                 key={sev}
@@ -196,8 +202,8 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                 }}
                 className={`h-8 px-3 text-xs font-medium capitalize transition-colors ${
                   selectedSeverity === sev
-                    ? "bg-[#1a1917] text-[#fdfcf9]"
-                    : "text-[#5c5952] hover:text-[#1a1917]"
+                    ? "bg-[#000000] text-[#e1dde7]"
+                    : "text-[#1f1c24] hover:text-[#000000]"
                 }`}
               >
                 {sev}
@@ -206,7 +212,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
           </div>
 
           {/* Unresolved only toggle */}
-          <label className="flex items-center gap-2 text-xs font-medium text-[#5c5952] cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-xs font-medium text-[#1f1c24] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={unresolvedOnly}
@@ -215,7 +221,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                 setUnresolvedOnly(checked);
                 handleFilterChange(selectedStore, selectedSeverity, checked);
               }}
-              className="rounded border-[#dcd9cf] accent-[#1a1917]"
+              className="rounded border-[#968da3] accent-[#000000]"
             />
             Unresolved only
           </label>
@@ -228,7 +234,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
             placeholder="Search error message or URL..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-8 text-xs border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] placeholder:text-[#68645b] px-3 rounded-lg focus:outline-none focus:border-[#1a1917] font-mono"
+            className="w-full h-8 text-xs border border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] px-3 rounded-lg focus:outline-none focus:border-[#000000] font-mono"
           />
         </div>
       </div>
@@ -236,10 +242,10 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
       {/* Error incident stream */}
       <div className="space-y-3">
         {filteredErrors.length === 0 ? (
-          <div className="border border-[#e4e2da] rounded-xl p-12 text-center bg-[#fdfcf9]">
-            <ShieldCheck className="w-10 h-10 text-[#15803d] mx-auto mb-3" strokeWidth={1.5} />
-            <h2 className="text-sm font-semibold text-[#1a1917]">Zero incidents reported</h2>
-            <p className="text-xs text-[#5c5952] mt-1 max-w-sm mx-auto leading-relaxed">
+          <div className="border border-[#a59cb0] rounded-xl p-12 text-center bg-[#d6d1dc]">
+            <ShieldCheck className="w-10 h-10 text-[#005454] mx-auto mb-3" strokeWidth={1.5} />
+            <h2 className="text-sm font-semibold text-[#000000]">Zero incidents reported</h2>
+            <p className="text-xs text-[#1f1c24] mt-1 max-w-sm mx-auto leading-relaxed">
               Monitored stores are running without unresolved runtime exceptions or checkout failures.
             </p>
           </div>
@@ -252,12 +258,12 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
             return (
               <div
                 key={err.id}
-                className={`border rounded-xl p-4 transition-colors bg-[#fdfcf9] ${
+                className={`border rounded-xl p-4 transition-colors bg-[#d6d1dc] ${
                   err.is_resolved
-                    ? "border-[#e4e2da] opacity-65"
+                    ? "border-[#a59cb0] opacity-65"
                     : isCritical
                     ? "border-[#fecaca] bg-[#fef2f2]/40"
-                    : "border-[#e4e2da]"
+                    : "border-[#a59cb0]"
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -271,7 +277,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                             ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
                             : isWarning
                             ? "bg-[#fef3c7] text-[#92400e] border-[#fde68a]"
-                            : "bg-[#efeee8] text-[#1a1917] border-[#dcd9cf]"
+                            : "bg-[#bbb4c4] text-[#000000] border-[#968da3]"
                         }`}
                       >
                         {isCritical ? (
@@ -283,32 +289,32 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                       </span>
 
                       {/* Store pill */}
-                      <span className="px-2 py-0.5 rounded-md bg-[#efeee8] border border-[#e4e2da] font-mono font-medium text-[11px] text-[#1a1917]">
+                      <span className="px-2 py-0.5 rounded-md bg-[#bbb4c4] border border-[#a59cb0] font-mono font-medium text-[11px] text-[#000000]">
                         {err.store_name || err.store_slug}
                       </span>
 
                       {/* Error type */}
-                      <span className="font-mono text-[11px] text-[#5c5952]">
+                      <span className="font-mono text-[11px] text-[#1f1c24]">
                         [{err.error_type}]
                       </span>
 
                       {/* Timestamp */}
-                      <span className="text-[11px] text-[#68645b] ml-auto sm:ml-0 font-mono tabular-nums">
+                      <span className="text-[11px] text-[#3d3745] ml-auto sm:ml-0 font-mono tabular-nums">
                         {new Date(err.created_at).toLocaleString()}
                       </span>
                     </div>
 
                     {/* Error message */}
-                    <div className="font-mono text-sm font-medium text-[#1a1917] break-words pt-1">
+                    <div className="font-mono text-sm font-medium text-[#000000] break-words pt-1">
                       {err.message}
                     </div>
 
                     {/* URL and User Agent context */}
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#5c5952] font-mono pt-1">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#1f1c24] font-mono pt-1">
                       {err.page_url && (
                         <div className="flex items-center gap-1 truncate max-w-md">
                           <span>URL:</span>
-                          <span className="text-[#1a1917] truncate">{err.page_url}</span>
+                          <span className="text-[#000000] truncate">{err.page_url}</span>
                         </div>
                       )}
                       {err.user_agent && (
@@ -324,7 +330,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                         <button
                           type="button"
                           onClick={() => setExpandedStack((prev) => ({ ...prev, [err.id]: !isExpanded }))}
-                          className="inline-flex items-center gap-1 text-[11px] font-mono text-[#1a1917] font-medium hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] font-mono text-[#000000] font-medium hover:underline"
                         >
                           {isExpanded ? (
                             <>
@@ -339,7 +345,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                           )}
                         </button>
                         {isExpanded && (
-                          <pre className="mt-2 p-3 bg-[#f7f6f2] rounded-lg font-mono text-[11px] text-[#5c5952] overflow-x-auto whitespace-pre-wrap max-h-48 border border-[#e4e2da]">
+                          <pre className="mt-2 p-3 bg-[#c8c2cf] rounded-lg font-mono text-[11px] text-[#1f1c24] overflow-x-auto whitespace-pre-wrap max-h-48 border border-[#a59cb0]">
                             {err.stack_trace}
                           </pre>
                         )}
@@ -350,15 +356,15 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                   {/* Actions */}
                   <div className="sm:text-right shrink-0">
                     {err.is_resolved ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#166534]">
-                        <Check className="w-3.5 h-3.5 text-[#15803d]" strokeWidth={1.5} />
+                      <span className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#005454]">
+                        <Check className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} />
                         Resolved
                       </span>
                     ) : (
                       <button
                         onClick={() => handleResolve(err.id)}
                         disabled={isPending}
-                        className="h-8 px-3 text-xs font-medium border border-[#dcd9cf] bg-[#fdfcf9] rounded-lg hover:bg-[#efeee8] text-[#1a1917] transition-colors"
+                        className="h-8 px-3 text-xs font-medium border border-[#968da3] bg-[#d6d1dc] rounded-lg hover:bg-[#bbb4c4] text-[#000000] transition-colors"
                       >
                         Mark resolved
                       </button>

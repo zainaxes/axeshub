@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { FeedbackHost } from "@/components/ui/feedback";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -145,8 +146,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col antialiased bg-[#f7f6f2] text-[#1a1917]" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col antialiased bg-[#c8c2cf] text-[#000000]" suppressHydrationWarning>
         {children}
+        <FeedbackHost />
       </body>
     </html>
   );

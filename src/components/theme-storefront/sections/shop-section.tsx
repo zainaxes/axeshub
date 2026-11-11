@@ -6,6 +6,7 @@ import { ChevronRight, Layers } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 import { PublicCategory } from "@/lib/types";
+import { ensureAccentContrastOnLight } from "@/lib/theme-engine/contrast";
 
 interface ShopSectionProps {
   sectionId: string;
@@ -41,13 +42,13 @@ export function ShopSection({
             <div
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-4"
               style={{
-                backgroundColor: `${globalSettings.colors.accent}15`,
-                color: globalSettings.colors.accent,
+                backgroundColor: `${ensureAccentContrastOnLight(globalSettings.colors.accent, "#f7f6f2")}15`,
+                color: ensureAccentContrastOnLight(globalSettings.colors.accent, "#f7f6f2"),
               }}
             >
               <span
                 className="w-1.5 h-1.5 rounded-full"
-                style={{ backgroundColor: globalSettings.colors.accent }}
+                style={{ backgroundColor: ensureAccentContrastOnLight(globalSettings.colors.accent, "#f7f6f2") }}
               />
               <span>{bannerText}</span>
             </div>
@@ -92,7 +93,7 @@ export function ShopSection({
           <div>
             <span
               className="text-xs font-medium block mb-1"
-              style={{ color: globalSettings.colors.accent }}
+              style={{ color: ensureAccentContrastOnLight(globalSettings.colors.accent, "#fdfcf9") }}
             >
               Curated selections
             </span>
@@ -118,7 +119,7 @@ export function ShopSection({
             <Link
               href={`/s/${storeSlug}/products`}
               className="mt-3 inline-flex items-center gap-1 text-xs font-medium hover:underline"
-              style={{ color: globalSettings.colors.accent }}
+              style={{ color: ensureAccentContrastOnLight(globalSettings.colors.accent, "#f7f6f2") }}
             >
               <span>Explore all products</span>
               <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />

@@ -45,7 +45,7 @@ export class AxesBuilderErrorBoundary extends React.Component<
           <button
             type="button"
             onClick={this.handleReset}
-            className="px-3 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-semibold hover:bg-neutral-800"
+            className="px-3 py-1.5 rounded-lg bg-[#000000] text-[#e1dde7] text-xs font-semibold hover:bg-neutral-800"
           >
             Reload Editor
           </button>

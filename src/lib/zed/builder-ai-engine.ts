@@ -1,3 +1,8 @@
+import {
+  buildGeminiGenerationConfig,
+  fetchGeminiWithResilience,
+} from "@/lib/ai/gemini-client";
+
 export type ZedBuilderProvider = "gemini" | "anthropic" | "openai" | "openrouter" | "custom";
 
 export type ZedBuilderScope =
@@ -209,29 +214,22 @@ export async function invokeUnconstrainedZedModel(
   }
 
   if (req.provider === "gemini") {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      model
-    )}:generateContent?key=${encodeURIComponent(resolvedApiKey)}`;
-
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const { data } = await fetchGeminiWithResilience({
+      apiKey: resolvedApiKey,
+      modelId: model,
+      buildBody: (candidateModel) => ({
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: userMessage }] }],
-        generationConfig: {
+        generationConfig: buildGeminiGenerationConfig({
+          modelId: candidateModel,
+          reasoningLevel: "low",
           temperature: 0.7,
+          maxOutputTokens: 16384,
           responseMimeType: "application/json",
-        },
+        }),
       }),
     });
 
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Gemini API (${res.status}): ${errText.slice(0, 400)}`);
-    }
-
-    const data = await res.json();
     const text =
       data?.candidates?.[0]?.content?.parts
         ?.map((p: { text?: string }) => p.text || "")

@@ -31,24 +31,24 @@ export function Pagination({ currentPage, pageSize, totalItems }: PaginationProp
   const endItem = Math.min(currentPage * pageSize, totalItems);
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-[#e4e2da] mt-6">
-      <div className="text-xs text-[#68645b] tabular-nums">
-        Showing <span className="font-medium text-[#1a1917]">{startItem}</span> to{" "}
-        <span className="font-medium text-[#1a1917]">{endItem}</span> of{" "}
-        <span className="font-medium text-[#1a1917]">{totalItems}</span> items
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-[#a59cb0] mt-6">
+      <div className="text-xs text-[#3d3745] tabular-nums">
+        Showing <span className="font-medium text-[#000000]">{startItem}</span> to{" "}
+        <span className="font-medium text-[#000000]">{endItem}</span> of{" "}
+        <span className="font-medium text-[#000000]">{totalItems}</span> items
       </div>
 
       <div className="flex items-center gap-2">
         {currentPage > 1 ? (
           <Link
             href={createPageUrl(currentPage - 1)}
-            className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+            className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
           >
             <ChevronLeft className="w-3.5 h-3.5 stroke-[1.5]" />
             <span>Previous</span>
           </Link>
         ) : (
-          <span className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#e4e2da] px-3 text-xs font-medium text-[#68645b]/60 cursor-not-allowed">
+          <span className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#a59cb0] px-3 text-xs font-medium text-[#3d3745]/60 cursor-not-allowed">
             <ChevronLeft className="w-3.5 h-3.5 stroke-[1.5]" />
             <span>Previous</span>
           </span>
@@ -62,14 +62,14 @@ export function Pagination({ currentPage, pageSize, totalItems }: PaginationProp
               return (
                 <div key={p} className="flex items-center">
                   {showEllipsis && (
-                    <span className="px-1 text-xs text-[#68645b]">...</span>
+                    <span className="px-1 text-xs text-[#3d3745]">...</span>
                   )}
                   <Link
                     href={createPageUrl(p)}
                     className={`min-w-8 h-8 inline-flex items-center justify-center rounded-lg px-2 text-xs font-medium transition-colors ${
                       p === currentPage
-                        ? "bg-[#1a1917] text-[#fdfcf9]"
-                        : "border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8]"
+                        ? "bg-[#000000] text-[#e1dde7]"
+                        : "border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4]"
                     }`}
                   >
                     {p}
@@ -82,13 +82,13 @@ export function Pagination({ currentPage, pageSize, totalItems }: PaginationProp
         {currentPage < totalPages ? (
           <Link
             href={createPageUrl(currentPage + 1)}
-            className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+            className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
           >
             <span>Next</span>
             <ChevronRight className="w-3.5 h-3.5 stroke-[1.5]" />
           </Link>
         ) : (
-          <span className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#e4e2da] px-3 text-xs font-medium text-[#68645b]/60 cursor-not-allowed">
+          <span className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#a59cb0] px-3 text-xs font-medium text-[#3d3745]/60 cursor-not-allowed">
             <span>Next</span>
             <ChevronRight className="w-3.5 h-3.5 stroke-[1.5]" />
           </span>

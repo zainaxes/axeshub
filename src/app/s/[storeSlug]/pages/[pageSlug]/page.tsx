@@ -91,8 +91,8 @@ export default async function LiveCmsContentPage({ params }: CmsPageRouteProps) 
       });
       return (
         <div className="min-h-screen flex flex-col">
-          <nav className="w-full border-b border-[#e4e2da] bg-[#fdfcf9] px-4 sm:px-6 h-12 flex items-center justify-between text-xs font-medium text-[#1a1917] sticky top-0 z-40">
-            <Link href={`/s/${store.slug}`} className="font-semibold tracking-tight text-sm text-[#1a1917]">
+          <nav className="w-full border-b border-[#a59cb0] bg-[#d6d1dc] px-4 sm:px-6 h-12 flex items-center justify-between text-xs font-medium text-[#000000] sticky top-0 z-40">
+            <Link href={`/s/${store.slug}`} className="font-semibold tracking-tight text-sm text-[#000000]">
               {store.name}
             </Link>
             <div className="flex items-center gap-4">

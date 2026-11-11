@@ -119,23 +119,23 @@ export default async function OrdersPage(props: {
   }
 
   return (
-    <div className="space-y-6 text-[#1a1917]">
+    <div className="space-y-6 text-[#000000]">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#e4e2da]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#a59cb0]">
         <div>
-          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#1a1917]">
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#000000]">
             Orders
           </h1>
-          <p className="text-xs text-[#68645b] mt-1">
+          <p className="text-xs text-[#3d3745] mt-1">
             Manage fulfillment, courier dispatch, and payment collection
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/orders/abandoned"
-            className="inline-flex items-center gap-2 h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3.5 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors tabular-nums"
+            className="inline-flex items-center gap-2 h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3.5 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors tabular-nums"
           >
-            <Users className="w-3.5 h-3.5 text-[#5c5952] stroke-[1.5]" />
+            <Users className="w-3.5 h-3.5 text-[#1f1c24] stroke-[1.5]" />
             <span>Abandoned checkouts ({abandonedCount ?? 0})</span>
           </Link>
         </div>
@@ -143,41 +143,41 @@ export default async function OrdersPage(props: {
 
       {/* Summary KPI Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-4 flex items-center justify-between">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-4 flex items-center justify-between">
           <div>
-            <div className="text-xs text-[#68645b]">Needs packing</div>
-            <div className="text-2xl font-medium font-mono tabular-nums text-[#1a1917] mt-1">
+            <div className="text-xs text-[#3d3745]">Needs packing</div>
+            <div className="text-2xl font-medium font-mono tabular-nums text-[#000000] mt-1">
               {unfulfilledCount ?? 0}
             </div>
-            <div className="text-xs text-[#5c5952] mt-0.5">Ready for dispatch</div>
+            <div className="text-xs text-[#1f1c24] mt-0.5">Ready for dispatch</div>
           </div>
-          <div className="h-9 w-9 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#5c5952]">
+          <div className="h-9 w-9 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center text-[#1f1c24]">
             <Package className="w-4 h-4 stroke-[1.5]" />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-4 flex items-center justify-between">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-4 flex items-center justify-between">
           <div>
-            <div className="text-xs text-[#68645b]">In transit</div>
-            <div className="text-2xl font-medium font-mono tabular-nums text-[#1a1917] mt-1">
+            <div className="text-xs text-[#3d3745]">In transit</div>
+            <div className="text-2xl font-medium font-mono tabular-nums text-[#000000] mt-1">
               {shippedCount ?? 0}
             </div>
-            <div className="text-xs text-[#5c5952] mt-0.5">Dispatched with courier</div>
+            <div className="text-xs text-[#1f1c24] mt-0.5">Dispatched with courier</div>
           </div>
-          <div className="h-9 w-9 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#5c5952]">
+          <div className="h-9 w-9 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center text-[#1f1c24]">
             <Truck className="w-4 h-4 stroke-[1.5]" />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-4 flex items-center justify-between">
+        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-4 flex items-center justify-between">
           <div>
-            <div className="text-xs text-[#68645b]">Delivered</div>
-            <div className="text-2xl font-medium font-mono tabular-nums text-[#166534] mt-1">
+            <div className="text-xs text-[#3d3745]">Delivered</div>
+            <div className="text-2xl font-medium font-mono tabular-nums text-[#005454] mt-1">
               {deliveredCount ?? 0}
             </div>
-            <div className="text-xs text-[#5c5952] mt-0.5">Completed deliveries</div>
+            <div className="text-xs text-[#1f1c24] mt-0.5">Completed deliveries</div>
           </div>
-          <div className="h-9 w-9 rounded-lg bg-[#ecfdf3] border border-[#bbf7d0] flex items-center justify-center text-[#15803d]">
+          <div className="h-9 w-9 rounded-lg bg-[#c6d4d2] border border-[#8fb3b0] flex items-center justify-center text-[#005454]">
             <CheckCircle2 className="w-4 h-4 stroke-[1.5]" />
           </div>
         </div>
@@ -204,15 +204,15 @@ export default async function OrdersPage(props: {
                 }).toString()}`}
                 className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors tabular-nums ${
                   isActive
-                    ? "bg-[#1a1917] text-[#fdfcf9]"
-                    : "bg-[#efeee8] text-[#5c5952] hover:bg-[#e8e6de] hover:text-[#1a1917]"
+                    ? "bg-[#000000] text-[#e1dde7]"
+                    : "bg-[#bbb4c4] text-[#1f1c24] hover:bg-[#bbb4c4] hover:text-[#000000]"
                 }`}
               >
                 <span>{tab.label}</span>
                 {tab.count !== undefined && (
                   <span
                     className={`font-mono text-[11px] ${
-                      isActive ? "text-[#b0a99d]" : "text-[#68645b]"
+                      isActive ? "text-[#3d3745]" : "text-[#3d3745]"
                     }`}
                   >
                     {tab.count ?? 0}
@@ -229,9 +229,9 @@ export default async function OrdersPage(props: {
             name="q"
             defaultValue={searchParams.q || ""}
             placeholder="Search"
-            className={`w-full h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] pl-3 ${
+            className={`w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] pl-3 ${
               searchParams.q ? "pr-8" : "pr-3"
-            } text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] focus:outline-none`}
+            } text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none`}
           />
           {searchParams.q && (
             <Link
@@ -240,7 +240,7 @@ export default async function OrdersPage(props: {
                   ? `?status=${searchParams.status}`
                   : ""
               }`}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#68645b] hover:text-[#1a1917] p-0.5 rounded"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#3d3745] hover:text-[#000000] p-0.5 rounded"
               title="Clear search"
             >
               <X className="w-3.5 h-3.5 stroke-[1.5]" />
@@ -253,14 +253,14 @@ export default async function OrdersPage(props: {
       </div>
 
       {/* Orders Table */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
         {orderList.length === 0 ? (
           <div className="p-12 text-center space-y-2">
-            <div className="mx-auto w-10 h-10 rounded-lg bg-[#efeee8] border border-[#e4e2da] flex items-center justify-center text-[#68645b]">
+            <div className="mx-auto w-10 h-10 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center text-[#3d3745]">
               <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
             </div>
-            <h2 className="text-sm font-medium text-[#1a1917]">No orders found</h2>
-            <p className="text-xs text-[#68645b] max-w-sm mx-auto">
+            <h2 className="text-sm font-medium text-[#000000]">No orders found</h2>
+            <p className="text-xs text-[#3d3745] max-w-sm mx-auto">
               Incoming customer orders will appear here for packing and courier dispatch.
             </p>
           </div>
@@ -268,7 +268,7 @@ export default async function OrdersPage(props: {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#e4e2da] bg-[#f7f6f2] text-[#68645b] font-medium">
+                <tr className="border-b border-[#a59cb0] bg-[#c8c2cf] text-[#3d3745] font-medium">
                   <th className="py-3 px-4">Order</th>
                   <th className="py-3 px-4">Date</th>
                   <th className="py-3 px-4">Customer</th>
@@ -280,7 +280,7 @@ export default async function OrdersPage(props: {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e4e2da]">
+              <tbody className="divide-y divide-[#a59cb0]">
                 {orderList.map((order) => {
                   const itemCount =
                     order.order_items?.reduce(
@@ -289,29 +289,29 @@ export default async function OrdersPage(props: {
                     ) || 0;
 
                   return (
-                    <tr key={order.id} className="hover:bg-[#f7f6f2] transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-medium text-[#1a1917] tabular-nums">
+                    <tr key={order.id} className="hover:bg-[#c8c2cf] transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-medium text-[#000000] tabular-nums">
                         <Link href={`/dashboard/orders/${order.id}`} className="hover:underline">
                           {order.order_code || `#${order.order_number}`}
                         </Link>
                       </td>
-                      <td className="py-3.5 px-4 text-[#68645b] whitespace-nowrap font-mono tabular-nums">
+                      <td className="py-3.5 px-4 text-[#3d3745] whitespace-nowrap font-mono tabular-nums">
                         {formatDate(order.created_at)}
                       </td>
                       <td className="py-3.5 px-4">
-                        <div className="font-medium text-[#1a1917]">{order.customer_name}</div>
-                        <div className="text-[11px] font-mono text-[#68645b] tabular-nums">
+                        <div className="font-medium text-[#000000]">{order.customer_name}</div>
+                        <div className="text-[11px] font-mono text-[#3d3745] tabular-nums">
                           {order.customer_phone}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-[#1a1917]">{order.city}</td>
-                      <td className="py-3.5 px-4 text-[#5c5952] tabular-nums">
+                      <td className="py-3.5 px-4 text-[#000000]">{order.city}</td>
+                      <td className="py-3.5 px-4 text-[#1f1c24] tabular-nums">
                         {itemCount} {itemCount === 1 ? "item" : "items"}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-mono font-medium text-[#1a1917] whitespace-nowrap tabular-nums">
+                      <td className="py-3.5 px-4 text-right font-mono font-medium text-[#000000] whitespace-nowrap tabular-nums">
                         {CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}
                         {order.discount_amount > 0 && (
-                          <span className="block text-[11px] text-[#68645b] mt-0.5">
+                          <span className="block text-[11px] text-[#3d3745] mt-0.5">
                             Saved {CURRENCY_SYMBOL} {order.discount_amount}
                           </span>
                         )}
@@ -324,13 +324,13 @@ export default async function OrdersPage(props: {
                           </span>
                         )}
                         {order.fulfillment_status === "shipped" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#efeee8] border border-[#e4e2da] px-2 py-0.5 text-[11px] font-medium text-[#1a1917]">
+                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#fef3c7] border border-[#fde68a] px-2 py-0.5 text-[11px] font-medium text-[#92400e]">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#5c5952]" />
                             In transit{order.courier_name ? ` (${order.courier_name})` : ""}
                           </span>
                         )}
                         {order.fulfillment_status === "delivered" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#ecfdf3] border border-[#bbf7d0] px-2 py-0.5 text-[11px] font-medium text-[#166534]">
+                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c6d4d2] border border-[#8fb3b0] px-2 py-0.5 text-[11px] font-medium text-[#005454]">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                             Delivered
                           </span>
@@ -344,11 +344,11 @@ export default async function OrdersPage(props: {
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {order.payment_status === "paid" ? (
-                          <span className="inline-flex items-center rounded-md bg-[#ecfdf3] border border-[#bbf7d0] px-2 py-0.5 text-[11px] font-medium text-[#166534]">
+                          <span className="inline-flex items-center rounded-md bg-[#c6d4d2] border border-[#8fb3b0] px-2 py-0.5 text-[11px] font-medium text-[#005454]">
                             Paid
                           </span>
                         ) : (
-                          <span className="inline-flex items-center rounded-md bg-[#efeee8] border border-[#e4e2da] px-2 py-0.5 text-[11px] font-medium text-[#5c5952]">
+                          <span className="inline-flex items-center rounded-md bg-[#c6d4d2] border border-[#8fb3b0] px-2 py-0.5 text-[11px] font-medium text-[#005454]">
                             COD unpaid
                           </span>
                         )}
@@ -356,10 +356,10 @@ export default async function OrdersPage(props: {
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
                         <Link
                           href={`/dashboard/orders/${order.id}`}
-                          className="inline-flex items-center gap-1 h-7 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] px-2.5 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+                          className="inline-flex items-center gap-1 h-7 rounded-md border border-[#968da3] bg-[#d6d1dc] px-2.5 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
                         >
                           <span>View</span>
-                          <ArrowRight className="w-3 h-3 text-[#68645b] stroke-[1.5]" />
+                          <ArrowRight className="w-3 h-3 text-[#3d3745] stroke-[1.5]" />
                         </Link>
                       </td>
                     </tr>
@@ -372,7 +372,7 @@ export default async function OrdersPage(props: {
       </div>
 
       {filteredCount !== null && filteredCount > PAGE_SIZE && (
-        <div className="flex items-center justify-between pt-2 text-xs text-[#68645b] tabular-nums">
+        <div className="flex items-center justify-between pt-2 text-xs text-[#3d3745] tabular-nums">
           <div>
             Showing {Math.min(from + 1, filteredCount)} to {Math.min(to + 1, filteredCount)} of{" "}
             {filteredCount} orders
@@ -386,10 +386,10 @@ export default async function OrdersPage(props: {
                   : {}),
                 page: String(Math.max(1, page - 1)),
               }).toString()}`}
-              className={`inline-flex items-center justify-center h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center justify-center h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium transition-colors ${
                 page <= 1
-                  ? "pointer-events-none opacity-40 text-[#68645b]"
-                  : "text-[#1a1917] hover:bg-[#efeee8]"
+                  ? "pointer-events-none opacity-40 text-[#3d3745]"
+                  : "text-[#000000] hover:bg-[#bbb4c4]"
               }`}
             >
               Previous
@@ -402,10 +402,10 @@ export default async function OrdersPage(props: {
                   : {}),
                 page: String(page + 1),
               }).toString()}`}
-              className={`inline-flex items-center justify-center h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center justify-center h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium transition-colors ${
                 to + 1 >= filteredCount
-                  ? "pointer-events-none opacity-40 text-[#68645b]"
-                  : "text-[#1a1917] hover:bg-[#efeee8]"
+                  ? "pointer-events-none opacity-40 text-[#3d3745]"
+                  : "text-[#000000] hover:bg-[#bbb4c4]"
               }`}
             >
               Next

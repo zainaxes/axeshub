@@ -106,12 +106,12 @@ export function SettingsNavHeader({
   return (
     <div className="mb-6 space-y-4">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e4e2da]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#a59cb0]">
         <div className="flex items-center gap-3">
           {backHref && (
             <Link
               href={backHref}
-              className="p-1.5 rounded-lg hover:bg-[#efeee8] text-[#5c5952] hover:text-[#1a1917] transition-colors"
+              className="p-1.5 rounded-lg hover:bg-[#bbb4c4] text-[#1f1c24] hover:text-[#000000] transition-colors"
               title="Go back"
               aria-label="Go back"
             >
@@ -119,10 +119,10 @@ export function SettingsNavHeader({
             </Link>
           )}
           <div>
-            <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">
+            <h1 className="text-xl font-semibold tracking-tight text-[#000000]">
               {title}
             </h1>
-            <p className="text-xs text-[#5c5952] mt-0.5">
+            <p className="text-xs text-[#1f1c24] mt-0.5">
               {subtitle}
             </p>
           </div>
@@ -139,7 +139,7 @@ export function SettingsNavHeader({
             id="settings-tab-select"
             value={currentTab.href}
             onChange={(e) => router.push(e.target.value)}
-            className="w-full h-9 appearance-none rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3.5 text-xs font-medium text-[#1a1917] focus:border-[#1a1917] focus:outline-none pr-9"
+            className="w-full h-9 appearance-none rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3.5 text-xs font-medium text-[#000000] focus:border-[#000000] focus:outline-none pr-9"
           >
             {navTabs.map((tab) => (
               <option key={tab.href} value={tab.href}>
@@ -147,14 +147,14 @@ export function SettingsNavHeader({
               </option>
             ))}
           </select>
-          <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#68645b]">
+          <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#3d3745]">
             <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
           </div>
         </div>
       </div>
 
       {/* Desktop Navigation Tabs */}
-      <div className="hidden sm:flex items-center gap-1 overflow-x-auto pb-1 scrollbar-thin border-b border-[#e4e2da]">
+      <div className="hidden sm:flex items-center gap-1 overflow-x-auto pb-1 scrollbar-thin border-b border-[#a59cb0]">
         {navTabs.map((tab) => {
           const isActive = tab.exact
             ? pathname === tab.href
@@ -166,8 +166,8 @@ export function SettingsNavHeader({
               href={tab.href}
               className={`flex items-center gap-2 px-3 py-2 text-xs rounded-t-lg whitespace-nowrap transition-colors border-b-2 -mb-[2px] ${
                 isActive
-                  ? "border-[#1a1917] text-[#1a1917] bg-[#efeee8] font-semibold"
-                  : "border-transparent text-[#5c5952] font-medium hover:text-[#1a1917] hover:bg-[#efeee8]/60"
+                  ? "border-[#000000] text-[#000000] bg-[#bbb4c4] font-semibold"
+                  : "border-transparent text-[#1f1c24] font-medium hover:text-[#000000] hover:bg-[#bbb4c4]/60"
               }`}
             >
               {tab.icon}

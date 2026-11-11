@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { confirmDialog } from "@/components/ui/feedback";
 import {
   X,
   Save,
@@ -90,7 +91,13 @@ export function PolicyRuleModal({
 
   const handleDelete = async () => {
     if (!rule?.id) return;
-    if (!confirm("Are you sure you want to delete this policy rule?")) return;
+    const ok = await confirmDialog({
+      title: "Delete policy rule",
+      message: "Are you sure you want to delete this policy rule?",
+      confirmLabel: "Delete",
+      destructive: true,
+    });
+    if (!ok) return;
 
     setIsDeleting(true);
     try {
@@ -109,13 +116,13 @@ export function PolicyRuleModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161513]/50">
-      <div className="bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg w-full max-w-lg shadow-xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#000000]/50">
+      <div className="bg-[#d6d1dc] border border-[#968da3] rounded-lg w-full max-w-lg shadow-xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e4e2da]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#a59cb0]">
           <div className="flex items-center gap-2">
-            <Sliders className="w-5 h-5 text-[#5c5952]" strokeWidth={1.5} />
-            <h3 className="text-base font-semibold text-[#1a1917]">
+            <Sliders className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />
+            <h3 className="text-base font-semibold text-[#000000]">
               {rule ? "Edit policy rule" : "Add policy rule"}
             </h3>
           </div>
@@ -123,7 +130,7 @@ export function PolicyRuleModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-md text-[#68645b] hover:text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+            className="p-1.5 rounded-md text-[#3d3745] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
           >
             <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
@@ -133,12 +140,12 @@ export function PolicyRuleModal({
           <div
             className={`mx-6 mt-4 p-3 rounded-md text-xs flex items-center gap-2 border ${
               feedback.type === "success"
-                ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+                ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
                 : "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
             }`}
           >
             {feedback.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#15803d]" strokeWidth={1.5} />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
             ) : (
               <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
             )}
@@ -148,22 +155,22 @@ export function PolicyRuleModal({
 
         <div className="p-6 space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#1a1917]">Rule name</label>
+            <label className="text-xs font-medium text-[#000000]">Rule name</label>
             <input
               type="text"
               value={ruleName}
               onChange={(e) => setRuleName(e.target.value)}
               placeholder="e.g. Standard 30-day window"
-              className="w-full px-3 py-2 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
+              className="w-full px-3 py-2 text-xs rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#1a1917]">Rule type</label>
+            <label className="text-xs font-medium text-[#000000]">Rule type</label>
             <select
               value={ruleType}
               onChange={(e) => setRuleType(e.target.value as PolicyRuleType)}
-              className="w-full px-3 py-2 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
+              className="w-full px-3 py-2 text-xs rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
             >
               <option value="return_window">Return window (Days)</option>
               <option value="restocking_fee">Restocking fee</option>
@@ -175,7 +182,7 @@ export function PolicyRuleModal({
 
           {ruleType === "return_window" && (
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#1a1917]">
+              <label className="text-xs font-medium text-[#000000]">
                 Return period window (days)
               </label>
               <input
@@ -184,7 +191,7 @@ export function PolicyRuleModal({
                 max={365}
                 value={windowDays}
                 onChange={(e) => setWindowDays(Number(e.target.value))}
-                className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
+                className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
               />
             </div>
           )}
@@ -192,11 +199,11 @@ export function PolicyRuleModal({
           {(ruleType === "restocking_fee" || ruleType === "return_shipping_fee") && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#1a1917]">Fee mode</label>
+                <label className="text-xs font-medium text-[#000000]">Fee mode</label>
                 <select
                   value={feeType}
                   onChange={(e) => setFeeType(e.target.value as any)}
-                  className="w-full px-3 py-2 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
+              className="w-full px-3 py-2 text-xs rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
                 >
                   <option value="free">Free / Waived</option>
                   <option value="percentage">Percentage (%)</option>
@@ -206,38 +213,38 @@ export function PolicyRuleModal({
 
               {feeType !== "free" && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[#1a1917]">Fee value</label>
+                  <label className="text-xs font-medium text-[#000000]">Fee value</label>
                   <input
                     type="number"
                     min={0}
                     value={feeAmount}
                     onChange={(e) => setFeeAmount(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
+                className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
                   />
                 </div>
               )}
             </div>
           )}
 
-          <div className="space-y-2 pt-2 border-t border-[#e4e2da]">
-            <span className="text-xs font-medium text-[#1a1917]">Mandatory conditions</span>
+          <div className="space-y-2 pt-2 border-t border-[#a59cb0]">
+            <span className="text-xs font-medium text-[#000000]">Mandatory conditions</span>
             <div className="space-y-2">
-              <label className="flex items-center gap-2 text-xs text-[#1a1917] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[#000000] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={requireReceipt}
                   onChange={(e) => setRequireReceipt(e.target.checked)}
-                  className="rounded border-[#dcd9cf] accent-[#1a1917]"
+                  className="rounded border-[#968da3] accent-[#000000]"
                 />
                 <span>Require proof of purchase or order number</span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs text-[#1a1917] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[#000000] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={originalPackaging}
                   onChange={(e) => setOriginalPackaging(e.target.checked)}
-                  className="rounded border-[#dcd9cf] accent-[#1a1917]"
+                  className="rounded border-[#968da3] accent-[#000000]"
                 />
                 <span>Must be unworn and in original manufacturer packaging</span>
               </label>
@@ -247,9 +254,9 @@ export function PolicyRuleModal({
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="rounded border-[#dcd9cf] accent-[#1a1917]"
+                  className="rounded border-[#968da3] accent-[#000000]"
                 />
-                <span className="font-medium text-[#1a1917]">
+                <span className="font-medium text-[#000000]">
                   Rule is active and evaluated during return submissions
                 </span>
               </label>
@@ -258,7 +265,7 @@ export function PolicyRuleModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-[#e4e2da] bg-[#efeee8]/50">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-[#a59cb0] bg-[#bbb4c4]/50">
           {rule?.id ? (
             <button
               type="button"
@@ -277,7 +284,7 @@ export function PolicyRuleModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#e8e6de] transition-colors"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] transition-colors"
             >
               Cancel
             </button>
@@ -285,7 +292,7 @@ export function PolicyRuleModal({
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#1a1917] text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+              className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
             >
               {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} /> : <Save className="w-3.5 h-3.5" strokeWidth={1.5} />}
               Save rule

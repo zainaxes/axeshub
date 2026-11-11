@@ -18,6 +18,7 @@ import { CommerceContext } from "@/lib/theme-engine/bindings";
 import { PublicProduct } from "@/lib/types";
 import { ProductCard } from "../product-card";
 import { LiveTryOnModal } from "../virtual-try-on/live-try-on-modal";
+import { ensureAccentContrastOnLight, ensureDarkBgForWhiteText } from "@/lib/theme-engine/contrast";
 import { Product3DViewer } from "../interactive-3d/product-3d-viewer";
 import { Product360Modal } from "../interactive-3d/product-360-modal";
 import { RotateCw, Box } from "lucide-react";
@@ -276,7 +277,7 @@ export function ProductPageSection({
                     </span>
                     <span
                       className="text-xs font-medium text-white px-2 py-0.5 rounded"
-                      style={{ backgroundColor: globalSettings.colors.saleBadge }}
+                      style={{ backgroundColor: ensureDarkBgForWhiteText(globalSettings.colors.saleBadge) }}
                     >
                       Save {discountPercent}%
                     </span>
@@ -395,17 +396,19 @@ export function ProductPageSection({
                 </button>
               </div>
 
-              {/* Direct WhatsApp Ordering */}
-              <a
-                href={`https://wa.me/${(commerce.store.whatsappNumber || "923215925249").replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                  `Hi, I want to order "${p.name}" (Qty: ${quantity}, Price: PKR ${(p.salePrice || p.price) * quantity}). Please confirm availability.`
-                )}`}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full py-3 px-4 text-xs font-medium text-[#1a1917] bg-[#f7f6f2] hover:bg-[#efeee8] border border-[#dcd9cf] flex items-center justify-center gap-2 rounded-md transition-colors"
-              >
-                Order via WhatsApp concierge
-              </a>
+              {/* Direct WhatsApp Ordering when configured */}
+              {commerce.store.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${commerce.store.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                    `Hi, I want to order "${p.name}" (Qty: ${quantity}, Price: ${commerce.store.currency || "PKR"} ${(p.salePrice || p.price) * quantity}). Please confirm availability.`
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full py-3 px-4 text-xs font-medium text-[#1a1917] bg-[#f7f6f2] hover:bg-[#efeee8] border border-[#dcd9cf] flex items-center justify-center gap-2 rounded-md transition-colors"
+                >
+                  Order via WhatsApp concierge
+                </a>
+              )}
             </div>
 
             {/* Guarantee Strips */}

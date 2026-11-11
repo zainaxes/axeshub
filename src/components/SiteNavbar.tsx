@@ -47,21 +47,21 @@ export default function SiteNavbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#f7f6f2] border-b border-[#e4e2da]">
+    <header className="sticky top-0 z-40 w-full bg-[#c8c2cf] border-b border-[#a59cb0]">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Brand */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 text-[#1a1917] hover:opacity-80 transition-opacity"
+          className="inline-flex items-center gap-2.5 text-[#000000] hover:opacity-80 transition-opacity"
         >
-          <span className="w-7 h-7 rounded-md overflow-hidden border border-[#e4e2da] bg-[#fdfcf9] shrink-0">
+          <span className="w-7 h-7 rounded-md overflow-hidden border border-[#a59cb0] bg-[#d6d1dc] shrink-0">
             <img
               src="/axes-hub-logo.png"
               alt="Axes Hub"
               className="w-full h-full object-cover"
             />
           </span>
-          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#1a1917]">
+          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#000000]">
             Axes Hub
           </span>
         </Link>
@@ -76,8 +76,8 @@ export default function SiteNavbar() {
                 href={item.href}
                 className={`text-sm transition-colors ${
                   active
-                    ? "font-medium text-[#1a1917]"
-                    : "font-normal text-[#5c5952] hover:text-[#1a1917]"
+                    ? "font-medium text-[#000000]"
+                    : "font-normal text-[#1f1c24] hover:text-[#000000]"
                 }`}
               >
                 {item.label}
@@ -90,13 +90,13 @@ export default function SiteNavbar() {
         <div className="hidden md:flex items-center gap-4">
           <Link
             href="/login"
-            className="text-sm font-normal text-[#5c5952] hover:text-[#1a1917] transition-colors"
+            className="text-sm font-normal text-[#1f1c24] hover:text-[#000000] transition-colors"
           >
             Sign in
           </Link>
           <Link
             href="/create-store"
-            className="inline-flex items-center justify-center h-9 px-4 rounded-lg bg-[#1a1917] hover:bg-[#2e2c28] text-[#fdfcf9] text-sm font-medium transition-colors duration-150"
+            className="inline-flex items-center justify-center h-9 px-4 rounded-lg bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] text-sm font-medium transition-colors duration-150"
           >
             Start a store
           </Link>
@@ -108,7 +108,7 @@ export default function SiteNavbar() {
           onClick={() => setIsOpen((v) => !v)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
-          className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917]"
+          className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000]"
         >
           {isOpen ? (
             <X className="w-4 h-4 stroke-[1.5]" />
@@ -120,7 +120,7 @@ export default function SiteNavbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden border-t border-[#e4e2da] bg-[#f7f6f2] px-6 py-4 space-y-1">
+        <div className="md:hidden border-t border-[#a59cb0] bg-[#c8c2cf] px-6 py-4 space-y-1">
           {navLinks.map((item) => {
             const active = pathname === item.href;
             return (
@@ -130,26 +130,26 @@ export default function SiteNavbar() {
                 onClick={() => setIsOpen(false)}
                 className={`flex items-center h-10 px-3 rounded-lg text-sm ${
                   active
-                    ? "bg-[#efeee8] font-medium text-[#1a1917]"
-                    : "text-[#5c5952] hover:bg-[#efeee8] hover:text-[#1a1917]"
+                    ? "bg-[#bbb4c4] font-medium text-[#000000]"
+                    : "text-[#1f1c24] hover:bg-[#bbb4c4] hover:text-[#000000]"
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
-          <div className="pt-3 mt-3 border-t border-[#e4e2da] flex flex-col gap-2">
+          <div className="pt-3 mt-3 border-t border-[#a59cb0] flex flex-col gap-2">
             <Link
               href="/login"
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center h-10 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-sm font-medium text-[#1a1917]"
+              className="flex items-center justify-center h-10 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-sm font-medium text-[#000000]"
             >
               Sign in
             </Link>
             <Link
               href="/create-store"
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center h-10 rounded-lg bg-[#1a1917] text-sm font-medium text-[#fdfcf9]"
+              className="flex items-center justify-center h-10 rounded-lg bg-[#000000] text-sm font-medium text-[#e1dde7]"
             >
               Start a store
             </Link>

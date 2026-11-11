@@ -193,6 +193,7 @@ export async function addPosDevice(name: string, deviceType: "terminal" | "table
   if (!ctx) throw new Error("Unauthorized");
 
   const supabase = await getScopedClient(ctx.isSuperAdmin);
+  const pairingCode = String(crypto.randomInt(100000, 999999));
 
   const { data, error } = await supabase
     .from("pos_devices")
@@ -242,8 +243,15 @@ export async function addPosDevice(name: string, deviceType: "terminal" | "table
     }
   }
 
+  await supabase.from("store_notifications").insert({
+    store_id: ctx.storeId,
+    type: "info",
+    title: `POS Register Registered: ${name}`,
+    message: `Pairing code ${pairingCode.slice(0, 3)} ${pairingCode.slice(3)} issued for ${deviceType} register.`,
+  });
+
   revalidatePath("/dashboard/pos/devices");
-  return { success: true, device };
+  return { success: true, device, pairingCode: `${pairingCode.slice(0, 3)} ${pairingCode.slice(3)}` };
 }
 
 export async function deletePosDevice(deviceId: string) {

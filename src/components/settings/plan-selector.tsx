@@ -83,30 +83,30 @@ export function PlanSelector({
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#166534] bg-[#f0f7f2] border border-[#cfe5d5] rounded-xl">
-          <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#005454] bg-[#c6d4d2] border border-[#8fb3b0] rounded-xl">
+          <CheckCircle2 className="w-4 h-4 text-[#005454] shrink-0" strokeWidth={1.5} />
           <span>{success}</span>
         </div>
       )}
 
       {/* CURRENT PLAN STATE */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 space-y-4">
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-lg bg-[#efeee8] border border-[#e4e2da] text-[#1a1917] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] text-[#000000] flex items-center justify-center shrink-0">
               <CreditCard className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h2 className="text-base font-semibold text-[#1a1917]">
+                <h2 className="text-base font-semibold text-[#000000]">
                   Current plan: {currentPlan.name}
                 </h2>
-                <span className="inline-flex items-center gap-1.5 text-[11px] px-2 py-0.5 rounded-md font-medium border bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] px-2 py-0.5 rounded-md font-medium border bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                   Early Access Free
                 </span>
               </div>
-              <p className="text-xs text-[#5c5952] mt-1 font-mono tabular-nums">
+              <p className="text-xs text-[#1f1c24] mt-1 font-mono tabular-nums">
                 {currentPlan.tagline} · $0 / mo (Standard ${currentPlan.originalPriceMonthly} USD waived during Early Access)
               </p>
             </div>
@@ -117,7 +117,7 @@ export function PlanSelector({
               <button
                 type="button"
                 onClick={() => setShowCancelModal(true)}
-                className="h-8 px-3 text-xs font-medium rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-[#5c5952] hover:text-[#1a1917] transition-colors"
+                className="h-8 px-3 text-xs font-medium rounded-lg border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#1f1c24] hover:text-[#000000] transition-colors"
               >
                 Pause Early Access
               </button>
@@ -126,8 +126,8 @@ export function PlanSelector({
         </div>
 
         {/* Early Access Banner */}
-        <div className="flex items-center gap-3 p-3.5 bg-[#f0f7f2] border border-[#cfe5d5] text-[#166534] rounded-lg text-xs">
-          <Clock className="w-4 h-4 text-[#15803d] shrink-0" strokeWidth={1.5} />
+        <div className="flex items-center gap-3 p-3.5 bg-[#c6d4d2] border border-[#8fb3b0] text-[#005454] rounded-lg text-xs">
+          <Clock className="w-4 h-4 text-[#005454] shrink-0" strokeWidth={1.5} />
           <span className="tabular-nums">
             <strong className="font-semibold">All plans are Free ($0/mo) with Early Access.</strong>{" "}
             Select any tier below to unlock its full capabilities on your storefront at no charge{daysRemaining > 0 ? ` (${daysRemaining} days tracking in current cycle)` : ""}.
@@ -138,8 +138,8 @@ export function PlanSelector({
       {/* PLAN CATALOG TIERS */}
       <div className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-[#1a1917]">Early Access plans — All tiers free</h2>
-          <p className="text-xs text-[#5c5952] mt-0.5">
+          <h2 className="text-base font-semibold text-[#000000]">Early Access plans — All tiers free</h2>
+          <p className="text-xs text-[#1f1c24] mt-0.5">
             Zero subscription cost and zero platform commission during Early Access. Switch tiers anytime.
           </p>
         </div>
@@ -153,49 +153,49 @@ export function PlanSelector({
             return (
               <div
                 key={tierKey}
-                className={`rounded-xl border p-5 flex flex-col justify-between transition-colors relative bg-[#fdfcf9] ${
+                className={`rounded-xl border p-5 flex flex-col justify-between transition-colors relative bg-[#d6d1dc] ${
                   isCurrent
-                    ? "border-[#1a1917] ring-1 ring-[#1a1917]"
+                    ? "border-[#000000] ring-1 ring-[#000000]"
                     : isGrow
                     ? "border-[#15803d] ring-1 ring-[#15803d]/30"
-                    : "border-[#e4e2da] hover:border-[#dcd9cf]"
+                    : "border-[#a59cb0] hover:border-[#968da3]"
                 }`}
               >
                 <div className="space-y-4">
                   {/* Plan Header */}
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <h3 className="text-sm font-semibold text-[#1a1917]">{plan.name}</h3>
+                      <h3 className="text-sm font-semibold text-[#000000]">{plan.name}</h3>
                       {isCurrent ? (
-                        <span className="text-[11px] font-medium text-[#1a1917] bg-[#efeee8] px-2 py-0.5 rounded-md border border-[#dcd9cf]">
+                        <span className="text-[11px] font-medium text-[#000000] bg-[#bbb4c4] px-2 py-0.5 rounded-md border border-[#968da3]">
                           Active
                         </span>
                       ) : isGrow ? (
-                        <span className="text-[11px] font-medium text-[#166534] bg-[#f0f7f2] px-2 py-0.5 rounded-md border border-[#cfe5d5]">
+                        <span className="text-[11px] font-medium text-[#005454] bg-[#c6d4d2] px-2 py-0.5 rounded-md border border-[#8fb3b0]">
                           Recommended
                         </span>
                       ) : null}
                     </div>
-                    <p className="text-xs text-[#5c5952] min-h-[32px] leading-relaxed">{plan.tagline}</p>
+                    <p className="text-xs text-[#1f1c24] min-h-[32px] leading-relaxed">{plan.tagline}</p>
                   </div>
 
                   {/* Pricing Display */}
-                  <div className="pt-3 border-t border-[#e4e2da]">
+                  <div className="pt-3 border-t border-[#a59cb0]">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-xl font-semibold font-mono text-[#166534] tabular-nums">
+                      <span className="text-xl font-semibold font-mono text-[#005454] tabular-nums">
                         $0 Free
                       </span>
-                      <span className="text-xs text-[#5c5952]">/ mo</span>
+                      <span className="text-xs text-[#1f1c24]">/ mo</span>
                     </div>
-                    <div className="text-[11px] text-[#68645b] mt-0.5 font-mono tabular-nums">
+                    <div className="text-[11px] text-[#3d3745] mt-0.5 font-mono tabular-nums">
                       Early Access · <span className="line-through">${plan.originalPriceMonthly} USD/mo</span>
                     </div>
                   </div>
 
                   {/* Feature Checklist */}
-                  <div className="pt-3 border-t border-[#e4e2da] space-y-2 text-xs text-[#1a1917]">
+                  <div className="pt-3 border-t border-[#a59cb0] space-y-2 text-xs text-[#000000]">
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] shrink-0 mt-0.5" strokeWidth={1.5} />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] shrink-0 mt-0.5" strokeWidth={1.5} />
                       <span>
                         <strong className="font-medium">
                           {plan.staffAccountsLimit >= 999
@@ -206,46 +206,46 @@ export function PlanSelector({
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] shrink-0 mt-0.5" strokeWidth={1.5} />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] shrink-0 mt-0.5" strokeWidth={1.5} />
                       <span className="tabular-nums">
                         AI assistant ({(plan.aiTokensPerMonth / 1000).toLocaleString("en-US")}k tokens/mo)
                       </span>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] shrink-0 mt-0.5" strokeWidth={1.5} />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] shrink-0 mt-0.5" strokeWidth={1.5} />
                       <span>Support tier: <strong className="font-medium">{plan.supportTier}</strong></span>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] shrink-0 mt-0.5" strokeWidth={1.5} />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] shrink-0 mt-0.5" strokeWidth={1.5} />
                       <span>Marketing: {plan.marketingChannels}</span>
                     </div>
 
                     {plan.thirdPartyShippingRates && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] shrink-0 mt-0.5" strokeWidth={1.5} />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] shrink-0 mt-0.5" strokeWidth={1.5} />
                         <span>Live third-party shipping rates</span>
                       </div>
                     )}
 
                     {plan.regionTailoring && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] shrink-0 mt-0.5" strokeWidth={1.5} />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] shrink-0 mt-0.5" strokeWidth={1.5} />
                         <span>Region-specific store tailoring</span>
                       </div>
                     )}
 
                     {plan.scheduledLaunchesAndDiscounts && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] shrink-0 mt-0.5" strokeWidth={1.5} />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] shrink-0 mt-0.5" strokeWidth={1.5} />
                         <span>Schedule launches and discounts</span>
                       </div>
                     )}
 
                     {plan.b2bCatalogsLimit > 0 && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] shrink-0 mt-0.5" strokeWidth={1.5} />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] shrink-0 mt-0.5" strokeWidth={1.5} />
                         <span>
                           {plan.b2bCatalogsLimit >= 999
                             ? "Unlimited B2B catalogs"
@@ -256,7 +256,7 @@ export function PlanSelector({
 
                     {plan.customizableCheckout && (
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] shrink-0 mt-0.5" strokeWidth={1.5} />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] shrink-0 mt-0.5" strokeWidth={1.5} />
                         <span>Customizable checkout</span>
                       </div>
                     )}
@@ -271,10 +271,10 @@ export function PlanSelector({
                     onClick={() => handleSelectPlan(tierKey)}
                     className={`w-full h-9 px-3 text-xs font-medium rounded-lg transition-colors ${
                       isCurrent
-                        ? "bg-[#efeee8] text-[#5c5952] border border-[#e4e2da] cursor-default"
+                        ? "bg-[#bbb4c4] text-[#1f1c24] border border-[#a59cb0] cursor-default"
                         : isGrow
-                        ? "bg-[#15803d] hover:bg-[#166534] text-[#fdfcf9]"
-                        : "bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9]"
+                        ? "bg-[#15803d] hover:bg-[#166534] text-[#e1dde7]"
+                        : "bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7]"
                     }`}
                   >
                     {isCurrent ? "Active plan" : `Activate ${plan.name.replace(" — Early Access", "")} ($0 Free)`}
@@ -289,23 +289,23 @@ export function PlanSelector({
       {/* Pause Early Access Modal */}
       {showCancelModal && (
         <div
-          className="fixed inset-0 z-50 bg-[#161513]/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#000000]/50 flex items-center justify-center p-4"
           onClick={() => setShowCancelModal(false)}
         >
           <div
-            className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-6 max-w-md w-full shadow-xl space-y-4"
+            className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl p-6 max-w-md w-full shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-sm font-semibold text-[#1a1917]">Pause store Early Access?</h3>
-            <p className="text-xs text-[#5c5952] leading-relaxed">
+            <h3 className="text-sm font-semibold text-[#000000]">Pause store Early Access?</h3>
+            <p className="text-xs text-[#1f1c24] leading-relaxed">
               Pausing your Early Access plan suspends storefront billing preferences until you reactivate an Early Access tier ($0 Free).
             </p>
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#e4e2da]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
               <button
                 type="button"
                 disabled={cancelling}
                 onClick={() => setShowCancelModal(false)}
-                className="h-8 px-3 text-xs font-medium rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+                className="h-8 px-3 text-xs font-medium rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] transition-colors"
               >
                 Keep active
               </button>
@@ -313,7 +313,7 @@ export function PlanSelector({
                 type="button"
                 disabled={cancelling}
                 onClick={handleCancelTrial}
-                className="h-8 px-4 text-xs font-medium rounded-lg bg-[#991b1b] hover:bg-[#7f1d1d] text-[#fdfcf9] transition-colors"
+                className="h-8 px-4 text-xs font-medium rounded-lg bg-[#991b1b] hover:bg-[#7f1d1d] text-[#e1dde7] transition-colors"
               >
                 {cancelling ? "Updating..." : "Confirm pause"}
               </button>

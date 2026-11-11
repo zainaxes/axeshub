@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check, MessageSquare, Pin, Star, Trash2, X } from "lucide-react";
 import { updateReviewStatus, toggleReviewPinned, replyToReview, deleteReview } from "./actions";
 import type { StoreReview } from "@/lib/types";
+import { confirmDialog } from "@/components/ui/feedback";
 
 interface ReviewManagerProps {
   reviews: StoreReview[];
@@ -36,7 +37,13 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
   }
 
   async function handleDelete(id: string) {
-    if (!confirm("Are you sure you want to permanently delete this customer review?")) return;
+    const ok = await confirmDialog({
+      title: "Delete customer review",
+      message: "Are you sure you want to permanently delete this customer review?",
+      confirmLabel: "Delete",
+      destructive: true,
+    });
+    if (!ok) return;
     await deleteReview(id);
     router.refresh();
   }
@@ -65,8 +72,8 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#1a1917]">Product &amp; store reviews</h1>
-          <p className="text-xs text-[#5c5952] mt-0.5">
+          <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Product &amp; store reviews</h1>
+          <p className="text-xs text-[#1f1c24] mt-0.5">
             Moderate customer feedback, highlight verified buyers, and publish official store responses.
           </p>
         </div>
@@ -74,10 +81,10 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
 
       {/* Metrics strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
-          <div className="text-xs font-medium text-[#5c5952]">Average rating</div>
+        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
+          <div className="text-xs font-medium text-[#1f1c24]">Average rating</div>
           <div className="flex items-center gap-2.5 mt-1">
-            <span className="text-xl font-semibold font-mono text-[#1a1917] tabular-nums">{avgRating} / 5.0</span>
+            <span className="text-xl font-semibold font-mono text-[#000000] tabular-nums">{avgRating} / 5.0</span>
             <div className="flex items-center gap-0.5">
               {[1, 2, 3, 4, 5].map((s) => (
                 <Star
@@ -86,7 +93,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                   className={`w-3.5 h-3.5 ${
                     s <= Math.round(Number(avgRating))
                       ? "fill-[#d97706] text-[#d97706]"
-                      : "fill-[#efeee8] text-[#d6d3c9]"
+                      : "fill-[#bbb4c4] text-[#968da3]"
                   }`}
                 />
               ))}
@@ -94,19 +101,19 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
-          <div className="text-xs font-medium text-[#5c5952]">Total feedback</div>
-          <div className="text-xl font-semibold font-mono text-[#1a1917] mt-1 tabular-nums">{totalReviews} reviews</div>
+        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
+          <div className="text-xs font-medium text-[#1f1c24]">Total feedback</div>
+          <div className="text-xl font-semibold font-mono text-[#000000] mt-1 tabular-nums">{totalReviews} reviews</div>
         </div>
 
-        <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-4">
-          <div className="text-xs font-medium text-[#5c5952]">Verified buyers</div>
-          <div className="text-xl font-semibold font-mono text-[#1a1917] mt-1 tabular-nums">{verifiedCount} verified</div>
+        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
+          <div className="text-xs font-medium text-[#1f1c24]">Verified buyers</div>
+          <div className="text-xl font-semibold font-mono text-[#000000] mt-1 tabular-nums">{verifiedCount} verified</div>
         </div>
       </div>
 
       {/* Filter tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4e2da] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#a59cb0] pb-3">
         <div className="flex items-center gap-1.5">
           {["all", "published", "pending", "rejected"].map((st) => (
             <button
@@ -114,8 +121,8 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
               onClick={() => handleFilter(st, currentRating)}
               className={`h-8 px-3 text-xs font-medium rounded-lg capitalize transition-colors ${
                 currentStatus === st
-                  ? "bg-[#1a1917] text-[#fdfcf9]"
-                  : "bg-[#fdfcf9] text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8] border border-[#dcd9cf]"
+                      ? "fill-[#d97706] text-[#d97706]"
+                  : "bg-[#d6d1dc] text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] border border-[#968da3]"
               }`}
             >
               {st}
@@ -124,11 +131,11 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-[#5c5952] font-medium">Filter by rating</span>
+          <span className="text-xs text-[#1f1c24] font-medium">Filter by rating</span>
           <select
             value={currentRating}
             onChange={(e) => handleFilter(currentStatus, e.target.value)}
-            className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-2.5 text-xs text-[#1a1917] outline-none focus:border-[#1a1917]"
+            className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-2.5 text-xs text-[#000000] outline-none focus:border-[#000000]"
           >
             <option value="all">All stars</option>
             <option value="5">5 stars</option>
@@ -143,9 +150,9 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
       {/* Reviews list */}
       <div className="space-y-3">
         {reviews.length === 0 ? (
-          <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-10 text-center">
-            <h2 className="text-sm font-semibold text-[#1a1917]">No reviews found</h2>
-            <p className="text-xs text-[#5c5952] mt-1.5 max-w-sm mx-auto leading-relaxed">
+          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-10 text-center">
+            <h2 className="text-sm font-semibold text-[#000000]">No reviews found</h2>
+            <p className="text-xs text-[#1f1c24] mt-1.5 max-w-sm mx-auto leading-relaxed">
               Customer reviews submitted on your storefront appear here for verification and response.
             </p>
           </div>
@@ -154,19 +161,19 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
             <div
               key={rev.id}
               className={`rounded-xl border p-4 transition-colors ${
-                rev.is_pinned ? "border-[#d97706]/50 bg-[#fefce8]/40" : "border-[#e4e2da] bg-[#fdfcf9]"
+                rev.is_pinned ? "border-[#d97706]/50 bg-[#fefce8]/40" : "border-[#a59cb0] bg-[#d6d1dc]"
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-medium text-xs text-[#1a1917]">{rev.customer_name}</span>
+                    <span className="font-medium text-xs text-[#000000]">{rev.customer_name}</span>
                     {rev.customer_city && (
-                      <span className="text-[11px] text-[#5c5952]">({rev.customer_city})</span>
+                      <span className="text-[11px] text-[#1f1c24]">({rev.customer_city})</span>
                     )}
                     {rev.is_verified_buyer && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#f0f7f2] px-2 py-0.5 text-[11px] font-medium text-[#166534] border border-[#cfe5d5]">
-                        <Check className="w-3 h-3 text-[#15803d]" strokeWidth={1.5} />
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#c6d4d2] px-2 py-0.5 text-[11px] font-medium text-[#005454] border border-[#8fb3b0]">
+                        <Check className="w-3 h-3 text-[#005454]" strokeWidth={1.5} />
                         Verified buyer
                       </span>
                     )}
@@ -175,7 +182,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                         Pinned feature
                       </span>
                     )}
-                    <span className="text-[11px] text-[#68645b] tabular-nums">
+                    <span className="text-[11px] text-[#3d3745] tabular-nums">
                       {new Date(rev.created_at).toLocaleDateString()}
                     </span>
                   </div>
@@ -190,31 +197,31 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                           className={`w-3 h-3 ${
                             s <= rev.rating
                               ? "fill-[#d97706] text-[#d97706]"
-                              : "fill-[#efeee8] text-[#d6d3c9]"
+                              : "fill-[#bbb4c4] text-[#968da3]"
                           }`}
                         />
                       ))}
                     </div>
                     {rev.product?.name && (
-                      <span className="text-[11px] text-[#5c5952]">
-                        Product: <span className="font-medium text-[#1a1917]">{rev.product.name}</span>
+                      <span className="text-[11px] text-[#1f1c24]">
+                        Product: <span className="font-medium text-[#000000]">{rev.product.name}</span>
                       </span>
                     )}
                   </div>
 
                   {/* Content */}
                   <div className="pt-1">
-                    <div className="text-xs font-semibold text-[#1a1917]">{rev.subject}</div>
-                    <p className="text-xs text-[#5c5952] mt-0.5 leading-relaxed">{rev.comment}</p>
+                    <div className="text-xs font-semibold text-[#000000]">{rev.subject}</div>
+                    <p className="text-xs text-[#1f1c24] mt-0.5 leading-relaxed">{rev.comment}</p>
                   </div>
 
                   {/* Merchant reply */}
                   {rev.merchant_reply && (
-                    <div className="mt-2.5 rounded-lg border border-[#e4e2da] bg-[#f7f6f2] p-3 text-xs text-[#1a1917]">
-                      <div className="font-medium text-[#1a1917] text-[11px] mb-0.5">
+                    <div className="mt-2.5 rounded-lg border border-[#a59cb0] bg-[#c8c2cf] p-3 text-xs text-[#000000]">
+                      <div className="font-medium text-[#000000] text-[11px] mb-0.5">
                         Official store response
                       </div>
-                      <p className="text-[11px] text-[#5c5952] leading-relaxed">{rev.merchant_reply}</p>
+                      <p className="text-[11px] text-[#1f1c24] leading-relaxed">{rev.merchant_reply}</p>
                     </div>
                   )}
                 </div>
@@ -228,7 +235,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                     className={`p-1.5 rounded-lg border text-xs transition-colors ${
                       rev.is_pinned
                         ? "bg-[#fef3c7] text-[#92400e] border-[#fde68a]"
-                        : "bg-[#fdfcf9] text-[#5c5952] border-[#dcd9cf] hover:bg-[#efeee8] hover:text-[#1a1917]"
+                        : "bg-[#d6d1dc] text-[#1f1c24] border-[#968da3] hover:bg-[#bbb4c4] hover:text-[#000000]"
                     }`}
                   >
                     <Pin className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -239,7 +246,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                       setReplyModalId(rev.id);
                       setReplyText(rev.merchant_reply || "");
                     }}
-                    className="p-1.5 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] text-[#5c5952] hover:bg-[#efeee8] hover:text-[#1a1917] text-xs transition-colors"
+                    className="p-1.5 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#1f1c24] hover:bg-[#bbb4c4] hover:text-[#000000] text-xs transition-colors"
                     title="Reply to review"
                     aria-label="Reply to review"
                   >
@@ -251,7 +258,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                     onChange={(e) =>
                       handleStatusChange(rev.id, e.target.value as "published" | "pending" | "rejected")
                     }
-                    className="h-7 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-2 text-xs text-[#1a1917] font-medium outline-none focus:border-[#1a1917]"
+                    className="h-7 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-2 text-xs text-[#000000] font-medium outline-none focus:border-[#000000]"
                   >
                     <option value="published">Published</option>
                     <option value="pending">Pending</option>
@@ -260,7 +267,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
 
                   <button
                     onClick={() => handleDelete(rev.id)}
-                    className="p-1.5 rounded-lg text-[#68645b] hover:text-[#991b1b] hover:bg-[#fef2f2] transition-colors"
+                    className="p-1.5 rounded-lg text-[#3d3745] hover:text-[#991b1b] hover:bg-[#fef2f2] transition-colors"
                     title="Delete review"
                     aria-label="Delete review"
                   >
@@ -276,20 +283,20 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
       {/* Reply modal */}
       {replyModalId && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4"
           onClick={() => setReplyModalId(null)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-6 shadow-xl space-y-4"
+            className="w-full max-w-md rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#e4e2da] pb-3">
-              <h3 className="text-sm font-semibold text-[#1a1917]">Merchant response</h3>
+            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+              <h3 className="text-sm font-semibold text-[#000000]">Merchant response</h3>
               <button
                 type="button"
                 onClick={() => setReplyModalId(null)}
                 aria-label="Close modal"
-                className="text-[#5c5952] hover:text-[#1a1917] p-1 rounded-md hover:bg-[#efeee8] transition-colors"
+                className="text-[#1f1c24] hover:text-[#000000] p-1 rounded-md hover:bg-[#bbb4c4] transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -297,29 +304,29 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
 
             <form onSubmit={handleSendReply} className="space-y-4 text-xs">
               <div>
-                <label className="block font-medium text-[#1a1917] mb-1.5">Public reply</label>
+                <label className="block font-medium text-[#000000] mb-1.5">Public reply</label>
                 <textarea
                   rows={4}
                   required
                   placeholder="Thank you for your feedback. We appreciate your order..."
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
-                  className="w-full rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] p-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] outline-none"
+                  className="w-full rounded-lg border border-[#968da3] bg-[#d6d1dc] p-3 text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#e4e2da] pt-3">
+              <div className="flex items-center justify-end gap-2 border-t border-[#a59cb0] pt-3">
                 <button
                   type="button"
                   onClick={() => setReplyModalId(null)}
-                  className="h-8 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] px-3 text-xs font-medium text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+                  className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2c2a27] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Publish reply"}
                 </button>

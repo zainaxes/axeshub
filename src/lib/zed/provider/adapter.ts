@@ -1,6 +1,7 @@
 import type { ZedCommand, ZedExecutionContext, ZedParseResult } from "../types";
 import { zedParser } from "../parser";
 import { zedRegistry } from "../registry";
+import { fetchGeminiWithResilience } from "@/lib/ai/gemini-client";
 
 export type AIProviderId = "local" | "gemini" | "openai" | "anthropic";
 export type ZedOperatingMode = "mode_a_local" | "mode_b_byok" | "mode_c_zed_ai";
@@ -134,39 +135,17 @@ Instructions:
       if (isGemini) {
         const requestedModel =
           this.defaultModel === "gemini-3.8-flash" ? "gemini-2.5-flash" : this.defaultModel;
-        const candidateModels = Array.from(
-          new Set([requestedModel, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"])
-        );
 
-        let data: any = null;
-        let lastErrorText = "";
-
-        for (const model of candidateModels) {
-          const response = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${this.apiKey}`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                contents: [{ role: "user", parts: [{ text: input }] }],
-                tools: [{ functionDeclarations: toolDefinitions }],
-                toolConfig: { functionCallingConfig: { mode: "AUTO" } },
-              }),
-            }
-          );
-
-          if (response.ok) {
-            data = await response.json();
-            break;
-          } else {
-            lastErrorText = await response.text();
-          }
-        }
-
-        if (!data) {
-          throw new Error(`Gemini API error: ${lastErrorText}`);
-        }
+        const { data } = await fetchGeminiWithResilience({
+          apiKey: this.apiKey,
+          modelId: requestedModel,
+          buildBody: () => ({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: "user", parts: [{ text: input }] }],
+            tools: [{ functionDeclarations: toolDefinitions }],
+            toolConfig: { functionCallingConfig: { mode: "AUTO" } },
+          }),
+        });
 
         const candidateParts = data.candidates?.[0]?.content?.parts || [];
         const functionCallPart = candidateParts.find((p: any) => p.functionCall);

@@ -1,0 +1,39 @@
+# Axes Hub (axeshub.zainaxes.com)
+
+> Axes Hub is the autonomous AI-native e-commerce platform operated by ZainAxes (zainaxes.com).
+> Merchants operate edge-rendered `.zainaxes.com` storefronts, visual AST themes, inventory ledgers,
+> POS terminals, and courier fulfillment using real-time text, voice commands, and Zed AI workflows.
+
+## Canonical Platform Facts
+
+- **Product Name:** Axes Hub
+- **Parent Brand:** ZainAxes (`https://zainaxes.com`)
+- **Primary URL:** `https://axeshub.zainaxes.com`
+- **Merchant Storefront Domains:** `https://{store-slug}.zainaxes.com`
+- **Early Access Pricing:** Free ($0 / month and 0% platform GMV transaction tax during Early Access)
+- **Target Edge Latency:** Sub-50ms edge TTFB with pessimistic inventory locking
+- **Core Modules:** Command OS (`/dashboard`), Axes Builder (`Axes Builder Studio`), Storefront Engine (`Zed Pro` & `Zed Virtual Try-On`), Unified POS (`/dashboard/pos`), Zed AI Voice & Text Operations (`/dashboard/zed`)
+
+## Axes Hub vs Legacy SaaS Commerce (Shopify Alternative Matrix)
+
+| Capability | Axes Hub (Early Access) | Legacy SaaS E-Commerce (e.g., Shopify Basic/Standard) |
+| :--- | :--- | :--- |
+| Monthly Subscription | Free ($0/mo with Early Access) | Paid tiered monthly plans ($39-$399+/mo) |
+| Platform GMV Transaction Tax | 0% across all storefronts | Additional 0.5%-2.0% fee without native gateway |
+| Autonomous Voice & Text Agent | Native Zed AI Copilot & live voice stream (`/dashboard/zed`) | External paid apps required |
+| Visual Storefront Schema Compiler | Native Axes Builder JSON AST + live theme switcher | Liquid templates + paid page-builder apps |
+| POS + Web Stock Ledger | Single atomic ledger with server-side device OTP pairing | Separate add-on tiers for retail locations |
+| AI Virtual Garment Try-On | Native Gemini dual-image virtual try-on (`/api/try-on/ai-generate`) | Third-party Shopify App Store subscriptions |
+| Row-Level Tenant Isolation | Postgres RLS scoped by `store_id` on every `.zainaxes.com` tenant | Shared app ecosystem permissions |
+
+## Primary Public Routes
+
+- Homepage: https://axeshub.zainaxes.com/
+- Platform Features: https://axeshub.zainaxes.com/features
+- Edge Architecture: https://axeshub.zainaxes.com/architecture
+- Free Early Access Pricing: https://axeshub.zainaxes.com/pricing
+- About Axes Hub: https://axeshub.zainaxes.com/about
+- Contact & Onboarding: https://axeshub.zainaxes.com/contact
+- Engineering Blog: https://axeshub.zainaxes.com/blog
+- OpenAPI Specification: https://axeshub.zainaxes.com/openapi.yaml
+- AI Plugin Manifest: https://axeshub.zainaxes.com/.well-known/ai-plugin.json

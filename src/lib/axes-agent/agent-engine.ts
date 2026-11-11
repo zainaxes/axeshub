@@ -1,6 +1,10 @@
 import { zedParser } from "@/lib/zed/parser";
 import { checkCommandPermissions } from "@/lib/zed/permissions";
 import { logZedMutation } from "@/lib/zed/audit";
+import {
+  buildGeminiGenerationConfig,
+  fetchGeminiWithResilience,
+} from "@/lib/ai/gemini-client";
 import type { ZedCommand, ZedExecutionContext, ZedToolResult } from "@/lib/zed/types";
 import {
   getAllAxesAgentCommands,
@@ -366,6 +370,7 @@ async function callModelTurn(params: {
   providerId: AxesAgentProviderId;
   apiKey: string;
   modelId: string;
+  fallbackModels?: string[];
   customBaseUrl?: string;
   reasoningLevel: AxesReasoningLevel;
   systemPrompt: string;
@@ -380,6 +385,7 @@ async function callModelTurn(params: {
     providerId,
     apiKey,
     modelId,
+    fallbackModels,
     customBaseUrl,
     reasoningLevel,
     systemPrompt,
@@ -388,25 +394,11 @@ async function callModelTurn(params: {
   } = params;
 
   if (providerId === "gemini") {
-    const thinkingBudget =
-      reasoningLevel === "high" ? 8192 : reasoningLevel === "medium" ? 2048 : 0;
-
-    const generationConfig: Record<string, any> = {
-      temperature: reasoningLevel === "high" ? 0.5 : 0.7,
-      maxOutputTokens: 16384,
-    };
-    if (/2\.5|3\./.test(modelId)) {
-      generationConfig.thinkingConfig = { thinkingBudget };
-    }
-
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      modelId
-    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const { data } = await fetchGeminiWithResilience({
+      apiKey,
+      modelId,
+      fallbackModels,
+      buildBody: (candidateModel) => ({
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: messages,
         tools: [
@@ -418,16 +410,14 @@ async function callModelTurn(params: {
             })),
           },
         ],
-        generationConfig,
+        generationConfig: buildGeminiGenerationConfig({
+          modelId: candidateModel,
+          reasoningLevel,
+          maxOutputTokens: 16384,
+        }),
       }),
     });
 
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Gemini API error (${res.status}): ${errText.slice(0, 350)}`);
-    }
-
-    const data = await res.json();
     const parts: any[] = data?.candidates?.[0]?.content?.parts || [];
     const textParts: string[] = [];
     const toolCalls: Array<{ id: string; name: string; args: Record<string, any> }> = [];
@@ -804,6 +794,7 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
         providerId: creds.providerId,
         apiKey: creds.apiKey,
         modelId,
+        fallbackModels: (creds.settings.availableModels || []).map((m) => m.id),
         customBaseUrl: creds.customBaseUrl,
         reasoningLevel,
         systemPrompt,

@@ -30,45 +30,37 @@
 }
 
 :root {
-  /* Axes Hub Official Website Palette (#c8c2cf primary, #101214, #000000, #ffffff, #f3f3f3, #006b6b) */
+  /* Unified Axes Hub Palette (#c8c2cf primary + shade scale + #000000 text) */
   --brand-primary: #c8c2cf;
   --background: #c8c2cf;
-  --foreground: #101214;
-  --surface: #f3f3f3;
-  --surface-raised: #e6e2ec;
-  --muted: #f3f3f3;
-  --muted-foreground: #65626a;
-  --text-secondary: #4e4b52;
-  --border: rgba(16, 18, 20, 0.12);
-  --border-strong: #101214;
-  --input: rgba(16, 18, 20, 0.18);
-  --primary: #101214;
-  --primary-foreground: #ffffff;
-  --secondary: #f3f3f3;
-  --secondary-foreground: #101214;
-  --destructive: #b91c1c;
-  --destructive-foreground: #ffffff;
+  --foreground: #000000;
+  --surface: #d6d1dc;
+  --surface-raised: #e1dde7;
+  --surface-subdued: #bbb4c4;
+  --surface-deep: #ada4b8;
+  --muted: #bbb4c4;
+  --muted-foreground: #3d3745;
+  --text-secondary: #1f1c24;
+  --border: rgba(0, 0, 0, 0.14);
+  --border-strong: #000000;
+  --input: rgba(0, 0, 0, 0.2);
+  --primary: #000000;
+  --primary-foreground: #e1dde7;
+  --secondary: #bbb4c4;
+  --secondary-foreground: #000000;
+  --destructive: #991b1b;
+  --destructive-foreground: #e1dde7;
   --accent: #006b6b;
-  --accent-foreground: #ffffff;
-  --card: #ffffff;
-  --card-foreground: #101214;
-  --popover: #ffffff;
-  --popover-foreground: #101214;
-  --ring: #101214;
+  --accent-foreground: #e1dde7;
+  --card: #d6d1dc;
+  --card-foreground: #000000;
+  --popover: #e1dde7;
+  --popover-foreground: #000000;
+  --ring: #000000;
   --success: #006b6b;
-  --success-foreground: #ffffff;
-  --warning: #b45309;
-  --warning-foreground: #ffffff;
-
-  /* Brand Dark Surfaces */
-  --obsidian-deep: #000000;
-  --obsidian-bg: #101214;
-  --obsidian-card: #16191c;
-  --obsidian-raised: #1e2125;
-  --obsidian-border: rgba(200, 194, 207, 0.16);
-  --obsidian-text: #ffffff;
-  --obsidian-secondary: #c8c2cf;
-  --obsidian-muted: #9b989f;
+  --success-foreground: #e1dde7;
+  --warning: #92400e;
+  --warning-foreground: #e1dde7;
 
   /* Unified Motion */
   --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);

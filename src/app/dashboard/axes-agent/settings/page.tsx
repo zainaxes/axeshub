@@ -18,7 +18,7 @@ export default async function AxesAgentSettingsPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div className="border-b border-black/10 pb-4">
-        <h1 className="text-xl font-semibold tracking-tight text-[#101214]">
+        <h1 className="text-xl font-semibold tracking-tight text-[#000000]">
           Axes Agent Settings
         </h1>
       </div>

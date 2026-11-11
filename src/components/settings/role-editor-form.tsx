@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { confirmDialog } from "@/components/ui/feedback";
 import {
   createStoreRole,
   updateStoreRole,
@@ -211,7 +212,13 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
 
   async function handleDelete() {
     if (!initialRole) return;
-    if (!confirm(`Are you sure you want to permanently delete role "${initialRole.name}"?`)) return;
+    const ok = await confirmDialog({
+      title: "Delete store role",
+      message: `Are you sure you want to permanently delete role "${initialRole.name}"?`,
+      confirmLabel: "Delete role",
+      destructive: true,
+    });
+    if (!ok) return;
 
     setDeleting(true);
     const result = await deleteStoreRole(initialRole.id);
@@ -237,17 +244,17 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-[#166534] bg-[#f0f7f2] border border-[#cfe5d5] rounded-lg">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#15803d]" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-sm text-[#005454] bg-[#c6d4d2] border border-[#8fb3b0] rounded-lg">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
           <span>{success}</span>
         </div>
       )}
 
       {/* ROLE METADATA CARD */}
-      <div className="rounded-lg border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
+      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-[#1a1917]">Role details</h2>
-          <p className="text-xs text-[#5c5952]">
+          <h2 className="text-base font-semibold text-[#000000]">Role details</h2>
+          <p className="text-xs text-[#1f1c24]">
             Define role name, descriptive summary, target platform scope, and manager approval rights.
           </p>
         </div>
@@ -256,10 +263,10 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
           {/* Role Name */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-medium text-[#1a1917]">
+              <label className="text-xs font-medium text-[#000000]">
                 Role name <span className="text-[#991b1b]">*</span>
               </label>
-              <span className="text-[11px] text-[#68645b] font-mono tabular-nums">{name.length} / 50</span>
+              <span className="text-[11px] text-[#3d3745] font-mono tabular-nums">{name.length} / 50</span>
             </div>
             <input
               type="text"
@@ -268,17 +275,17 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Senior Merchandiser"
-              className="w-full px-3 py-2 text-sm rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
+              className="w-full px-3 py-2 text-sm rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
             />
           </div>
 
           {/* Role Description */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-medium text-[#1a1917]">
+              <label className="text-xs font-medium text-[#000000]">
                 Description
               </label>
-              <span className="text-[11px] text-[#68645b] font-mono tabular-nums">{description.length} / 250</span>
+              <span className="text-[11px] text-[#3d3745] font-mono tabular-nums">{description.length} / 250</span>
             </div>
             <textarea
               rows={2}
@@ -286,13 +293,13 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Summarize the staff responsibilities and operational boundaries..."
-              className="w-full px-3 py-2 text-sm rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
+              className="w-full px-3 py-2 text-sm rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
             />
           </div>
 
           {/* Scope Selector */}
           <div>
-            <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
+            <label className="block text-xs font-medium text-[#000000] mb-1.5">
               Scope
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -300,19 +307,19 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                 {
                   id: "point_of_sale" as RoleScope,
                   label: "Point of Sale",
-                  icon: <Smartphone className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />,
+                  icon: <Smartphone className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />,
                   desc: "Restricted to physical store registers and floor devices.",
                 },
                 {
                   id: "store" as RoleScope,
                   label: "Store",
-                  icon: <Store className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />,
+                  icon: <Store className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />,
                   desc: "Online store products, discounts, and orders.",
                 },
                 {
                   id: "organization" as RoleScope,
                   label: "Organization",
-                  icon: <Building className="w-4 h-4 text-[#5c5952]" strokeWidth={1.5} />,
+                  icon: <Building className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />,
                   desc: "Across all locations, apps, and administrative channels.",
                 },
               ].map((item) => (
@@ -320,8 +327,8 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                   key={item.id}
                   className={`p-3 rounded-md border cursor-pointer flex flex-col justify-between transition-colors ${
                     scope === item.id
-                      ? "border-[#1a1917] bg-[#efeee8] text-[#1a1917]"
-                      : "border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#f7f6f2] text-[#1a1917]"
+                      ? "border-[#000000] bg-[#bbb4c4] text-[#000000]"
+                      : "border-[#968da3] bg-[#d6d1dc] hover:bg-[#c8c2cf] text-[#000000]"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -334,22 +341,22 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                       name="role_scope"
                       checked={scope === item.id}
                       onChange={() => setScope(item.id)}
-                      className="accent-[#1a1917]"
+                      className="accent-[#000000]"
                     />
                   </div>
-                  <span className="text-[11px] text-[#5c5952]">{item.desc}</span>
+                  <span className="text-[11px] text-[#1f1c24]">{item.desc}</span>
                 </label>
               ))}
             </div>
           </div>
 
           {/* Grant Manager Approval Toggle */}
-          <div className="p-3.5 rounded-md border border-[#e4e2da] bg-[#f7f6f2] flex items-start justify-between gap-3">
+          <div className="p-3.5 rounded-md border border-[#a59cb0] bg-[#c8c2cf] flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-semibold text-[#1a1917] block">
+              <span className="text-xs font-semibold text-[#000000] block">
                 Grant manager approval
               </span>
-              <p className="text-xs text-[#5c5952] mt-0.5">
+              <p className="text-xs text-[#1f1c24] mt-0.5">
                 Allows staff with this role to override and approve actions that require manager approval, such as unverified returns, cash kicks, or policy overrides.
               </p>
             </div>
@@ -357,23 +364,23 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
               type="checkbox"
               checked={grantManagerApproval}
               onChange={(e) => setGrantManagerApproval(e.target.checked)}
-              className="mt-1 rounded border-[#dcd9cf] accent-[#1a1917] w-4 h-4 cursor-pointer"
+              className="mt-1 rounded border-[#968da3] accent-[#000000] w-4 h-4 cursor-pointer"
             />
           </div>
         </div>
       </div>
 
       {/* PERMISSION SELECTION ENGINE */}
-      <div className="rounded-lg border border-[#e4e2da] bg-[#fdfcf9] p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e4e2da]">
+      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#a59cb0]">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-semibold text-[#1a1917]">Permissions</h2>
-              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-[#efeee8] text-[#1a1917] border border-[#dcd9cf] tabular-nums">
+              <h2 className="text-base font-semibold text-[#000000]">Permissions</h2>
+              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-[#bbb4c4] text-[#000000] border border-[#968da3] tabular-nums">
                 {totalSelected} selected
               </span>
             </div>
-            <p className="text-xs text-[#5c5952] mt-0.5">
+              <p className="text-xs text-[#1f1c24] mt-0.5">
               Select granular parent groups and child functions. Toggle manager approval per action.
             </p>
           </div>
@@ -383,29 +390,29 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
             <button
               type="button"
               onClick={handleSelectAll}
-              className="px-2.5 py-1 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-[#1a1917] transition-colors"
+              className="px-2.5 py-1 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#000000] transition-colors"
             >
               Select all
             </button>
             <button
               type="button"
               onClick={handleDeselectAll}
-              className="px-2.5 py-1 rounded-md border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-[#5c5952] transition-colors"
+              className="px-2.5 py-1 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#000000] transition-colors"
             >
               Deselect all
             </button>
-            <span className="text-[#dcd9cf]">|</span>
+            <span className="text-[#968da3]">|</span>
             <button
               type="button"
               onClick={handleExpandAll}
-              className="text-[#5c5952] hover:text-[#1a1917]"
+              className="text-[#1f1c24] hover:text-[#000000]"
             >
               Expand all
             </button>
             <button
               type="button"
               onClick={handleCollapseAll}
-              className="text-[#5c5952] hover:text-[#1a1917]"
+              className="text-[#1f1c24] hover:text-[#000000]"
             >
               Collapse all
             </button>
@@ -414,13 +421,13 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
 
         {/* Search Permissions */}
         <div className="relative">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#68645b]" strokeWidth={1.5} />
+          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#3d3745]" strokeWidth={1.5} />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search permissions by keyword..."
-            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
+            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
           />
         </div>
 
@@ -436,10 +443,10 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
             return (
               <div
                 key={group.id}
-                className="rounded-md border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden"
+                className="rounded-md border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden"
               >
                 {/* Group Header */}
-                <div className="p-3 bg-[#efeee8]/70 flex items-center justify-between gap-3 select-none">
+                <div className="p-3 bg-[#bbb4c4]/70 flex items-center justify-between gap-3 select-none">
                   <div
                     className="flex items-center gap-2.5 flex-1 cursor-pointer"
                     onClick={() =>
@@ -449,17 +456,17 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                       }))
                     }
                   >
-                    <button type="button" className="text-[#68645b]">
+                    <button type="button" className="text-[#3d3745]">
                       {isExpanded ? (
                         <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
                       ) : (
                         <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
                       )}
                     </button>
-                    <span className="text-xs font-semibold text-[#1a1917]">
+                    <span className="text-xs font-semibold text-[#000000]">
                       {group.name}
                     </span>
-                    <span className="text-[11px] font-medium text-[#5c5952] font-mono tabular-nums">
+                    <span className="text-[11px] font-medium text-[#1f1c24] font-mono tabular-nums">
                       {selectedInGroup}/{group.permissions.length} visible selected
                     </span>
                   </div>
@@ -467,7 +474,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                   <button
                     type="button"
                     onClick={() => toggleGroupSelectAll(group.id)}
-                    className="text-[11px] font-medium text-[#1a1917] hover:underline"
+                    className="text-[11px] font-medium text-[#000000] hover:underline"
                   >
                     {allInGroupSelected ? "Deselect group" : "Select all"}
                   </button>
@@ -475,7 +482,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
 
                 {/* Group Child Permissions */}
                 {isExpanded && (
-                  <div className="p-3 divide-y divide-[#e4e2da] space-y-2">
+                  <div className="p-3 divide-y divide-[#a59cb0] space-y-2">
                     {group.permissions.map((perm) => {
                       const isSelected = selectedPermissions[perm.key]?.selected ?? false;
                       const requiresApproval =
@@ -491,13 +498,13 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                               type="checkbox"
                               checked={isSelected}
                               onChange={() => togglePermission(perm.key)}
-                              className="mt-0.5 rounded border-[#dcd9cf] accent-[#1a1917] w-4 h-4"
+                              className="mt-0.5 rounded border-[#968da3] accent-[#000000] w-4 h-4"
                             />
                             <div>
-                              <span className="text-xs font-semibold text-[#1a1917] block">
+              <span className="text-xs font-semibold text-[#000000] block">
                                 {perm.label}
                               </span>
-                              <span className="text-[11px] text-[#5c5952]">
+                              <span className="text-[11px] text-[#1f1c24]">
                                 {perm.description}
                               </span>
                             </div>
@@ -505,13 +512,13 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
 
                           {/* Per-permission Manager Approval Switch */}
                           {perm.requiresManagerApprovalSupported && (
-                            <label className="flex items-center gap-2 text-[11px] text-[#5c5952] self-end sm:self-center cursor-pointer shrink-0">
+                            <label className="flex items-center gap-2 text-[11px] text-[#1f1c24] self-end sm:self-center cursor-pointer shrink-0">
                               <span>Manager approval required</span>
                               <input
                                 type="checkbox"
                                 checked={requiresApproval}
                                 onChange={() => toggleApproval(perm.key)}
-                                className="rounded border-[#dcd9cf] accent-[#d97706] w-3.5 h-3.5"
+                                className="rounded border-[#968da3] accent-[#d97706] w-3.5 h-3.5"
                               />
                             </label>
                           )}
@@ -527,7 +534,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
       </div>
 
       {/* Form Action Buttons */}
-      <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#e4e2da]">
+      <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#a59cb0]">
         {isEditing && !initialRole?.is_system ? (
           <button
             type="button"
@@ -546,14 +553,14 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
           <button
             type="button"
             onClick={() => router.push("/dashboard/settings/roles")}
-            className="px-3.5 py-2 text-xs font-medium rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] hover:bg-[#efeee8] transition-colors"
+            className="px-3.5 py-2 text-xs font-medium rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] transition-colors"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2 text-xs font-medium rounded-md bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] transition-colors disabled:opacity-50"
+            className="px-5 py-2 text-xs font-medium rounded-md bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] transition-colors disabled:opacity-50"
           >
             {saving
               ? "Saving role..."

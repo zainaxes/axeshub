@@ -272,7 +272,7 @@ export function SectionRenderer({
       />
     );
   }
-  // 16. Zed Pro Flagship Interactive Engine (11Eleven Store Architecture)
+  // 16. Zed Pro Flagship Interactive Engine (Axes Pro Studio Architecture)
   else if (type === "zed-pro-engine" || type === "zed-pro-interactive") {
     content = (
       <ZedProEngine

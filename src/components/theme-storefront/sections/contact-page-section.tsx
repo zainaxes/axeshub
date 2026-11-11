@@ -17,8 +17,8 @@ export function ContactPageSection({
   globalSettings,
   commerce,
 }: ContactPageSectionProps) {
-  const storeWhatsapp = (commerce.store as any).whatsappNumber || "923215925249";
-  const storeEmail = (commerce.store as any).supportEmail || `care@${commerce.store.slug}.com`;
+  const storeWhatsapp = (commerce.store as any).whatsappNumber || "";
+  const storeEmail = (commerce.store as any).supportEmail || `support@${commerce.store.slug}.zainaxes.com`;
 
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
@@ -26,17 +26,43 @@ export function ContactPageSection({
   const [orderRef, setOrderRef] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !contact.trim() || !message.trim()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError(null);
+    try {
+      const fullMessage = [
+        subject.trim() ? `Subject: ${subject.trim()}` : null,
+        orderRef.trim() ? `Order Ref: ${orderRef.trim()}` : null,
+        message.trim(),
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const res = await fetch(`/api/public/${commerce.store.slug}/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: contact.trim(),
+          message: fullMessage,
+        }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        throw new Error(d.error || "Unable to send message right now.");
+      }
       setSubmitted(true);
-    }, 600);
+    } catch (err: any) {
+      setSubmitError(err?.message || "Unable to send message. Please verify your email and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -69,28 +95,32 @@ export function ContactPageSection({
               </h2>
 
               <div className="space-y-5 text-xs sm:text-sm">
-                <a
-                  href={`https://wa.me/${storeWhatsapp.replace(/[^0-9]/g, "")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3.5 text-[#1a1917] hover:opacity-80 transition-opacity"
-                >
-                  <div
-                    className="w-9 h-9 rounded-md flex items-center justify-center shrink-0"
-                    style={{
-                      backgroundColor: `${globalSettings.colors.accent}15`,
-                      color: globalSettings.colors.accent,
-                    }}
+                {storeWhatsapp && (
+                  <a
+                    href={`https://wa.me/${storeWhatsapp.replace(/[^0-9]/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3.5 text-[#1a1917] hover:opacity-80 transition-opacity"
                   >
-                    <MessageSquare className="w-4 h-4" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-[#1a1917]">
-                      WhatsApp concierge
+                    <div
+                      className="w-9 h-9 rounded-md flex items-center justify-center shrink-0"
+                      style={{
+                        backgroundColor: `${globalSettings.colors.accent}15`,
+                        color: globalSettings.colors.accent,
+                      }}
+                    >
+                      <MessageSquare className="w-4 h-4" strokeWidth={1.5} />
                     </div>
-                    <div className="text-[#5c5952] font-mono tabular-nums mt-0.5">+{storeWhatsapp}</div>
-                  </div>
-                </a>
+                    <div>
+                      <div className="font-semibold text-[#1a1917]">
+                        WhatsApp concierge
+                      </div>
+                      <div className="text-[#5c5952] font-mono tabular-nums mt-0.5">
+                        {storeWhatsapp.startsWith("+") ? storeWhatsapp : `+${storeWhatsapp}`}
+                      </div>
+                    </div>
+                  </a>
+                )}
 
                 <div className="flex items-start gap-3.5 text-[#1a1917]">
                   <div className="w-9 h-9 rounded-md bg-[#efeee8] border border-[#dcd9cf] text-[#5c5952] flex items-center justify-center shrink-0">
@@ -168,6 +198,15 @@ export function ContactPageSection({
                   <h2 className="text-base font-semibold text-[#1a1917] mb-4">
                     Send an inquiry
                   </h2>
+
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="p-3 rounded-md bg-[#fef2f2] border border-[#fecaca] text-xs text-[#991b1b]"
+                    >
+                      {submitError}
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>

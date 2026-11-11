@@ -77,18 +77,18 @@ export function OnlineStoreHub({
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e4e2da] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#a59cb0] pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#68645b] mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#3d3745] mb-1">
             <Globe className="w-3.5 h-3.5" />
             <span>Sales Channel • Live Storefront</span>
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1a1917]">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#000000]">
             Online Store
           </h1>
-          <p className="text-sm text-[#5c5952] mt-0.5">
+          <p className="text-sm text-[#1f1c24] mt-0.5">
             Manage your live storefront domain, active theme preset, and published pages for{" "}
-            <strong className="font-medium text-[#1a1917]">{storeName}</strong>.
+            <strong className="font-medium text-[#000000]">{storeName}</strong>.
           </p>
         </div>
 
@@ -97,7 +97,7 @@ export function OnlineStoreHub({
             href="/builder"
             target="_blank"
             rel="noopener noreferrer"
-            className="h-9 px-4 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#e8e6de] text-xs font-medium text-[#1a1917] inline-flex items-center gap-2 transition-colors"
+            className="h-9 px-4 rounded-lg border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] inline-flex items-center gap-2 transition-colors"
           >
             <LayoutTemplate className="w-3.5 h-3.5" />
             Open Page Builder
@@ -106,7 +106,7 @@ export function OnlineStoreHub({
             href={livePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-9 px-4 rounded-lg bg-[#1a1917] hover:bg-[#2e2c28] text-xs font-medium text-[#fdfcf9] inline-flex items-center gap-2 transition-colors"
+            className="h-9 px-4 rounded-lg bg-[#000000] hover:bg-[#1d1a22] text-xs font-medium text-[#e1dde7] inline-flex items-center gap-2 transition-colors"
           >
             <span>View Live Store</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -115,7 +115,7 @@ export function OnlineStoreHub({
       </div>
 
       {/* Live Storefront URL Card */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -123,8 +123,8 @@ export function OnlineStoreHub({
               Storefront Online
             </span>
           </div>
-          <p className="text-sm font-mono text-[#1a1917]">{livePath}</p>
-          <p className="text-xs text-[#68645b]">
+          <p className="text-sm font-mono text-[#000000]">{livePath}</p>
+          <p className="text-xs text-[#3d3745]">
             Customers visiting this URL see your published Home page or active Flagship Theme.
           </p>
         </div>
@@ -133,7 +133,7 @@ export function OnlineStoreHub({
           <button
             type="button"
             onClick={handleCopyUrl}
-            className="h-9 px-3.5 rounded-lg border border-[#dcd9cf] bg-white hover:bg-[#f5f4ef] text-xs font-medium text-[#1a1917] inline-flex items-center gap-1.5 cursor-pointer"
+            className="h-9 px-3.5 rounded-lg border border-[#968da3] bg-[#d6d1dc] hover:bg-[#f5f4ef] text-xs font-medium text-[#000000] inline-flex items-center gap-1.5 cursor-pointer"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? "Copied" : "Copy Link"}</span>
@@ -157,34 +157,34 @@ export function OnlineStoreHub({
       )}
 
       {/* Storefront Pages */}
-      <div className="rounded-xl border border-[#e4e2da] bg-[#fdfcf9] overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#e4e2da] flex items-center justify-between">
+      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#a59cb0] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[#5c5952]" />
-            <h2 className="text-sm font-semibold text-[#1a1917]">Storefront Pages</h2>
+            <FileText className="w-4 h-4 text-[#1f1c24]" />
+            <h2 className="text-sm font-semibold text-[#000000]">Storefront Pages</h2>
           </div>
           <a
             href="/builder"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-medium text-[#1a1917] hover:underline inline-flex items-center gap-1"
+            className="text-xs font-medium text-[#000000] hover:underline inline-flex items-center gap-1"
           >
             <span>Manage in Page Builder</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        <div className="divide-y divide-[#e4e2da]">
+        <div className="divide-y divide-[#a59cb0]">
           {pages.map((p) => {
             const url = p.pageSlug === "home" ? `/s/${storeSlug}` : `/s/${storeSlug}/pages/${p.pageSlug}`;
             return (
               <div
                 key={p.pageSlug}
-                className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-[#f7f6f2] transition-colors"
+                className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-[#c8c2cf] transition-colors"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-[#1a1917]">{p.pageName}</span>
+                    <span className="text-sm font-medium text-[#000000]">{p.pageName}</span>
                     <span
                       className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                         p.isPublished
@@ -195,7 +195,7 @@ export function OnlineStoreHub({
                       {p.isPublished ? "Published" : "Draft"}
                     </span>
                   </div>
-                  <p className="text-xs font-mono text-[#68645b] mt-0.5">{url}</p>
+                  <p className="text-xs font-mono text-[#3d3745] mt-0.5">{url}</p>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -203,7 +203,7 @@ export function OnlineStoreHub({
                     href={`/builder?slug=${encodeURIComponent(p.pageSlug)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-8 px-3 rounded-md border border-[#dcd9cf] bg-white hover:bg-[#efeee8] text-xs font-medium text-[#1a1917] inline-flex items-center"
+                    className="h-8 px-3 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] inline-flex items-center"
                   >
                     Edit in Builder
                   </a>
@@ -212,7 +212,7 @@ export function OnlineStoreHub({
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-8 px-3 rounded-md bg-[#1a1917] text-white text-xs font-medium inline-flex items-center gap-1"
+                      className="h-8 px-3 rounded-md bg-[#000000] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1"
                     >
                       <span>View</span>
                       <ExternalLink className="w-3 h-3" />
@@ -228,12 +228,12 @@ export function OnlineStoreHub({
       {/* Flagship Fallback Themes */}
       <div className="space-y-3">
         <div className="flex items-center gap-2">
-          <Palette className="w-4 h-4 text-[#5c5952]" />
-          <h2 className="text-sm font-semibold text-[#1a1917]">
+          <Palette className="w-4 h-4 text-[#1f1c24]" />
+          <h2 className="text-sm font-semibold text-[#000000]">
             Flagship Storefront Themes
           </h2>
         </div>
-        <p className="text-xs text-[#68645b]">
+          <p className="text-xs text-[#3d3745]">
           Base theme system for Shop, Product Detail, Collection, and fallback pages.
         </p>
 
@@ -243,25 +243,25 @@ export function OnlineStoreHub({
             return (
               <div
                 key={theme.id}
-                className={`rounded-xl border p-4 flex flex-col justify-between gap-4 bg-[#fdfcf9] ${
-                  isActive ? "border-[#1a1917] ring-1 ring-[#1a1917]" : "border-[#e4e2da]"
+                className={`rounded-xl border p-4 flex flex-col justify-between gap-4 bg-[#d6d1dc] ${
+                  isActive ? "border-[#000000] ring-1 ring-[#000000]" : "border-[#a59cb0]"
                 }`}
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-[#1a1917]">
+                    <span className="text-sm font-semibold text-[#000000]">
                       {theme.name}
                     </span>
                     {isActive && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1a1917] text-white">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#000000] text-[#e1dde7]">
                         Active
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] uppercase tracking-wider text-[#68645b]">
+                  <p className="text-[11px] uppercase tracking-wider text-[#3d3745]">
                     {theme.category}
                   </p>
-                  <p className="text-xs text-[#5c5952] leading-relaxed">
+                  <p className="text-xs text-[#1f1c24] leading-relaxed">
                     {theme.description}
                   </p>
                 </div>
@@ -272,8 +272,8 @@ export function OnlineStoreHub({
                   onClick={() => handleActivateTheme(theme.id)}
                   className={`h-8 w-full rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                     isActive
-                      ? "bg-[#efeee8] text-[#68645b] cursor-default"
-                      : "bg-[#1a1917] hover:bg-[#2e2c28] text-white"
+                      ? "bg-[#bbb4c4] text-[#3d3745] cursor-default"
+                      : "bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7]"
                   }`}
                 >
                   {activatingId === theme.id && (

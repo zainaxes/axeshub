@@ -7,6 +7,7 @@ import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { ShoppingBag, Eye, Check, RotateCw } from "lucide-react";
 import { LiveTryOnModal } from "./virtual-try-on/live-try-on-modal";
 import { Product360Modal } from "./interactive-3d/product-360-modal";
+import { ensureDarkBgForWhiteText } from "@/lib/theme-engine/contrast";
 
 interface ProductCardProps {
   product: PublicProduct;
@@ -83,7 +84,7 @@ export function ProductCard({
             {hasDiscount && cardStyle.showBadges && (
               <span
                 className="text-[11px] font-semibold font-mono tabular-nums px-2 py-0.5 text-white rounded"
-                style={{ backgroundColor: globalSettings.colors.saleBadge }}
+                style={{ backgroundColor: ensureDarkBgForWhiteText(globalSettings.colors.saleBadge) }}
               >
                 -{discountPercent}%
               </span>

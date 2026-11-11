@@ -256,25 +256,25 @@ export function ZedStudioClient({
   ];
 
   return (
-    <div className="space-y-6 text-[#1a1917]">
+    <div className="space-y-6 text-[#000000]">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e4e2da]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#a59cb0]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#161513] text-[#efe9de] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#000000] text-[#e1dde7] flex items-center justify-center shrink-0">
             <Zap className="w-4 h-4 stroke-[1.5]" />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#1a1917]">
+              <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#000000]">
                 Zed studio
               </h1>
-              <span className="text-xs bg-[#efeee8] text-[#1a1917] border border-[#e4e2da] px-2 py-0.5 rounded-md font-mono">
+              <span className="text-xs bg-[#bbb4c4] text-[#000000] border border-[#a59cb0] px-2 py-0.5 rounded-md font-mono">
                 {mode === "mode_b_byok"
                   ? `BYOK (${providerId.toUpperCase()})`
                   : "Deterministic Mode A"}
               </span>
             </div>
-            <p className="text-xs text-[#68645b] mt-1">
+            <p className="text-xs text-[#3d3745] mt-1">
               Store command console connected to {storeName}
             </p>
           </div>
@@ -283,9 +283,9 @@ export function ZedStudioClient({
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/settings/zed"
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-xs font-medium text-[#1a1917] transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] transition-colors"
           >
-            <Settings className="w-3.5 h-3.5 text-[#5c5952] stroke-[1.5]" />
+            <Settings className="w-3.5 h-3.5 text-[#1f1c24] stroke-[1.5]" />
             <span>Agent settings</span>
           </Link>
           <button
@@ -303,7 +303,7 @@ export function ZedStudioClient({
               ]);
               setPendingConfirmation(null);
             }}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#dcd9cf] bg-[#fdfcf9] hover:bg-[#efeee8] text-xs font-medium text-[#5c5952] hover:text-[#1a1917] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#1f1c24] hover:text-[#000000] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5 stroke-[1.5]" />
             <span>Reset</span>
@@ -313,16 +313,16 @@ export function ZedStudioClient({
 
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-4 rounded-xl border border-[#e4e2da] bg-[#f7f6f2] p-5 space-y-5">
-          <h2 className="text-sm font-medium text-[#1a1917]">Quick operations</h2>
+        <div className="lg:col-span-4 rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-5 space-y-5">
+          <h2 className="text-sm font-medium text-[#000000]">Quick operations</h2>
 
           <div className="space-y-4">
             {quickCategories.map((cat) => {
               const IconComponent = cat.icon;
               return (
                 <div key={cat.category} className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#5c5952]">
-                    <IconComponent className="w-3.5 h-3.5 text-[#68645b] stroke-[1.5]" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#1f1c24]">
+                    <IconComponent className="w-3.5 h-3.5 text-[#3d3745] stroke-[1.5]" />
                     <span>{cat.category}</span>
                   </div>
                   <div className="space-y-1 pl-5">
@@ -331,10 +331,10 @@ export function ZedStudioClient({
                         key={cmd.cmd}
                         onClick={() => executeInput(cmd.cmd)}
                         disabled={isProcessing}
-                        className="w-full text-left text-xs text-[#1a1917] hover:bg-[#efeee8] px-2.5 h-8 rounded-lg transition-colors flex items-center justify-between gap-2 cursor-pointer"
+                        className="w-full text-left text-xs text-[#000000] hover:bg-[#bbb4c4] px-2.5 h-8 rounded-lg transition-colors flex items-center justify-between gap-2 cursor-pointer"
                       >
                         <span className="truncate">{cmd.label}</span>
-                        <ArrowRight className="w-3 h-3 text-[#68645b] stroke-[1.5] shrink-0" />
+                        <ArrowRight className="w-3 h-3 text-[#3d3745] stroke-[1.5] shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -345,16 +345,16 @@ export function ZedStudioClient({
         </div>
 
         {/* Right Console */}
-        <div className="lg:col-span-8 bg-[#fdfcf9] rounded-xl border border-[#e4e2da] flex flex-col h-[640px] overflow-hidden">
-          <div className="px-4 h-11 border-b border-[#e4e2da] bg-[#efeee8] flex items-center justify-between text-xs">
+        <div className="lg:col-span-8 bg-[#d6d1dc] rounded-xl border border-[#a59cb0] flex flex-col h-[640px] overflow-hidden">
+          <div className="px-4 h-11 border-b border-[#a59cb0] bg-[#bbb4c4] flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
-              <span className="font-medium text-[#1a1917]">Console</span>
+              <span className="font-medium text-[#000000]">Console</span>
             </div>
-            <span className="text-xs font-mono text-[#68645b]">{storeName}</span>
+            <span className="text-xs font-mono text-[#3d3745]">{storeName}</span>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#f7f6f2]">
+          <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#c8c2cf]">
             {messages.map((m) => (
               <div
                 key={m.id}
@@ -365,8 +365,8 @@ export function ZedStudioClient({
                 <div
                   className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                     m.role === "user"
-                      ? "bg-[#1a1917] text-[#fdfcf9]"
-                      : "bg-[#efeee8] border border-[#e4e2da] text-[#1a1917]"
+                      ? "bg-[#000000] text-[#e1dde7]"
+                      : "bg-[#bbb4c4] border border-[#a59cb0] text-[#000000]"
                   }`}
                 >
                   {m.role === "user" ? (
@@ -379,30 +379,30 @@ export function ZedStudioClient({
                 <div
                   className={`max-w-[80%] rounded-xl px-4 py-3 text-xs leading-relaxed ${
                     m.role === "user"
-                      ? "bg-[#1a1917] text-[#fdfcf9] font-mono"
+                      ? "bg-[#000000] text-[#e1dde7] font-mono"
                       : m.status === "error"
                       ? "bg-[#fef2f2] border border-[#fecaca] text-[#991b1b]"
                       : m.status === "permission_denied"
                       ? "bg-[#fef3c7] border border-[#fde68a] text-[#92400e]"
-                      : "bg-[#fdfcf9] border border-[#e4e2da] text-[#1a1917]"
+                      : "bg-[#bbb4c4] border border-[#a59cb0] text-[#000000]"
                   }`}
                 >
                   <div className="space-y-1 whitespace-pre-line">{m.text}</div>
 
                   {m.ambiguousEntity && (
-                    <div className="mt-3 pt-2.5 border-t border-[#e4e2da] space-y-1.5">
-                      <p className="font-medium text-[#1a1917]">Select item to proceed:</p>
+                    <div className="mt-3 pt-2.5 border-t border-[#a59cb0] space-y-1.5">
+                      <p className="font-medium text-[#000000]">Select item to proceed:</p>
                       <div className="space-y-1">
                         {m.ambiguousEntity.matches.map((match, idx) => (
                           <button
                             key={match.id}
                             onClick={() => executeInput("", false, idx + 1)}
-                            className="w-full text-left px-3 py-2 rounded-lg bg-[#f7f6f2] hover:bg-[#efeee8] border border-[#e4e2da] flex items-center justify-between text-xs transition-colors cursor-pointer"
+                            className="w-full text-left px-3 py-2 rounded-lg bg-[#c8c2cf] hover:bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-between text-xs transition-colors cursor-pointer"
                           >
-                            <span className="font-medium text-[#1a1917]">
+                            <span className="font-medium text-[#000000]">
                               {idx + 1}. {match.name}
                             </span>
-                            <span className="text-[11px] text-[#68645b] font-mono">
+                            <span className="text-[11px] text-[#3d3745] font-mono">
                               {match.details}
                             </span>
                           </button>
@@ -415,7 +415,7 @@ export function ZedStudioClient({
                     <span
                       suppressHydrationWarning
                       className={`text-[10px] font-mono tabular-nums ${
-                        m.role === "user" ? "text-[#b0a99d]" : "text-[#68645b]"
+                        m.role === "user" ? "text-[#3d3745]" : "text-[#3d3745]"
                       }`}
                     >
                       {m.timestamp}
@@ -430,24 +430,24 @@ export function ZedStudioClient({
                 <div className="flex items-start gap-2.5 text-[#92400e]">
                   <ShieldAlert className="w-4 h-4 text-[#b45309] stroke-[1.5] shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-medium text-xs text-[#1a1917]">
+                    <h3 className="font-medium text-xs text-[#000000]">
                       Confirmation required
                     </h3>
-                    <p className="text-xs text-[#5c5952] mt-1">{pendingConfirmation.prompt}</p>
+                    <p className="text-xs text-[#1f1c24] mt-1">{pendingConfirmation.prompt}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pt-1">
                   <button
                     onClick={handleConfirm}
                     disabled={isProcessing}
-                    className="h-8 px-3.5 bg-[#1a1917] hover:bg-[#2e2c28] text-[#fdfcf9] rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                    className="h-8 px-3.5 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors cursor-pointer"
                   >
                     Confirm execution
                   </button>
                   <button
                     onClick={handleCancelConfirmation}
                     disabled={isProcessing}
-                    className="h-8 px-3.5 bg-[#fdfcf9] border border-[#dcd9cf] hover:bg-[#efeee8] text-[#1a1917] rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                    className="h-8 px-3.5 bg-[#d6d1dc] border border-[#968da3] hover:bg-[#bbb4c4] text-[#000000] rounded-lg text-xs font-medium transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -456,8 +456,8 @@ export function ZedStudioClient({
             )}
 
             {isProcessing && (
-              <div className="flex items-center gap-2 text-[#5c5952] text-xs pl-2">
-                <Loader2 className="w-4 h-4 animate-spin text-[#1a1917] stroke-[1.5]" />
+              <div className="flex items-center gap-2 text-[#1f1c24] text-xs pl-2">
+                <Loader2 className="w-4 h-4 animate-spin text-[#000000] stroke-[1.5]" />
                 <span>Executing store tool</span>
               </div>
             )}
@@ -486,7 +486,7 @@ export function ZedStudioClient({
             </div>
           )}
 
-          <div className="p-4 border-t border-[#e4e2da] bg-[#fdfcf9]">
+          <div className="p-4 border-t border-[#a59cb0] bg-[#d6d1dc]">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -502,7 +502,7 @@ export function ZedStudioClient({
                   className={`h-9 w-9 inline-flex items-center justify-center rounded-lg transition-colors border cursor-pointer ${
                     isListening
                       ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
-                      : "bg-[#efeee8] hover:bg-[#e8e6de] text-[#5c5952] border-[#dcd9cf]"
+                      : "bg-[#bbb4c4] hover:bg-[#bbb4c4] text-[#1f1c24] border-[#968da3]"
                   }`}
                   title={isListening ? "Stop listening" : "Speak command"}
                   aria-label={isListening ? "Stop listening" : "Speak command"}
@@ -521,13 +521,13 @@ export function ZedStudioClient({
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Instruct Zed (e.g. Check low stock)"
                 disabled={isProcessing}
-                className="flex-1 h-9 px-3 border border-[#dcd9cf] bg-[#fdfcf9] rounded-lg text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] focus:outline-none"
+                className="flex-1 h-9 px-3 border border-[#968da3] bg-[#d6d1dc] rounded-lg text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
               />
 
               <button
                 type="submit"
                 disabled={!input.trim() || isProcessing}
-                className="h-9 px-4 bg-[#1a1917] hover:bg-[#2e2c28] disabled:opacity-50 text-[#fdfcf9] rounded-lg transition-colors text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-9 px-4 bg-[#000000] hover:bg-[#1d1a22] disabled:opacity-50 text-[#e1dde7] rounded-lg transition-colors text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Execute</span>
                 <Send className="w-3.5 h-3.5 stroke-[1.5]" />

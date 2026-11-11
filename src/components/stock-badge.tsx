@@ -8,7 +8,7 @@ interface StockBadgeProps {
 export function StockBadge({ quantity, trackingEnabled }: StockBadgeProps) {
   if (!trackingEnabled) {
     return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-normal text-[#68645b] bg-[#efeee8] border border-[#e4e2da]">
+      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-normal text-[#3d3745] bg-[#bbb4c4] border border-[#a59cb0]">
         Not tracked
       </span>
     );
@@ -31,7 +31,7 @@ export function StockBadge({ quantity, trackingEnabled }: StockBadgeProps) {
   }
 
   return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-[#efeee8] text-[#1a1917] border border-[#e4e2da] tabular-nums">
+      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-[#fef2f2] text-[#991b1b] border border-[#fecaca] tabular-nums">
       In stock ({quantity})
     </span>
   );

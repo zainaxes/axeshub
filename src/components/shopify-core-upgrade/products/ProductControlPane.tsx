@@ -252,7 +252,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
         </div>
       )}
       {successMessage && (
-        <div className="p-3.5 bg-[#f0f7f2] border border-[#cfe5d5] text-[#166534] text-xs font-medium rounded-xl">
+        <div className="p-3.5 bg-[#c6d4d2] border border-[#8fb3b0] text-[#005454] text-xs font-medium rounded-xl">
           {successMessage}
         </div>
       )}
@@ -260,11 +260,11 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
       {/* Top header bar */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <h1 className="text-lg font-semibold text-[#1a1917] tracking-tight">{title || 'Unsaved product'}</h1>
+          <h1 className="text-lg font-semibold text-[#000000] tracking-tight">{title || 'Unsaved product'}</h1>
           <span
             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-md capitalize border ${
               status === 'published'
-                ? 'bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]'
+                ? 'bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]'
                 : 'bg-[#fef3c7] text-[#92400e] border-[#fde68a]'
             }`}
           >
@@ -276,7 +276,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
           <button
             type="button"
             onClick={() => router.push('/dashboard/products')}
-            className="h-9 px-3.5 text-xs font-medium border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] rounded-lg hover:bg-[#efeee8] transition-colors"
+            className="h-9 px-3.5 text-xs font-medium border border-[#968da3] bg-[#d6d1dc] text-[#000000] rounded-lg hover:bg-[#bbb4c4] transition-colors"
           >
             Discard
           </button>
@@ -284,7 +284,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
             type="button"
             onClick={() => handleSaveProduct()}
             disabled={saving}
-            className="h-9 px-4 text-xs font-medium bg-[#1a1917] hover:bg-[#2c2a27] text-[#fdfcf9] rounded-lg transition-colors disabled:opacity-50"
+            className="h-9 px-4 text-xs font-medium bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg transition-colors disabled:opacity-50"
           >
             {saving ? 'Saving...' : mode === 'create' ? 'Save product' : 'Update product'}
           </button>
@@ -296,42 +296,42 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
         {/* Left column: 2/3 main content */}
         <div className="lg:col-span-2 space-y-6">
           {/* Card 1: Title & description */}
-          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-4">
+          <div className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl p-5 space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Title</label>
+              <label className="block text-xs font-medium text-[#000000] mb-1.5">Title</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Classic crewneck shirt"
-                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] focus:ring-2 focus:ring-[#1a1917]/15 focus:outline-none"
+                className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:ring-2 focus:ring-[#000000]/15 focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Description</label>
+              <label className="block text-xs font-medium text-[#000000] mb-1.5">Description</label>
               <textarea
                 rows={5}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Product description, materials, details..."
-                className="w-full bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 py-2 text-xs text-[#1a1917] placeholder:text-[#68645b] focus:border-[#1a1917] focus:ring-2 focus:ring-[#1a1917]/15 focus:outline-none resize-y"
+                className="w-full bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 py-2 text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:ring-2 focus:ring-[#000000]/15 focus:outline-none resize-y"
               />
             </div>
           </div>
 
           {/* Card 2: Media management grid */}
-          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-4">
+          <div className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl p-5 space-y-4">
             <div className="flex justify-between items-center">
               <div>
-                <h2 className="text-sm font-semibold text-[#1a1917]">Media</h2>
-                <p className="text-xs text-[#5c5952] mt-0.5">
+                <h2 className="text-sm font-semibold text-[#000000]">Media</h2>
+                <p className="text-xs text-[#1f1c24] mt-0.5">
                   Reorder images by dragging. The first image serves as the product cover.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="text-xs font-medium text-[#1a1917] hover:underline inline-flex items-center gap-1"
+                className="text-xs font-medium text-[#000000] hover:underline inline-flex items-center gap-1"
               >
                 <PlusIcon size={14} /> Add files
               </button>
@@ -353,7 +353,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                   draggable
                   onDragStart={() => handleDragStart(idx)}
                   onDragOver={(e) => handleDragOver(e, idx)}
-                  className={`group relative rounded-lg border border-[#e4e2da] overflow-hidden bg-[#f7f6f2] aspect-square flex items-center justify-center cursor-move transition-opacity ${
+                  className={`group relative rounded-lg border border-[#a59cb0] overflow-hidden bg-[#c8c2cf] aspect-square flex items-center justify-center cursor-move transition-opacity ${
                     draggedIdx === idx ? 'opacity-45' : ''
                   }`}
                 >
@@ -364,19 +364,19 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                   />
                   {/* Badge for cover image */}
                   {idx === 0 && (
-                    <span className="absolute top-2 left-2 bg-[#161513] text-[#efe9de] text-[10px] font-medium px-2 py-0.5 rounded-md">
+                    <span className="absolute top-2 left-2 bg-[#000000] text-[#e1dde7] text-[10px] font-medium px-2 py-0.5 rounded-md">
                       Cover
                     </span>
                   )}
                   {/* Hover overlay actions */}
-                  <div className="absolute inset-0 bg-[#161513]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                    <span className="text-[#efe9de] p-1 hover:bg-[#262421] rounded cursor-grab">
+                  <div className="absolute inset-0 bg-[#000000]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                    <span className="text-[#e1dde7] p-1 hover:bg-[#262421] rounded cursor-grab">
                       <DragHandleIcon size={16} />
                     </span>
                     <button
                       type="button"
                       onClick={() => handleRemoveMedia(item)}
-                      className="text-[#efe9de] p-1 hover:bg-[#991b1b] rounded transition-colors"
+                      className="text-[#e1dde7] p-1 hover:bg-[#991b1b] rounded transition-colors"
                       title="Delete image"
                       aria-label="Delete image"
                     >
@@ -389,25 +389,25 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
               {/* Upload dropzone */}
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border border-dashed border-[#dcd9cf] hover:border-[#1a1917] rounded-lg aspect-square flex flex-col items-center justify-center p-3 text-center cursor-pointer transition-colors bg-[#f7f6f2]"
+                className="border border-dashed border-[#968da3] hover:border-[#000000] rounded-lg aspect-square flex flex-col items-center justify-center p-3 text-center cursor-pointer transition-colors bg-[#c8c2cf]"
               >
-                <PlusIcon size={20} className="text-[#5c5952]" />
-                <span className="text-xs font-medium text-[#1a1917] mt-2">Upload photo</span>
-                <span className="text-[11px] text-[#68645b]">PNG, JPG, WebP</span>
+                <PlusIcon size={20} className="text-[#1f1c24]" />
+                <span className="text-xs font-medium text-[#000000] mt-2">Upload photo</span>
+                <span className="text-[11px] text-[#3d3745]">PNG, JPG, WebP</span>
               </div>
             </div>
           </div>
 
           {/* Card 3: Variant options & inventory */}
-          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-4">
+          <div className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl p-5 space-y-4">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-sm font-semibold text-[#1a1917]">Options & variants</h2>
-                <p className="text-xs text-[#5c5952] mt-0.5">
+                <h2 className="text-sm font-semibold text-[#000000]">Options & variants</h2>
+                <p className="text-xs text-[#1f1c24] mt-0.5">
                   Enable when this product comes in multiple options such as size or color.
                 </p>
               </div>
-              <label className="inline-flex items-center gap-2 text-xs font-medium text-[#1a1917] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-[#000000] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={enableVariants}
@@ -415,7 +415,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                     setEnableVariants(e.target.checked);
                     setIsDirty(true);
                   }}
-                  className="h-4 w-4 accent-[#1a1917]"
+                  className="h-4 w-4 accent-[#000000]"
                 />
                 <span>Has variants</span>
               </label>
@@ -434,15 +434,15 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
         {/* Right column: 1/3 meta & organization cards */}
         <div className="space-y-6">
           {/* Status card */}
-          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[#1a1917]">Product status</h2>
+          <div className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#000000]">Product status</h2>
             <select
               value={status}
               onChange={(e) => {
                 setStatus(e.target.value as 'published' | 'draft');
                 setIsDirty(true);
               }}
-              className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+              className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs text-[#000000] focus:border-[#000000] focus:outline-none"
             >
               <option value="published">Published (live on storefront & channels)</option>
               <option value="draft">Draft (hidden from storefront)</option>
@@ -450,10 +450,10 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
           </div>
 
           {/* Pricing, SKU & inventory card */}
-          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[#1a1917]">Pricing & inventory</h2>
+          <div className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#000000]">Pricing & inventory</h2>
             <div>
-              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
+              <label className="block text-xs font-medium text-[#000000] mb-1.5">
                 Regular price ({currencyCode})
               </label>
               <input
@@ -466,11 +466,11 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                   setPrice(e.target.value);
                   setIsDirty(true);
                 }}
-                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+                className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs font-mono tabular-nums text-[#000000] focus:border-[#000000] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
+              <label className="block text-xs font-medium text-[#000000] mb-1.5">
                 Sale / compare-at price ({currencyCode}, optional)
               </label>
               <input
@@ -483,12 +483,12 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                   setSalePrice(e.target.value);
                   setIsDirty(true);
                 }}
-                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+                className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs font-mono tabular-nums text-[#000000] focus:border-[#000000] focus:outline-none"
               />
             </div>
             {!enableVariants && (
               <div>
-                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Available stock quantity</label>
+                <label className="block text-xs font-medium text-[#000000] mb-1.5">Available stock quantity</label>
                 <input
                   type="number"
                   min="0"
@@ -497,13 +497,13 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                     setStockQuantity(e.target.value);
                     setIsDirty(true);
                   }}
-                  className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+                className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs font-mono tabular-nums text-[#000000] focus:border-[#000000] focus:outline-none"
                 />
               </div>
             )}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">SKU</label>
+                <label className="block text-xs font-medium text-[#000000] mb-1.5">SKU</label>
                 <input
                   type="text"
                   placeholder="Optional"
@@ -512,11 +512,11 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                     setSku(e.target.value);
                     setIsDirty(true);
                   }}
-                  className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+                  className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs font-mono text-[#000000] focus:border-[#000000] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Barcode</label>
+                <label className="block text-xs font-medium text-[#000000] mb-1.5">Barcode</label>
                 <input
                   type="text"
                   placeholder="Optional"
@@ -525,12 +525,12 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                     setBarcode(e.target.value);
                     setIsDirty(true);
                   }}
-                  className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+                  className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs font-mono text-[#000000] focus:border-[#000000] focus:outline-none"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Shipping weight (kg)</label>
+              <label className="block text-xs font-medium text-[#000000] mb-1.5">Shipping weight (kg)</label>
               <input
                 type="number"
                 step="0.01"
@@ -540,23 +540,23 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                   setWeight(e.target.value);
                   setIsDirty(true);
                 }}
-                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs font-mono tabular-nums text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+                className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs font-mono tabular-nums text-[#000000] focus:border-[#000000] focus:outline-none"
               />
             </div>
           </div>
 
           {/* Category & organization card */}
-          <div className="bg-[#fdfcf9] border border-[#e4e2da] rounded-xl p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-[#1a1917]">Product organization</h2>
+          <div className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl p-5 space-y-4">
+            <h2 className="text-sm font-semibold text-[#000000]">Product organization</h2>
             <div>
-              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Category</label>
+              <label className="block text-xs font-medium text-[#000000] mb-1.5">Category</label>
               <select
                 value={categoryId}
                 onChange={(e) => {
                   setCategoryId(e.target.value);
                   setIsDirty(true);
                 }}
-                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+              className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs text-[#000000] focus:border-[#000000] focus:outline-none"
               >
                 <option value="">Uncategorized</option>
                 {categories.map((c) => (
@@ -567,7 +567,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Product type</label>
+              <label className="block text-xs font-medium text-[#000000] mb-1.5">Product type</label>
               <input
                 type="text"
                 placeholder="e.g. Footwear, Electronics"
@@ -576,11 +576,11 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                   setProductType(e.target.value);
                   setIsDirty(true);
                 }}
-                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+              className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs text-[#000000] focus:border-[#000000] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1a1917] mb-1.5">Vendor / brand</label>
+              <label className="block text-xs font-medium text-[#000000] mb-1.5">Vendor / brand</label>
               <input
                 type="text"
                 placeholder="Brand or supplier name"
@@ -589,7 +589,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                   setVendor(e.target.value);
                   setIsDirty(true);
                 }}
-                className="w-full h-9 bg-[#fdfcf9] border border-[#dcd9cf] rounded-lg px-3 text-xs text-[#1a1917] focus:border-[#1a1917] focus:outline-none"
+              className="w-full h-9 bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-xs text-[#000000] focus:border-[#000000] focus:outline-none"
               />
             </div>
           </div>

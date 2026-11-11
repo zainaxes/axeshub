@@ -153,7 +153,7 @@ export function LoginFormClient({
 
   return (
     <div
-      className="min-h-screen bg-[#f7f6f2] flex flex-col justify-center py-12 sm:px-6 lg:px-8"
+      className="min-h-screen bg-[#c8c2cf] flex flex-col justify-center py-12 sm:px-6 lg:px-8"
       style={{
         fontFamily: globalSettings.typography.bodyFont,
         color: globalSettings.colors.text,
@@ -170,18 +170,18 @@ export function LoginFormClient({
         >
           {storeName}
         </Link>
-        <h2 className="mt-3 text-xl font-semibold tracking-tight text-[#1a1917]">
+        <h2 className="mt-3 text-xl font-semibold tracking-tight text-[#000000]">
           Customer account access
         </h2>
-        <p className="mt-1 text-xs text-[#5c5952]">
+        <p className="mt-1 text-xs text-[#1f1c24]">
           Sign in to view orders, manage addresses, and synchronize your cart across devices.
         </p>
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-[#fdfcf9] py-8 px-6 sm:px-8 border border-[#e4e2da] rounded-lg">
+        <div className="bg-[#d6d1dc] py-8 px-6 sm:px-8 border border-[#a59cb0] rounded-lg">
           {/* Auth Method Selector Tabs */}
-          <div className="flex border-b border-[#e4e2da] mb-6">
+          <div className="flex border-b border-[#a59cb0] mb-6">
             <button
               type="button"
               onClick={() => {
@@ -190,8 +190,8 @@ export function LoginFormClient({
               }}
               className={`flex-1 pb-3 text-xs font-medium text-center border-b-2 transition-colors ${
                 authMode === "otp"
-                  ? "border-[#1a1917] text-[#1a1917]"
-                  : "border-transparent text-[#68645b] hover:text-[#1a1917]"
+                  ? "border-[#000000] text-[#000000]"
+                  : "border-transparent text-[#3d3745] hover:text-[#000000]"
               }`}
             >
               One-time code (OTP)
@@ -204,8 +204,8 @@ export function LoginFormClient({
               }}
               className={`flex-1 pb-3 text-xs font-medium text-center border-b-2 transition-colors ${
                 authMode === "password"
-                  ? "border-[#1a1917] text-[#1a1917]"
-                  : "border-transparent text-[#68645b] hover:text-[#1a1917]"
+                  ? "border-[#000000] text-[#000000]"
+                  : "border-transparent text-[#3d3745] hover:text-[#000000]"
               }`}
             >
               Password
@@ -217,12 +217,12 @@ export function LoginFormClient({
             <div
               className={`mb-5 p-3 rounded-md text-xs flex items-start gap-2.5 border ${
                 message.type === "success"
-                  ? "bg-[#f0f7f2] text-[#166534] border-[#cfe5d5]"
+                  ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
                   : "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
               }`}
             >
               {message.type === "success" ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#15803d] mt-0.5" strokeWidth={1.5} />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454] mt-0.5" strokeWidth={1.5} />
               ) : (
                 <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b] mt-0.5" strokeWidth={1.5} />
               )}
@@ -236,18 +236,18 @@ export function LoginFormClient({
               {otpStep === "request" ? (
                 <form onSubmit={handleRequestOtp} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
+                    <label className="block text-xs font-medium text-[#000000] mb-1.5">
                       Email address
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-3 w-4 h-4 text-[#68645b]" strokeWidth={1.5} />
+                      <Mail className="absolute left-3 top-3 w-4 h-4 text-[#3d3745]" strokeWidth={1.5} />
                       <input
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full pl-10 pr-3 py-2 text-sm bg-[#fdfcf9] border border-[#dcd9cf] text-[#1a1917] rounded-md focus:outline-none focus:border-[#1a1917]"
+                        className="w-full pl-10 pr-3 py-2 text-sm bg-[#d6d1dc] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
                       />
                     </div>
                   </div>
@@ -255,14 +255,14 @@ export function LoginFormClient({
                   <button
                     type="submit"
                     disabled={loading || !email}
-                    className="w-full py-2.5 px-4 text-xs font-medium text-white rounded-md transition-opacity hover:opacity-90 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-2.5 px-4 text-xs font-medium text-[#e1dde7] rounded-md transition-opacity hover:opacity-90 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     style={{ backgroundColor: globalSettings.colors.primary }}
                   >
                     <span>{loading ? "Sending code..." : "Send verification code"}</span>
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
 
-                  <p className="text-[11px] text-[#5c5952] text-center leading-normal">
+                  <p className="text-[11px] text-[#1f1c24] text-center leading-normal">
                     We will send a 6-digit one-time code to your email. No password required.
                   </p>
                 </form>
@@ -270,19 +270,19 @@ export function LoginFormClient({
                 <form onSubmit={handleVerifyOtp} className="space-y-4">
                   <div>
                     <div className="flex justify-between items-center mb-1.5">
-                      <label className="text-xs font-medium text-[#1a1917]">
+                      <label className="text-xs font-medium text-[#000000]">
                         6-digit code
                       </label>
                       <button
                         type="button"
                         onClick={() => setOtpStep("request")}
-                        className="text-[11px] text-[#5c5952] hover:text-[#1a1917] underline"
+                        className="text-[11px] text-[#1f1c24] hover:text-[#000000] underline"
                       >
                         Change email
                       </button>
                     </div>
                     <div className="relative">
-                      <KeyRound className="absolute left-3 top-3 w-4 h-4 text-[#68645b]" strokeWidth={1.5} />
+                      <KeyRound className="absolute left-3 top-3 w-4 h-4 text-[#3d3745]" strokeWidth={1.5} />
                       <input
                         type="text"
                         maxLength={6}
@@ -291,7 +291,7 @@ export function LoginFormClient({
                         onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, ""))}
                         placeholder="123456"
                         autoFocus
-                        className="w-full pl-10 pr-3 py-2 text-lg font-mono tracking-widest bg-[#f7f6f2] border border-[#dcd9cf] text-[#1a1917] rounded-md focus:outline-none focus:border-[#1a1917] text-center tabular-nums"
+                        className="w-full pl-10 pr-3 py-2 text-lg font-mono tracking-widest bg-[#c8c2cf] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000] text-center tabular-nums"
                       />
                     </div>
                   </div>
@@ -299,7 +299,7 @@ export function LoginFormClient({
                   <button
                     type="submit"
                     disabled={loading || otpCode.length !== 6}
-                    className="w-full py-2.5 px-4 text-xs font-medium text-white rounded-md transition-opacity hover:opacity-90 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-2.5 px-4 text-xs font-medium text-[#e1dde7] rounded-md transition-opacity hover:opacity-90 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     style={{ backgroundColor: globalSettings.colors.primary }}
                   >
                     <span>{loading ? "Verifying..." : "Verify and sign in"}</span>
@@ -311,7 +311,7 @@ export function LoginFormClient({
                       type="button"
                       onClick={handleRequestOtp}
                       disabled={loading}
-                      className="text-xs text-[#5c5952] hover:text-[#1a1917] underline cursor-pointer"
+                      className="text-xs text-[#1f1c24] hover:text-[#000000] underline cursor-pointer"
                     >
                       Didn&apos;t get a code? Resend
                     </button>
@@ -326,7 +326,7 @@ export function LoginFormClient({
             <form onSubmit={handlePasswordSubmit} className="space-y-4">
               {isSignUp && (
                 <div>
-                  <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
+                    <label className="block text-xs font-medium text-[#000000] mb-1.5">
                     Full name
                   </label>
                   <input
@@ -335,13 +335,13 @@ export function LoginFormClient({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Ali Khan"
-                    className="w-full px-3 py-2 text-sm bg-[#fdfcf9] border border-[#dcd9cf] text-[#1a1917] rounded-md focus:outline-none focus:border-[#1a1917]"
+                    className="w-full px-3 py-2 text-sm bg-[#d6d1dc] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
+                    <label className="block text-xs font-medium text-[#000000] mb-1.5">
                   Email address
                 </label>
                 <input
@@ -350,12 +350,12 @@ export function LoginFormClient({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3 py-2 text-sm bg-[#fdfcf9] border border-[#dcd9cf] text-[#1a1917] rounded-md focus:outline-none focus:border-[#1a1917]"
+                    className="w-full px-3 py-2 text-sm bg-[#d6d1dc] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#1a1917] mb-1.5">
+                    <label className="block text-xs font-medium text-[#000000] mb-1.5">
                   Password
                 </label>
                 <input
@@ -364,14 +364,14 @@ export function LoginFormClient({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2 text-sm bg-[#fdfcf9] border border-[#dcd9cf] text-[#1a1917] rounded-md focus:outline-none focus:border-[#1a1917]"
+                    className="w-full px-3 py-2 text-sm bg-[#d6d1dc] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 text-xs font-medium text-white rounded-md transition-opacity hover:opacity-90 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-2.5 px-4 text-xs font-medium text-[#e1dde7] rounded-md transition-opacity hover:opacity-90 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 style={{ backgroundColor: globalSettings.colors.primary }}
               >
                 {loading
@@ -385,7 +385,7 @@ export function LoginFormClient({
                 <button
                   type="button"
                   onClick={() => setIsSignUp(!isSignUp)}
-                  className="text-xs text-[#5c5952] hover:text-[#1a1917] underline cursor-pointer"
+                      className="text-xs text-[#1f1c24] hover:text-[#000000] underline cursor-pointer"
                 >
                   {isSignUp
                     ? "Already have an account? Sign in"
@@ -396,8 +396,8 @@ export function LoginFormClient({
           )}
 
           {/* Security Guarantee Strip */}
-          <div className="mt-8 pt-6 border-t border-[#e4e2da] flex items-center justify-center gap-2 text-[11px] text-[#5c5952]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#15803d]" strokeWidth={1.5} />
+          <div className="mt-8 pt-6 border-t border-[#a59cb0] flex items-center justify-center gap-2 text-[11px] text-[#1f1c24]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} />
             <span>Store-scoped customer authentication</span>
           </div>
         </div>

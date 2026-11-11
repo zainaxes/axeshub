@@ -1,0 +1,166 @@
+openapi: 3.1.0
+info:
+  title: Axes Hub Autonomous E-Commerce API
+  description: >-
+    Public API specification for Axes Hub (axeshub.zainaxes.com), the multi-tenant,
+    voice-driven, and autonomous e-commerce platform operated under ZainAxes (zainaxes.com).
+    Axes Hub connects sub-50ms edge storefronts, visual AST block publishing, POS registers,
+    and AI voice/text store operations under a 0% platform transaction fee Early Access model.
+  version: 1.0.0
+  contact:
+    name: Axes Hub Engineering
+    url: https://axeshub.zainaxes.com/contact
+    email: hello@axeshub.zainaxes.com
+servers:
+  - url: https://axeshub.zainaxes.com
+    description: Axes Hub Production Platform
+paths:
+  /api/axes-agent/chat:
+    post:
+      summary: Execute an autonomous e-commerce text or voice-transcribed command
+      description: >-
+        Processes natural-language store management commands from text or voice transcripts
+        to update inventory, orchestrate collections, configure themes, and manage orders.
+      operationId: executeAxesAgentCommand
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - messages
+              properties:
+                storeId:
+                  type: string
+                  description: Authenticated tenant store identifier.
+                conversationId:
+                  type: string
+                  description: Optional conversation session UUID.
+                mode:
+                  type: string
+                  enum: [auto, voice, builder, operations]
+                  default: auto
+                messages:
+                  type: array
+                  items:
+                    type: object
+                    required: [role, content]
+                    properties:
+                      role:
+                        type: string
+                        enum: [user, assistant]
+                      content:
+                        type: string
+      responses:
+        '200':
+          description: Command streamed or completed by the autonomous store agent.
+        '401':
+          description: Merchant authentication required.
+  /api/axes-agent/live:
+    post:
+      summary: Initialize or control a real-time live voice agent session
+      description: >-
+        Establishes real-time bidirectional voice control between store operators
+        and their catalog, POS ledger, and fulfillment workflows.
+      operationId: controlLiveVoiceSession
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                storeId:
+                  type: string
+                voiceName:
+                  type: string
+                  default: Aoede
+      responses:
+        '200':
+          description: Live voice session metadata returned.
+        '401':
+          description: Merchant authentication required.
+  /api/stores/register:
+    post:
+      summary: Provision a new multi-tenant storefront on *.zainaxes.com
+      description: >-
+        Creates an isolated tenant workspace, dedicated storefront subdomain under .zainaxes.com,
+        default visual AST theme blocks, and Early Access ($0) billing entitlements.
+      operationId: registerStorefront
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [storeName, slug]
+              properties:
+                storeName:
+                  type: string
+                slug:
+                  type: string
+                currency:
+                  type: string
+                  default: PKR
+      responses:
+        '200':
+          description: Storefront provisioned on https://{slug}.zainaxes.com.
+  /api/public/{store}/products:
+    get:
+      summary: List published products for a public storefront
+      operationId: listStoreProducts
+      parameters:
+        - name: store
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Published store product catalog returned as JSON.
+  /api/public/{store}/orders:
+    post:
+      summary: Create a customer storefront order with atomic stock reservation
+      operationId: createStoreOrder
+      parameters:
+        - name: store
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order created and inventory decremented atomically.
+  /api/try-on/ai-generate:
+    post:
+      summary: Generate an AI virtual garment try-on preview
+      description: >-
+        Accepts a validated garment reference URL and shopper image to synthesize a virtual
+        fitting preview via Gemini image generation models.
+      operationId: generateVirtualTryOn
+      responses:
+        '200':
+          description: Try-on composite result returned.
+  /api/marketing/contact:
+    post:
+      summary: Submit an Axes Hub Early Access inquiry
+      operationId: submitContactInquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, message]
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                message:
+                  type: string
+      responses:
+        '200':
+          description: Inquiry persisted cleanly.

@@ -23,6 +23,7 @@ import {
   Package,
 } from "lucide-react";
 import { LiveTryOnModal } from "../virtual-try-on/live-try-on-modal";
+import { showFeedback } from "@/components/ui/feedback";
 import { Product360Modal } from "../interactive-3d/product-360-modal";
 
 type ViewMode = "Circle" | "ROW -" | "Grid" | "Store";
@@ -226,7 +227,7 @@ export function ZedProEngine({
     setTimeout(() => setAddedSuccessMessage(false), 2500);
   };
 
-  const brandTitle = settings?.brandTitle || commerce.store.name || "11Eleven Store";
+  const brandTitle = settings?.brandTitle || commerce.store.name || "Axes Hub Boutique";
 
   // ─────────────────────────────────────────────────────────────
   // 5. RENDER
@@ -1002,7 +1003,11 @@ export function ZedProEngine({
               <p className="font-medium text-[#efe9de]">Suggested questions:</p>
               <button
                 onClick={() => {
-                  alert("Zed Pro garments are true-to-size with a relaxed, boxy streetwear drape. For an oversized fit, select one size up.");
+                  showFeedback(
+                    "Zed Pro garments are true-to-size with a relaxed, boxy streetwear drape. For an oversized fit, select one size up.",
+                    "info",
+                    "Sizing guidance"
+                  );
                 }}
                 className="w-full text-left p-2 rounded-md bg-[#262421] hover:bg-[#3a3632] text-[#efe9de] text-xs transition-colors"
               >
@@ -1010,7 +1015,11 @@ export function ZedProEngine({
               </button>
               <button
                 onClick={() => {
-                  alert("Crafted from heavyweight 500gsm organic long-staple cotton, compact ring spun for durability.");
+                  showFeedback(
+                    "Crafted from heavyweight 500gsm organic long-staple cotton, compact ring spun for durability.",
+                    "info",
+                    "500gsm fabric density"
+                  );
                 }}
                 className="w-full text-left p-2 rounded-md bg-[#262421] hover:bg-[#3a3632] text-[#efe9de] text-xs transition-colors"
               >

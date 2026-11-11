@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
 
     const { error } = await admin.from("store_notifications").insert({
       store_id: firstStore.id,
-      type: "marketing_newsletter",
+      type: "lead_captured",
       title: "Axes Hub Newsletter Signup",
       message: `${email} subscribed from ${source}`,
     });
@@ -37,7 +37,10 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "Server error" }, { status: 500 });
+  } catch (err: unknown) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Server error" },
+      { status: 500 }
+    );
   }
 }

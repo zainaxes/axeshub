@@ -5,6 +5,7 @@ import Link from "next/link";
 import grapesjs, { type Editor, type Component } from "grapesjs";
 import "grapesjs/dist/css/grapes.min.css";
 import "./grapes-studio.css";
+import { confirmDialog } from "@/components/ui/feedback";
 import {
   ArrowLeft,
   Monitor,
@@ -607,8 +608,14 @@ export function GrapesStudio({
           </button>
           <button
             type="button"
-            onClick={() => {
-              if (confirm("Clear current page canvas?")) {
+            onClick={async () => {
+              const ok = await confirmDialog({
+                title: "Clear page canvas",
+                message: "Clear all elements and styles from the current page canvas?",
+                confirmLabel: "Clear canvas",
+                destructive: true,
+              });
+              if (ok) {
                 editorRef.current?.setComponents("");
                 editorRef.current?.setStyle("");
               }

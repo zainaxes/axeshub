@@ -156,7 +156,7 @@ export function AxesAgentFloatingWidget({
         >
           {/* Animated Hover Pill */}
           <div
-            className={`pointer-events-none absolute right-16 whitespace-nowrap rounded-xl border border-white/15 bg-[#101214] px-3.5 py-2 text-[#ffffff] shadow-xl transition-all duration-200 ${
+            className={`pointer-events-none absolute right-16 whitespace-nowrap rounded-xl border border-white/15 bg-[#000000] px-3.5 py-2 text-[#e1dde7] shadow-xl transition-all duration-200 ${
               isHovered
                 ? "opacity-100 translate-x-0 scale-100"
                 : "opacity-0 translate-x-2 scale-95"
@@ -177,22 +177,22 @@ export function AxesAgentFloatingWidget({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             aria-label="Open Axes Agent"
-            className="relative w-13 h-13 rounded-full bg-[#101214] hover:bg-[#000000] text-[#ffffff] border border-[#c8c2cf]/35 shadow-[0_10px_28px_rgba(16,18,20,0.35)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none"
+            className="relative w-13 h-13 rounded-full bg-[#000000] hover:bg-[#000000] text-[#e1dde7] border border-[#c8c2cf]/35 shadow-[0_10px_28px_rgba(0,0,0,0.35)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none"
           >
             {isRunning ? (
               <Loader2 className="w-5 h-5 animate-spin text-[#c8c2cf]" />
             ) : (
-              <Terminal className="w-5 h-5 text-[#ffffff]" strokeWidth={1.6} />
+              <Terminal className="w-5 h-5 text-[#e1dde7]" strokeWidth={1.6} />
             )}
             {isRunning && (
-              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#006b6b] border-2 border-[#101214] animate-ping" />
+              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#006b6b] border-2 border-[#000000] animate-ping" />
             )}
           </button>
         </div>
       )}
 
       <div
-        className={`fixed inset-4 sm:inset-6 lg:inset-10 z-50 rounded-2xl border border-black/15 bg-[#ffffff] shadow-[0_24px_80px_rgba(16,18,20,0.28)] overflow-hidden transition-all duration-200 ${
+        className={`fixed inset-4 sm:inset-6 lg:inset-10 z-50 rounded-2xl border border-black/15 bg-[#d6d1dc] shadow-[0_24px_80px_rgba(0,0,0,0.28)] overflow-hidden transition-all duration-200 ${
           isOpen
             ? "opacity-100 pointer-events-auto scale-100"
             : "opacity-0 pointer-events-none scale-95 invisible"

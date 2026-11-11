@@ -25,7 +25,7 @@ export default function DashboardError({
         </div>
         <button
           onClick={reset}
-          className="h-9 rounded-lg bg-[#1a1917] px-4 text-xs font-medium text-[#fdfcf9] hover:bg-[#2e2c28] transition-colors cursor-pointer"
+          className="h-9 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors cursor-pointer"
         >
           Try again
         </button>

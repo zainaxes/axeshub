@@ -91,29 +91,29 @@ export function DashboardTopBar({
 
   return (
     <>
-      <header className="h-14 w-full bg-[#101214] border-b border-white/10 px-4 flex items-center justify-between text-[#ffffff] shrink-0 z-40 select-none">
+      <header className="h-14 w-full bg-[#bbb4c4] border-b border-black/15 px-4 flex items-center justify-between text-[#000000] shrink-0 z-40 select-none">
         {/* Left: Logo & Store Identifier */}
         <div className="flex items-center gap-3 min-w-[180px]">
           <Link
             href={isSuperAdmin && !isManagingStore ? "/dashboard/admin/stores" : "/dashboard"}
             className="flex items-center gap-2 hover:opacity-85 transition-opacity"
           >
-            <span className="w-7 h-7 rounded-md overflow-hidden border border-white/15 bg-[#000000] flex items-center justify-center shrink-0">
+            <span className="w-7 h-7 rounded-md overflow-hidden border border-black/15 bg-[#d6d1dc] flex items-center justify-center shrink-0">
               <img src="/axes-hub-logo.png" alt="Axes Hub" className="w-full h-full object-cover" />
             </span>
-            <span className="font-medium text-sm tracking-[-0.01em] text-[#ffffff] hidden sm:inline">
+            <span className="font-medium text-sm tracking-[-0.01em] text-[#000000] hidden sm:inline">
               Axes Hub
             </span>
           </Link>
 
-          <div className="flex items-center gap-2 h-8 px-2.5 rounded-lg bg-[#1b1e22] border border-white/10 text-[#ffffff] text-xs font-medium max-w-[168px]">
+          <div className="flex items-center gap-2 h-8 px-2.5 rounded-lg bg-[#d6d1dc] border border-black/15 text-[#000000] text-xs font-medium max-w-[168px]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#006b6b] shrink-0" />
             <span className="truncate">{storeName}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#9b989f] shrink-0 stroke-[1.5]" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#3d3745] shrink-0 stroke-[1.5]" />
           </div>
 
           {isSuperAdmin && (
-            <span className="hidden lg:inline-flex items-center rounded-md bg-[#1b1e22] px-2 py-0.5 text-xs font-normal text-[#c8c2cf] border border-white/10">
+            <span className="hidden lg:inline-flex items-center rounded-md bg-[#c8c2cf] px-2 py-0.5 text-xs font-normal text-[#000000] border border-black/15">
               Super admin
             </span>
           )}
@@ -124,13 +124,13 @@ export function DashboardTopBar({
           <button
             type="button"
             onClick={() => setIsCommandPaletteOpen(true)}
-            className="relative flex items-center w-full h-8 px-3 rounded-lg bg-[#1b1e22] hover:bg-[#23272c] border border-white/10 text-left transition-colors cursor-pointer group"
+            className="relative flex items-center w-full h-8 px-3 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 text-left transition-colors cursor-pointer group"
           >
-            <Search className="w-3.5 h-3.5 text-[#9b989f] group-hover:text-[#ffffff] shrink-0 stroke-[1.5] mr-2" />
-            <span className="text-xs text-[#9b989f] group-hover:text-[#ffffff] flex-1">
+            <Search className="w-3.5 h-3.5 text-[#3d3745] group-hover:text-[#000000] shrink-0 stroke-[1.5] mr-2" />
+            <span className="text-xs text-[#3d3745] group-hover:text-[#000000] flex-1">
               Search
             </span>
-            <kbd className="px-1.5 py-0.5 text-[11px] font-mono text-[#c8c2cf] bg-[#000000] rounded border border-white/10">
+            <kbd className="px-1.5 py-0.5 text-[11px] font-mono text-[#000000] bg-[#c8c2cf] rounded border border-black/15">
               Ctrl K
             </kbd>
           </button>
@@ -144,11 +144,11 @@ export function DashboardTopBar({
               target="_blank"
               rel="noopener noreferrer"
               title="Open customer storefront"
-              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#1b1e22] hover:bg-[#23272c] border border-white/10 text-[#ffffff] text-xs font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 text-[#000000] text-xs font-medium transition-colors"
             >
-              <Eye className="w-3.5 h-3.5 text-[#c8c2cf] stroke-[1.5]" />
+              <Eye className="w-3.5 h-3.5 text-[#000000] stroke-[1.5]" />
               <span className="hidden sm:inline">View store</span>
-              <ExternalLink className="w-3 h-3 text-[#9b989f] stroke-[1.5]" />
+              <ExternalLink className="w-3 h-3 text-[#3d3745] stroke-[1.5]" />
             </a>
           )}
 
@@ -156,14 +156,14 @@ export function DashboardTopBar({
 
           <AxesAgentTopNotifications />
 
-          <div className="flex items-center gap-2 pl-2 border-l border-white/10">
+          <div className="flex items-center gap-2 pl-2 border-l border-black/15">
             <div
               title={storeName}
-              className="w-7 h-7 rounded-md bg-[#1b1e22] border border-white/15 text-[#ffffff] font-mono font-medium text-[11px] flex items-center justify-center"
+              className="w-7 h-7 rounded-md bg-[#d6d1dc] border border-black/15 text-[#000000] font-mono font-medium text-[11px] flex items-center justify-center"
             >
               {initials}
             </div>
-            <div className="hidden sm:block text-xs text-[#c8c2cf]">
+            <div className="hidden sm:block text-xs text-[#000000]">
               <LogoutButton />
             </div>
           </div>
@@ -194,14 +194,14 @@ export function Sidebar({
   }
 
   return (
-    <aside className="hidden md:flex md:w-60 md:flex-col shrink-0 bg-[#c8c2cf] border-r border-black/12 select-none">
+    <aside className="hidden md:flex md:w-60 md:flex-col shrink-0 bg-[#c8c2cf] border-r border-black/15 select-none">
       {isSuperAdmin && isManagingStore && (
-        <div className="p-3 border-b border-black/12">
+        <div className="p-3 border-b border-black/15">
           <button
             onClick={handleExit}
-            className="w-full h-8 flex items-center gap-2 rounded-lg border border-black/15 bg-[#ffffff] px-2.5 text-xs font-medium text-[#101214] hover:bg-[#f3f3f3] transition-colors cursor-pointer"
+            className="w-full h-8 flex items-center gap-2 rounded-lg border border-black/15 bg-[#d6d1dc] px-2.5 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5] text-[#4e4b52]" />
+            <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5] text-[#1f1c24]" />
             <span>Master control</span>
           </button>
         </div>
@@ -212,9 +212,9 @@ export function Sidebar({
           <div className="space-y-1 mb-4">
             <Link
               href="/dashboard/admin/stores"
-              className="flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm font-medium bg-[#ffffff] text-[#101214] border border-black/12"
+              className="flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm font-medium bg-[#d6d1dc] text-[#000000] border border-black/15"
             >
-              <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#101214]">
+              <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#000000]">
                 <Building2 className="w-4 h-4 stroke-[1.5]" />
               </span>
               <span>All client stores</span>
@@ -223,11 +223,11 @@ export function Sidebar({
               href="/dashboard/admin/errors"
               className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
                 pathname.startsWith("/dashboard/admin/errors")
-                  ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
-                  : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214]"
+                  ? "bg-[#d6d1dc] text-[#000000] font-medium border border-black/15"
+                  : "text-[#000000]/85 hover:bg-[#bbb4c4] hover:text-[#000000]"
               }`}
             >
-              <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+              <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#1f1c24]">
                 <BarChart3 className="w-4 h-4 stroke-[1.5]" />
               </span>
               <span>Error monitor</span>
@@ -250,13 +250,13 @@ export function Sidebar({
                   href={item.href}
                   className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
                     isActive
-                      ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
-                      : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] font-normal border border-transparent"
+                      ? "bg-[#d6d1dc] text-[#000000] font-medium border border-black/15"
+                      : "text-[#000000]/85 hover:bg-[#bbb4c4] hover:text-[#000000] font-normal border border-transparent"
                   }`}
                 >
                   <span
                     className={`w-4 h-4 flex items-center justify-center shrink-0 ${
-                      isActive ? "text-[#101214]" : "text-[#4e4b52]"
+                      isActive ? "text-[#000000]" : "text-[#1f1c24]"
                     }`}
                   >
                     <Icon className="w-4 h-4 stroke-[1.5]" />
@@ -269,8 +269,8 @@ export function Sidebar({
         )}
 
         {(!isSuperAdmin || isManagingStore) && (
-          <div className="mt-6 pt-4 border-t border-black/12">
-            <div className="px-2.5 mb-2 text-xs font-medium text-[#4e4b52]">
+          <div className="mt-6 pt-4 border-t border-black/15">
+            <div className="px-2.5 mb-2 text-xs font-medium text-[#1f1c24]">
               Sales channels
             </div>
 
@@ -279,29 +279,29 @@ export function Sidebar({
                 href="/builder"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between h-9 rounded-lg px-2.5 text-sm transition-colors text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
+                className="flex items-center justify-between h-9 rounded-lg px-2.5 text-sm transition-colors text-[#000000]/85 hover:bg-[#bbb4c4] hover:text-[#000000] border border-transparent"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+                  <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#1f1c24]">
                     <LayoutTemplate className="w-4 h-4 stroke-[1.5]" />
                   </span>
                   <span className="truncate">Page builder</span>
                 </span>
-                <ExternalLink className="w-3 h-3 shrink-0 text-[#4e4b52]" />
+                <ExternalLink className="w-3 h-3 shrink-0 text-[#3d3745]" />
               </a>
 
               <div
                 className={`flex items-center justify-between h-9 rounded-lg px-2.5 text-sm transition-colors ${
                   pathname.startsWith("/dashboard/theme")
-                    ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
-                    : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
+                    ? "bg-[#d6d1dc] text-[#000000] font-medium border border-black/15"
+                    : "text-[#000000]/85 hover:bg-[#bbb4c4] hover:text-[#000000] border border-transparent"
                 }`}
               >
                 <Link
                   href="/dashboard/theme"
                   className="flex items-center gap-2.5 flex-1 min-w-0"
                 >
-                  <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+                  <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#1f1c24]">
                     <Globe className="w-4 h-4 stroke-[1.5]" />
                   </span>
                   <span className="truncate">Online store</span>
@@ -312,7 +312,7 @@ export function Sidebar({
                     target="_blank"
                     rel="noopener noreferrer"
                     title="View live storefront"
-                    className="p-1 rounded-md hover:bg-[#f3f3f3] text-[#4e4b52] hover:text-[#101214]"
+                    className="p-1 rounded-md hover:bg-[#bbb4c4] text-[#1f1c24] hover:text-[#000000]"
                   >
                     <Eye className="w-3.5 h-3.5 stroke-[1.5]" />
                   </a>
@@ -323,11 +323,11 @@ export function Sidebar({
                 href="/dashboard/pos"
                 className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
                   pathname.startsWith("/dashboard/pos")
-                    ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
-                    : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
+                    ? "bg-[#d6d1dc] text-[#000000] font-medium border border-black/15"
+                    : "text-[#000000]/85 hover:bg-[#bbb4c4] hover:text-[#000000] border border-transparent"
                 }`}
               >
-                <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+                <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#1f1c24]">
                   <CreditCard className="w-4 h-4 stroke-[1.5]" />
                 </span>
                 <span className="truncate">Point of sale</span>
@@ -337,21 +337,21 @@ export function Sidebar({
         )}
       </nav>
 
-      <div className="p-3 border-t border-black/12 space-y-1">
+      <div className="p-3 border-t border-black/15 space-y-1">
         {(!isSuperAdmin || isManagingStore) && (
           <Link
             href="/dashboard/axes-agent/settings"
             className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
               pathname.startsWith("/dashboard/axes-agent/settings")
-                ? "bg-[#101214] text-[#ffffff] font-medium border border-[#101214]"
-                : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
+                ? "bg-[#000000] text-[#e1dde7] font-medium border border-[#000000]"
+                : "text-[#000000]/85 hover:bg-[#bbb4c4] hover:text-[#000000] border border-transparent"
             }`}
           >
             <span
               className={`w-4 h-4 flex items-center justify-center shrink-0 ${
                 pathname.startsWith("/dashboard/axes-agent/settings")
-                  ? "text-[#ffffff]"
-                  : "text-[#4e4b52]"
+                  ? "text-[#e1dde7]"
+                  : "text-[#1f1c24]"
               }`}
             >
               <Sliders className="w-4 h-4 stroke-[1.5]" />
@@ -364,11 +364,11 @@ export function Sidebar({
           href="/dashboard/settings"
           className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
             pathname.startsWith("/dashboard/settings")
-              ? "bg-[#ffffff] text-[#101214] font-medium border border-black/12"
-              : "text-[#101214]/80 hover:bg-white/60 hover:text-[#101214] border border-transparent"
+              ? "bg-[#d6d1dc] text-[#000000] font-medium border border-black/15"
+              : "text-[#000000]/85 hover:bg-[#bbb4c4] hover:text-[#000000] border border-transparent"
           }`}
         >
-          <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#4e4b52]">
+          <span className="w-4 h-4 flex items-center justify-center shrink-0 text-[#1f1c24]">
             <Settings className="w-4 h-4 stroke-[1.5]" />
           </span>
           <span>Settings</span>
@@ -382,7 +382,7 @@ export function MobileNav({ storeSlug = "" }: NavigationProps) {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t border-white/10 bg-[#101214] text-[#ffffff]">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t border-black/15 bg-[#bbb4c4] text-[#000000]">
       {mainNavItems.slice(0, 5).map((item) => {
         const Icon = item.icon;
         const isActive =
@@ -395,7 +395,7 @@ export function MobileNav({ storeSlug = "" }: NavigationProps) {
             key={item.href}
             href={item.href}
             className={`flex flex-1 flex-col items-center justify-center gap-1 h-14 text-[11px] font-medium transition-colors ${
-              isActive ? "text-[#ffffff]" : "text-[#9b989f] hover:text-[#ffffff]"
+              isActive ? "text-[#000000] bg-[#d6d1dc]" : "text-[#3d3745] hover:text-[#000000]"
             }`}
           >
             <Icon className="w-4 h-4 stroke-[1.5]" />
@@ -408,7 +408,7 @@ export function MobileNav({ storeSlug = "" }: NavigationProps) {
           href={`/s/${storeSlug}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-1 flex-col items-center justify-center gap-1 h-14 text-[11px] font-medium text-[#b0a99d] hover:text-[#efe9de]"
+          className="flex flex-1 flex-col items-center justify-center gap-1 h-14 text-[11px] font-medium text-[#3d3745] hover:text-[#000000]"
         >
           <ExternalLink className="w-4 h-4 stroke-[1.5]" />
           <span>Store</span>

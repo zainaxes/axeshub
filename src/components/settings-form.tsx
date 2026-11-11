@@ -162,15 +162,15 @@ export function SettingsForm({ store }: SettingsFormProps) {
           </div>
 
           {customDomain && (
-            <div className="rounded-md bg-[#efeee8] border border-[#e4e2da] p-3 text-xs space-y-1.5 font-mono">
-              <div className="font-sans font-semibold text-[#1a1917] flex items-center gap-1.5">
+            <div className="rounded-md bg-[#bbb4c4] border border-[#a59cb0] p-3 text-xs space-y-1.5 font-mono">
+              <div className="font-sans font-semibold text-[#000000] flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]"></span>
                 DNS Configuration for {customDomain}:
               </div>
-              <div className="text-[#5c5952] font-sans">
+              <div className="text-[#1f1c24] font-sans">
                 Add the following DNS record at your domain provider (GoDaddy, Namecheap, Cloudflare):
               </div>
-              <div className="bg-[#fdfcf9] border border-[#dcd9cf] rounded px-2.5 py-1.5 text-xs text-[#1a1917] select-all">
+              <div className="bg-[#d6d1dc] border border-[#968da3] rounded px-2.5 py-1.5 text-xs text-[#000000] select-all">
                 <strong>Type:</strong> CNAME &nbsp;|&nbsp; <strong>Name:</strong> {customDomain.includes(".") && !customDomain.startsWith("www.") ? customDomain.split(".")[0] : "@"} &nbsp;|&nbsp; <strong>Target:</strong> {process.env.NEXT_PUBLIC_CNAME_TARGET || "axeshub.zainaxes.com"}
               </div>
               <p className="font-sans text-[11px] text-muted-foreground">

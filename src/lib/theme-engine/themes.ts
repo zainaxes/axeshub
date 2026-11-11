@@ -1102,16 +1102,16 @@ export const THEME_CYBERCRAFT: ThemeDefinition = {
 };
 
 // ─────────────────────────────────────────────────────────────
-// 6. THEME 6: ZED PRO (STAR PRO - 11Eleven Store Circular Engine)
+// 6. THEME 6: ZED PRO (STAR PRO - Axes Pro Circular Engine)
 // ─────────────────────────────────────────────────────────────
 const ZED_PRO_PRESET: ThemePreset = {
   id: "zed_pro_default",
   name: "Zed Pro Studio",
-  description: "High-fashion interactive circular engine inspired by 11Eleven Store. Features dynamic rotational inertia, front/back garment flip, right-anchored preview card, slide-over obsidian drawer, and view switching between Circle, ROW, Grid, and Store modes.",
+  description: "High-fashion interactive circular engine crafted by Axes Hub Creative Engineering. Features dynamic rotational inertia, front/back garment flip, right-anchored preview card, slide-over obsidian drawer, and view switching between Circle, ROW, Grid, and Store modes.",
   thumbnail: "/img/themes/zed-pro-thumb.jpg",
   globalSettings: createGlobalSettings({
     brand: {
-      name: "11Eleven Store",
+      name: "Axes Hub Boutique",
       tagline: "Architectural Streetwear & Limited Studio Capsules",
     },
     colors: {
@@ -1163,7 +1163,7 @@ const ZED_PRO_PRESET: ThemePreset = {
           type: "zed-pro-engine",
           settings: {
             defaultView: "Circle",
-            brandTitle: "11Eleven Store",
+            brandTitle: "Axes Hub Boutique",
             shippingNotice: "Due to high demand please allow 7 weeks for your order to arrive.",
           },
           blocks: [],
@@ -1180,7 +1180,7 @@ const ZED_PRO_PRESET: ThemePreset = {
           type: "zed-pro-engine",
           settings: {
             defaultView: "Store",
-            brandTitle: "11Eleven Store",
+            brandTitle: "Axes Hub Boutique",
           },
           blocks: [],
         },
@@ -1196,7 +1196,7 @@ const ZED_PRO_PRESET: ThemePreset = {
           type: "zed-pro-engine",
           settings: {
             defaultView: "Grid",
-            brandTitle: "11Eleven Store",
+            brandTitle: "Axes Hub Boutique",
           },
           blocks: [],
         },
@@ -1212,7 +1212,7 @@ const ZED_PRO_PRESET: ThemePreset = {
           type: "zed-pro-engine",
           settings: {
             defaultView: "Circle",
-            brandTitle: "11Eleven Store",
+            brandTitle: "Axes Hub Boutique",
           },
           blocks: [],
         },
@@ -1228,7 +1228,7 @@ const ZED_PRO_PRESET: ThemePreset = {
           type: "zed-pro-engine",
           settings: {
             defaultView: "ROW -",
-            brandTitle: "11Eleven Store",
+            brandTitle: "Axes Hub Boutique",
           },
           blocks: [],
         },
@@ -1244,7 +1244,7 @@ const ZED_PRO_PRESET: ThemePreset = {
           type: "zed-pro-engine",
           settings: {
             defaultView: "Circle",
-            brandTitle: "11Eleven Store",
+            brandTitle: "Axes Hub Boutique",
           },
           blocks: [],
         },
@@ -1259,7 +1259,7 @@ export const THEME_ZED_PRO: ThemeDefinition = {
   name: "Zed Pro",
   version: "1.0.0",
   developer: "Axes Hub Creative Engineering",
-  description: "Flagship Star Pro high-fashion interactive circular engine inspired by 11Eleven Store. Features dynamic rotational inertia, front/back garment flip, right-anchored preview card, slide-over obsidian drawer, and seamless view switching between Circle, ROW, Grid, and Store modes.",
+  description: "Flagship Star Pro high-fashion interactive circular engine crafted by Axes Hub Creative Engineering. Features dynamic rotational inertia, front/back garment flip, right-anchored preview card, slide-over obsidian drawer, and seamless view switching between Circle, ROW, Grid, and Store modes.",
   thumbnail: "/img/themes/zed-pro-thumb.jpg",
   badge: "STAR PRO",
   isPro: true,

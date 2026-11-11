@@ -632,7 +632,7 @@ export function AxesAgentWorkspace({
   const greetingName = userName?.split("@")[0] || storeName || "Merchant";
 
   return (
-    <div className="flex h-full w-full bg-[#ffffff] text-[#1a1917] overflow-hidden select-none">
+    <div className="flex h-full w-full bg-[#d6d1dc] text-[#000000] overflow-hidden select-none">
       {/* LEFT COLLAPSIBLE ANTIGRAVITY SIDEBAR */}
       <aside
         className={`flex flex-col shrink-0 border-r border-[#ecebe6] bg-[#fafaf8] transition-all duration-200 ${
@@ -645,7 +645,7 @@ export function AxesAgentWorkspace({
             type="button"
             onClick={() => setSidebarCollapsed((c) => !c)}
             title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="h-8 w-8 rounded-lg hover:bg-[#efeee9] text-[#5c5952] inline-flex items-center justify-center shrink-0 cursor-pointer"
+            className="h-8 w-8 rounded-lg hover:bg-[#efeee9] text-[#1f1c24] inline-flex items-center justify-center shrink-0 cursor-pointer"
           >
             {sidebarCollapsed ? (
               <PanelLeftOpen className="w-4 h-4" />
@@ -658,7 +658,7 @@ export function AxesAgentWorkspace({
             <button
               type="button"
               onClick={handleNewConversation}
-              className="flex-1 h-8 px-2.5 rounded-lg border border-[#e4e2da] bg-white hover:bg-[#f4f3ee] text-xs font-medium text-[#1a1917] inline-flex items-center gap-2 cursor-pointer truncate shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+              className="flex-1 h-8 px-2.5 rounded-lg border border-[#a59cb0] bg-[#d6d1dc] hover:bg-[#f4f3ee] text-xs font-medium text-[#000000] inline-flex items-center gap-2 cursor-pointer truncate shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
             >
               <Plus className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">New Conversation</span>
@@ -672,7 +672,7 @@ export function AxesAgentWorkspace({
               type="button"
               onClick={handleNewConversation}
               title="New Conversation"
-              className="w-9 h-9 rounded-lg border border-[#e4e2da] bg-white hover:bg-[#f4f3ee] text-[#1a1917] inline-flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 rounded-lg border border-[#a59cb0] bg-[#d6d1dc] hover:bg-[#f4f3ee] text-[#000000] inline-flex items-center justify-center cursor-pointer"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -687,11 +687,11 @@ export function AxesAgentWorkspace({
             title="Automations"
             className={`w-full h-8 px-2.5 rounded-lg text-xs font-medium inline-flex items-center gap-2.5 cursor-pointer transition-colors ${
               activeView === "automations"
-                ? "bg-[#ecebe6] text-[#1a1917]"
+                ? "bg-[#ecebe6] text-[#000000]"
                 : "text-[#4b4943] hover:bg-[#efeee9]"
             } ${sidebarCollapsed ? "justify-center px-0" : ""}`}
           >
-            <Clock className="w-4 h-4 shrink-0 text-[#5c5952]" strokeWidth={1.6} />
+            <Clock className="w-4 h-4 shrink-0 text-[#1f1c24]" strokeWidth={1.6} />
             {!sidebarCollapsed && <span>Automations</span>}
           </button>
 
@@ -701,11 +701,11 @@ export function AxesAgentWorkspace({
             title="Customizations (Skills & MCP)"
             className={`w-full h-8 px-2.5 rounded-lg text-xs font-medium inline-flex items-center gap-2.5 cursor-pointer transition-colors ${
               activeView === "customizations"
-                ? "bg-[#ecebe6] text-[#1a1917]"
+                ? "bg-[#ecebe6] text-[#000000]"
                 : "text-[#4b4943] hover:bg-[#efeee9]"
             } ${sidebarCollapsed ? "justify-center px-0" : ""}`}
           >
-            <Briefcase className="w-4 h-4 shrink-0 text-[#5c5952]" strokeWidth={1.6} />
+            <Briefcase className="w-4 h-4 shrink-0 text-[#1f1c24]" strokeWidth={1.6} />
             {!sidebarCollapsed && <span>Customizations</span>}
           </button>
         </div>
@@ -720,13 +720,13 @@ export function AxesAgentWorkspace({
               </div>
 
               <div className="px-2 py-1 flex items-center gap-2 text-xs font-medium text-[#3b3934]">
-                <Folder className="w-3.5 h-3.5 text-[#68645b]" strokeWidth={1.6} />
+                <Folder className="w-3.5 h-3.5 text-[#3d3745]" strokeWidth={1.6} />
                 <span className="truncate">{storeName}</span>
               </div>
 
               <div className="mt-1 space-y-0.5 pl-2">
                 {conversations.length === 0 ? (
-                  <p className="px-2 py-2 text-[11px] text-[#8e887d]">
+                  <p className="px-2 py-2 text-[11px] text-[#3d3745]">
                     No saved chats yet.
                   </p>
                 ) : (
@@ -739,12 +739,12 @@ export function AxesAgentWorkspace({
                         onClick={() => selectConversation(conv.id)}
                         className={`group flex items-center justify-between gap-2 h-8 px-2 rounded-lg text-xs cursor-pointer transition-colors ${
                           isActive
-                            ? "bg-[#ecebe6] text-[#1a1917] font-medium"
+                            ? "bg-[#ecebe6] text-[#000000] font-medium"
                             : "text-[#4b4943] hover:bg-[#efeee9]"
                         }`}
                       >
                         <span className="truncate flex-1">{conv.title}</span>
-                        <span className="text-[10px] text-[#8e887d] shrink-0 group-hover:hidden">
+                        <span className="text-[10px] text-[#3d3745] shrink-0 group-hover:hidden">
                           {formatRelativeAge(conv.updatedAt)}
                         </span>
                         <button
@@ -774,8 +774,8 @@ export function AxesAgentWorkspace({
             title="Axes Agent Settings"
             className={`w-full h-9 rounded-lg text-xs font-medium inline-flex items-center gap-2.5 cursor-pointer transition-colors ${
               activeView === "settings"
-                ? "bg-[#101214] text-white"
-                : "text-[#101214] hover:bg-[#c8c2cf]/35"
+                ? "bg-[#ecebe6] text-[#000000]"
+                : "text-[#000000] hover:bg-[#c8c2cf]/35"
             } ${sidebarCollapsed ? "justify-center px-0" : "px-2.5"}`}
           >
             <Settings className="w-4 h-4 shrink-0" strokeWidth={1.6} />
@@ -785,16 +785,16 @@ export function AxesAgentWorkspace({
       </aside>
 
       {/* MAIN RIGHT WORKSPACE */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-white relative">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#d6d1dc] relative">
         {/* Top Utility Strip */}
         <header className="h-11 px-4 border-b border-black/10 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-5 h-5 rounded-md bg-[#101214] text-white inline-flex items-center justify-center shrink-0">
+            <span className="w-5 h-5 rounded-md bg-[#000000] text-[#e1dde7] inline-flex items-center justify-center shrink-0">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 3L4 21h3.5l1.8-4.3h5.4L16.5 21H20L12 3zm-1.4 10.5L12 9.8l1.4 3.7h-2.8z" fill="currentColor" />
               </svg>
             </span>
-            <span className="text-xs font-semibold tracking-tight text-[#101214] truncate">
+            <span className="text-xs font-semibold tracking-tight text-[#000000] truncate">
               Axes Agent
             </span>
             {isRunning && (
@@ -815,7 +815,7 @@ export function AxesAgentWorkspace({
                     ? "Keep in sidebar"
                     : "Expand Axes Agent screen"
                 }
-                className="h-7 px-2 rounded-md border border-[#e4e2da] hover:bg-[#f4f3ee] text-[11px] font-medium text-[#4b4943] inline-flex items-center gap-1 cursor-pointer"
+                className="h-7 px-2 rounded-md border border-[#a59cb0] hover:bg-[#f4f3ee] text-[11px] font-medium text-[#4b4943] inline-flex items-center gap-1 cursor-pointer"
               >
                 {variant === "builder-expanded" ? (
                   <>
@@ -836,7 +836,7 @@ export function AxesAgentWorkspace({
                 type="button"
                 onClick={onMinimize}
                 title="Minimize (runs in background)"
-                className="h-7 w-7 rounded-md hover:bg-[#f4f3ee] text-[#5c5952] inline-flex items-center justify-center cursor-pointer"
+                className="h-7 w-7 rounded-md hover:bg-[#f4f3ee] text-[#1f1c24] inline-flex items-center justify-center cursor-pointer"
               >
                 <Minimize2 className="w-3.5 h-3.5" />
               </button>
@@ -846,14 +846,14 @@ export function AxesAgentWorkspace({
 
         {/* Sub-view Switcher */}
         {activeView === "settings" ? (
-          <div className="flex-1 overflow-y-auto p-5 bg-[#f3f3f3]">
+          <div className="flex-1 overflow-y-auto p-5 bg-[#bbb4c4]">
             <div className="max-w-3xl mx-auto">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-semibold text-[#101214]">Axes Agent Settings</h2>
+                <h2 className="text-base font-semibold text-[#000000]">Axes Agent Settings</h2>
                 <button
                   type="button"
                   onClick={() => setActiveView("chat")}
-                  className="h-8 px-3 rounded-lg border border-black/15 bg-white text-xs font-medium text-[#101214] cursor-pointer"
+                  className="h-8 px-3 rounded-lg border border-black/15 bg-[#d6d1dc] text-xs font-medium text-[#000000] cursor-pointer"
                 >
                   Back
                 </button>
@@ -871,7 +871,7 @@ export function AxesAgentWorkspace({
             </div>
           </div>
         ) : activeView === "automations" ? (
-          <div className="flex-1 overflow-y-auto bg-[#f3f3f3]">
+          <div className="flex-1 overflow-y-auto bg-[#bbb4c4]">
             <AxesAgentAutomationsView
               onRunPromptInChat={(p) => {
                 setActiveView("chat");
@@ -880,7 +880,7 @@ export function AxesAgentWorkspace({
             />
           </div>
         ) : activeView === "customizations" ? (
-          <div className="flex-1 overflow-y-auto bg-[#f3f3f3]">
+          <div className="flex-1 overflow-y-auto bg-[#bbb4c4]">
             <AxesAgentCustomizationsView />
           </div>
         ) : (
@@ -888,14 +888,14 @@ export function AxesAgentWorkspace({
           <div className="flex-1 flex flex-col min-h-0 relative">
             {/* Live Voice Interaction HUD */}
             {liveStatus !== "idle" && (
-              <div className="mx-4 mt-3 rounded-xl border border-[#1a1917] bg-[#161513] text-[#efe9de] p-3.5 flex flex-col gap-2 shrink-0 shadow-lg">
+              <div className="mx-4 mt-3 rounded-xl border border-[#000000] bg-[#000000] text-[#e1dde7] p-3.5 flex flex-col gap-2 shrink-0 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="text-xs font-semibold">
                       Live Interaction · {liveStatus.toUpperCase()}
                     </span>
-                    <span className="text-[11px] text-[#b0a99d]">{liveDetail}</span>
+                    <span className="text-[11px] text-[#3d3745]">{liveDetail}</span>
                   </div>
                   <button
                     type="button"
@@ -909,7 +909,7 @@ export function AxesAgentWorkspace({
                   <div className="text-[11px] space-y-1 max-h-24 overflow-y-auto border-t border-white/10 pt-2">
                     {liveLogs.map((l, idx) => (
                       <div key={idx} className="text-[#d6d0c4]">
-                        <span className="font-mono text-[10px] uppercase text-[#8e887d] mr-1.5">
+                        <span className="font-mono text-[10px] uppercase text-[#3d3745] mr-1.5">
                           [{l.role}]
                         </span>
                         {l.text}
@@ -923,18 +923,18 @@ export function AxesAgentWorkspace({
             {/* Message Thread or Centered Antigravity Greeting */}
             <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
               {loadingConv ? (
-                <div className="h-full flex items-center justify-center text-xs text-[#68645b] gap-2">
+                <div className="h-full flex items-center justify-center text-xs text-[#3d3745] gap-2">
                   <Loader2 className="w-4 h-4 animate-spin" />
                   Loading conversation...
                 </div>
               ) : messages.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto pb-8">
-                  <div className="w-10 h-10 rounded-xl bg-[#f3f3f3] border border-black/10 flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#bbb4c4] border border-black/10 flex items-center justify-center mb-4">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path d="M12 3L4 21h3.5l1.8-4.3h5.4L16.5 21H20L12 3zm-1.4 10.5L12 9.8l1.4 3.7h-2.8z" fill="#101214" />
                     </svg>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#101214]">
+                  <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#000000]">
                     Hey {greetingName}, what should we build today?
                   </h2>
                 </div>
@@ -950,13 +950,13 @@ export function AxesAgentWorkspace({
                         className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
                       >
                         {isUser ? (
-                          <div className="max-w-[85%] rounded-2xl bg-[#f4f3ee] border border-[#e4e2da] px-4 py-2.5 text-sm text-[#1a1917] space-y-2">
+                          <div className="max-w-[85%] rounded-2xl bg-[#f4f3ee] border border-[#a59cb0] px-4 py-2.5 text-sm text-[#000000] space-y-2">
                             {msg.attachments && msg.attachments.length > 0 && (
                               <div className="flex flex-wrap gap-1.5">
                                 {msg.attachments.map((att) => (
                                   <span
                                     key={att.id}
-                                    className="text-[10px] px-2 py-0.5 rounded bg-white border border-[#dcd9cf] text-[#5c5952]"
+                                    className="text-[10px] px-2 py-0.5 rounded bg-[#d6d1dc] border border-[#968da3] text-[#1f1c24]"
                                   >
                                     {att.name}
                                   </span>
@@ -978,7 +978,7 @@ export function AxesAgentWorkspace({
                                       [msg.id]: !prev[msg.id],
                                     }))
                                   }
-                                  className="w-full px-3 py-2 flex items-center justify-between text-[11px] font-medium text-[#5c5952] hover:bg-[#f2f1ec] cursor-pointer"
+                                  className="w-full px-3 py-2 flex items-center justify-between text-[11px] font-medium text-[#1f1c24] hover:bg-[#f2f1ec] cursor-pointer"
                                 >
                                   <span className="inline-flex items-center gap-1.5">
                                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -1006,16 +1006,16 @@ export function AxesAgentWorkspace({
                                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                                           )}
                                           <div className="min-w-0">
-                                            <span className="font-mono text-[#1a1917] font-medium">
+                                            <span className="font-mono text-[#000000] font-medium">
                                               {st.label}
                                             </span>
                                             {st.detail && (
-                                              <p className="text-[#68645b] truncate">{st.detail}</p>
+                                              <p className="text-[#3d3745] truncate">{st.detail}</p>
                                             )}
                                           </div>
                                         </div>
                                         {st.durationMs !== undefined && (
-                                          <span className="text-[10px] font-mono text-[#8e887d] shrink-0">
+                                          <span className="text-[10px] font-mono text-[#3d3745] shrink-0">
                                             {st.durationMs}ms
                                           </span>
                                         )}
@@ -1027,7 +1027,7 @@ export function AxesAgentWorkspace({
                             )}
 
                             {/* Assistant Markdown-style Content */}
-                            <div className="text-sm text-[#1a1917] leading-relaxed whitespace-pre-wrap px-1">
+                            <div className="text-sm text-[#000000] leading-relaxed whitespace-pre-wrap px-1">
                               {msg.content}
                             </div>
 
@@ -1051,7 +1051,7 @@ export function AxesAgentWorkspace({
                                           ?.approvedToolBatch as any,
                                       })
                                     }
-                                    className="h-8 px-3 rounded-lg bg-[#1a1917] hover:bg-[#2e2c28] text-white text-xs font-medium cursor-pointer disabled:opacity-50"
+                                    className="h-8 px-3 rounded-lg bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] text-xs font-medium cursor-pointer disabled:opacity-50"
                                   >
                                     Approve &amp; Execute
                                   </button>
@@ -1059,7 +1059,7 @@ export function AxesAgentWorkspace({
                                     type="button"
                                     disabled={isRunning}
                                     onClick={() => submitPrompt("", { rejectedApproval: true })}
-                                    className="h-8 px-3 rounded-lg border border-amber-300 bg-white text-xs font-medium text-amber-900 cursor-pointer"
+                                    className="h-8 px-3 rounded-lg border border-amber-300 bg-[#d6d1dc] text-xs font-medium text-amber-900 cursor-pointer"
                                   >
                                     Skip
                                   </button>
@@ -1073,8 +1073,8 @@ export function AxesAgentWorkspace({
                   })}
 
                   {isRunning && (
-                    <div className="flex items-center gap-2 text-xs text-[#68645b] px-1">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1a1917]" />
+                    <div className="flex items-center gap-2 text-xs text-[#3d3745] px-1">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#000000]" />
                       <span>Axes Agent is thinking and executing...</span>
                     </div>
                   )}
@@ -1088,8 +1088,8 @@ export function AxesAgentWorkspace({
               <div className="max-w-3xl mx-auto relative">
                 {/* Slash Actions Popover */}
                 {showSlashMenu && (
-                  <div className="absolute bottom-full left-0 mb-2 w-80 rounded-xl border border-[#e4e2da] bg-white shadow-xl p-1.5 z-30 space-y-0.5">
-                    <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#8e887d]">
+                  <div className="absolute bottom-full left-0 mb-2 w-80 rounded-xl border border-[#a59cb0] bg-[#d6d1dc] shadow-xl p-1.5 z-30 space-y-0.5">
+                    <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#3d3745]">
                       Slash Actions
                     </div>
                     {SLASH_ACTIONS.map((item) => (
@@ -1102,8 +1102,8 @@ export function AxesAgentWorkspace({
                         }}
                         className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f4f3ee] cursor-pointer"
                       >
-                        <div className="text-xs font-medium text-[#1a1917]">{item.label}</div>
-                        <div className="text-[11px] text-[#68645b]">{item.desc}</div>
+                        <div className="text-xs font-medium text-[#000000]">{item.label}</div>
+                        <div className="text-[11px] text-[#3d3745]">{item.desc}</div>
                       </button>
                     ))}
                   </div>
@@ -1111,8 +1111,8 @@ export function AxesAgentWorkspace({
 
                 {/* @ Mentions Popover */}
                 {showMentionMenu && (
-                  <div className="absolute bottom-full left-0 mb-2 w-72 rounded-xl border border-[#e4e2da] bg-white shadow-xl p-1.5 z-30 space-y-0.5">
-                    <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#8e887d]">
+                  <div className="absolute bottom-full left-0 mb-2 w-72 rounded-xl border border-[#a59cb0] bg-[#d6d1dc] shadow-xl p-1.5 z-30 space-y-0.5">
+                    <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#3d3745]">
                       Mention Store Context
                     </div>
                     {MENTION_TARGETS.map((m) => (
@@ -1123,7 +1123,7 @@ export function AxesAgentWorkspace({
                           setPrompt((p) => p.replace(/@$/, "") + m.token);
                           setShowMentionMenu(false);
                         }}
-                        className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f4f3ee] text-xs text-[#1a1917] cursor-pointer"
+                        className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f4f3ee] text-xs text-[#000000] cursor-pointer"
                       >
                         {m.label}
                       </button>
@@ -1131,16 +1131,16 @@ export function AxesAgentWorkspace({
                   </div>
                 )}
 
-                <div className="rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-2 shadow-[0_2px_10px_rgba(26,25,23,0.05)]">
+                <div className="rounded-2xl border border-[#a59cb0] bg-[#c8c2cf] p-2 shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
                   {/* Context & Attachments Header Strip (matches screenshot top row) */}
-                  <div className="flex flex-wrap items-center gap-2 px-2 pb-1.5 text-[11px] text-[#5c5952]">
+                  <div className="flex flex-wrap items-center gap-2 px-2 pb-1.5 text-[11px] text-[#1f1c24]">
                     <span className="inline-flex items-center gap-1 font-medium text-[#3b3934]">
-                      <Folder className="w-3.5 h-3.5 text-[#68645b]" />
+                      <Folder className="w-3.5 h-3.5 text-[#3d3745]" />
                       {storeName}
                     </span>
 
                     {builderContext?.inBuilder && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-[#e4e2da] text-[#1a1917]">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#d6d1dc] border border-[#a59cb0] text-[#000000]">
                         <span>/{builderContext.pageSlug || "home"}</span>
                       </span>
                     )}
@@ -1155,7 +1155,7 @@ export function AxesAgentWorkspace({
                     {attachments.map((att) => (
                       <span
                         key={att.id}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-[#dcd9cf] text-[#1a1917]"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#d6d1dc] border border-[#968da3] text-[#000000]"
                       >
                         <Paperclip className="w-3 h-3" />
                         <span className="max-w-[120px] truncate">{att.name}</span>
@@ -1164,7 +1164,7 @@ export function AxesAgentWorkspace({
                           onClick={() =>
                             setAttachments((prev) => prev.filter((a) => a.id !== att.id))
                           }
-                          className="text-[#68645b] hover:text-red-600 cursor-pointer"
+                          className="text-[#3d3745] hover:text-red-600 cursor-pointer"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -1173,7 +1173,7 @@ export function AxesAgentWorkspace({
                   </div>
 
                   {/* White Input Surface */}
-                  <div className="rounded-xl bg-white border border-[#e8e6de] px-3 pt-2.5 pb-2">
+                  <div className="rounded-xl bg-[#d6d1dc] border border-[#e8e6de] px-3 pt-2.5 pb-2">
                     <textarea
                       rows={isBuilderSidebar ? 2 : 2}
                       value={prompt}
@@ -1190,7 +1190,7 @@ export function AxesAgentWorkspace({
                         }
                       }}
                       placeholder="Ask anything, @ to mention, / for actions"
-                      className="w-full resize-none bg-transparent text-sm text-[#1a1917] placeholder:text-[#8e887d] focus:outline-none leading-relaxed"
+                      className="w-full resize-none bg-transparent text-sm text-[#000000] placeholder:text-[#3d3745] focus:outline-none leading-relaxed"
                     />
 
                     {/* Bottom Toolbar Inside Prompt Box */}
@@ -1209,7 +1209,7 @@ export function AxesAgentWorkspace({
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           title="Attach image or file"
-                          className="h-7 w-7 rounded-lg hover:bg-[#f4f3ee] text-[#5c5952] inline-flex items-center justify-center cursor-pointer"
+                          className="h-7 w-7 rounded-lg hover:bg-[#f4f3ee] text-[#1f1c24] inline-flex items-center justify-center cursor-pointer"
                         >
                           <Plus className="w-4 h-4" />
                         </button>
@@ -1233,9 +1233,9 @@ export function AxesAgentWorkspace({
                           </button>
 
                           {modelMenuOpen && (
-                            <div className="absolute bottom-full left-0 mb-2 w-72 rounded-xl border border-[#e4e2da] bg-white shadow-xl p-2 z-40 space-y-2">
+                            <div className="absolute bottom-full left-0 mb-2 w-72 rounded-xl border border-[#a59cb0] bg-[#d6d1dc] shadow-xl p-2 z-40 space-y-2">
                               <div>
-                                <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#8e887d]">
+                                <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#3d3745]">
                                   Reasoning Power
                                 </div>
                                 <div className="grid grid-cols-3 gap-1">
@@ -1246,8 +1246,8 @@ export function AxesAgentWorkspace({
                                       onClick={() => setReasoningLevel(lvl)}
                                       className={`h-7 rounded-md text-[11px] font-medium capitalize cursor-pointer ${
                                         reasoningLevel === lvl
-                                          ? "bg-[#1a1917] text-white"
-                                          : "bg-[#f4f3ee] text-[#5c5952] hover:text-[#1a1917]"
+                ? "bg-[#ecebe6] text-[#000000]"
+                                          : "bg-[#f4f3ee] text-[#1f1c24] hover:text-[#000000]"
                                       }`}
                                     >
                                       {lvl}
@@ -1257,7 +1257,7 @@ export function AxesAgentWorkspace({
                               </div>
 
                               <div className="border-t border-black/10 pt-1.5 max-h-56 overflow-y-auto space-y-1">
-                                <div className="px-2 py-0.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-[#65626a]">
+                                <div className="px-2 py-0.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-[#3d3745]">
                                   <span>Model</span>
                                   {settings.hasKeyConfigured && (
                                     <button
@@ -1278,7 +1278,7 @@ export function AxesAgentWorkspace({
                                       value={modelId}
                                       onChange={(e) => setModelId(e.target.value)}
                                       placeholder="Enter model ID"
-                                      className="w-full h-7 rounded-md border border-black/15 px-2 text-xs font-mono text-[#101214]"
+                                      className="w-full h-7 rounded-md border border-black/15 px-2 text-xs font-mono text-[#000000]"
                                     />
                                   </div>
                                 ) : (
@@ -1292,12 +1292,12 @@ export function AxesAgentWorkspace({
                                       }}
                                       className={`w-full text-left px-2 py-1.5 rounded-lg text-xs flex items-center justify-between cursor-pointer ${
                                         modelId === m.id
-                                          ? "bg-[#c8c2cf]/35 font-medium text-[#101214]"
-                                          : "text-[#4e4b52] hover:bg-[#f3f3f3]"
+                                          ? "bg-[#c8c2cf]/35 font-medium text-[#000000]"
+                : "text-[#4b4943] hover:bg-[#efeee9]"
                                       }`}
                                     >
                                       <span className="truncate">{m.label}</span>
-                                      <span className="text-[10px] uppercase text-[#9b989f] ml-2 shrink-0">
+                                      <span className="text-[10px] uppercase text-[#3d3745] ml-2 shrink-0">
                                         {m.providerId}
                                       </span>
                                     </button>
@@ -1324,14 +1324,14 @@ export function AxesAgentWorkspace({
                             {mode === "turbo" ? (
                               <Zap className="w-3.5 h-3.5 text-amber-600" />
                             ) : (
-                              <ShieldCheck className="w-3.5 h-3.5 text-[#5c5952]" />
+                              <ShieldCheck className="w-3.5 h-3.5 text-[#1f1c24]" />
                             )}
                             <span>{MODE_META[mode].short}</span>
                             <ChevronDown className="w-3 h-3 text-[#7b776e]" />
                           </button>
 
                           {modeMenuOpen && (
-                            <div className="absolute bottom-full right-0 mb-2 w-64 rounded-xl border border-[#e4e2da] bg-white shadow-xl p-1.5 z-40 space-y-0.5">
+                            <div className="absolute bottom-full right-0 mb-2 w-64 rounded-xl border border-[#a59cb0] bg-[#d6d1dc] shadow-xl p-1.5 z-40 space-y-0.5">
                               {(Object.keys(MODE_META) as AxesAgentMode[]).map((mKey) => (
                                 <button
                                   key={mKey}
@@ -1342,12 +1342,12 @@ export function AxesAgentWorkspace({
                                   }}
                                   className={`w-full text-left px-2.5 py-2 rounded-lg cursor-pointer ${
                                     mode === mKey
-                                      ? "bg-[#ecebe6] text-[#1a1917]"
+                ? "bg-[#ecebe6] text-[#000000]"
                                       : "hover:bg-[#f4f3ee] text-[#3b3934]"
                                   }`}
                                 >
                                   <div className="text-xs font-medium">{MODE_META[mKey].label}</div>
-                                  <div className="text-[10px] text-[#68645b] mt-0.5">
+                                  <div className="text-[10px] text-[#3d3745] mt-0.5">
                                     {MODE_META[mKey].desc}
                                   </div>
                                 </button>
@@ -1383,7 +1383,7 @@ export function AxesAgentWorkspace({
                             disabled={isRunning}
                             onClick={() => submitPrompt(prompt)}
                             title="Send command"
-                            className="h-8 w-8 rounded-full bg-[#111111] hover:bg-[#2a2926] text-white inline-flex items-center justify-center cursor-pointer disabled:opacity-40"
+                            className="h-8 w-8 rounded-full bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] inline-flex items-center justify-center cursor-pointer disabled:opacity-40"
                           >
                             {isRunning ? (
                               <Loader2 className="w-4 h-4 animate-spin" />
@@ -1398,8 +1398,8 @@ export function AxesAgentWorkspace({
                             title="Real-time Live Voice Interaction"
                             className={`h-8 w-8 rounded-full inline-flex items-center justify-center cursor-pointer transition-all ${
                               liveStatus !== "idle"
-                                ? "bg-emerald-600 text-white ring-4 ring-emerald-500/20"
-                                : "bg-[#111111] hover:bg-[#2a2926] text-white"
+                                ? "bg-emerald-600 text-[#e1dde7] ring-4 ring-emerald-500/20"
+                                          : "bg-[#f4f3ee] text-[#1f1c24] hover:text-[#000000]"
                             }`}
                           >
                             <AudioWaveform className="w-4 h-4" />

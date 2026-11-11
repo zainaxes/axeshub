@@ -50,21 +50,21 @@ export function ActivityLogsView({ logs, timeZone }: ActivityLogsViewProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold text-[#1a1917]">User activity logs</h2>
-          <p className="text-xs text-[#5c5952]">
+          <h2 className="text-base font-semibold text-[#000000]">User activity logs</h2>
+          <p className="text-xs text-[#1f1c24]">
             Auditable history of staff modifications, role creation, and security settings. Recorded in {timeZone}.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono px-2.5 py-1 rounded-md border border-[#e4e2da] bg-[#efeee8] text-[#5c5952]">
+          <span className="text-xs font-mono px-2.5 py-1 rounded-md border border-[#a59cb0] bg-[#bbb4c4] text-[#1f1c24]">
             Timezone: {timeZone}
           </span>
         </div>
       </div>
 
       {/* Filter and Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg border border-[#e4e2da] bg-[#fdfcf9]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg border border-[#a59cb0] bg-[#d6d1dc]">
         <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
           {[
             { id: "all", label: "All scopes" },
@@ -78,8 +78,8 @@ export function ActivityLogsView({ logs, timeZone }: ActivityLogsViewProps) {
               onClick={() => setScopeFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 scopeFilter === tab.id
-                  ? "bg-[#1a1917] text-[#fdfcf9]"
-                  : "text-[#5c5952] hover:text-[#1a1917] hover:bg-[#efeee8]"
+                  ? "bg-[#000000] text-[#e1dde7]"
+                  : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
               }`}
             >
               {tab.label}
@@ -88,21 +88,21 @@ export function ActivityLogsView({ logs, timeZone }: ActivityLogsViewProps) {
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#68645b]" strokeWidth={1.5} />
+          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#3d3745]" strokeWidth={1.5} />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search activity records..."
-            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md border border-[#dcd9cf] bg-[#fdfcf9] text-[#1a1917] focus:outline-none focus:border-[#1a1917]"
+            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
           />
         </div>
       </div>
 
       {/* Activity Logs Timeline */}
-      <div className="rounded-lg border border-[#e4e2da] bg-[#fdfcf9] divide-y divide-[#e4e2da] overflow-hidden">
+      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] divide-y divide-[#a59cb0] overflow-hidden">
         {filteredLogs.length === 0 ? (
-          <div className="p-8 text-center text-xs text-[#5c5952]">
+          <div className="p-8 text-center text-xs text-[#1f1c24]">
             No activity log entries found.
           </div>
         ) : (
@@ -112,23 +112,23 @@ export function ActivityLogsView({ logs, timeZone }: ActivityLogsViewProps) {
             return (
               <div
                 key={log.id}
-                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#f7f6f2] transition-colors"
+                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#c8c2cf] transition-colors"
               >
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#efeee8] border border-[#dcd9cf] text-[#5c5952] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-full bg-[#bbb4c4] border border-[#968da3] text-[#1f1c24] flex items-center justify-center shrink-0 mt-0.5">
                     <Clock className="w-4 h-4" strokeWidth={1.5} />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-semibold text-[#1a1917]">
+                      <span className="text-sm font-semibold text-[#000000]">
                         {log.description}
                       </span>
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#efeee8] border border-[#dcd9cf] text-[#5c5952] capitalize">
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#bbb4c4] border border-[#968da3] text-[#1f1c24] capitalize">
                         {log.scope.replace(/_/g, " ")}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-[#5c5952] mt-0.5 flex-wrap">
-                      <span>By <strong className="font-medium text-[#1a1917]">{log.actor_name}</strong></span>
+                    <div className="flex items-center gap-2 text-xs text-[#1f1c24] mt-0.5 flex-wrap">
+                      <span>By <strong className="font-medium text-[#000000]">{log.actor_name}</strong></span>
                       {log.actor_email && <span>({log.actor_email})</span>}
                       <span>•</span>
                       <span className="font-mono text-[11px]">{log.event_type}</span>
@@ -137,8 +137,8 @@ export function ActivityLogsView({ logs, timeZone }: ActivityLogsViewProps) {
                 </div>
 
                 <div className="text-right self-end sm:self-center shrink-0 font-mono tabular-nums">
-                  <div className="text-xs font-medium text-[#1a1917]">{date}</div>
-                  <div className="text-[11px] text-[#68645b]">{time} ({timeZone})</div>
+                  <div className="text-xs font-medium text-[#000000]">{date}</div>
+                  <div className="text-[11px] text-[#3d3745]">{time} ({timeZone})</div>
                 </div>
               </div>
             );

@@ -125,14 +125,14 @@ export default function CreateStorePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#c8c2cf] text-[#101214] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#c8c2cf] text-[#000000] flex flex-col justify-between">
       {/* Top Bar */}
-      <header className="border-b border-black/12 bg-[#101214] text-[#ffffff] sticky top-0 z-40 px-6 h-16 flex items-center justify-between">
+      <header className="border-b border-black/12 bg-[#000000] text-[#e1dde7] sticky top-0 z-40 px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="w-7 h-7 rounded-md overflow-hidden border border-white/15 bg-[#000000]">
             <img src="/axes-hub-logo.png" alt="Axes Hub" className="w-full h-full object-cover" />
           </span>
-          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#ffffff]">
+          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#e1dde7]">
             Axes Hub
           </span>
         </Link>
@@ -141,7 +141,7 @@ export default function CreateStorePage() {
           <span className="text-[#c8c2cf] hidden sm:inline">Already registered?</span>
           <Link
             href="/login"
-            className="inline-flex items-center h-8 px-3 rounded-lg border border-white/15 bg-[#1b1e22] hover:bg-[#000000] text-[#ffffff] font-medium transition-colors"
+            className="inline-flex items-center h-8 px-3 rounded-lg border border-white/15 bg-[#1b1e22] hover:bg-[#000000] text-[#e1dde7] font-medium transition-colors"
           >
             Sign in
           </Link>
@@ -153,19 +153,19 @@ export default function CreateStorePage() {
         {/* Progress Steps */}
         <div className="mb-6">
           <div className="flex items-center justify-between text-xs font-medium mb-2 tabular-nums">
-            <span className={step >= 1 ? "text-[#101214]" : "text-[#4e4b52]"}>1. Store identity</span>
-            <span className={step >= 2 ? "text-[#101214]" : "text-[#4e4b52]"}>2. Order contact</span>
-            <span className={step >= 3 ? "text-[#101214]" : "text-[#4e4b52]"}>3. Owner credentials</span>
+            <span className={step >= 1 ? "text-[#000000]" : "text-[#1f1c24]"}>1. Store identity</span>
+            <span className={step >= 2 ? "text-[#000000]" : "text-[#1f1c24]"}>2. Order contact</span>
+            <span className={step >= 3 ? "text-[#000000]" : "text-[#1f1c24]"}>3. Owner credentials</span>
           </div>
           <div className="h-1 w-full bg-black/15 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#101214] transition-[width] duration-300"
+              className="h-full bg-[#000000] transition-[width] duration-300"
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </div>
         </div>
 
-        <div className="rounded-2xl border border-black/12 bg-[#ffffff] p-6 sm:p-8 shadow-[0_8px_24px_rgba(16,18,20,0.08)]">
+        <div className="rounded-2xl border border-black/12 bg-[#d6d1dc] p-6 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
           {errorMsg && (
             <div className="mb-6 rounded-lg border border-[#fecaca] bg-[#fef2f2] p-3.5 text-xs text-[#991b1b]">
               {errorMsg}
@@ -176,16 +176,16 @@ export default function CreateStorePage() {
           {step === 1 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#101214]">
+                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
                   Name your store
                 </h1>
-                <p className="text-sm text-[#4e4b52] mt-1">
+                <p className="text-sm text-[#1f1c24] mt-1">
                   Set your store display name, web address, and base currency.
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-[#101214]">
+                <label className="block text-[13px] font-medium text-[#000000]">
                   Store display name
                 </label>
                 <input
@@ -193,16 +193,16 @@ export default function CreateStorePage() {
                   placeholder="Khaadi Pulse"
                   value={storeName}
                   onChange={(e) => setStoreName(e.target.value)}
-                  className="w-full h-10 rounded-lg border border-black/15 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
+                  className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
                   required
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-[#101214]">
+                <label className="block text-[13px] font-medium text-[#000000]">
                   Store web address
                 </label>
-                <div className="flex h-10 rounded-lg border border-black/15 bg-[#ffffff] overflow-hidden focus-within:border-[#101214]">
+                <div className="flex h-10 rounded-lg border border-black/15 bg-[#d6d1dc] overflow-hidden focus-within:border-[#000000]">
                   <input
                     type="text"
                     value={slug}
@@ -211,10 +211,10 @@ export default function CreateStorePage() {
                       setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-"));
                     }}
                     placeholder="my-store"
-                    className="w-full bg-transparent px-3 text-sm text-[#101214] font-mono placeholder:text-[#9b989f] focus:outline-none"
+                    className="w-full bg-transparent px-3 text-sm text-[#000000] font-mono placeholder:text-[#3d3745] focus:outline-none"
                     required
                   />
-                  <span className="bg-[#f3f3f3] px-3 text-xs text-[#4e4b52] font-mono flex items-center border-l border-black/12 shrink-0">
+                  <span className="bg-[#bbb4c4] px-3 text-xs text-[#1f1c24] font-mono flex items-center border-l border-black/12 shrink-0">
                     .{process.env.NEXT_PUBLIC_STORE_BASE_DOMAIN || "zainaxes.com"}
                   </span>
                 </div>
@@ -222,7 +222,7 @@ export default function CreateStorePage() {
                 {slug.length >= 2 && (
                   <div className="mt-1.5 text-xs flex items-center gap-1.5">
                     {slugStatus === "checking" && (
-                      <span className="text-[#65626a]">Checking availability</span>
+                      <span className="text-[#3d3745]">Checking availability</span>
                     )}
                     {slugStatus === "available" && (
                       <span className="text-[#006b6b] font-medium inline-flex items-center gap-1">
@@ -242,13 +242,13 @@ export default function CreateStorePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-[13px] font-medium text-[#101214]">
+                <label className="block text-[13px] font-medium text-[#000000]">
                     Industry category
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#ffffff] px-3 text-sm text-[#101214] focus:border-[#101214] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] focus:border-[#000000] focus:outline-none"
                   >
                     <option value="Fashion & Apparel">Fashion &amp; Apparel</option>
                     <option value="Shoes & Footwear">Shoes &amp; Footwear</option>
@@ -261,13 +261,13 @@ export default function CreateStorePage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[13px] font-medium text-[#101214]">
+                <label className="block text-[13px] font-medium text-[#000000]">
                     Primary currency
                   </label>
                   <select
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#ffffff] px-3 text-sm text-[#101214] focus:border-[#101214] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] focus:border-[#000000] focus:outline-none"
                   >
                     <option value="PKR Rs.">PKR — Pakistan Rupee (Rs.)</option>
                     <option value="USD $">USD — US Dollar ($)</option>
@@ -285,7 +285,7 @@ export default function CreateStorePage() {
                   type="button"
                   disabled={!storeName.trim() || slugStatus !== "available"}
                   onClick={() => setStep(2)}
-                  className="h-10 px-5 rounded-lg bg-[#101214] hover:bg-[#000000] disabled:opacity-40 disabled:pointer-events-none text-[#ffffff] font-medium text-sm transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-5 rounded-lg bg-[#000000] hover:bg-[#000000] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-medium text-sm transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -298,16 +298,16 @@ export default function CreateStorePage() {
           {step === 2 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#101214]">
+                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
                   Contact and WhatsApp orders
                 </h1>
-                <p className="text-sm text-[#4e4b52] mt-1">
+                <p className="text-sm text-[#1f1c24] mt-1">
                   Connect your WhatsApp business number for direct customer order confirmations.
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-[#101214]">
+                <label className="block text-[13px] font-medium text-[#000000]">
                   Official WhatsApp number
                 </label>
                 <input
@@ -317,9 +317,9 @@ export default function CreateStorePage() {
                   placeholder="03001234567"
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(sanitizeDigitsOnly(e.target.value))}
-                  className="w-full h-10 rounded-lg border border-black/15 bg-[#ffffff] px-3 text-sm font-mono text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none tabular-nums"
+                  className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none tabular-nums"
                 />
-                <p className="text-xs text-[#65626a]">
+                <p className="text-xs text-[#3d3745]">
                   Customers can place WhatsApp orders directly from product pages.
                 </p>
               </div>
@@ -328,7 +328,7 @@ export default function CreateStorePage() {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4e4b52] hover:text-[#101214] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1f1c24] hover:text-[#000000] cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
                   <span>Back</span>
@@ -336,7 +336,7 @@ export default function CreateStorePage() {
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="h-10 px-5 rounded-lg bg-[#101214] hover:bg-[#000000] text-[#ffffff] font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-5 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -349,24 +349,24 @@ export default function CreateStorePage() {
           {step === 3 && (
             <form onSubmit={handleLaunch} className="space-y-5">
               <div>
-                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#101214]">
+                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
                   Owner credentials
                 </h1>
-                <p className="text-sm text-[#4e4b52] mt-1">
+                <p className="text-sm text-[#1f1c24] mt-1">
                   Use this account to sign in to your store dashboard.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-black/10 bg-[#f3f3f3] px-3.5 py-2.5 flex items-center justify-between text-xs">
+              <div className="rounded-lg border border-black/10 bg-[#bbb4c4] px-3.5 py-2.5 flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-[#65626a]">Store:</span>{" "}
-                  <span className="font-medium text-[#101214]">{storeName}</span>
+                  <span className="text-[#3d3745]">Store:</span>{" "}
+                  <span className="font-medium text-[#000000]">{storeName}</span>
                 </div>
-                <div className="font-mono text-[#4e4b52]">/s/{slug}</div>
+                <div className="font-mono text-[#1f1c24]">/s/{slug}</div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-[#101214]">
+                <label className="block text-[13px] font-medium text-[#000000]">
                   Owner email
                 </label>
                 <input
@@ -375,12 +375,12 @@ export default function CreateStorePage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full h-10 rounded-lg border border-black/15 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
+                  className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-[#101214]">
+                <label className="block text-[13px] font-medium text-[#000000]">
                   Password
                 </label>
                 <input
@@ -389,13 +389,13 @@ export default function CreateStorePage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full h-10 rounded-lg border border-black/15 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
+                  className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
                 />
                 <PasswordRulesChecklist password={password} />
               </div>
 
               {isSubmitting && (
-                <div className="rounded-lg border border-black/10 bg-[#f3f3f3] p-3.5 flex items-center justify-center gap-2 text-xs text-[#101214]">
+                <div className="rounded-lg border border-black/10 bg-[#bbb4c4] p-3.5 flex items-center justify-center gap-2 text-xs text-[#000000]">
                   <Loader2 className="w-4 h-4 animate-spin stroke-[1.5]" />
                   <span>{creationStepMsg}</span>
                 </div>
@@ -406,7 +406,7 @@ export default function CreateStorePage() {
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4e4b52] hover:text-[#101214] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1f1c24] hover:text-[#000000] cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
                   <span>Back</span>
@@ -414,7 +414,7 @@ export default function CreateStorePage() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !email.trim() || !isPasswordValid(password)}
-                  className="h-10 px-6 rounded-lg bg-[#101214] hover:bg-[#000000] disabled:opacity-40 disabled:pointer-events-none text-[#ffffff] font-medium text-sm cursor-pointer transition-colors duration-150"
+                  className="h-10 px-6 rounded-lg bg-[#000000] hover:bg-[#000000] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-medium text-sm cursor-pointer transition-colors duration-150"
                 >
                   {isSubmitting ? "Creating store" : "Launch store"}
                 </button>
@@ -425,12 +425,12 @@ export default function CreateStorePage() {
       </main>
 
       {/* Footer */}
-      <footer className="w-full px-6 py-5 border-t border-black/12 bg-[#101214] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9b989f]">
+      <footer className="w-full px-6 py-5 border-t border-black/12 bg-[#000000] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#3d3745]">
         <div>Axes Hub · Created by Zain ul Abidin</div>
         <div className="flex items-center gap-5">
           <Link
             href="/contact"
-            className="hover:text-[#ffffff] transition-colors"
+            className="hover:text-[#e1dde7] transition-colors"
           >
             Support
           </Link>
@@ -438,7 +438,7 @@ export default function CreateStorePage() {
             href="https://www.instagram.com/zainaxes"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[#ffffff] transition-colors"
+            className="hover:text-[#e1dde7] transition-colors"
           >
             Instagram
           </a>
@@ -446,7 +446,7 @@ export default function CreateStorePage() {
             href="https://www.linkedin.com/in/zainaxes"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[#ffffff] transition-colors"
+            className="hover:text-[#e1dde7] transition-colors"
           >
             LinkedIn
           </a>

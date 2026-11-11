@@ -127,14 +127,14 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#c8c2cf] text-[#101214] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#c8c2cf] text-[#000000] flex flex-col justify-between">
       {/* Top Bar */}
-      <header className="w-full px-6 h-16 flex items-center justify-between border-b border-black/15 bg-[#ffffff]">
+      <header className="w-full px-6 h-16 flex items-center justify-between border-b border-black/15 bg-[#d6d1dc]">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="w-7 h-7 rounded-md overflow-hidden border border-black/15 bg-[#f3f3f3]">
+          <span className="w-7 h-7 rounded-md overflow-hidden border border-black/15 bg-[#bbb4c4]">
             <img src="/axes-hub-logo.png" alt="Axes Hub" className="w-full h-full object-cover" />
           </span>
-          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#101214]">
+          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#000000]">
             Axes Hub
           </span>
         </Link>
@@ -142,14 +142,14 @@ export default function AuthPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-black/20 bg-[#ffffff] hover:bg-[#f3f3f3] text-xs font-medium text-[#4e4b52] hover:text-[#101214] transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-black/20 bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#1f1c24] hover:text-[#000000] transition-colors"
           >
             <MessageSquare className="w-3.5 h-3.5 stroke-[1.5]" />
             <span>Support</span>
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center h-8 px-3 rounded-lg border border-black/20 bg-[#ffffff] hover:bg-[#f3f3f3] text-xs font-medium text-[#4e4b52] hover:text-[#101214] transition-colors"
+            className="inline-flex items-center h-8 px-3 rounded-lg border border-black/20 bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#1f1c24] hover:text-[#000000] transition-colors"
           >
             Back to site
           </Link>
@@ -158,12 +158,12 @@ export default function AuthPage() {
 
       {/* Main Card */}
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md rounded-2xl border border-black/15 bg-[#ffffff] p-6 sm:p-8 shadow-[0_8px_24px_rgba(16,18,20,0.08)]">
+        <div className="w-full max-w-md rounded-2xl border border-black/15 bg-[#d6d1dc] p-6 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
           <div className="mb-6 space-y-1.5">
-            <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#101214]">
+            <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
               {mode === "signin" ? "Merchant sign in" : "Register a store"}
             </h1>
-            <p className="text-sm text-[#4e4b52]">
+            <p className="text-sm text-[#1f1c24]">
               {mode === "signin"
                 ? "Access your store dashboard, orders, and POS registers."
                 : "Reserve your store name and continue to setup."}
@@ -171,7 +171,7 @@ export default function AuthPage() {
           </div>
 
           {/* Mode Tabs */}
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#f3f3f3] border border-black/10 mb-6">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#bbb4c4] border border-black/10 mb-6">
             <button
               type="button"
               onClick={() => {
@@ -180,8 +180,8 @@ export default function AuthPage() {
               }}
               className={`h-8 text-xs font-medium rounded-md cursor-pointer transition-colors ${
                 mode === "signin"
-                  ? "bg-[#ffffff] text-[#101214] border border-black/15"
-                  : "text-[#4e4b52] hover:text-[#101214]"
+                  ? "bg-[#d6d1dc] text-[#000000] border border-black/15"
+                  : "text-[#1f1c24] hover:text-[#000000]"
               }`}
             >
               Sign in
@@ -194,8 +194,8 @@ export default function AuthPage() {
               }}
               className={`h-8 text-xs font-medium rounded-md cursor-pointer transition-colors ${
                 mode === "signup"
-                  ? "bg-[#ffffff] text-[#101214] border border-black/15"
-                  : "text-[#4e4b52] hover:text-[#101214]"
+                  ? "bg-[#d6d1dc] text-[#000000] border border-black/15"
+                  : "text-[#1f1c24] hover:text-[#000000]"
               }`}
             >
               New store
@@ -215,7 +215,7 @@ export default function AuthPage() {
               )}
 
               <div className="space-y-1.5">
-                <label htmlFor="email" className="block text-[13px] font-medium text-[#101214]">
+                <label htmlFor="email" className="block text-[13px] font-medium text-[#000000]">
                   Email
                 </label>
                 <input
@@ -226,13 +226,13 @@ export default function AuthPage() {
                   required
                   autoComplete="email"
                   placeholder="name@company.com"
-                  className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
+                  className="block w-full h-10 rounded-lg border border-black/20 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="password" className="block text-[13px] font-medium text-[#101214]">
+                  <label htmlFor="password" className="block text-[13px] font-medium text-[#000000]">
                     Password
                   </label>
                   <button
@@ -241,7 +241,7 @@ export default function AuthPage() {
                       setForgotEmail(email);
                       setShowForgotModal(true);
                     }}
-                    className="text-xs text-[#4e4b52] hover:text-[#101214] cursor-pointer"
+                    className="text-xs text-[#1f1c24] hover:text-[#000000] cursor-pointer"
                   >
                     Forgot password
                   </button>
@@ -254,14 +254,14 @@ export default function AuthPage() {
                   required
                   autoComplete="current-password"
                   placeholder="Password"
-                  className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
+                  className="block w-full h-10 rounded-lg border border-black/20 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-10 rounded-lg bg-[#101214] hover:bg-[#000000] text-[#ffffff] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
+                className="w-full h-10 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
               >
                 {loading ? "Signing in" : "Sign in to dashboard"}
               </button>
@@ -276,19 +276,19 @@ export default function AuthPage() {
                   <div className="w-10 h-10 rounded-lg bg-[#006b6b]/10 border border-[#006b6b]/25 flex items-center justify-center mx-auto text-[#006b6b]">
                     <Check className="w-4 h-4 stroke-[1.5]" />
                   </div>
-                  <h2 className="text-base font-medium text-[#101214]">Store registered</h2>
-                  <p className="text-xs text-[#4e4b52]">Opening store setup.</p>
+                  <h2 className="text-base font-medium text-[#000000]">Store registered</h2>
+                  <p className="text-xs text-[#1f1c24]">Opening store setup.</p>
                 </div>
               ) : (
                 <form onSubmit={handleEarlyAccessSignUp} className="space-y-4">
                   {signupError && (
-                    <div className="rounded-lg border border-black/15 bg-[#f3f3f3] px-3.5 py-2.5 text-xs text-[#101214]">
+                    <div className="rounded-lg border border-black/15 bg-[#bbb4c4] px-3.5 py-2.5 text-xs text-[#000000]">
                       {signupError}
                     </div>
                   )}
 
                   <div className="space-y-1.5">
-                    <label htmlFor="storeName" className="block text-[13px] font-medium text-[#101214]">
+                    <label htmlFor="storeName" className="block text-[13px] font-medium text-[#000000]">
                       Store name
                     </label>
                     <input
@@ -298,12 +298,12 @@ export default function AuthPage() {
                       onChange={(e) => setSignupStoreName(e.target.value)}
                       required
                       placeholder="Khaadi Pulse"
-                      className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
+                  className="block w-full h-10 rounded-lg border border-black/20 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="signupEmail" className="block text-[13px] font-medium text-[#101214]">
+                    <label htmlFor="signupEmail" className="block text-[13px] font-medium text-[#000000]">
                       Email
                     </label>
                     <input
@@ -313,12 +313,12 @@ export default function AuthPage() {
                       onChange={(e) => setSignupEmail(e.target.value)}
                       required
                       placeholder="name@company.com"
-                      className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
+                  className="block w-full h-10 rounded-lg border border-black/20 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="signupWhatsapp" className="block text-[13px] font-medium text-[#101214]">
+                    <label htmlFor="signupWhatsapp" className="block text-[13px] font-medium text-[#000000]">
                       WhatsApp number
                     </label>
                     <input
@@ -330,14 +330,14 @@ export default function AuthPage() {
                       onChange={(e) => setSignupWhatsapp(sanitizeDigitsOnly(e.target.value))}
                       required
                       placeholder="03001234567"
-                      className="block w-full h-10 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-sm font-mono text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none tabular-nums"
+                      className="block w-full h-10 rounded-lg border border-black/20 bg-[#d6d1dc] px-3 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none tabular-nums"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={signupLoading}
-                    className="w-full h-10 rounded-lg bg-[#101214] hover:bg-[#000000] text-[#ffffff] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
+                className="w-full h-10 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
                   >
                     {signupLoading ? "Registering" : "Continue to store setup"}
                   </button>
@@ -349,7 +349,7 @@ export default function AuthPage() {
       </main>
 
       {/* Footer */}
-      <footer className="w-full px-6 py-5 border-t border-black/15 bg-[#ffffff] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#65626a]">
+      <footer className="w-full px-6 py-5 border-t border-black/15 bg-[#d6d1dc] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#3d3745]">
         <div>
           <span>Axes Hub · Created by Zain ul Abidin</span>
         </div>
@@ -357,7 +357,7 @@ export default function AuthPage() {
         <div className="flex items-center gap-5">
           <Link
             href="/contact"
-            className="hover:text-[#101214] transition-colors"
+            className="hover:text-[#000000] transition-colors"
           >
             Support
           </Link>
@@ -365,7 +365,7 @@ export default function AuthPage() {
             href="https://www.instagram.com/zainaxes"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[#101214] transition-colors"
+            className="hover:text-[#000000] transition-colors"
           >
             Instagram
           </a>
@@ -373,7 +373,7 @@ export default function AuthPage() {
             href="https://www.linkedin.com/in/zainaxes"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[#101214] transition-colors"
+            className="hover:text-[#000000] transition-colors"
           >
             LinkedIn
           </a>
@@ -382,10 +382,10 @@ export default function AuthPage() {
 
       {/* Forgot Password Modal */}
       {showForgotModal && (
-        <div className="fixed inset-0 z-50 bg-[#101214]/50 flex items-center justify-center p-4">
-          <div className="bg-[#ffffff] border border-black/15 rounded-2xl p-6 max-w-sm w-full shadow-[0_8px_24px_rgba(16,18,20,0.16)] space-y-4">
+        <div className="fixed inset-0 z-50 bg-[#000000]/50 flex items-center justify-center p-4">
+          <div className="bg-[#d6d1dc] border border-black/15 rounded-2xl p-6 max-w-sm w-full shadow-[0_8px_24px_rgba(0,0,0,0.16)] space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-medium text-[#101214]">Reset password</h2>
+              <h2 className="text-base font-medium text-[#000000]">Reset password</h2>
               <button
                 type="button"
                 onClick={() => {
@@ -394,7 +394,7 @@ export default function AuthPage() {
                   setForgotError(null);
                 }}
                 aria-label="Close dialog"
-                className="p-1 rounded-md text-[#65626a] hover:text-[#101214] hover:bg-[#f3f3f3] cursor-pointer"
+                className="p-1 rounded-md text-[#3d3745] hover:text-[#000000] hover:bg-[#bbb4c4] cursor-pointer"
               >
                 <X className="w-4 h-4 stroke-[1.5]" />
               </button>
@@ -407,14 +407,14 @@ export default function AuthPage() {
                 <button
                   type="button"
                   onClick={() => setShowForgotModal(false)}
-                  className="w-full h-9 rounded-lg bg-[#101214] text-[#ffffff] font-medium text-xs cursor-pointer"
+                  className="w-full h-9 rounded-lg bg-[#000000] text-[#e1dde7] font-medium text-xs cursor-pointer"
                 >
                   Done
                 </button>
               </div>
             ) : (
               <form onSubmit={handleResetPassword} className="space-y-4">
-                <p className="text-xs text-[#4e4b52] leading-relaxed">
+                <p className="text-xs text-[#006b6b] leading-relaxed">
                   Enter your store owner email address to receive reset instructions.
                 </p>
                 {forgotError && (
@@ -428,20 +428,20 @@ export default function AuthPage() {
                   onChange={(e) => setForgotEmail(e.target.value)}
                   placeholder="name@company.com"
                   required
-                  className="w-full h-9 rounded-lg border border-black/20 bg-[#ffffff] px-3 text-xs text-[#101214] placeholder:text-[#9b989f] focus:border-[#101214] focus:outline-none"
+                  className="w-full h-9 rounded-lg border border-black/20 bg-[#d6d1dc] px-3 text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
                 />
                 <div className="flex items-center justify-end gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setShowForgotModal(false)}
-                    className="h-9 px-3 text-xs font-medium text-[#4e4b52] hover:text-[#101214] cursor-pointer"
+                    className="h-9 px-3 text-xs font-medium text-[#1f1c24] hover:text-[#000000] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={forgotLoading}
-                    className="h-9 px-4 rounded-lg bg-[#101214] hover:bg-[#000000] text-[#ffffff] font-medium text-xs transition-colors cursor-pointer"
+                    className="h-9 px-4 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] font-medium text-xs transition-colors cursor-pointer"
                   >
                     {forgotLoading ? "Sending" : "Send reset link"}
                   </button>
