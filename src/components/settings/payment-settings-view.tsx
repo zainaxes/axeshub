@@ -408,7 +408,7 @@ export function PaymentSettingsView({
                       className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors ${
                         gw.is_enabled
                           ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390] hover:bg-[#fee2e2]"
-                          : "bg-[#000000] text-[#e1dde7] border-transparent hover:bg-[#1d1a22]"
+                          : "bg-[#1e3f20] text-[#e1dde7] border-transparent hover:bg-[#142c16]"
                       }`}
                     >
                       {gw.is_enabled ? "Deactivate" : "Activate"}
@@ -545,7 +545,7 @@ export function PaymentSettingsView({
             <button
               type="button"
               onClick={() => openCreateManual("custom")}
-              className="h-8 px-3.5 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors flex items-center gap-1.5"
+              className="h-8 px-3.5 rounded-lg bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
               Add manual method
@@ -613,7 +613,7 @@ export function PaymentSettingsView({
                     className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors ${
                       method.is_enabled
                           ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390] hover:bg-[#fee2e2]"
-                          : "bg-[#000000] text-[#e1dde7] border-transparent hover:bg-[#1d1a22]"
+                          : "bg-[#1e3f20] text-[#e1dde7] border-transparent hover:bg-[#142c16]"
                     }`}
                   >
                     {method.is_enabled ? "Deactivate" : "Activate"}
@@ -704,7 +704,7 @@ export function PaymentSettingsView({
               type="button"
               disabled={savingGiftCard}
               onClick={handleSaveGiftCard}
-              className="h-8 px-4 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors"
             >
               {savingGiftCard ? "Saving..." : "Save gift card policy"}
             </button>
@@ -765,7 +765,7 @@ export function PaymentSettingsView({
               type="button"
               disabled={savingAppleWallet}
               onClick={handleSaveAppleWallet}
-              className="h-8 px-4 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors"
             >
               {savingAppleWallet ? "Saving..." : "Save Apple Wallet settings"}
             </button>
@@ -857,7 +857,7 @@ export function PaymentSettingsView({
                 type="button"
                 disabled={savingGateway}
                 onClick={handleSaveGateway}
-              className="h-8 px-4 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors"
               >
                 {savingGateway ? "Saving..." : "Save credentials"}
               </button>
@@ -972,7 +972,7 @@ export function PaymentSettingsView({
                 <button
                   type="submit"
                   disabled={savingManual}
-              className="h-8 px-4 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
+              className="h-8 px-4 rounded-lg bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors"
                 >
                   {savingManual ? "Saving..." : "Save payment method"}
                 </button>

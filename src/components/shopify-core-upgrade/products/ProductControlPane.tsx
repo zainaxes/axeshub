@@ -284,7 +284,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
             type="button"
             onClick={() => handleSaveProduct()}
             disabled={saving}
-            className="h-9 px-4 text-xs font-medium bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg transition-colors disabled:opacity-50"
+            className="h-9 px-4 text-xs font-medium bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg transition-colors disabled:opacity-50"
           >
             {saving ? 'Saving...' : mode === 'create' ? 'Save product' : 'Update product'}
           </button>
@@ -364,13 +364,13 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                   />
                   {/* Badge for cover image */}
                   {idx === 0 && (
-                    <span className="absolute top-2 left-2 bg-[#000000] text-[#e1dde7] text-[10px] font-medium px-2 py-0.5 rounded-md">
+                    <span className="absolute top-2 left-2 bg-[#1e3f20] text-[#e1dde7] text-[10px] font-medium px-2 py-0.5 rounded-md">
                       Cover
                     </span>
                   )}
                   {/* Hover overlay actions */}
                   <div className="absolute inset-0 bg-[#000000]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                    <span className="text-[#e1dde7] p-1 hover:bg-[#262421] rounded cursor-grab">
+                    <span className="text-[#e1dde7] p-1 hover:bg-[#142c16] rounded cursor-grab">
                       <DragHandleIcon size={16} />
                     </span>
                     <button

@@ -660,7 +660,7 @@ export function ProductForm({
 
             <div className="w-full bg-[#ada4b8] rounded-full h-2 overflow-hidden">
               <div
-                className="bg-[#000000] h-2 rounded-full transition-[width] duration-300 ease-out"
+                className="bg-[#1e3f20] h-2 rounded-full transition-[width] duration-300 ease-out"
                 style={{ width: uploadPercent + "%" }}
               ></div>
             </div>
@@ -712,7 +712,7 @@ export function ProductForm({
             <button
               type="button"
               onClick={() => setShowStudioPreview(!showStudioPreview)}
-              className="self-start sm:self-auto px-3 py-1.5 text-xs font-medium rounded-lg bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="self-start sm:self-auto px-3 py-1.5 text-xs font-medium rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Box className="w-3.5 h-3.5" strokeWidth={1.5} />
               {showStudioPreview ? "Hide 3D preview" : "Live 3D/360 preview"}
@@ -722,7 +722,7 @@ export function ProductForm({
 
         {/* Live Interactive Preview Box */}
         {showStudioPreview && (
-          <div className="rounded-xl border border-[#262421] bg-[#000000] p-3 space-y-2">
+          <div className="rounded-xl border border-[#1e3f20] bg-[#1e3f20] p-3 space-y-2">
             <div className="flex items-center justify-between px-2">
               <span className="text-xs font-semibold text-[#e1dde7] flex items-center gap-1.5">
                 <RotateCw className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
@@ -863,7 +863,7 @@ export function ProductForm({
                     type="button"
                     onClick={handleSave3dUrl}
                     disabled={!model3dUrlInput.trim() || isUploading3d}
-                    className="px-3.5 py-2 text-xs font-medium rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] transition-colors disabled:opacity-50 cursor-pointer"
+                    className="px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     Save URL
                   </button>

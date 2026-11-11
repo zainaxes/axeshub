@@ -204,7 +204,7 @@ export default async function OrdersPage(props: {
                 }).toString()}`}
                 className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors tabular-nums ${
                   isActive
-                    ? "bg-[#000000] text-[#e1dde7]"
+                    ? "bg-[#1e3f20] text-[#e1dde7]"
                     : "bg-[#bbb4c4] text-[#1f1c24] hover:bg-[#bbb4c4] hover:text-[#000000]"
                 }`}
               >

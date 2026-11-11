@@ -219,15 +219,15 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-lg bg-[#d6d1dc] h-full shadow-[0_8px_24px_rgba(0,0,0,0.16)] flex flex-col border-l border-[#a59cb0]"
       >
-        <div className="px-5 h-14 border-b border-[rgba(239,233,222,0.1)] flex items-center justify-between bg-[#000000] text-[#e1dde7]">
+        <div className="px-5 h-14 border-b border-[#87a987]/35 flex items-center justify-between bg-[#1e3f20] text-[#e1dde7]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#262421] border border-[rgba(239,233,222,0.12)] flex items-center justify-center text-[#e1dde7]">
+            <div className="w-8 h-8 rounded-lg bg-[#142c16] border border-[#87a987]/40 flex items-center justify-center text-[#e1dde7]">
               <Zap className="w-4 h-4 stroke-[1.5]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-medium text-[#e1dde7]">Zed</h2>
-                <span className="text-[11px] bg-[#262421] text-[#3d3745] border border-[rgba(239,233,222,0.12)] px-1.5 py-0.5 rounded font-mono">
+                <span className="text-[11px] bg-[#142c16] text-[#c1d3c1] border border-[#87a987]/40 px-1.5 py-0.5 rounded font-mono">
                   Deterministic Mode A
                 </span>
               </div>
@@ -236,18 +236,18 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
           <button
             onClick={onClose}
             aria-label="Close Zed drawer"
-            className="p-1.5 text-[#3d3745] hover:text-[#e1dde7] rounded-lg hover:bg-[#262421] transition-colors cursor-pointer"
+            className="p-1.5 text-[#c1d3c1] hover:text-[#e1dde7] rounded-lg hover:bg-[#142c16] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4 stroke-[1.5]" />
           </button>
         </div>
 
-        <div className="px-4 py-2 bg-[#1c1a18] border-b border-[rgba(239,233,222,0.08)] flex items-center justify-between text-xs text-[#3d3745] font-mono">
+        <div className="px-4 py-2 bg-[#c1d3c1] border-b border-[#87a987] flex items-center justify-between text-xs text-[#1e3f20] font-mono">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
             <span>{storeName}</span>
           </div>
-          <span className="text-[#3d3745]">Local tool execution</span>
+          <span className="text-[#1e3f20]">Local tool execution</span>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#c8c2cf]">
@@ -259,7 +259,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
               <div
                 className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
                   m.role === "user"
-                    ? "bg-[#000000] text-[#e1dde7]"
+                    ? "bg-[#1e3f20] text-[#e1dde7]"
                     : "bg-[#bbb4c4] border border-[#a59cb0] text-[#000000]"
                 }`}
               >
@@ -273,7 +273,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
               <div
                 className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed ${
                   m.role === "user"
-                    ? "bg-[#000000] text-[#e1dde7] font-mono"
+                    ? "bg-[#1e3f20] text-[#e1dde7] font-mono"
                     : m.status === "error"
                     ? "bg-[#dfc5cc] border border-[#b98390] text-[#7f1d1d]"
                     : m.status === "permission_denied"
@@ -346,7 +346,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
                 <button
                   onClick={handleConfirm}
                   disabled={isProcessing}
-                  className="h-8 px-3 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                  className="h-8 px-3 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors cursor-pointer"
                 >
                   Confirm execution
                 </button>
@@ -449,7 +449,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
             <button
               type="submit"
               disabled={!input.trim() || isProcessing}
-              className="h-9 w-9 inline-flex items-center justify-center bg-[#000000] hover:bg-[#1d1a22] disabled:opacity-50 text-[#e1dde7] rounded-lg transition-colors cursor-pointer"
+              className="h-9 w-9 inline-flex items-center justify-center bg-[#1e3f20] hover:bg-[#142c16] disabled:opacity-50 text-[#e1dde7] rounded-lg transition-colors cursor-pointer"
               title="Execute command"
               aria-label="Execute command"
             >

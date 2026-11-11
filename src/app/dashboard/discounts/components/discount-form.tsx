@@ -172,7 +172,7 @@ export function DiscountForm({
   return (
     <form onSubmit={handleSubmit} className="relative pb-16">
       {/* Top sticky action bar */}
-      <div className="sticky top-0 z-30 -mt-4 sm:-mt-6 md:-mt-8 -mx-4 sm:-mx-6 md:-mx-8 px-6 py-3 bg-[#000000] text-[#e1dde7] flex items-center justify-between border-b border-[#262421] mb-6">
+      <div className="sticky top-0 z-30 -mt-4 sm:-mt-6 md:-mt-8 -mx-4 sm:-mx-6 md:-mx-8 px-6 py-3 bg-[#1e3f20] text-[#e1dde7] flex items-center justify-between border-b border-[#1e3f20] mb-6">
         <div className="flex items-center gap-2.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#87a987]" />
           <span className="text-xs font-medium text-[#e1dde7]">Unsaved discount</span>
@@ -180,7 +180,7 @@ export function DiscountForm({
         <div className="flex items-center gap-2.5">
           <Link
             href="/dashboard/discounts"
-            className="h-8 inline-flex items-center px-3 text-xs font-medium text-[#e1dde7] bg-[#262421] hover:bg-[#3a3630] border border-[#3a3630] rounded-lg transition-colors"
+            className="h-8 inline-flex items-center px-3 text-xs font-medium text-[#e1dde7] bg-[#1e3f20] hover:bg-[#3a3630] border border-[#3a3630] rounded-lg transition-colors"
           >
             Discard
           </Link>

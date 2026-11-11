@@ -451,6 +451,7 @@ async function callModelTurn(params: {
         "x-api-key": apiKey,
         "anthropic-version": "2023-06-01",
       },
+      signal: AbortSignal.timeout(25000),
       body: JSON.stringify({
         model: modelId,
         max_tokens: maxTokens,
@@ -523,6 +524,7 @@ async function callModelTurn(params: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
     },
+    signal: AbortSignal.timeout(25000),
     body: JSON.stringify(payload),
   });
 

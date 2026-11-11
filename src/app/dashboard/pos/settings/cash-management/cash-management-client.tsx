@@ -40,7 +40,7 @@ export function CashManagementClient({ initialReasonCodesEnabled }: CashManageme
     <div className="min-h-screen bg-[#c8c2cf] text-[#000000]">
       {/* Toast */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 bg-[#000000] text-[#e1dde7] text-xs px-4 py-2.5 rounded-lg flex items-center gap-2 border border-[#262421]">
+        <div className="fixed top-5 right-5 z-50 bg-[#1e3f20] text-[#e1dde7] text-xs px-4 py-2.5 rounded-lg flex items-center gap-2 border border-[#1e3f20]">
           <Check className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
           <span>{toastMessage}</span>
         </div>

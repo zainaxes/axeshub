@@ -331,7 +331,7 @@ export function SecurityOverviewView({
                         type="button"
                         onClick={() => handleReviewRequest(req.id, "approved")}
                         disabled={reviewingId === req.id}
-                        className="px-3 py-1.5 text-xs font-medium rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] transition-colors flex items-center gap-1.5"
+                        className="px-3 py-1.5 text-xs font-medium rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] transition-colors flex items-center gap-1.5"
                       >
                         {reviewingId === req.id ? (
                           <Loader2 className="w-3 h-3 animate-spin" strokeWidth={1.5} />

@@ -76,7 +76,7 @@ export function HeroDeskPreview() {
                 onClick={() => setTab(item.id)}
                 className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
                   active
-                    ? "bg-[#000000] text-[#e1dde7]"
+                    ? "bg-[#1e3f20] text-[#e1dde7]"
                     : "text-[#1f1c24] hover:text-[#000000]"
                 }`}
               >

@@ -202,7 +202,7 @@ export function UsersManager({
                 handleUserTypeChange("admin");
                 setIsAddModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors"
             >
               <UserPlus className="w-4 h-4" strokeWidth={1.5} />
               <span>Add staff user</span>
@@ -368,7 +368,7 @@ export function UsersManager({
                 type="button"
                 disabled={loading}
                 onClick={handleGenerateCode}
-                className="px-3.5 py-1.5 text-xs font-medium rounded-md bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] transition-colors"
+                className="px-3.5 py-1.5 text-xs font-medium rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors"
               >
                 Generate collaborator code
               </button>
@@ -519,7 +519,7 @@ export function UsersManager({
                 <button
                   type="submit"
                   disabled={loading || (userType === "admin" && !staffLimitCheck.allowed)}
-                  className="px-4 py-2 text-xs font-medium rounded-md bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] transition-colors disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-medium rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors disabled:opacity-50"
                 >
                   {loading ? "Inviting..." : "Send invitation"}
                 </button>

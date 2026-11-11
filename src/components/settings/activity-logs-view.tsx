@@ -78,7 +78,7 @@ export function ActivityLogsView({ logs, timeZone }: ActivityLogsViewProps) {
               onClick={() => setScopeFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 scopeFilter === tab.id
-                  ? "bg-[#000000] text-[#e1dde7]"
+                  ? "bg-[#1e3f20] text-[#e1dde7]"
                   : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
               }`}
             >

@@ -337,7 +337,7 @@ export function CustomerAccountsView({
         <button
           type="submit"
           disabled={saving}
-          className="h-9 px-5 rounded-lg bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors disabled:opacity-50"
+          className="h-9 px-5 rounded-lg bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors disabled:opacity-50"
         >
           {saving ? "Saving changes..." : "Save account settings"}
         </button>

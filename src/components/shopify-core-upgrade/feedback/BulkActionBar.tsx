@@ -26,11 +26,11 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-      <div className="flex items-center gap-4 bg-[#000000] text-[#e1dde7] px-4 h-12 rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.22)] border border-[rgba(239,233,222,0.14)]">
+      <div className="flex items-center gap-4 bg-[#1e3f20] text-[#e1dde7] px-4 h-12 rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.22)] border border-[rgba(239,233,222,0.14)]">
         <div className="flex items-center gap-2 pr-3 border-r border-[rgba(239,233,222,0.14)]">
           <button
             onClick={onClearSelection}
-            className="p-1 hover:bg-[#262421] rounded-md transition-colors text-[#3d3745] hover:text-[#e1dde7] cursor-pointer"
+            className="p-1 hover:bg-[#142c16] rounded-md transition-colors text-[#3d3745] hover:text-[#e1dde7] cursor-pointer"
             title="Deselect all"
             aria-label="Deselect all"
           >
@@ -49,7 +49,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
               className={`h-8 px-3 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                 act.destructive
                   ? 'bg-[#b91c1c] hover:bg-[#641515] text-[#e1dde7]'
-                  : 'bg-[#262421] hover:bg-[#2f2c28] text-[#e1dde7] border border-[rgba(239,233,222,0.12)]'
+                  : 'bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] border border-[rgba(239,233,222,0.12)]'
               }`}
             >
               {act.content}

@@ -155,15 +155,15 @@ export default async function PosSettingsPage() {
         </div>
 
         {/* POS Pro status bar */}
-        <div className="bg-[#000000] border border-[#262421] rounded-xl p-5 text-[#e1dde7] flex items-center justify-between gap-4">
+        <div className="bg-[#1e3f20] border border-[#1e3f20] rounded-xl p-5 text-[#e1dde7] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-9 h-9 rounded-lg bg-[#262421] border border-[#3a3630] flex items-center justify-center text-[#e1dde7] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[#1e3f20] border border-[#3a3630] flex items-center justify-center text-[#e1dde7] shrink-0">
               <ShieldCheck className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
               <div className="text-sm font-medium text-[#e1dde7] flex items-center gap-2.5">
                 Axes Hub POS Pro
-                <span className="inline-flex items-center gap-1.5 text-[11px] bg-[#262421] text-[#e1dde7] px-2 py-0.5 rounded-md font-medium border border-[#3a3630]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] bg-[#1e3f20] text-[#e1dde7] px-2 py-0.5 rounded-md font-medium border border-[#3a3630]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
                   Active
                 </span>

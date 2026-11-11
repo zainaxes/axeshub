@@ -152,11 +152,11 @@ export function AxesAgentTopNotifications() {
         type="button"
         onClick={() => setDropdownOpen((o) => !o)}
         aria-label="Notifications"
-        className="relative w-8 h-8 rounded-lg bg-[#1b1e22] hover:bg-[#1d1a22] border border-white/10 flex items-center justify-center text-[#c8c2cf] hover:text-[#e1dde7] transition-colors cursor-pointer"
+        className="relative w-8 h-8 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 flex items-center justify-center text-[#000000] transition-colors cursor-pointer"
       >
         <Bell className="w-4 h-4 stroke-[1.5]" />
         {showBadge && unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#c8c2cf] text-[#000000] text-[10px] font-bold flex items-center justify-center tabular-nums">
+          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#1e3f20] text-[#e1dde7] text-[10px] font-bold flex items-center justify-center tabular-nums">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -231,7 +231,7 @@ export function AxesAgentTopNotifications() {
       )}
 
       {popupToast && (
-        <div className="fixed top-16 right-4 z-50 max-w-sm rounded-xl border border-white/15 bg-[#000000] text-[#e1dde7] p-3.5 shadow-2xl">
+        <div className="fixed top-16 right-4 z-50 max-w-sm rounded-xl border border-[#87a987] bg-[#c1d3c1] text-[#000000] p-3.5 shadow-2xl">
           <div className="flex items-start justify-between gap-3">
             <button
               type="button"
@@ -244,18 +244,18 @@ export function AxesAgentTopNotifications() {
               }}
               className="text-left flex-1 cursor-pointer"
             >
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#c8c2cf]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1e3f20]">
                 <Terminal className="w-3.5 h-3.5" />
                 <span>{popupToast.title}</span>
               </div>
-              <p className="text-xs text-[#e1dde7]/85 mt-1 line-clamp-2">
+              <p className="text-xs text-[#000000] mt-1 line-clamp-2">
                 {popupToast.message}
               </p>
             </button>
             <button
               type="button"
               onClick={() => setPopupToast(null)}
-              className="text-[#3d3745] hover:text-[#e1dde7] cursor-pointer"
+              className="text-[#1e3f20] hover:text-[#000000] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>

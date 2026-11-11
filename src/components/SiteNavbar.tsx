@@ -96,7 +96,7 @@ export default function SiteNavbar() {
           </Link>
           <Link
             href="/create-store"
-            className="inline-flex items-center justify-center h-9 px-4 rounded-lg bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] text-sm font-medium transition-colors duration-150"
+            className="inline-flex items-center justify-center h-9 px-4 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-sm font-medium transition-colors duration-150"
           >
             Start a store
           </Link>
@@ -149,7 +149,7 @@ export default function SiteNavbar() {
             <Link
               href="/create-store"
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center h-10 rounded-lg bg-[#000000] text-sm font-medium text-[#e1dde7]"
+              className="flex items-center justify-center h-10 rounded-lg bg-[#1e3f20] text-sm font-medium text-[#e1dde7]"
             >
               Start a store
             </Link>

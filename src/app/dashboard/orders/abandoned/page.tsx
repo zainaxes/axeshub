@@ -143,7 +143,7 @@ export default async function AbandonedOrdersPage() {
                           href={getRecoveryWhatsAppUrl(lead)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#000000] px-3 py-1.5 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1e3f20] px-3 py-1.5 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
                         >
                           <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>Recover via WhatsApp</span>

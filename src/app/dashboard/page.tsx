@@ -201,7 +201,7 @@ export default async function DashboardPage() {
           )}
           <Link
             href="/dashboard/products/new"
-            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#000000] hover:bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] px-4 text-xs font-medium text-[#e1dde7] transition-colors"
           >
             <span>Add product</span>
           </Link>
@@ -229,23 +229,23 @@ export default async function DashboardPage() {
       </div>
 
       {/* Axes Agent Operations Bar */}
-      <div className="rounded-xl border border-black/15 bg-[#000000] p-5 text-[#e1dde7]">
+      <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-5 text-[#000000]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#1b1e22] border border-white/10 flex items-center justify-center text-[#e1dde7] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[#1e3f20] border border-[#1e3f20] flex items-center justify-center text-[#e1dde7] shrink-0">
               <Terminal className="w-4 h-4 stroke-[1.5]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-medium text-[#e1dde7]">
+                <h2 className="text-sm font-medium text-[#000000]">
                   Axes Agent
                 </h2>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#c8c2cf] font-mono">
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#1e3f20] font-mono font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                   Ready
                 </span>
               </div>
-              <p className="text-xs text-[#3d3745] mt-1">
+              <p className="text-xs text-[#1f1c24] mt-1">
                 Floating autonomous agent for store operations and builder edits.
               </p>
             </div>
@@ -253,13 +253,13 @@ export default async function DashboardPage() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/dashboard/axes-agent/settings"
-              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#1b1e22] hover:bg-[#1d1a22] border border-white/15 text-xs font-medium text-[#e1dde7] transition-colors"
+              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 text-xs font-medium text-[#000000] transition-colors"
             >
               Agent settings
             </Link>
             <Link
               href="/dashboard/pos"
-              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#c8c2cf] hover:bg-[#d8d3de] text-xs font-medium text-[#000000] transition-colors"
+              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-xs font-medium text-[#e1dde7] transition-colors"
             >
               Open POS
             </Link>

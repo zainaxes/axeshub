@@ -517,7 +517,7 @@ export function AxesAgentSettingsPanel({
             <button
               type="button"
               onClick={() => setConfirmClearHistory(true)}
-              className="h-8 px-3 rounded-lg border border-[#b98390] bg-[#dfc5cc] hover:bg-red-100 text-xs font-medium text-[#7f1d1d] inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-8 px-3 rounded-lg border border-[#b98390] bg-[#dfc5cc] hover:bg-[#dfc5cc] text-xs font-medium text-[#7f1d1d] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Clear History</span>
@@ -528,7 +528,7 @@ export function AxesAgentSettingsPanel({
                 type="button"
                 onClick={handleClearHistory}
                 disabled={isClearingHistory}
-                className="h-8 px-3 rounded-lg bg-red-600 text-xs font-medium text-[#e1dde7] cursor-pointer"
+                className="h-8 px-3 rounded-lg bg-[#7f1d1d] text-xs font-medium text-[#e1dde7] cursor-pointer"
               >
                 Confirm Delete
               </button>
@@ -578,7 +578,7 @@ export function AxesAgentSettingsPanel({
         <button
           type="submit"
           disabled={isSaving}
-          className="h-9 px-5 rounded-lg bg-[#000000] hover:bg-[#000000] text-xs font-semibold text-[#e1dde7] inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+          className="h-9 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-xs font-semibold text-[#e1dde7] inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
         >
           {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
           <span>Save Settings</span>

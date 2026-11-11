@@ -260,7 +260,7 @@ export function ZedStudioClient({
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#a59cb0]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#000000] text-[#e1dde7] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#1e3f20] text-[#e1dde7] flex items-center justify-center shrink-0">
             <Zap className="w-4 h-4 stroke-[1.5]" />
           </div>
           <div>
@@ -365,7 +365,7 @@ export function ZedStudioClient({
                 <div
                   className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                     m.role === "user"
-                      ? "bg-[#000000] text-[#e1dde7]"
+                      ? "bg-[#1e3f20] text-[#e1dde7]"
                       : "bg-[#bbb4c4] border border-[#a59cb0] text-[#000000]"
                   }`}
                 >
@@ -379,7 +379,7 @@ export function ZedStudioClient({
                 <div
                   className={`max-w-[80%] rounded-xl px-4 py-3 text-xs leading-relaxed ${
                     m.role === "user"
-                      ? "bg-[#000000] text-[#e1dde7] font-mono"
+                      ? "bg-[#1e3f20] text-[#e1dde7] font-mono"
                       : m.status === "error"
                       ? "bg-[#dfc5cc] border border-[#b98390] text-[#7f1d1d]"
                       : m.status === "permission_denied"
@@ -440,7 +440,7 @@ export function ZedStudioClient({
                   <button
                     onClick={handleConfirm}
                     disabled={isProcessing}
-                    className="h-8 px-3.5 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                    className="h-8 px-3.5 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors cursor-pointer"
                   >
                     Confirm execution
                   </button>
@@ -527,7 +527,7 @@ export function ZedStudioClient({
               <button
                 type="submit"
                 disabled={!input.trim() || isProcessing}
-                className="h-9 px-4 bg-[#000000] hover:bg-[#1d1a22] disabled:opacity-50 text-[#e1dde7] rounded-lg transition-colors text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-9 px-4 bg-[#1e3f20] hover:bg-[#142c16] disabled:opacity-50 text-[#e1dde7] rounded-lg transition-colors text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Execute</span>
                 <Send className="w-3.5 h-3.5 stroke-[1.5]" />

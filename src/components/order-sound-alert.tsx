@@ -158,28 +158,28 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
     <>
       {liveOrder && (
         <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full">
-          <div className="rounded-xl border border-[rgba(239,233,222,0.14)] bg-[#1c1a18] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.28)] text-[#e1dde7] flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#262421] border border-[rgba(239,233,222,0.12)] text-[#1e3f20] flex items-center justify-center shrink-0">
+          <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.18)] text-[#000000] flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#d6d1dc] border border-[#87a987] text-[#1e3f20] flex items-center justify-center shrink-0">
               <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1e3f20]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1e3f20]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                   New order received
                 </span>
                 <button
                   onClick={() => setLiveOrder(null)}
                   aria-label="Dismiss alert"
-                  className="text-[#3d3745] hover:text-[#e1dde7] p-0.5 rounded cursor-pointer"
+                  className="text-[#1f1c24] hover:text-[#000000] p-0.5 rounded cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5 stroke-[1.5]" />
                 </button>
               </div>
-              <div className="text-sm font-medium truncate mt-0.5 tabular-nums">
+              <div className="text-sm font-semibold truncate mt-0.5 tabular-nums text-[#000000]">
                 #{liveOrder.id} · {liveOrder.currency} {liveOrder.total.toLocaleString()}
               </div>
-              <div className="text-xs text-[#3d3745] truncate">
+              <div className="text-xs text-[#1f1c24] truncate">
                 {liveOrder.customerName} ({liveOrder.city}) · {liveOrder.itemsCount}{" "}
                 {liveOrder.itemsCount === 1 ? "item" : "items"}
               </div>
@@ -187,13 +187,13 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
                 <Link
                   href="/dashboard/orders"
                   onClick={() => setLiveOrder(null)}
-                  className="inline-flex items-center h-7 rounded-md bg-[#bbb4c4] hover:bg-[#e2dbd0] text-[#000000] text-xs font-medium px-2.5 transition-colors"
+                  className="inline-flex items-center h-7 rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium px-2.5 transition-colors"
                 >
                   Open orders
                 </Link>
                 <button
                   onClick={() => setLiveOrder(null)}
-                  className="h-7 rounded-md border border-[rgba(239,233,222,0.14)] hover:bg-[#262421] text-[#3d3745] text-xs px-2.5 transition-colors cursor-pointer"
+                  className="h-7 rounded-md border border-black/15 bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#000000] text-xs px-2.5 transition-colors cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -203,16 +203,16 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
         </div>
       )}
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 flex-wrap">
         {!notificationsGranted && (
           <button
             type="button"
             onClick={requestNotificationPermission}
-            className="hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-medium border border-[rgba(239,233,222,0.12)] rounded-lg bg-[#262421] hover:bg-[#2f2c28] text-[#3d3745] hover:text-[#e1dde7] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-7 px-2 text-[11px] font-medium border border-black/15 rounded-md bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#000000] transition-colors cursor-pointer"
             title="Enable desktop notifications for orders"
           >
-            <Bell className="w-3.5 h-3.5 stroke-[1.5]" />
-            <span>Enable alerts</span>
+            <Bell className="w-3 h-3 stroke-[1.5]" />
+            <span>Alerts</span>
           </button>
         )}
 
@@ -224,19 +224,19 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
             }
             setSoundEnabled(!soundEnabled);
           }}
-          className={`inline-flex items-center gap-1.5 h-8 px-2.5 text-xs rounded-lg border transition-colors cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 h-7 px-2 text-[11px] font-medium rounded-md border transition-colors cursor-pointer ${
             soundEnabled
-              ? "border-[rgba(76,195,138,0.28)] text-[#1e3f20] bg-[#262421] hover:bg-[#2f2c28]"
-              : "border-[rgba(239,233,222,0.12)] text-[#3d3745] bg-[#262421] hover:text-[#e1dde7]"
+              ? "border-[#87a987] text-[#1e3f20] bg-[#c1d3c1] hover:bg-[#87a987]/50"
+              : "border-black/15 text-[#1f1c24] bg-[#d6d1dc] hover:bg-[#bbb4c4]"
           }`}
           title={soundEnabled ? "Mute order chimes" : "Enable order chimes"}
         >
           {soundEnabled ? (
-            <Volume2 className="w-3.5 h-3.5 stroke-[1.5]" />
+            <Volume2 className="w-3 h-3 stroke-[1.5]" />
           ) : (
-            <VolumeX className="w-3.5 h-3.5 stroke-[1.5]" />
+            <VolumeX className="w-3 h-3 stroke-[1.5]" />
           )}
-          <span className="font-mono text-[11px] hidden xl:inline">
+          <span className="font-mono">
             {soundEnabled ? "Sound on" : "Muted"}
           </span>
         </button>

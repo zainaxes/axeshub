@@ -74,9 +74,9 @@ export default async function PointOfSalePage() {
       </div>
 
       {/* POS Companion App Banner */}
-      <div className="rounded-2xl bg-[#000000] text-[#e1dde7] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-[rgba(239,233,222,0.12)]">
+      <div className="rounded-2xl bg-[#1e3f20] text-[#e1dde7] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-[rgba(239,233,222,0.12)]">
         <div className="space-y-2 max-w-lg">
-          <div className="w-9 h-9 rounded-lg bg-[#262421] border border-[rgba(239,233,222,0.14)] flex items-center justify-center text-[#e1dde7]">
+          <div className="w-9 h-9 rounded-lg bg-[#1e3f20] border border-[rgba(239,233,222,0.14)] flex items-center justify-center text-[#e1dde7]">
             <Smartphone className="w-4 h-4 stroke-[1.5]" />
           </div>
           <h2 className="text-xl font-medium tracking-[-0.01em] text-[#e1dde7]">
@@ -91,7 +91,7 @@ export default async function PointOfSalePage() {
           href="/dashboard/pos/devices"
           className="bg-[#d6d1dc] p-4 rounded-xl border border-[#a59cb0] shrink-0 flex flex-col items-center hover:bg-[#bbb4c4] transition-colors min-w-[148px]"
         >
-          <div className="w-12 h-12 rounded-xl bg-[#000000] text-[#e1dde7] flex items-center justify-center mb-2">
+          <div className="w-12 h-12 rounded-xl bg-[#1e3f20] text-[#e1dde7] flex items-center justify-center mb-2">
             <Store className="w-5 h-5 stroke-[1.5]" />
           </div>
           <span className="text-xs font-medium text-[#000000]">

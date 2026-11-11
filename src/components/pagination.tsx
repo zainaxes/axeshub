@@ -68,7 +68,7 @@ export function Pagination({ currentPage, pageSize, totalItems }: PaginationProp
                     href={createPageUrl(p)}
                     className={`min-w-8 h-8 inline-flex items-center justify-center rounded-lg px-2 text-xs font-medium transition-colors ${
                       p === currentPage
-                        ? "bg-[#000000] text-[#e1dde7]"
+                        ? "bg-[#1e3f20] text-[#e1dde7]"
                         : "border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4]"
                     }`}
                   >

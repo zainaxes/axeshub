@@ -185,7 +185,7 @@ export function AdvancedProductInventoryEngine() {
                 className="w-full h-full object-cover"
               />
               {media.isPrimary && (
-                <div className="absolute top-1.5 left-1.5 bg-[#000000] text-[#e1dde7] text-[10px] font-medium px-1.5 py-0.5 rounded">
+                <div className="absolute top-1.5 left-1.5 bg-[#1e3f20] text-[#e1dde7] text-[10px] font-medium px-1.5 py-0.5 rounded">
                   Primary
                 </div>
               )}

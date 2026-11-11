@@ -106,7 +106,7 @@ export function OnlineStoreHub({
             href={livePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-9 px-4 rounded-lg bg-[#000000] hover:bg-[#1d1a22] text-xs font-medium text-[#e1dde7] inline-flex items-center gap-2 transition-colors"
+            className="h-9 px-4 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-xs font-medium text-[#e1dde7] inline-flex items-center gap-2 transition-colors"
           >
             <span>View Live Store</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -212,7 +212,7 @@ export function OnlineStoreHub({
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-8 px-3 rounded-md bg-[#000000] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1"
+                      className="h-8 px-3 rounded-md bg-[#1e3f20] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1"
                     >
                       <span>View</span>
                       <ExternalLink className="w-3 h-3" />
@@ -253,7 +253,7 @@ export function OnlineStoreHub({
                       {theme.name}
                     </span>
                     {isActive && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#000000] text-[#e1dde7]">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1e3f20] text-[#e1dde7]">
                         Active
                       </span>
                     )}
@@ -273,7 +273,7 @@ export function OnlineStoreHub({
                   className={`h-8 w-full rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                     isActive
                       ? "bg-[#bbb4c4] text-[#3d3745] cursor-default"
-                      : "bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7]"
+                      : "bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7]"
                   }`}
                 >
                   {activatingId === theme.id && (

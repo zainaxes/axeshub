@@ -560,7 +560,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2 text-xs font-medium rounded-md bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] transition-colors disabled:opacity-50"
+            className="px-5 py-2 text-xs font-medium rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors disabled:opacity-50"
           >
             {saving
               ? "Saving role..."

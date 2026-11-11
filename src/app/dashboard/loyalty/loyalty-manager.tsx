@@ -121,11 +121,11 @@ export function LoyaltyManager({ customers, transactions }: LoyaltyManagerProps)
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border ${
                           c.vip_tier === "VIP"
-                            ? "bg-[#000000] text-[#e1dde7] border-[#262421]"
+                            ? "bg-[#1e3f20] text-[#e1dde7] border-[#1e3f20]"
                             : c.vip_tier === "Gold"
                             ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                             : c.vip_tier === "Silver"
-                            ? "bg-[#000000] text-[#e1dde7] border-[#262421]"
+                            ? "bg-[#1e3f20] text-[#e1dde7] border-[#1e3f20]"
                             : "bg-[#c8c2cf] text-[#1f1c24] border-[#a59cb0]"
                         }`}
                       >
@@ -258,7 +258,7 @@ export function LoyaltyManager({ customers, transactions }: LoyaltyManagerProps)
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Apply adjustment"}
                 </button>

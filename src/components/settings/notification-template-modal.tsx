@@ -175,7 +175,7 @@ export function NotificationTemplateModal({
             type="button"
             onClick={() => setActiveTab("email")}
             className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "email"
-                ? "bg-[#000000] text-[#e1dde7]"
+                ? "bg-[#1e3f20] text-[#e1dde7]"
                 : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
               }`}
           >
@@ -186,7 +186,7 @@ export function NotificationTemplateModal({
             type="button"
             onClick={() => setActiveTab("sms")}
             className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "sms"
-                ? "bg-[#000000] text-[#e1dde7]"
+                ? "bg-[#1e3f20] text-[#e1dde7]"
                 : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
               }`}
           >
@@ -197,7 +197,7 @@ export function NotificationTemplateModal({
             type="button"
             onClick={() => setActiveTab("preview")}
             className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 ${activeTab === "preview"
-                ? "bg-[#000000] text-[#e1dde7]"
+                ? "bg-[#1e3f20] text-[#e1dde7]"
                 : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
               }`}
           >
@@ -295,7 +295,7 @@ export function NotificationTemplateModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 text-xs font-medium transition-colors"
+                className="px-5 py-2 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 text-xs font-medium transition-colors"
               >
                 {saving ? "Saving..." : "Save template"}
               </button>

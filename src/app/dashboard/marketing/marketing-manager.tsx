@@ -93,7 +93,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
           </Link>
           <button
             onClick={() => setShowModal(true)}
-            className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors"
+            className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>New flow</span>
@@ -313,7 +313,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Save flow"}
                 </button>

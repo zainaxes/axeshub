@@ -115,7 +115,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsOpenModalOpen(true)}
-              className="h-9 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors"
+              className="h-9 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors"
             >
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               Open session
@@ -219,7 +219,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
               </p>
               <button
                 onClick={() => setIsOpenModalOpen(true)}
-                className="h-9 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors"
+                className="h-9 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors"
               >
                 Open register session
               </button>
@@ -370,7 +370,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="h-8 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
+                  className="h-8 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
                 >
                   {isPending ? "Opening..." : "Confirm & open"}
                 </button>
@@ -462,7 +462,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="h-8 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
+                  className="h-8 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
                 >
                   {isPending ? "Closing..." : "Close register"}
                 </button>

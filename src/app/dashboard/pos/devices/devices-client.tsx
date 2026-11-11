@@ -83,7 +83,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
           </div>
           <button
             onClick={handleOpenAddModal}
-            className="h-9 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors"
+            className="h-9 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors"
           >
             <Plus className="w-4 h-4" strokeWidth={1.5} />
             Add device
@@ -97,7 +97,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
             {/* Terminal graphic */}
             <div className="w-16 h-16 rounded-xl bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center mx-auto mb-5 text-[#000000] relative">
               <Tablet className="w-8 h-8 text-[#000000]" strokeWidth={1.5} />
-              <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#000000] rounded-md flex items-center justify-center text-[#87a987] ring-2 ring-[#d6d1dc]">
+              <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#1e3f20] rounded-md flex items-center justify-center text-[#87a987] ring-2 ring-[#d6d1dc]">
                 <Wifi className="w-3 h-3" strokeWidth={1.5} />
               </div>
             </div>
@@ -109,7 +109,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
 
             <button
               onClick={handleOpenAddModal}
-              className="h-9 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-2"
+              className="h-9 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-2"
             >
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               Add device
@@ -215,7 +215,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                     <button
                       type="button"
                       onClick={() => setIsModalOpen(false)}
-                      className="h-8 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors"
+                      className="h-8 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors"
                     >
                       Done
                     </button>
@@ -292,7 +292,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                     <button
                       type="submit"
                       disabled={isPending}
-                  className="h-8 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
+                  className="h-8 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
                     >
                       {isPending ? "Pairing..." : "Confirm & pair"}
                     </button>

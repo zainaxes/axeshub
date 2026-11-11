@@ -62,7 +62,7 @@ export const NetworkStateCard: React.FC<NetworkStateCardProps> = ({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-2 h-9 px-4 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] text-xs font-medium rounded-lg transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 h-9 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium rounded-lg transition-colors cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5 stroke-[1.5]" />
           <span>{current.buttonText}</span>

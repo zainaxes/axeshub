@@ -87,7 +87,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
             </div>
             <Link
               href={`/s/${storeSlug}/cart`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#000000] text-[#e1dde7] text-xs font-medium rounded-lg hover:bg-[#1d1a22] transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1e3f20] text-[#e1dde7] text-xs font-medium rounded-lg hover:bg-[#142c16] transition-colors self-start sm:self-auto"
             >
               Resume Cart
               <ArrowRight className="w-3.5 h-3.5" />

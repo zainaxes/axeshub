@@ -285,7 +285,7 @@ export default function CreateStorePage() {
                   type="button"
                   disabled={!storeName.trim() || slugStatus !== "available"}
                   onClick={() => setStep(2)}
-                  className="h-10 px-5 rounded-lg bg-[#000000] hover:bg-[#000000] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-medium text-sm transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-medium text-sm transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -336,7 +336,7 @@ export default function CreateStorePage() {
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="h-10 px-5 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -414,7 +414,7 @@ export default function CreateStorePage() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !email.trim() || !isPasswordValid(password)}
-                  className="h-10 px-6 rounded-lg bg-[#000000] hover:bg-[#000000] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-medium text-sm cursor-pointer transition-colors duration-150"
+                  className="h-10 px-6 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-medium text-sm cursor-pointer transition-colors duration-150"
                 >
                   {isSubmitting ? "Creating store" : "Launch store"}
                 </button>

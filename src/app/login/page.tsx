@@ -261,7 +261,7 @@ export default function AuthPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-10 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
+                className="w-full h-10 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
               >
                 {loading ? "Signing in" : "Sign in to dashboard"}
               </button>
@@ -337,7 +337,7 @@ export default function AuthPage() {
                   <button
                     type="submit"
                     disabled={signupLoading}
-                className="w-full h-10 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
+                className="w-full h-10 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors duration-150"
                   >
                     {signupLoading ? "Registering" : "Continue to store setup"}
                   </button>
@@ -407,7 +407,7 @@ export default function AuthPage() {
                 <button
                   type="button"
                   onClick={() => setShowForgotModal(false)}
-                  className="w-full h-9 rounded-lg bg-[#000000] text-[#e1dde7] font-medium text-xs cursor-pointer"
+                  className="w-full h-9 rounded-lg bg-[#1e3f20] text-[#e1dde7] font-medium text-xs cursor-pointer"
                 >
                   Done
                 </button>
@@ -441,7 +441,7 @@ export default function AuthPage() {
                   <button
                     type="submit"
                     disabled={forgotLoading}
-                    className="h-9 px-4 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] font-medium text-xs transition-colors cursor-pointer"
+                    className="h-9 px-4 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] font-medium text-xs transition-colors cursor-pointer"
                   >
                     {forgotLoading ? "Sending" : "Send reset link"}
                   </button>

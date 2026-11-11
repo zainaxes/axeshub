@@ -271,7 +271,7 @@ export function AnalyticsClient({
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-[#bbb4c4] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#000000]"
+                        className="h-full rounded-full bg-[#1e3f20]"
                         style={{ width: `${widthPct}%` }}
                       />
                     </div>

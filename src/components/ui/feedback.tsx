@@ -209,7 +209,7 @@ export function FeedbackHost() {
                 className={`h-8 px-4 rounded-lg text-xs font-medium text-[#e1dde7] transition-colors ${
                   confirmState.destructive
                     ? "bg-[#7f1d1d] hover:bg-[#641515]"
-                    : "bg-[#000000] hover:bg-[#1d1a22]"
+                    : "bg-[#1e3f20] hover:bg-[#142c16]"
                 }`}
               >
                 {confirmState.confirmLabel || "Confirm"}
@@ -266,7 +266,7 @@ export function FeedbackHost() {
               </button>
               <button
                 type="submit"
-                className="h-8 px-4 rounded-lg bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] text-xs font-medium transition-colors"
+                className="h-8 px-4 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium transition-colors"
               >
                 {promptState.confirmLabel || "Submit"}
               </button>

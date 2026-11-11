@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Loader2, Terminal } from "lucide-react";
 import { AxesAgentWorkspace } from "./AxesAgentWorkspace";
+import { AxesAgentLottieIcon } from "./AxesAgentLottieIcon";
 
 interface AxesAgentFloatingWidgetProps {
   storeName: string;
@@ -177,13 +177,9 @@ export function AxesAgentFloatingWidget({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             aria-label="Open Axes Agent"
-            className="relative w-13 h-13 rounded-full bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] border border-[#87a987]/60 shadow-[0_10px_28px_rgba(0,0,0,0.28)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none"
+            className="relative w-14 h-14 rounded-full bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] border border-[#87a987]/75 shadow-[0_10px_28px_rgba(30,63,32,0.28)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none"
           >
-            {isRunning ? (
-              <Loader2 className="w-5 h-5 animate-spin text-[#c1d3c1]" />
-            ) : (
-              <Terminal className="w-5 h-5 text-[#e1dde7]" strokeWidth={1.6} />
-            )}
+            <AxesAgentLottieIcon hovered={isHovered} running={isRunning} size={38} />
             {isRunning && (
               <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#87a987] border-2 border-[#1e3f20] animate-ping" />
             )}

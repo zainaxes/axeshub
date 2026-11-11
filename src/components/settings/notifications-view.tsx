@@ -488,7 +488,7 @@ export function NotificationsView({
             <button
               type="submit"
               disabled={savingSender}
-              className="px-4 py-2 rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 text-xs font-medium transition-colors"
             >
               {savingSender ? "Saving..." : "Save sender settings"}
             </button>
@@ -619,7 +619,7 @@ export function NotificationsView({
           <button
             type="button"
             onClick={() => setRecipientModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Add recipient
@@ -773,7 +773,7 @@ export function NotificationsView({
           <button
             type="button"
             onClick={() => setWebhookModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Create webhook
@@ -1019,7 +1019,7 @@ export function NotificationsView({
                 <button
                   type="submit"
                   disabled={savingRecipient}
-                  className="px-4 py-1.5 rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 text-xs font-medium transition-colors"
+                  className="px-4 py-1.5 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 text-xs font-medium transition-colors"
                 >
                   {savingRecipient ? "Adding..." : "Add recipient"}
                 </button>
@@ -1124,7 +1124,7 @@ export function NotificationsView({
                 <button
                   type="submit"
                   disabled={savingWebhook}
-                  className="px-4 py-1.5 rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 text-xs font-medium transition-colors"
+                  className="px-4 py-1.5 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 text-xs font-medium transition-colors"
                 >
                   {savingWebhook ? "Saving..." : "Save webhook"}
                 </button>

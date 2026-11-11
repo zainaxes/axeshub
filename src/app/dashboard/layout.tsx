@@ -16,7 +16,7 @@ export default async function DashboardLayout({
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#c8c2cf] p-6 text-[#000000]">
         <div className="max-w-md w-full rounded-2xl border border-black/15 bg-[#d6d1dc] p-8 text-center shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
-          <div className="w-12 h-12 rounded-xl bg-[#000000] p-2 mx-auto mb-4 border border-black/15 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-xl bg-[#1e3f20] p-2 mx-auto mb-4 border border-black/15 flex items-center justify-center">
             <img
               src="/axes-hub-logo.png"
               alt="Axes Hub"
@@ -33,7 +33,7 @@ export default async function DashboardLayout({
           <div className="flex flex-col gap-3">
             <Link
               href="/create-store"
-              className="w-full h-10 inline-flex items-center justify-center rounded-lg bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] font-medium text-sm transition-colors"
+              className="w-full h-10 inline-flex items-center justify-center rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] font-medium text-sm transition-colors"
             >
               Create your store
             </Link>
@@ -79,7 +79,7 @@ export default async function DashboardLayout({
           >
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
               <span>Exit to master control</span>
@@ -92,6 +92,7 @@ export default async function DashboardLayout({
         <Sidebar
           isSuperAdmin={isSuperAdmin}
           isManagingStore={isManagingStore}
+          storeId={storeId}
           storeName={storeName}
           storeSlug={storeSlug}
         />

@@ -18,7 +18,7 @@ const DEFAULT_CONFIG: ZedStoreConfig = {
   mode: "mode_a_local",
   providerId: "local",
   hasKeyConfigured: false,
-  modelId: "gemini-2.5-flash",
+  modelId: "gemini-3-flash-preview",
   requireHighRiskConfirmation: true,
   voiceEnabled: true,
 };
@@ -47,7 +47,7 @@ export async function getZedStoreConfig(): Promise<ZedStoreConfig> {
       providerId: zedData.providerId || "local",
       hasKeyConfigured: Boolean(key),
       maskedKey: masked,
-      modelId: zedData.modelId === "gemini-3.8-flash" ? "gemini-2.5-flash" : (zedData.modelId || "gemini-2.5-flash"),
+      modelId: zedData.modelId || "gemini-3-flash-preview",
       requireHighRiskConfirmation: zedData.requireHighRiskConfirmation ?? true,
       voiceEnabled: zedData.voiceEnabled ?? true,
     };
@@ -87,7 +87,7 @@ export async function saveZedStoreConfig(payload: {
       mode: payload.mode,
       providerId: payload.providerId,
       apiKey: payload.mode === "mode_a_local" ? "" : newKey,
-      modelId: payload.modelId === "gemini-3.8-flash" ? "gemini-2.5-flash" : (payload.modelId || "gemini-2.5-flash"),
+      modelId: payload.modelId || "gemini-3-flash-preview",
       requireHighRiskConfirmation: payload.requireHighRiskConfirmation ?? true,
       voiceEnabled: payload.voiceEnabled ?? true,
       updated_at: new Date().toISOString(),

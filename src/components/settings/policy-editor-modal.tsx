@@ -268,7 +268,7 @@ export function PolicyEditorModal({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="px-5 py-2 text-xs font-medium rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 transition-colors flex items-center gap-1.5"
+            className="px-5 py-2 text-xs font-medium rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors flex items-center gap-1.5"
           >
             {isSaving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />

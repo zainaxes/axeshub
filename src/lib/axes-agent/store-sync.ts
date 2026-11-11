@@ -427,7 +427,7 @@ export async function createAxesConversation(
     user_id: userId,
     title: (input.title || "New conversation").slice(0, 120),
     mode: input.mode || "auto",
-    model_id: input.modelId || "gemini-2.5-flash",
+    model_id: input.modelId || "gemini-3-flash-preview",
     reasoning_level: input.reasoningLevel || "medium",
     context_scope: input.contextScope || "store",
     created_at: now,

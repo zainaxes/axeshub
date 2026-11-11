@@ -131,7 +131,7 @@ export function ReturnManager({
               onClick={() => handleFilter(st, undefined)}
               className={`h-8 px-3 text-xs font-medium rounded-lg capitalize transition-colors ${
                 currentStatus === st
-                  ? "bg-[#000000] text-[#e1dde7]"
+                  ? "bg-[#1e3f20] text-[#e1dde7]"
                   : "bg-[#d6d1dc] text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] border border-[#968da3]"
               }`}
             >
@@ -254,7 +254,7 @@ export function ReturnManager({
                               : ret.status === "rejected"
                               ? "bg-[#b91c1c]"
                               : ret.status === "approved"
-                              ? "bg-[#000000]"
+                              ? "bg-[#1e3f20]"
                               : "bg-[#87a987]"
                           }`}
                         />
@@ -268,7 +268,7 @@ export function ReturnManager({
                           href={getWhatsAppReturnUrl(ret)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-md bg-[#000000] px-2.5 py-1 text-[11px] font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors"
+                          className="inline-flex items-center gap-1 rounded-md bg-[#1e3f20] px-2.5 py-1 text-[11px] font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
                           title="Open WhatsApp chat with prefilled return context"
                         >
                           <MessageSquare className="w-3 h-3" strokeWidth={1.5} />
@@ -379,7 +379,7 @@ export function ReturnManager({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Save notes"}
                 </button>

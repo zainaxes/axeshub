@@ -161,7 +161,7 @@ export function AxesAgentAutomationsView({
           <button
             type="submit"
             disabled={creating}
-            className="h-8 px-3.5 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-8 px-3.5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {creating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
             <span>Add</span>
@@ -215,7 +215,7 @@ export function AxesAgentAutomationsView({
                     onRunPromptInChat ? onRunPromptInChat(auto.prompt) : handleRunNow(auto)
                   }
                   disabled={runningId === auto.id}
-                  className="h-7 px-2.5 rounded-md bg-[#000000] text-[#e1dde7] text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="h-7 px-2.5 rounded-md bg-[#1e3f20] text-[#e1dde7] text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   {runningId === auto.id ? (
                     <Loader2 className="w-3 h-3 animate-spin" />
@@ -352,7 +352,7 @@ export function AxesAgentCustomizationsView() {
               onClick={() => setActiveTab(tab.id)}
               className={`h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 active
-                  ? "bg-[#000000] text-[#e1dde7]"
+                  ? "bg-[#1e3f20] text-[#e1dde7]"
                   : "bg-[#bbb4c4] text-[#1f1c24] hover:text-[#000000]"
               }`}
             >
@@ -418,7 +418,7 @@ export function AxesAgentCustomizationsView() {
           <button
             type="submit"
             disabled={saving}
-            className="h-8 px-3.5 rounded-lg bg-[#000000] hover:bg-[#000000] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-8 px-3.5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
             <span>Add</span>

@@ -122,7 +122,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="h-9 px-4 text-xs font-medium text-[#e1dde7] bg-[#000000] hover:bg-[#1d1a22] rounded-lg transition-colors inline-flex items-center gap-1.5"
+            className="h-9 px-4 text-xs font-medium text-[#e1dde7] bg-[#1e3f20] hover:bg-[#142c16] rounded-lg transition-colors inline-flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Create discount
@@ -135,7 +135,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
         <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-12 text-center flex flex-col items-center justify-center">
           <div className="w-16 h-12 mb-4 rounded-lg bg-[#bbb4c4] border border-dashed border-[#968da3] flex items-center justify-center relative">
             <span className="text-[11px] font-mono font-medium text-[#000000]">% OFF</span>
-            <div className="w-6 h-6 rounded-md bg-[#000000] text-[#e1dde7] flex items-center justify-center absolute -top-2 -right-2">
+            <div className="w-6 h-6 rounded-md bg-[#1e3f20] text-[#e1dde7] flex items-center justify-center absolute -top-2 -right-2">
               <Scissors className="w-3.5 h-3.5" strokeWidth={1.5} />
             </div>
           </div>
@@ -148,7 +148,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="h-9 px-4 text-xs font-medium text-[#e1dde7] bg-[#000000] hover:bg-[#1d1a22] rounded-lg transition-colors inline-flex items-center gap-1.5"
+            className="h-9 px-4 text-xs font-medium text-[#e1dde7] bg-[#1e3f20] hover:bg-[#142c16] rounded-lg transition-colors inline-flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Create discount
@@ -165,7 +165,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                 onClick={() => setStatusFilter("ALL")}
                 className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors tabular-nums ${
                   statusFilter === "ALL"
-                    ? "bg-[#000000] text-[#e1dde7]"
+                    ? "bg-[#1e3f20] text-[#e1dde7]"
                     : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
                 }`}
               >
@@ -176,7 +176,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                 onClick={() => setStatusFilter("ACTIVE")}
                 className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors ${
                   statusFilter === "ACTIVE"
-                    ? "bg-[#000000] text-[#e1dde7]"
+                    ? "bg-[#1e3f20] text-[#e1dde7]"
                     : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
                 }`}
               >
@@ -187,7 +187,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                 onClick={() => setStatusFilter("EXPIRED")}
                 className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors ${
                   statusFilter === "EXPIRED"
-                    ? "bg-[#000000] text-[#e1dde7]"
+                    ? "bg-[#1e3f20] text-[#e1dde7]"
                     : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
                 }`}
               >

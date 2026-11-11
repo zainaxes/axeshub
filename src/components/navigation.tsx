@@ -25,10 +25,8 @@ import {
   Globe,
   CreditCard,
   Settings,
-  ChevronDown,
   Search,
   ExternalLink,
-  Bell,
   Building2,
   Eye,
   ArrowLeft,
@@ -61,8 +59,6 @@ const mainNavItems = [
 ];
 
 export function DashboardTopBar({
-  storeId = "",
-  storeName = "My Store",
   storeSlug = "",
   isSuperAdmin = false,
   isManagingStore = false,
@@ -80,20 +76,11 @@ export function DashboardTopBar({
     return () => window.removeEventListener("keydown", handleShortcut);
   }, []);
 
-  const initials = storeName
-    ? storeName
-        .split(" ")
-        .map((w) => w[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
-    : "MS";
-
   return (
     <>
-      <header className="h-14 w-full bg-[#bbb4c4] border-b border-black/15 px-4 flex items-center justify-between text-[#000000] shrink-0 z-40 select-none">
-        {/* Left: Logo & Store Identifier */}
-        <div className="flex items-center gap-3 min-w-[180px]">
+      <header className="h-14 w-full bg-[#bbb4c4] border-b border-black/15 px-4 grid grid-cols-3 items-center text-[#000000] shrink-0 z-40 select-none">
+        {/* Left: Minimal Brand Anchor */}
+        <div className="justify-self-start flex items-center">
           <Link
             href={isSuperAdmin && !isManagingStore ? "/dashboard/admin/stores" : "/dashboard"}
             className="flex items-center gap-2 hover:opacity-85 transition-opacity"
@@ -105,68 +92,42 @@ export function DashboardTopBar({
               Axes Hub
             </span>
           </Link>
-
-          <div className="flex items-center gap-2 h-8 px-2.5 rounded-lg bg-[#d6d1dc] border border-black/15 text-[#000000] text-xs font-medium max-w-[168px]">
-            <span className="w-2 h-2 rounded-full bg-[#1e3f20] shrink-0" />
-            <span className="truncate">{storeName}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#3d3745] shrink-0 stroke-[1.5]" />
-          </div>
-
-          {isSuperAdmin && (
-            <span className="hidden lg:inline-flex items-center rounded-md bg-[#c8c2cf] px-2 py-0.5 text-xs font-normal text-[#000000] border border-black/15">
-              Super admin
-            </span>
-          )}
         </div>
 
-        {/* Center: Search Trigger */}
-        <div className="flex-1 max-w-md mx-4 hidden md:block">
+        {/* Center: Search Bar */}
+        <div className="justify-self-center w-full max-w-md px-2">
           <button
             type="button"
             onClick={() => setIsCommandPaletteOpen(true)}
             className="relative flex items-center w-full h-8 px-3 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 text-left transition-colors cursor-pointer group"
           >
             <Search className="w-3.5 h-3.5 text-[#3d3745] group-hover:text-[#000000] shrink-0 stroke-[1.5] mr-2" />
-            <span className="text-xs text-[#3d3745] group-hover:text-[#000000] flex-1">
+            <span className="text-xs text-[#3d3745] group-hover:text-[#000000] flex-1 truncate">
               Search
             </span>
-            <kbd className="px-1.5 py-0.5 text-[11px] font-mono text-[#000000] bg-[#c8c2cf] rounded border border-black/15">
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono text-[#000000] bg-[#c8c2cf] rounded border border-black/15">
               Ctrl K
             </kbd>
           </button>
         </div>
 
-        {/* Right: View Store, Alerts, Profile */}
-        <div className="flex items-center gap-2 min-w-[180px] justify-end">
+        {/* Exact Top Right: Visit live store beside notification icon */}
+        <div className="justify-self-end flex items-center gap-2">
           {storeSlug && (
             <a
               href={`/s/${storeSlug}`}
               target="_blank"
               rel="noopener noreferrer"
-              title="Open customer storefront"
-              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 text-[#000000] text-xs font-medium transition-colors"
+              title="Visit live store"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#d6d1dc] hover:bg-[#c1d3c1] border border-black/15 hover:border-[#87a987] text-[#000000] text-xs font-medium transition-colors"
             >
-              <Eye className="w-3.5 h-3.5 text-[#000000] stroke-[1.5]" />
-              <span className="hidden sm:inline">View store</span>
+              <Eye className="w-3.5 h-3.5 text-[#1e3f20] stroke-[1.5]" />
+              <span className="hidden sm:inline">Visit live store</span>
               <ExternalLink className="w-3 h-3 text-[#3d3745] stroke-[1.5]" />
             </a>
           )}
 
-          <OrderSoundAlert storeId={storeId} storeSlug={storeSlug} />
-
           <AxesAgentTopNotifications />
-
-          <div className="flex items-center gap-2 pl-2 border-l border-black/15">
-            <div
-              title={storeName}
-              className="w-7 h-7 rounded-md bg-[#d6d1dc] border border-black/15 text-[#000000] font-mono font-medium text-[11px] flex items-center justify-center"
-            >
-              {initials}
-            </div>
-            <div className="hidden sm:block text-xs text-[#000000]">
-              <LogoutButton />
-            </div>
-          </div>
         </div>
       </header>
 
@@ -182,6 +143,8 @@ export function DashboardTopBar({
 export function Sidebar({
   isSuperAdmin = false,
   isManagingStore = false,
+  storeId = "",
+  storeName = "My Store",
   storeSlug = "",
 }: NavigationProps) {
   const pathname = usePathname();
@@ -373,6 +336,19 @@ export function Sidebar({
           </span>
           <span>Settings</span>
         </Link>
+
+        <div className="pt-2 mt-2 border-t border-black/12 space-y-2 px-1">
+          <div className="flex items-center justify-between gap-2 text-xs text-[#000000]">
+            <span className="inline-flex items-center gap-1.5 font-medium truncate">
+              <span className="w-2 h-2 rounded-full bg-[#1e3f20] shrink-0" />
+              <span className="truncate">{storeName}</span>
+            </span>
+            <LogoutButton />
+          </div>
+          {storeSlug && (
+            <OrderSoundAlert storeId={storeId} storeSlug={storeSlug} />
+          )}
+        </div>
       </div>
     </aside>
   );

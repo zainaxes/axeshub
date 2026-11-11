@@ -274,7 +274,7 @@ export function PlanSelector({
                         ? "bg-[#bbb4c4] text-[#1f1c24] border border-[#a59cb0] cursor-default"
                         : isGrow
                         ? "bg-[#1e3f20] hover:bg-[#1e3f20] text-[#e1dde7]"
-                        : "bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7]"
+                        : "bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7]"
                     }`}
                   >
                     {isCurrent ? "Active plan" : `Activate ${plan.name.replace(" — Early Access", "")} ($0 Free)`}

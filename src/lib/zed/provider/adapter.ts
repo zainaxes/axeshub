@@ -133,8 +133,7 @@ Instructions:
       const isOpenAI = this.providerId === "openai" || (!isGemini && this.apiKey.startsWith("sk-") && !this.apiKey.startsWith("sk-ant"));
 
       if (isGemini) {
-        const requestedModel =
-          this.defaultModel === "gemini-3.8-flash" ? "gemini-2.5-flash" : this.defaultModel;
+        const requestedModel = this.defaultModel || "gemini-3-flash-preview";
 
         const { data } = await fetchGeminiWithResilience({
           apiKey: this.apiKey,

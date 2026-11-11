@@ -85,7 +85,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
         <div
           className={`flex items-center gap-2.5 p-3.5 rounded-xl text-xs font-medium border ${
             feedback.type === "success"
-              ? "bg-[#d6d1dc] border-[#a59cb0] text-[#000000] dark:bg-[#1c1a18] dark:border-[#2a2724] dark:text-[#e1dde7]"
+              ? "bg-[#d6d1dc] border-[#a59cb0] text-[#000000] dark:bg-[#1e3f20] dark:border-[#2a2724] dark:text-[#e1dde7]"
               : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
           }`}
         >
@@ -218,7 +218,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
             className={`px-3.5 py-1.5 text-xs font-medium rounded-md border transition-colors ${
               settings.network_intelligence_enabled
                 ? "border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4]"
-                : "bg-[#000000] border-[#000000] text-[#e1dde7] hover:bg-[#1d1a22]"
+                : "bg-[#1e3f20] border-[#000000] text-[#e1dde7] hover:bg-[#142c16]"
             }`}
           >
             {isSaving ? (
@@ -403,7 +403,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   })
                 }
                 disabled={isSaving}
-                className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+                className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
               >
                 {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />}
                 Save changes
@@ -495,7 +495,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   })
                 }
                 disabled={isSaving}
-                className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+                className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
               >
                 {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />}
                 Save changes
@@ -585,7 +585,7 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   })
                 }
                 disabled={isSaving}
-                className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#000000] text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+                className="px-4 py-1.5 text-xs font-medium rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
               >
                 {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />}
                 Save changes

@@ -246,7 +246,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   <button
                     disabled={loading}
                     onClick={() => setShowShipModal(true)}
-                    className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#000000] px-3.5 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#1e3f20] px-3.5 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors cursor-pointer"
                   >
                     <Truck className="w-3.5 h-3.5 stroke-[1.5]" />
                     <span>Dispatch with courier</span>
@@ -351,7 +351,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                       type="button"
                       disabled={loading}
                       onClick={() => handleAutoDispatchCourier()}
-                      className="h-8 rounded-lg bg-[#000000] px-3.5 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors cursor-pointer"
+                      className="h-8 rounded-lg bg-[#1e3f20] px-3.5 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors cursor-pointer"
                     >
                       Generate AWB and dispatch
                     </button>

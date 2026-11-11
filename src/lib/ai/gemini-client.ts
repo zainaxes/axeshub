@@ -19,6 +19,8 @@ export interface GeminiRequestParams {
   modelId: string;
   fallbackModels?: string[];
   maxRetriesPerModel?: number;
+  perRequestTimeoutMs?: number;
+  totalBudgetMs?: number;
   buildBody: (candidateModel: string) => Record<string, unknown>;
 }
 
@@ -28,15 +30,49 @@ export interface GeminiResponseResult<T = GeminiGenerateContentResponse> {
   usedFallback: boolean;
 }
 
+// Ordered by verified live responsiveness and tool-calling stability
 const DEFAULT_CHAT_FALLBACKS = [
-  "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
-  "gemini-2.0-flash",
-  "gemini-2.0-flash-lite",
+  "gemini-3-flash-preview",
+  "gemini-3.5-flash",
+  "gemini-3.6-flash",
+  "gemini-3.1-flash-lite-preview",
+  "gemini-3.1-flash-lite",
+];
+
+// Models that are deprecated (404), non-chat, quota-locked, or known to hang under REST generateContent
+const UNSUITABLE_FALLBACK_PATTERNS = [
+  "embedding",
+  "imagen",
+  "veo",
+  "tts",
+  "aqa",
+  "bisect",
+  "robotics",
+  "-image",
+  "nano-banana",
+  "lyria",
+  "transcribe",
+  "deep-research",
+  "antigravity",
+  "computer-use",
+  "native-audio",
+  "-live",
+  "gemma",
+  "gemini-2.0",
+  "gemini-2.5",
+  "gemini-1.5",
+  "gemini-3.7-flash",
 ];
 
 const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
 const MODEL_SKIP_STATUSES = new Set([400, 404, 429, 500, 502, 503, 504]);
+
+// Process-wide circuit breaker so subsequent turns skip saturated/deprecated models immediately
+const unhealthyModelUntil = new Map<string, number>();
+
+export function clearGeminiModelHealthCache(): void {
+  unhealthyModelUntil.clear();
+}
 
 function normalizeModelId(raw: string): string {
   return String(raw || "")
@@ -46,16 +82,7 @@ function normalizeModelId(raw: string): string {
 
 function isSuitableChatFallback(id: string): boolean {
   const lower = id.toLowerCase();
-  return !(
-    lower.includes("embedding") ||
-    lower.includes("imagen") ||
-    lower.includes("veo") ||
-    lower.includes("tts") ||
-    lower.includes("aqa") ||
-    lower.includes("bisect") ||
-    lower.includes("robotics") ||
-    lower.includes("-image")
-  );
+  return !UNSUITABLE_FALLBACK_PATTERNS.some((pat) => lower.includes(pat));
 }
 
 function sleep(ms: number): Promise<void> {
@@ -74,13 +101,12 @@ function parseGeminiErrorMessage(status: number, rawBody: string): string {
   } catch {
     // Non-JSON response body
   }
-  return `Gemini API error (${status}): ${rawBody.slice(0, 300)}`;
+  return `Gemini API error (${status}): ${rawBody.slice(0, 280)}`;
 }
 
 /**
- * Calls Gemini `generateContent` with automatic exponential-backoff retries on
- * transient overload (429/500/502/503/504) and automatic cascade to healthy fallback
- * Gemini models when a specific model is experiencing demand spikes.
+ * Calls Gemini `generateContent` with tight per-request timeouts, fast transient
+ * backoff, circuit-breaking for unhealthy models, and a capped failover cascade.
  */
 export async function fetchGeminiWithResilience<T = GeminiGenerateContentResponse>(
   params: GeminiRequestParams
@@ -90,36 +116,53 @@ export async function fetchGeminiWithResilience<T = GeminiGenerateContentRespons
     throw new Error("No Gemini model ID specified.");
   }
 
+  const now = Date.now();
+  const perRequestTimeoutMs = params.perRequestTimeoutMs ?? 12000;
+  const totalBudgetMs = params.totalBudgetMs ?? 24000;
+  const deadline = now + totalBudgetMs;
+
   const extraFallbacks = (params.fallbackModels || [])
     .map(normalizeModelId)
     .filter((id) => id && isSuitableChatFallback(id));
 
-  const candidates = Array.from(
+  // Cap candidate list tightly so requests never stall iterating dozens of models
+  const rawUnique = Array.from(
     new Set([primary, ...DEFAULT_CHAT_FALLBACKS, ...extraFallbacks])
-  );
+  ).slice(0, 6);
 
-  const maxAttempts = Math.max(1, params.maxRetriesPerModel ?? 3);
+  // Move models currently flagged unhealthy to the back (or skip if healthy alternatives exist)
+  const healthyCandidates = rawUnique.filter((m) => (unhealthyModelUntil.get(m) ?? 0) <= now);
+  const candidates = healthyCandidates.length > 0 ? healthyCandidates : rawUnique;
+
+  const maxAttempts = Math.max(1, params.maxRetriesPerModel ?? 2);
   let lastStatus = 503;
   let lastErrorText = "Gemini service temporarily unavailable.";
 
   for (let idx = 0; idx < candidates.length; idx++) {
+    const remainingMs = deadline - Date.now();
+    if (remainingMs <= 800) break;
+
     const model = candidates[idx];
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       model
     )}:generateContent?key=${encodeURIComponent(params.apiKey.trim())}`;
 
-    // Primary model gets full retries; fallback models get 1 retry so total latency stays crisp
-    const attemptsForModel = idx === 0 ? maxAttempts : Math.min(2, maxAttempts);
+    const attemptsForModel = idx === 0 ? maxAttempts : 1;
 
     for (let attempt = 1; attempt <= attemptsForModel; attempt++) {
+      const attemptBudget = Math.min(perRequestTimeoutMs, Math.max(1500, deadline - Date.now()));
+      if (attemptBudget <= 500) break;
+
       try {
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(attemptBudget),
           body: JSON.stringify(params.buildBody(model)),
         });
 
         if (res.ok) {
+          unhealthyModelUntil.delete(model);
           const data = (await res.json()) as T;
           return {
             data,
@@ -131,22 +174,31 @@ export async function fetchGeminiWithResilience<T = GeminiGenerateContentRespons
         lastStatus = res.status;
         lastErrorText = await res.text();
 
-        // Auth / billing failures will fail identically across every model
         if (res.status === 401 || res.status === 403) {
           throw new Error(parseGeminiErrorMessage(res.status, lastErrorText));
+        }
+
+        // Permanent model-level errors (deprecated 404 or unsupported params 400): skip immediately
+        if (res.status === 404 || res.status === 400) {
+          unhealthyModelUntil.set(model, Date.now() + 10 * 60_000);
+          break;
         }
 
         if (RETRYABLE_STATUSES.has(res.status) && attempt < attemptsForModel) {
           const retryHeader = Number(res.headers.get("retry-after"));
           const backoffMs =
-            Number.isFinite(retryHeader) && retryHeader > 0 && retryHeader <= 3
+            Number.isFinite(retryHeader) && retryHeader > 0 && retryHeader <= 1.5
               ? retryHeader * 1000
-              : Math.min(2000, 450 * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 250));
-          await sleep(backoffMs);
-          continue;
+              : 250 + Math.floor(Math.random() * 150);
+          if (Date.now() + backoffMs < deadline) {
+            await sleep(backoffMs);
+            continue;
+          }
         }
 
         if (MODEL_SKIP_STATUSES.has(res.status)) {
+          // Flag 503/429 model temporarily unhealthy for 90s so subsequent chat turns respond immediately
+          unhealthyModelUntil.set(model, Date.now() + 90_000);
           break;
         }
 
@@ -158,9 +210,11 @@ export async function fetchGeminiWithResilience<T = GeminiGenerateContentRespons
         ) {
           throw err;
         }
+        lastStatus = 504;
         lastErrorText = err instanceof Error ? err.message : String(err);
-        if (attempt < attemptsForModel) {
-          await sleep(400 * attempt);
+        unhealthyModelUntil.set(model, Date.now() + 90_000);
+        if (attempt < attemptsForModel && Date.now() + 300 < deadline) {
+          await sleep(200);
           continue;
         }
       }
@@ -168,11 +222,9 @@ export async function fetchGeminiWithResilience<T = GeminiGenerateContentRespons
   }
 
   const parsed = parseGeminiErrorMessage(lastStatus, lastErrorText);
-  if (lastStatus === 503 || lastStatus === 429) {
+  if (lastStatus === 503 || lastStatus === 429 || lastStatus === 504) {
     throw new Error(
-      `Gemini models are temporarily congested right now (${parsed}). Tried ${candidates
-        .slice(0, 4)
-        .join(", ")}. Please resend in a few seconds or switch provider/model in Settings > Axes Agent.`
+      `Gemini models are temporarily busy (${parsed}). Please try again in a few seconds.`
     );
   }
   throw new Error(parsed);
@@ -180,7 +232,7 @@ export async function fetchGeminiWithResilience<T = GeminiGenerateContentRespons
 
 /**
  * Computes safe `thinkingConfig` for Gemini 2.5/3.x models while omitting it
- * for older models (e.g. 2.0-flash) and avoiding unsupported `0` budget on `2.5-pro`.
+ * for lite/older models where `thinkingBudget` triggers 400 INVALID_ARGUMENT.
  */
 export function buildGeminiGenerationConfig(params: {
   modelId: string;
@@ -207,13 +259,13 @@ export function buildGeminiGenerationConfig(params: {
   }
 
   const lower = modelId.toLowerCase();
-  if (/2\.5|3\./.test(lower)) {
+  if (/2\.5|3\./.test(lower) && !lower.includes("lite")) {
     const isPro = lower.includes("pro");
     const thinkingBudget =
       reasoningLevel === "high"
-        ? 8192
+        ? 4096
         : reasoningLevel === "medium"
-          ? 2048
+          ? 512
           : isPro
             ? 128
             : 0;

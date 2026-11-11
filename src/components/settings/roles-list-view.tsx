@@ -82,7 +82,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/settings/roles/new"
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors"
           >
             <Plus className="w-4 h-4" strokeWidth={1.5} />
             <span>Add role</span>
@@ -106,7 +106,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
               onClick={() => setScopeFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 scopeFilter === tab.id
-                  ? "bg-[#000000] text-[#e1dde7]"
+                  ? "bg-[#1e3f20] text-[#e1dde7]"
                   : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
               }`}
             >

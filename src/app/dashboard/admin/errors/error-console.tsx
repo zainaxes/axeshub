@@ -107,7 +107,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
             <button
               onClick={handleResolveAll}
               disabled={isPending}
-              className="h-8 flex items-center gap-1.5 px-3 text-xs font-medium bg-[#000000] text-[#e1dde7] rounded-lg hover:bg-[#1d1a22] transition-colors"
+              className="h-8 flex items-center gap-1.5 px-3 text-xs font-medium bg-[#1e3f20] text-[#e1dde7] rounded-lg hover:bg-[#142c16] transition-colors"
             >
               Resolve all
             </button>
@@ -202,7 +202,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                 }}
                 className={`h-8 px-3 text-xs font-medium capitalize transition-colors ${
                   selectedSeverity === sev
-                    ? "bg-[#000000] text-[#e1dde7]"
+                    ? "bg-[#1e3f20] text-[#e1dde7]"
                     : "text-[#1f1c24] hover:text-[#000000]"
                 }`}
               >

@@ -148,7 +148,7 @@ export function PolarisProductIndexTable({
 
         <Link
           href="/dashboard/products/new"
-          className="inline-flex items-center gap-1.5 h-9 px-3.5 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] text-xs font-medium rounded-lg transition-colors shrink-0"
+          className="inline-flex items-center gap-1.5 h-9 px-3.5 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium rounded-lg transition-colors shrink-0"
         >
           <Plus className="w-4 h-4 stroke-[1.5]" />
           <span>Add product</span>

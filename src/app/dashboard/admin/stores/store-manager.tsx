@@ -218,7 +218,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
         </div>
         <button
           onClick={openCreateModal}
-          className="h-9 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors"
+          className="h-9 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
         >
           <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
           Add client store
@@ -469,7 +469,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#000000] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Creating store..." : "Create store & account"}
                 </button>
@@ -523,7 +523,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
             <button
               type="button"
               onClick={copyCredentialsToClipboard}
-              className="w-full h-9 flex items-center justify-center gap-2 rounded-lg bg-[#000000] text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors"
+              className="w-full h-9 flex items-center justify-center gap-2 rounded-lg bg-[#1e3f20] text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
             >
               {copied ? (
                 <>
@@ -622,7 +622,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                 <button
                   type="button"
                   onClick={() => setResetModalStore(null)}
-                  className="w-full h-8 rounded-lg bg-[#000000] text-xs font-medium text-[#e1dde7] hover:bg-[#1d1a22] transition-colors"
+                  className="w-full h-8 rounded-lg bg-[#1e3f20] text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
                 >
                   Done
                 </button>

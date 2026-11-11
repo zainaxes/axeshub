@@ -19,7 +19,7 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variantStyles: Record<BadgeVariant, string> = {
-    default: "bg-[#000000] text-[#e1dde7]",
+    default: "bg-[#1e3f20] text-[#e1dde7]",
     secondary: "bg-[#bbb4c4] text-[#000000] border border-[#a59cb0]",
     success: "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]",
     warning: "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]",

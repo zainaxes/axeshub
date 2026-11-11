@@ -240,7 +240,7 @@ export function CheckoutOrdersProcessingWorkspace() {
                 <div className="pt-4 flex items-center justify-end">
                   <button
                     onClick={() => setCurrentStep("shipping")}
-                    className="h-9 px-5 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
+                    className="h-9 px-5 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
                   >
                     Continue to shipping
                     <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -319,7 +319,7 @@ export function CheckoutOrdersProcessingWorkspace() {
                   </button>
                   <button
                     onClick={() => setCurrentStep("payment")}
-                    className="h-9 px-5 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
+                    className="h-9 px-5 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
                   >
                     Continue to payment
                     <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -397,7 +397,7 @@ export function CheckoutOrdersProcessingWorkspace() {
                     </button>
                     <button
                       onClick={() => setCurrentStep("confirmed")}
-                      className="h-9 px-6 bg-[#000000] hover:bg-[#1d1a22] text-[#e1dde7] rounded-lg text-xs font-medium font-mono tabular-nums flex items-center gap-1.5 transition-colors"
+                      className="h-9 px-6 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium font-mono tabular-nums flex items-center gap-1.5 transition-colors"
                     >
                       Pay PKR {grandTotal.toFixed(2)}
                     </button>
@@ -420,7 +420,7 @@ export function CheckoutOrdersProcessingWorkspace() {
                   <div key={item.id} className="pt-3 first:pt-0 flex items-center gap-3">
                     <div className="relative w-12 h-12 bg-[#d6d1dc] rounded-lg border border-[#a59cb0] overflow-hidden shrink-0">
                       <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                      <span className="absolute -top-1 -right-1 bg-[#000000] text-[#e1dde7] text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-mono font-medium tabular-nums">
+                      <span className="absolute -top-1 -right-1 bg-[#1e3f20] text-[#e1dde7] text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-mono font-medium tabular-nums">
                         {item.quantity}
                       </span>
                     </div>

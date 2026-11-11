@@ -48,7 +48,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-lg border text-xs font-medium transition-opacity duration-200 ${
               t.type === "error"
                 ? "bg-[#7f1d1d] text-[#e1dde7] border-[#7f1d1d]"
-                : "bg-[#000000] text-[#e1dde7] border-[#000000]"
+                : "bg-[#1e3f20] text-[#e1dde7] border-[#000000]"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -193,9 +193,9 @@ export function ContextualActionBar({
   if (selectedCount <= 0) return null;
 
   return (
-    <div className="sticky top-0 z-30 mb-4 flex items-center justify-between px-4 py-2.5 bg-[#000000] text-[#e1dde7] border border-[#262421] rounded-lg">
+    <div className="sticky top-0 z-30 mb-4 flex items-center justify-between px-4 py-2.5 bg-[#1e3f20] text-[#e1dde7] border border-[#1e3f20] rounded-lg">
       <div className="flex items-center gap-3">
-        <span className="text-xs font-medium bg-[#262421] border border-[#3a3630] px-2 py-0.5 rounded-md tabular-nums">
+        <span className="text-xs font-medium bg-[#1e3f20] border border-[#3a3630] px-2 py-0.5 rounded-md tabular-nums">
           {selectedCount} selected
         </span>
         <button
@@ -213,7 +213,7 @@ export function ContextualActionBar({
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
               act.destructive
                 ? "bg-[#7f1d1d] hover:bg-[#641515] text-[#e1dde7]"
-                : "bg-[#000000] text-[#e1dde7] border-[#000000]"
+                : "bg-[#1e3f20] text-[#e1dde7] border-[#000000]"
             }`}
           >
             {act.icon}

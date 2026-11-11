@@ -64,7 +64,7 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
     if (policy.status === "automated") {
       return (
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#000000]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
           Automated
         </span>
       );
