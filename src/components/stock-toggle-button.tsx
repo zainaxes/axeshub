@@ -56,7 +56,7 @@ export function StockToggleButton({
         title="Mark out of stock"
         className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#bbb4c4] text-[#000000] hover:bg-[#bbb4c4] border border-[#a59cb0] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed select-none tabular-nums"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-[#15803d] shrink-0" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#1e3f20] shrink-0" />
         <span>In stock ({currentQty})</span>
         <span className="hidden group-hover:inline text-[11px] text-[#1f1c24] ml-0.5">
           {isPending ? "Updating" : "Mark out"}
@@ -71,7 +71,7 @@ export function StockToggleButton({
       onClick={handleToggle}
       disabled={isPending}
       title="Mark in stock"
-      className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#fef2f2] text-[#991b1b] hover:bg-[#fee2e2] border border-[#fecaca] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed select-none"
+      className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#dfc5cc] text-[#7f1d1d] hover:bg-[#fee2e2] border border-[#b98390] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed select-none"
     >
       <span className="h-1.5 w-1.5 rounded-full bg-[#b91c1c] shrink-0" />
       <span>Out of stock</span>

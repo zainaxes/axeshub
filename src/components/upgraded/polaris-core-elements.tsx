@@ -47,20 +47,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={t.id}
             className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-lg border text-xs font-medium transition-opacity duration-200 ${
               t.type === "error"
-                ? "bg-[#991b1b] text-[#fef2f2] border-[#7f1d1d]"
-                : "bg-[#000000] text-[#e1dde7] border-[#262421]"
+                ? "bg-[#7f1d1d] text-[#e1dde7] border-[#7f1d1d]"
+                : "bg-[#000000] text-[#e1dde7] border-[#000000]"
             }`}
           >
             <div className="flex items-center gap-2">
-              {t.type === "error" && <AlertCircle className="w-4 h-4 text-[#fef2f2]" strokeWidth={1.5} />}
-              {t.type === "info" && <Info className="w-4 h-4 text-[#3d3745]" strokeWidth={1.5} />}
-              {t.type === "success" && <CheckCircle2 className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} />}
+              {t.type === "error" && <AlertCircle className="w-4 h-4 text-[#e1dde7]" strokeWidth={1.5} />}
+              {t.type === "info" && <Info className="w-4 h-4 text-[#c8c2cf]" strokeWidth={1.5} />}
+              {t.type === "success" && <CheckCircle2 className="w-4 h-4 text-[#87a987]" strokeWidth={1.5} />}
               <span>{t.message}</span>
             </div>
             <button
               onClick={() => setToasts((prev) => prev.filter((item) => item.id !== t.id))}
               aria-label="Dismiss toast"
-              className="text-[#3d3745] hover:text-[#e1dde7] transition-colors"
+              className="text-[#c8c2cf] hover:text-[#e1dde7] transition-colors"
             >
               <X className="w-3.5 h-3.5" strokeWidth={1.5} />
             </button>
@@ -94,9 +94,9 @@ export function PolarisBadge({
   size = "medium",
 }: PolarisBadgeProps) {
   const styles = {
-    success: "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]",
-    attention: "bg-[#fef3c7] text-[#92400e] border-[#fde68a]",
-    critical: "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]",
+    success: "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]",
+    attention: "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]",
+    critical: "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]",
     info: "bg-[#bbb4c4] text-[#000000] border-[#968da3]",
     neutral: "bg-[#bbb4c4] text-[#1f1c24] border-[#a59cb0]",
   };
@@ -212,8 +212,8 @@ export function ContextualActionBar({
             onClick={act.onClick}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
               act.destructive
-                ? "bg-[#991b1b] hover:bg-[#7f1d1d] text-[#fef2f2]"
-                : "bg-[#000000] text-[#e1dde7] border-[#262421]"
+                ? "bg-[#7f1d1d] hover:bg-[#641515] text-[#e1dde7]"
+                : "bg-[#000000] text-[#e1dde7] border-[#000000]"
             }`}
           >
             {act.icon}

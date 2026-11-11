@@ -112,7 +112,7 @@ export function CategoryList({ categories }: CategoryListProps) {
     <div className="max-w-xl">
       {error && (
         <div
-          className="rounded-lg border border-[#fecaca] bg-[#fef2f2] px-4 py-3 text-xs text-[#991b1b] mb-4"
+          className="rounded-lg border border-[#b98390] bg-[#dfc5cc] px-4 py-3 text-xs text-[#7f1d1d] mb-4"
           role="alert"
         >
           {error}
@@ -404,7 +404,7 @@ export function CategoryList({ categories }: CategoryListProps) {
               <button
                 onClick={() => handleDelete(deletingId)}
                 disabled={loading}
-                className="h-8 rounded-lg bg-[#991b1b] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#7f1d1d] disabled:opacity-50 transition-colors"
+                className="h-8 rounded-lg bg-[#7f1d1d] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#641515] disabled:opacity-50 transition-colors"
               >
                 {loading ? "Deleting..." : "Delete"}
               </button>

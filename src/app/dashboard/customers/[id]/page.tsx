@@ -82,7 +82,7 @@ export default async function AdminCustomerDetailPage({ params }: CustomerDetail
               <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
                 {customer.name}
               </h1>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
                 <ShieldCheck className="w-3.5 h-3.5 stroke-[1.5]" />
                 <span>Verified</span>
               </span>
@@ -121,9 +121,9 @@ export default async function AdminCustomerDetailPage({ params }: CustomerDetail
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           {cartLines.length > 0 && (
-            <div className="rounded-xl border border-[#fde68a] bg-[#fef3c7]/40 p-5 space-y-3">
-              <div className="flex items-center justify-between pb-3 border-b border-[#fde68a]">
-                <div className="flex items-center gap-2 text-[#92400e]">
+            <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-5 space-y-3">
+              <div className="flex items-center justify-between pb-3 border-b border-[#87a987]">
+                <div className="flex items-center gap-2 text-[#1e3f20]">
                   <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
                   <h2 className="text-sm font-medium">
                     Active cart ({cartLines.length} items)
@@ -217,7 +217,7 @@ export default async function AdminCustomerDetailPage({ params }: CustomerDetail
             <div className="space-y-4 text-xs">
               <div className="flex items-start gap-3">
                 <div className="w-7 h-7 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] text-[#000000] flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#005454] stroke-[1.5]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20] stroke-[1.5]" />
                 </div>
                 <div>
                   <div className="font-medium text-[#000000]">Account verified</div>

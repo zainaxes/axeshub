@@ -237,15 +237,15 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl pb-16">
       {/* Notifications */}
       {error && (
-        <div className="flex items-center gap-2 p-3 text-sm text-[#991b1b] bg-[#fef2f2] border border-[#fecaca] rounded-lg">
-          <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-sm text-[#7f1d1d] bg-[#dfc5cc] border border-[#b98390] rounded-lg">
+          <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-[#005454] bg-[#c6d4d2] border border-[#8fb3b0] rounded-lg">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-sm text-[#1e3f20] bg-[#c1d3c1] border border-[#87a987] rounded-lg">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
           <span>{success}</span>
         </div>
       )}
@@ -264,7 +264,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-xs font-medium text-[#000000]">
-                Role name <span className="text-[#991b1b]">*</span>
+                Role name <span className="text-[#7f1d1d]">*</span>
               </label>
               <span className="text-[11px] text-[#3d3745] font-mono tabular-nums">{name.length} / 50</span>
             </div>
@@ -518,7 +518,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
                                 type="checkbox"
                                 checked={requiresApproval}
                                 onChange={() => toggleApproval(perm.key)}
-                                className="rounded border-[#968da3] accent-[#d97706] w-3.5 h-3.5"
+                                className="rounded border-[#968da3] accent-[#1e3f20] w-3.5 h-3.5"
                               />
                             </label>
                           )}
@@ -540,7 +540,7 @@ export function RoleEditorForm({ initialRole }: RoleEditorFormProps) {
             type="button"
             disabled={deleting}
             onClick={handleDelete}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md text-[#991b1b] hover:bg-[#fef2f2] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors"
           >
             <Trash2 className="w-4 h-4" strokeWidth={1.5} />
             <span>{deleting ? "Deleting..." : "Delete role"}</span>

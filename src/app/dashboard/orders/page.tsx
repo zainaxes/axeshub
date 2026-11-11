@@ -172,12 +172,12 @@ export default async function OrdersPage(props: {
         <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-4 flex items-center justify-between">
           <div>
             <div className="text-xs text-[#3d3745]">Delivered</div>
-            <div className="text-2xl font-medium font-mono tabular-nums text-[#005454] mt-1">
+            <div className="text-2xl font-medium font-mono tabular-nums text-[#1e3f20] mt-1">
               {deliveredCount ?? 0}
             </div>
             <div className="text-xs text-[#1f1c24] mt-0.5">Completed deliveries</div>
           </div>
-          <div className="h-9 w-9 rounded-lg bg-[#c6d4d2] border border-[#8fb3b0] flex items-center justify-center text-[#005454]">
+          <div className="h-9 w-9 rounded-lg bg-[#c1d3c1] border border-[#87a987] flex items-center justify-center text-[#1e3f20]">
             <CheckCircle2 className="w-4 h-4 stroke-[1.5]" />
           </div>
         </div>
@@ -318,25 +318,25 @@ export default async function OrdersPage(props: {
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {order.fulfillment_status === "unfulfilled" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#fef3c7] border border-[#fde68a] px-2 py-0.5 text-[11px] font-medium text-[#92400e]">
+                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#b45309]" />
                             Needs packing
                           </span>
                         )}
                         {order.fulfillment_status === "shipped" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#fef3c7] border border-[#fde68a] px-2 py-0.5 text-[11px] font-medium text-[#92400e]">
+                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#5c5952]" />
                             In transit{order.courier_name ? ` (${order.courier_name})` : ""}
                           </span>
                         )}
                         {order.fulfillment_status === "delivered" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c6d4d2] border border-[#8fb3b0] px-2 py-0.5 text-[11px] font-medium text-[#005454]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                             Delivered
                           </span>
                         )}
                         {order.fulfillment_status === "cancelled" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#fef2f2] border border-[#fecaca] px-2 py-0.5 text-[11px] font-medium text-[#991b1b]">
+                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#dfc5cc] border border-[#b98390] px-2 py-0.5 text-[11px] font-medium text-[#7f1d1d]">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#b91c1c]" />
                             Cancelled
                           </span>
@@ -344,11 +344,11 @@ export default async function OrdersPage(props: {
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {order.payment_status === "paid" ? (
-                          <span className="inline-flex items-center rounded-md bg-[#c6d4d2] border border-[#8fb3b0] px-2 py-0.5 text-[11px] font-medium text-[#005454]">
+                          <span className="inline-flex items-center rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
                             Paid
                           </span>
                         ) : (
-                          <span className="inline-flex items-center rounded-md bg-[#c6d4d2] border border-[#8fb3b0] px-2 py-0.5 text-[11px] font-medium text-[#005454]">
+                          <span className="inline-flex items-center rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
                             COD unpaid
                           </span>
                         )}

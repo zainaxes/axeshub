@@ -751,7 +751,7 @@ export function AxesAgentWorkspace({
                           type="button"
                           onClick={(e) => handleDeleteConversation(conv.id, e)}
                           title="Delete chat"
-                          className="hidden group-hover:inline-flex p-0.5 text-[#7b776e] hover:text-red-600 cursor-pointer"
+                          className="hidden group-hover:inline-flex p-0.5 text-[#7b776e] hover:text-[#7f1d1d] cursor-pointer"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -798,7 +798,7 @@ export function AxesAgentWorkspace({
               Axes Agent
             </span>
             {isRunning && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-[#006b6b] bg-[#006b6b]/10 border border-[#006b6b]/25 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[11px] text-[#1e3f20] bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 rounded-full">
                 <Loader2 className="w-3 h-3 animate-spin" />
                 Working
               </span>
@@ -891,7 +891,7 @@ export function AxesAgentWorkspace({
               <div className="mx-4 mt-3 rounded-xl border border-[#000000] bg-[#000000] text-[#e1dde7] p-3.5 flex flex-col gap-2 shrink-0 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#1e3f20] animate-pulse" />
                     <span className="text-xs font-semibold">
                       Live Interaction · {liveStatus.toUpperCase()}
                     </span>
@@ -981,7 +981,7 @@ export function AxesAgentWorkspace({
                                   className="w-full px-3 py-2 flex items-center justify-between text-[11px] font-medium text-[#1f1c24] hover:bg-[#f2f1ec] cursor-pointer"
                                 >
                                   <span className="inline-flex items-center gap-1.5">
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20]" />
                                     <span>
                                       {msg.steps.length} step{msg.steps.length > 1 ? "s" : ""} executed
                                     </span>
@@ -1003,7 +1003,7 @@ export function AxesAgentWorkspace({
                                           {st.status === "error" ? (
                                             <AlertCircle className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
                                           ) : (
-                                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                                            <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20] shrink-0 mt-0.5" />
                                           )}
                                           <div className="min-w-0">
                                             <span className="font-mono text-[#000000] font-medium">
@@ -1033,12 +1033,12 @@ export function AxesAgentWorkspace({
 
                             {/* Interactive Review / Permission Gate Card */}
                             {msg.pendingApproval && (
-                              <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5 space-y-2.5">
-                                <div className="flex items-center gap-2 text-xs font-semibold text-amber-900">
-                                  <ShieldAlert className="w-4 h-4 text-amber-700" />
+                              <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-3.5 space-y-2.5">
+                                <div className="flex items-center gap-2 text-xs font-semibold text-[#1e3f20]">
+                                  <ShieldAlert className="w-4 h-4 text-[#1e3f20]" />
                                   <span>{msg.pendingApproval.actionTitle}</span>
                                 </div>
-                                <p className="text-xs text-amber-800">
+                                <p className="text-xs text-[#1e3f20]">
                                   {msg.pendingApproval.summary}
                                 </p>
                                 <div className="flex items-center gap-2">
@@ -1059,7 +1059,7 @@ export function AxesAgentWorkspace({
                                     type="button"
                                     disabled={isRunning}
                                     onClick={() => submitPrompt("", { rejectedApproval: true })}
-                                    className="h-8 px-3 rounded-lg border border-amber-300 bg-[#d6d1dc] text-xs font-medium text-amber-900 cursor-pointer"
+                                    className="h-8 px-3 rounded-lg border border-[#87a987] bg-[#d6d1dc] text-xs font-medium text-[#1e3f20] cursor-pointer"
                                   >
                                     Skip
                                   </button>
@@ -1146,7 +1146,7 @@ export function AxesAgentWorkspace({
                     )}
 
                     {builderContext?.selectedElement && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#c1d3c1] border border-[#87a987] text-[#1e3f20]">
                         <MousePointerClick className="w-3 h-3" />
                         <span>&lt;{builderContext.selectedElement.tagName}&gt;</span>
                       </span>
@@ -1164,7 +1164,7 @@ export function AxesAgentWorkspace({
                           onClick={() =>
                             setAttachments((prev) => prev.filter((a) => a.id !== att.id))
                           }
-                          className="text-[#3d3745] hover:text-red-600 cursor-pointer"
+                          className="text-[#3d3745] hover:text-[#7f1d1d] cursor-pointer"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -1228,7 +1228,7 @@ export function AxesAgentWorkspace({
                               {currentModelLabel}
                             </span>
                             <span className="text-[#7b776e] capitalize">{reasoningLevel}</span>
-                            <Sliders className="w-3 h-3 text-amber-600" />
+                            <Sliders className="w-3 h-3 text-[#1e3f20]" />
                             <ChevronDown className="w-3 h-3 text-[#7b776e]" />
                           </button>
 
@@ -1264,7 +1264,7 @@ export function AxesAgentWorkspace({
                                       type="button"
                                       onClick={handleRefreshModels}
                                       disabled={refreshingModels}
-                                      className="text-[10px] text-[#006b6b] hover:underline inline-flex items-center gap-1 cursor-pointer normal-case"
+                                      className="text-[10px] text-[#1e3f20] hover:underline inline-flex items-center gap-1 cursor-pointer normal-case"
                                     >
                                       <RefreshCw className={`w-2.5 h-2.5 ${refreshingModels ? "animate-spin" : ""}`} />
                                       <span>Refresh</span>
@@ -1322,7 +1322,7 @@ export function AxesAgentWorkspace({
                             className="h-7 px-2 rounded-lg hover:bg-[#f4f3ee] text-xs font-medium text-[#3b3934] inline-flex items-center gap-1 cursor-pointer"
                           >
                             {mode === "turbo" ? (
-                              <Zap className="w-3.5 h-3.5 text-amber-600" />
+                              <Zap className="w-3.5 h-3.5 text-[#1e3f20]" />
                             ) : (
                               <ShieldCheck className="w-3.5 h-3.5 text-[#1f1c24]" />
                             )}
@@ -1364,7 +1364,7 @@ export function AxesAgentWorkspace({
                             title={isDictating ? "Stop voice dictation" : "Voice command"}
                             className={`h-8 w-8 rounded-full inline-flex items-center justify-center cursor-pointer transition-colors ${
                               isDictating
-                                ? "bg-red-100 text-red-600 animate-pulse"
+                                ? "bg-red-100 text-[#7f1d1d] animate-pulse"
                                 : "hover:bg-[#f4f3ee] text-[#4b4943]"
                             }`}
                           >
@@ -1398,7 +1398,7 @@ export function AxesAgentWorkspace({
                             title="Real-time Live Voice Interaction"
                             className={`h-8 w-8 rounded-full inline-flex items-center justify-center cursor-pointer transition-all ${
                               liveStatus !== "idle"
-                                ? "bg-emerald-600 text-[#e1dde7] ring-4 ring-emerald-500/20"
+                                ? "bg-[#1e3f20] text-[#e1dde7] ring-4 ring-[#87a987]"
                                           : "bg-[#f4f3ee] text-[#1f1c24] hover:text-[#000000]"
                             }`}
                           >

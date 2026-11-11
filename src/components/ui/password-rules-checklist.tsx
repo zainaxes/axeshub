@@ -13,11 +13,11 @@ export function PasswordRulesChecklist({ password }: { password: string }) {
         <div
           key={rule.id}
           className={`flex items-center gap-1.5 text-xs transition-colors ${
-            rule.met ? "text-[#16a34a] font-medium" : "text-[#3d3745]"
+            rule.met ? "text-[#1e3f20] font-medium" : "text-[#3d3745]"
           }`}
         >
           {rule.met ? (
-            <span className="w-3.5 h-3.5 rounded-full bg-[#16a34a]/15 text-[#16a34a] inline-flex items-center justify-center shrink-0">
+            <span className="w-3.5 h-3.5 rounded-full bg-[#1e3f20] text-[#e1dde7] inline-flex items-center justify-center shrink-0">
               <Check className="w-2.5 h-2.5 stroke-[2.5]" />
             </span>
           ) : (

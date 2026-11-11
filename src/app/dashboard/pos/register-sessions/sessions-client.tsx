@@ -164,7 +164,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
             <div className="text-xs text-[#1f1c24] font-medium">Discrepancies</div>
             <div
               className={`text-lg font-semibold font-mono mt-1 tabular-nums ${
-                totalDiscrepancy < 0 ? "text-[#991b1b]" : "text-[#000000]"
+                totalDiscrepancy < 0 ? "text-[#7f1d1d]" : "text-[#000000]"
               }`}
             >
               {formatPkr(totalDiscrepancy)}
@@ -261,7 +261,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                       </td>
                       <td
                         className={`py-3.5 px-4 text-right font-mono font-medium tabular-nums ${
-                          Number(s.discrepancy) < 0 ? "text-[#991b1b]" : "text-[#000000]"
+                          Number(s.discrepancy) < 0 ? "text-[#7f1d1d]" : "text-[#000000]"
                         }`}
                       >
                         {s.discrepancy ? formatPkr(Number(s.discrepancy)) : "—"}
@@ -270,13 +270,13 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                         <span
                           className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium capitalize border ${
                             s.status === "open"
-                              ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
+                              ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                               : "bg-[#bbb4c4] text-[#1f1c24] border-[#a59cb0]"
                           }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
-                              s.status === "open" ? "bg-[#15803d]" : "bg-[#3d3745]"
+                              s.status === "open" ? "bg-[#1e3f20]" : "bg-[#3d3745]"
                             }`}
                           />
                           {s.status}
@@ -289,7 +289,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                               setClosingSession(s);
                               setClosingCash(String(Number(s.cash_at_open) + Number(s.cash_activity)));
                             }}
-                            className="px-2.5 py-1 text-xs font-medium text-[#991b1b] hover:bg-[#fef2f2] rounded-md transition-colors"
+                            className="px-2.5 py-1 text-xs font-medium text-[#7f1d1d] hover:bg-[#dfc5cc] rounded-md transition-colors"
                           >
                             Close session
                           </button>
@@ -324,7 +324,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
 
             <form onSubmit={handleOpenSession} className="space-y-4 pt-4">
               {errorMsg && (
-                <div className="p-3 bg-[#fef2f2] border border-[#fecaca] rounded-lg text-xs text-[#991b1b] flex items-center gap-2">
+                <div className="p-3 bg-[#dfc5cc] border border-[#b98390] rounded-lg text-xs text-[#7f1d1d] flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                   {errorMsg}
                 </div>
@@ -398,7 +398,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
 
             <form onSubmit={handleCloseSession} className="space-y-4 pt-4">
               {errorMsg && (
-                <div className="p-3 bg-[#fef2f2] border border-[#fecaca] rounded-lg text-xs text-[#991b1b] flex items-center gap-2">
+                <div className="p-3 bg-[#dfc5cc] border border-[#b98390] rounded-lg text-xs text-[#7f1d1d] flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                   {errorMsg}
                 </div>
@@ -438,7 +438,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                 {closingCash && (
                   <p className="text-[11px] mt-1.5 font-medium tabular-nums">
                     {parseFloat(closingCash) === Number(closingSession.cash_at_open) + Number(closingSession.cash_activity) ? (
-                      <span className="text-[#005454] flex items-center gap-1.5">
+                      <span className="text-[#1e3f20] flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} /> Drawer balanced
                       </span>
                     ) : (

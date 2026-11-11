@@ -241,7 +241,7 @@ export default async function DashboardPage() {
                   Axes Agent
                 </h2>
                 <span className="inline-flex items-center gap-1.5 text-[11px] text-[#c8c2cf] font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#006b6b]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                   Ready
                 </span>
               </div>
@@ -273,7 +273,7 @@ export default async function DashboardPage() {
           <div>
             <div className="flex items-center gap-2.5">
               <h2 className="text-base font-medium text-[#000000]">Store setup guide</h2>
-              <span className="text-xs font-mono text-[#006b6b] bg-[#006b6b]/10 border border-[#006b6b]/25 px-2 py-0.5 rounded-md tabular-nums">
+              <span className="text-xs font-mono text-[#1e3f20] bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 rounded-md tabular-nums">
                 {completedCount} / {setupTasks.length}
               </span>
             </div>
@@ -284,7 +284,7 @@ export default async function DashboardPage() {
 
           <div className="w-full sm:w-48 bg-[#bbb4c4] rounded-full h-1.5 overflow-hidden border border-black/10">
             <div
-              className="bg-[#006b6b] h-full transition-[width] duration-300"
+              className="bg-[#1e3f20] h-full transition-[width] duration-300"
               style={{ width: `${(completedCount / setupTasks.length) * 100}%` }}
             />
           </div>
@@ -301,7 +301,7 @@ export default async function DashboardPage() {
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="shrink-0">
                     {task.completed ? (
-                      <CheckCircle2 className="w-4 h-4 text-[#006b6b] stroke-[1.5]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#1e3f20] stroke-[1.5]" />
                     ) : (
                       <Circle className="w-4 h-4 text-[#3d3745] stroke-[1.5]" />
                     )}
@@ -354,7 +354,7 @@ export default async function DashboardPage() {
           <h2 className="text-sm font-medium text-[#000000]">Recently added products</h2>
           <Link
             href="/dashboard/products"
-            className="text-xs font-medium text-[#006b6b] hover:underline"
+            className="text-xs font-medium text-[#1e3f20] hover:underline"
           >
             View all products
           </Link>

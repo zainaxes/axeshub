@@ -118,8 +118,8 @@ export function OnlineStoreHub({
       <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+            <span className="w-2 h-2 rounded-full bg-[#1e3f20]" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1e3f20]">
               Storefront Online
             </span>
           </div>
@@ -135,14 +135,14 @@ export function OnlineStoreHub({
             onClick={handleCopyUrl}
             className="h-9 px-3.5 rounded-lg border border-[#968da3] bg-[#d6d1dc] hover:bg-[#f5f4ef] text-xs font-medium text-[#000000] inline-flex items-center gap-1.5 cursor-pointer"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-[#1e3f20]" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? "Copied" : "Copy Link"}</span>
           </button>
           <a
             href="/builder?slug=home"
             target="_blank"
             rel="noopener noreferrer"
-            className="h-9 px-3.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-semibold text-[#7a4b00] inline-flex items-center gap-1.5"
+            className="h-9 px-3.5 rounded-lg bg-[#c1d3c1] hover:bg-[#c1d3c1] border border-[#87a987] text-xs font-semibold text-[#7a4b00] inline-flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Customize with Axes Agent</span>
@@ -151,7 +151,7 @@ export function OnlineStoreHub({
       </div>
 
       {statusMessage && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-800">
+        <div className="rounded-lg border border-[#87a987] bg-[#c1d3c1] px-4 py-2.5 text-xs font-medium text-[#1e3f20]">
           {statusMessage}
         </div>
       )}
@@ -188,7 +188,7 @@ export function OnlineStoreHub({
                     <span
                       className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                         p.isPublished
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-[#c1d3c1] text-[#1e3f20]"
                           : "bg-zinc-200 text-zinc-700"
                       }`}
                     >

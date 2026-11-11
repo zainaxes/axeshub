@@ -123,7 +123,7 @@ export function LoyaltyManager({ customers, transactions }: LoyaltyManagerProps)
                           c.vip_tier === "VIP"
                             ? "bg-[#000000] text-[#e1dde7] border-[#262421]"
                             : c.vip_tier === "Gold"
-                            ? "bg-[#fef3c7] text-[#92400e] border-[#fde68a]"
+                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                             : c.vip_tier === "Silver"
                             ? "bg-[#000000] text-[#e1dde7] border-[#262421]"
                             : "bg-[#c8c2cf] text-[#1f1c24] border-[#a59cb0]"
@@ -179,7 +179,7 @@ export function LoyaltyManager({ customers, transactions }: LoyaltyManagerProps)
                 <div className="flex items-center gap-3 shrink-0 tabular-nums">
                   <span
                     className={`font-mono font-medium ${
-                      tx.points > 0 ? "text-[#005454]" : "text-[#991b1b]"
+                      tx.points > 0 ? "text-[#1e3f20]" : "text-[#7f1d1d]"
                     }`}
                   >
                     {tx.points > 0 ? `+${tx.points}` : tx.points} pts
@@ -218,7 +218,7 @@ export function LoyaltyManager({ customers, transactions }: LoyaltyManagerProps)
 
             <form onSubmit={handleAdjust} className="space-y-4 text-xs">
               {error && (
-                <div className="rounded-lg bg-[#fef2f2] border border-[#fecaca] p-2.5 text-[#991b1b]">
+                <div className="rounded-lg bg-[#dfc5cc] border border-[#b98390] p-2.5 text-[#7f1d1d]">
                   {error}
                 </div>
               )}

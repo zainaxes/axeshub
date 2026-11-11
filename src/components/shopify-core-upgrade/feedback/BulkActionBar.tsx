@@ -48,7 +48,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
               onClick={act.onAction}
               className={`h-8 px-3 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                 act.destructive
-                  ? 'bg-[#b91c1c] hover:bg-[#991b1b] text-[#e1dde7]'
+                  ? 'bg-[#b91c1c] hover:bg-[#641515] text-[#e1dde7]'
                   : 'bg-[#262421] hover:bg-[#2f2c28] text-[#e1dde7] border border-[rgba(239,233,222,0.12)]'
               }`}
             >

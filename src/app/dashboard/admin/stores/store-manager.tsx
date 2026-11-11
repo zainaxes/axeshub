@@ -208,7 +208,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
           <div className="flex items-center gap-2.5 flex-wrap">
             <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Master client control</h1>
             <span className="inline-flex items-center gap-1.5 rounded-md bg-[#bbb4c4] border border-[#a59cb0] px-2 py-0.5 text-[11px] font-medium text-[#000000]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
               Full admin privileges
             </span>
           </div>
@@ -239,8 +239,8 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
         </div>
         <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
           <div className="text-xs font-medium text-[#1f1c24]">Auto WebP compression</div>
-          <div className="mt-1.5 flex items-center gap-2 text-lg font-semibold text-[#005454]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+          <div className="mt-1.5 flex items-center gap-2 text-lg font-semibold text-[#1e3f20]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
             Enabled
           </div>
         </div>
@@ -337,7 +337,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                           <button
                             type="button"
                             onClick={() => setDeleteModalStore(store)}
-                            className="inline-flex items-center gap-1 rounded-md border border-[#fecaca] bg-[#fef2f2] hover:bg-[#fee2e2] text-[#991b1b] px-2.5 py-1 text-[11px] font-medium transition-colors"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#b98390] bg-[#dfc5cc] hover:bg-[#fee2e2] text-[#7f1d1d] px-2.5 py-1 text-[11px] font-medium transition-colors"
                             title="Permanently remove this client and store"
                           >
                             <X className="w-3 h-3" strokeWidth={1.5} />
@@ -381,7 +381,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
             </div>
 
             {error && (
-              <div className="rounded-lg border border-[#fecaca] bg-[#fef2f2] p-3 text-xs text-[#991b1b]">
+              <div className="rounded-lg border border-[#b98390] bg-[#dfc5cc] p-3 text-xs text-[#7f1d1d]">
                 {error}
               </div>
             )}
@@ -389,7 +389,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               <div className="space-y-1.5">
                 <label className="block font-medium text-[#000000]">
-                  Store name <span className="text-[#991b1b]">*</span>
+                  Store name <span className="text-[#7f1d1d]">*</span>
                 </label>
                 <input
                   type="text"
@@ -403,7 +403,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
 
               <div className="space-y-1.5">
                 <label className="block font-medium text-[#000000]">
-                  Store slug (API identifier) <span className="text-[#991b1b]">*</span>
+                  Store slug (API identifier) <span className="text-[#7f1d1d]">*</span>
                 </label>
                 <input
                   type="text"
@@ -422,7 +422,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
 
                 <div className="space-y-1.5">
                 <label className="block font-medium text-[#000000]">
-                    Client email <span className="text-[#991b1b]">*</span>
+                    Client email <span className="text-[#7f1d1d]">*</span>
                   </label>
                   <input
                     type="email"
@@ -437,7 +437,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                 <label className="block font-medium text-[#000000]">
-                      Password <span className="text-[#991b1b]">*</span>
+                      Password <span className="text-[#7f1d1d]">*</span>
                     </label>
                     <button
                       type="button"
@@ -490,7 +490,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#c6d4d2] border border-[#8fb3b0] text-[#005454]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#c1d3c1] border border-[#87a987] text-[#1e3f20]">
                 <Check className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
@@ -527,7 +527,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-[#4cc38a]" strokeWidth={1.5} />
+                  <Check className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
                   Copied to clipboard
                 </>
               ) : (
@@ -559,7 +559,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
             className="w-full max-w-md rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-2.5 text-[#991b1b] font-semibold text-sm">
+            <div className="flex items-center gap-2.5 text-[#7f1d1d] font-semibold text-sm">
               <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               <span>Delete client store: &ldquo;{deleteModalStore.name}&rdquo;?</span>
             </div>
@@ -570,7 +570,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
               <br />• The client login account ({deleteModalStore.ownerEmail || "linked email"}).
             </p>
             {error && (
-              <div className="rounded-lg border border-[#fecaca] bg-[#fef2f2] p-2.5 text-xs text-[#991b1b]">
+              <div className="rounded-lg border border-[#b98390] bg-[#dfc5cc] p-2.5 text-xs text-[#7f1d1d]">
                 {error}
               </div>
             )}
@@ -586,7 +586,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                 type="button"
                 disabled={loading}
                 onClick={handleDeleteStore}
-                className="h-8 rounded-lg bg-[#991b1b] text-[#e1dde7] hover:bg-[#7f1d1d] px-4 text-xs font-medium disabled:opacity-50 transition-colors"
+                className="h-8 rounded-lg bg-[#7f1d1d] text-[#e1dde7] hover:bg-[#641515] px-4 text-xs font-medium disabled:opacity-50 transition-colors"
               >
                 {loading ? "Deleting..." : "Permanently delete"}
               </button>
@@ -616,7 +616,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
 
             {resetSuccessMsg ? (
               <div className="space-y-3">
-                <div className="rounded-lg border border-[#8fb3b0] bg-[#c6d4d2] p-3 text-xs text-[#005454] font-mono">
+                <div className="rounded-lg border border-[#87a987] bg-[#c1d3c1] p-3 text-xs text-[#1e3f20] font-mono">
                   {resetSuccessMsg}
                 </div>
                 <button
@@ -660,7 +660,7 @@ export function StoreManager({ initialStores }: StoreManagerProps) {
                   <button
                     type="submit"
                     disabled={loading}
-                className="h-8 rounded-lg bg-[#991b1b] text-[#e1dde7] hover:bg-[#7f1d1d] px-4 text-xs font-medium disabled:opacity-50 transition-colors"
+                className="h-8 rounded-lg bg-[#7f1d1d] text-[#e1dde7] hover:bg-[#641515] px-4 text-xs font-medium disabled:opacity-50 transition-colors"
                   >
                     {loading ? "Updating..." : "Update password"}
                   </button>

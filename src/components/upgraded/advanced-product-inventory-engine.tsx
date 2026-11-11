@@ -203,7 +203,7 @@ export function AdvancedProductInventoryEngine() {
                 )}
                 <button
                   onClick={() => handleRemoveMedia(media.id)}
-                  className="p-1.5 bg-[#d6d1dc] text-[#991b1b] rounded-md hover:bg-[#fef2f2] text-xs"
+                  className="p-1.5 bg-[#d6d1dc] text-[#7f1d1d] rounded-md hover:bg-[#dfc5cc] text-xs"
                   title="Remove"
                   aria-label="Remove image"
                 >
@@ -289,7 +289,7 @@ export function AdvancedProductInventoryEngine() {
                     <button
                       onClick={() => handleRemoveOptionValue(oIdx, vIdx)}
                       aria-label={`Remove ${v}`}
-                      className="text-[#3d3745] hover:text-[#991b1b]"
+                      className="text-[#3d3745] hover:text-[#7f1d1d]"
                     >
                       ×
                     </button>

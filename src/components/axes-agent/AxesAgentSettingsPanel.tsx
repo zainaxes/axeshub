@@ -242,7 +242,7 @@ export function AxesAgentSettingsPanel({
           <span
             className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${
               settings.hasKeyConfigured
-                ? "bg-[#006b6b]/10 text-[#006b6b] border-[#006b6b]/25"
+                ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                 : "bg-[#bbb4c4] text-[#1f1c24] border-black/10"
             }`}
           >
@@ -282,7 +282,7 @@ export function AxesAgentSettingsPanel({
                   type="button"
                   onClick={handleRefreshSavedModels}
                   disabled={isRefreshing}
-                  className="text-[11px] text-[#006b6b] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] text-[#1e3f20] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <RefreshCw className={`w-3 h-3 ${isRefreshing ? "animate-spin" : ""}`} />
                   <span>Load models</span>
@@ -339,7 +339,7 @@ export function AxesAgentSettingsPanel({
               <button
                 type="button"
                 onClick={handleRemoveKey}
-                className="text-[11px] text-red-600 hover:underline cursor-pointer"
+                className="text-[11px] text-[#7f1d1d] hover:underline cursor-pointer"
               >
                 Remove key
               </button>
@@ -366,7 +366,7 @@ export function AxesAgentSettingsPanel({
           {testResult && (
             <p
               className={`text-xs mt-1.5 flex items-center gap-1.5 ${
-                testResult.success ? "text-[#006b6b]" : "text-red-600"
+                testResult.success ? "text-[#1e3f20]" : "text-[#7f1d1d]"
               }`}
             >
               {testResult.success ? (
@@ -517,7 +517,7 @@ export function AxesAgentSettingsPanel({
             <button
               type="button"
               onClick={() => setConfirmClearHistory(true)}
-              className="h-8 px-3 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-xs font-medium text-red-700 inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-8 px-3 rounded-lg border border-[#b98390] bg-[#dfc5cc] hover:bg-red-100 text-xs font-medium text-[#7f1d1d] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Clear History</span>
@@ -561,8 +561,8 @@ export function AxesAgentSettingsPanel({
         <div
           className={`rounded-lg border px-4 py-2 text-xs font-medium flex items-center gap-2 ${
             feedback.type === "success"
-              ? "bg-[#006b6b]/10 border-[#006b6b]/25 text-[#006b6b]"
-              : "bg-red-50 border-red-200 text-red-800"
+              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
+              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
           }`}
         >
           {feedback.type === "success" ? (

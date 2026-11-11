@@ -127,21 +127,21 @@ export default function CreateStorePage() {
   return (
     <div className="min-h-screen bg-[#c8c2cf] text-[#000000] flex flex-col justify-between">
       {/* Top Bar */}
-      <header className="border-b border-black/12 bg-[#000000] text-[#e1dde7] sticky top-0 z-40 px-6 h-16 flex items-center justify-between">
+      <header className="border-b border-black/15 bg-[#bbb4c4] text-[#000000] sticky top-0 z-40 px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="w-7 h-7 rounded-md overflow-hidden border border-white/15 bg-[#000000]">
+          <span className="w-7 h-7 rounded-md overflow-hidden border border-black/15 bg-[#d6d1dc]">
             <img src="/axes-hub-logo.png" alt="Axes Hub" className="w-full h-full object-cover" />
           </span>
-          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#e1dde7]">
+          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#000000]">
             Axes Hub
           </span>
         </Link>
 
         <div className="flex items-center gap-3 text-xs">
-          <span className="text-[#c8c2cf] hidden sm:inline">Already registered?</span>
+          <span className="text-[#1f1c24] hidden sm:inline">Already registered?</span>
           <Link
             href="/login"
-            className="inline-flex items-center h-8 px-3 rounded-lg border border-white/15 bg-[#1b1e22] hover:bg-[#000000] text-[#e1dde7] font-medium transition-colors"
+            className="inline-flex items-center h-8 px-3 rounded-lg border border-black/15 bg-[#d6d1dc] hover:bg-[#c8c2cf] text-[#000000] font-medium transition-colors"
           >
             Sign in
           </Link>
@@ -153,13 +153,13 @@ export default function CreateStorePage() {
         {/* Progress Steps */}
         <div className="mb-6">
           <div className="flex items-center justify-between text-xs font-medium mb-2 tabular-nums">
-            <span className={step >= 1 ? "text-[#000000]" : "text-[#1f1c24]"}>1. Store identity</span>
-            <span className={step >= 2 ? "text-[#000000]" : "text-[#1f1c24]"}>2. Order contact</span>
-            <span className={step >= 3 ? "text-[#000000]" : "text-[#1f1c24]"}>3. Owner credentials</span>
+            <span className={step >= 1 ? "text-[#000000]" : "text-[#3d3745]"}>1. Store identity</span>
+            <span className={step >= 2 ? "text-[#000000]" : "text-[#3d3745]"}>2. Order contact</span>
+            <span className={step >= 3 ? "text-[#000000]" : "text-[#3d3745]"}>3. Owner credentials</span>
           </div>
-          <div className="h-1 w-full bg-black/15 rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-[#bbb4c4] rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#000000] transition-[width] duration-300"
+              className="h-full bg-[#1e3f20] transition-[width] duration-300"
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </div>
@@ -167,7 +167,7 @@ export default function CreateStorePage() {
 
         <div className="rounded-2xl border border-black/12 bg-[#d6d1dc] p-6 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
           {errorMsg && (
-            <div className="mb-6 rounded-lg border border-[#fecaca] bg-[#fef2f2] p-3.5 text-xs text-[#991b1b]">
+            <div className="mb-6 rounded-lg border border-[#b98390] bg-[#dfc5cc] p-3.5 text-xs text-[#7f1d1d]">
               {errorMsg}
             </div>
           )}
@@ -225,13 +225,13 @@ export default function CreateStorePage() {
                       <span className="text-[#3d3745]">Checking availability</span>
                     )}
                     {slugStatus === "available" && (
-                      <span className="text-[#006b6b] font-medium inline-flex items-center gap-1">
+                      <span className="text-[#1e3f20] font-medium inline-flex items-center gap-1">
                         <Check className="w-3.5 h-3.5 stroke-[1.5]" />
                         <span>{slugMessage}</span>
                       </span>
                     )}
                     {slugStatus === "unavailable" && (
-                      <span className="text-[#991b1b] font-medium inline-flex items-center gap-1">
+                      <span className="text-[#7f1d1d] font-medium inline-flex items-center gap-1">
                         <X className="w-3.5 h-3.5 stroke-[1.5]" />
                         <span>{slugMessage}</span>
                       </span>
@@ -425,12 +425,12 @@ export default function CreateStorePage() {
       </main>
 
       {/* Footer */}
-      <footer className="w-full px-6 py-5 border-t border-black/12 bg-[#000000] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#3d3745]">
+      <footer className="w-full px-6 py-5 border-t border-black/15 bg-[#bbb4c4] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#1f1c24]">
         <div>Axes Hub · Created by Zain ul Abidin</div>
         <div className="flex items-center gap-5">
           <Link
             href="/contact"
-            className="hover:text-[#e1dde7] transition-colors"
+            className="hover:text-[#000000] transition-colors"
           >
             Support
           </Link>
@@ -438,7 +438,7 @@ export default function CreateStorePage() {
             href="https://www.instagram.com/zainaxes"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[#e1dde7] transition-colors"
+            className="hover:text-[#000000] transition-colors"
           >
             Instagram
           </a>
@@ -446,7 +446,7 @@ export default function CreateStorePage() {
             href="https://www.linkedin.com/in/zainaxes"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[#e1dde7] transition-colors"
+            className="hover:text-[#000000] transition-colors"
           >
             LinkedIn
           </a>

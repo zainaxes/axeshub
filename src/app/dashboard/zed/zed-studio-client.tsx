@@ -348,7 +348,7 @@ export function ZedStudioClient({
         <div className="lg:col-span-8 bg-[#d6d1dc] rounded-xl border border-[#a59cb0] flex flex-col h-[640px] overflow-hidden">
           <div className="px-4 h-11 border-b border-[#a59cb0] bg-[#bbb4c4] flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
               <span className="font-medium text-[#000000]">Console</span>
             </div>
             <span className="text-xs font-mono text-[#3d3745]">{storeName}</span>
@@ -381,9 +381,9 @@ export function ZedStudioClient({
                     m.role === "user"
                       ? "bg-[#000000] text-[#e1dde7] font-mono"
                       : m.status === "error"
-                      ? "bg-[#fef2f2] border border-[#fecaca] text-[#991b1b]"
+                      ? "bg-[#dfc5cc] border border-[#b98390] text-[#7f1d1d]"
                       : m.status === "permission_denied"
-                      ? "bg-[#fef3c7] border border-[#fde68a] text-[#92400e]"
+                      ? "bg-[#c1d3c1] border border-[#87a987] text-[#1e3f20]"
                       : "bg-[#bbb4c4] border border-[#a59cb0] text-[#000000]"
                   }`}
                 >
@@ -426,8 +426,8 @@ export function ZedStudioClient({
             ))}
 
             {pendingConfirmation && (
-              <div className="p-4 rounded-xl border border-[#fde68a] bg-[#fef3c7] space-y-3 max-w-lg mx-auto">
-                <div className="flex items-start gap-2.5 text-[#92400e]">
+              <div className="p-4 rounded-xl border border-[#87a987] bg-[#c1d3c1] space-y-3 max-w-lg mx-auto">
+                <div className="flex items-start gap-2.5 text-[#1e3f20]">
                   <ShieldAlert className="w-4 h-4 text-[#b45309] stroke-[1.5] shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-medium text-xs text-[#000000]">
@@ -466,7 +466,7 @@ export function ZedStudioClient({
           </div>
 
           {speechError && (
-            <div className="px-4 py-2 bg-[#fef3c7] border-t border-[#fde68a] flex items-center justify-between text-xs text-[#92400e]">
+            <div className="px-4 py-2 bg-[#c1d3c1] border-t border-[#87a987] flex items-center justify-between text-xs text-[#1e3f20]">
               <span>{speechError}</span>
               <button onClick={() => setSpeechError(null)} className="underline font-medium cursor-pointer">
                 Dismiss
@@ -475,7 +475,7 @@ export function ZedStudioClient({
           )}
 
           {isListening && (
-            <div className="px-4 py-2 bg-[#fef2f2] border-t border-[#fecaca] flex items-center justify-between text-xs text-[#991b1b]">
+            <div className="px-4 py-2 bg-[#dfc5cc] border-t border-[#b98390] flex items-center justify-between text-xs text-[#7f1d1d]">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#b91c1c]" />
                 <span className="font-medium">Microphone active</span>
@@ -501,7 +501,7 @@ export function ZedStudioClient({
                   disabled={isProcessing}
                   className={`h-9 w-9 inline-flex items-center justify-center rounded-lg transition-colors border cursor-pointer ${
                     isListening
-                      ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                      ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
                       : "bg-[#bbb4c4] hover:bg-[#bbb4c4] text-[#1f1c24] border-[#968da3]"
                   }`}
                   title={isListening ? "Stop listening" : "Speak command"}

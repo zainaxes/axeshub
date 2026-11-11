@@ -113,7 +113,7 @@ export function ReturnManager({
         </div>
         <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
           <div className="text-xs font-medium text-[#1f1c24]">Completed / settled</div>
-          <div className="text-lg font-semibold font-mono text-[#005454] mt-1 tabular-nums">{completedCount} settled</div>
+          <div className="text-lg font-semibold font-mono text-[#1e3f20] mt-1 tabular-nums">{completedCount} settled</div>
         </div>
         <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
           <div className="text-xs font-medium text-[#1f1c24]">Total claims recorded</div>
@@ -197,8 +197,8 @@ export function ReturnManager({
                             ret.request_type === "exchange"
                               ? "bg-[#bbb4c4] text-[#000000] border-[#968da3]"
                               : ret.request_type === "refund"
-                              ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
-                              : "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
+                              ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
+                              : "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                           }`}
                         >
                           {ret.request_type.replace("_", " ")}
@@ -241,21 +241,21 @@ export function ReturnManager({
                           ret.status === "approved"
                               ? "bg-[#bbb4c4] text-[#000000] border-[#968da3]"
                             : ret.status === "rejected"
-                            ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                            ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
                             : ret.status === "completed"
-                            ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
-                            : "bg-[#fef3c7] text-[#92400e] border-[#fde68a]"
+                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
+                            : "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                         }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
                             ret.status === "completed"
-                              ? "bg-[#15803d]"
+                              ? "bg-[#1e3f20]"
                               : ret.status === "rejected"
                               ? "bg-[#b91c1c]"
                               : ret.status === "approved"
                               ? "bg-[#000000]"
-                              : "bg-[#d97706]"
+                              : "bg-[#87a987]"
                           }`}
                         />
                         {ret.status}
@@ -286,7 +286,7 @@ export function ReturnManager({
                             </button>
                             <button
                               onClick={() => handleStatusChange(ret.id, "rejected")}
-                              className="rounded-md border border-[#fecaca] bg-[#fef2f2] px-2 py-1 text-[11px] font-medium text-[#991b1b] hover:bg-[#fee2e2] transition-colors"
+                              className="rounded-md border border-[#b98390] bg-[#dfc5cc] px-2 py-1 text-[11px] font-medium text-[#7f1d1d] hover:bg-[#fee2e2] transition-colors"
                             >
                               Reject
                             </button>
@@ -296,7 +296,7 @@ export function ReturnManager({
                         {ret.status === "approved" && (
                           <button
                             onClick={() => handleStatusChange(ret.id, "completed")}
-                            className="rounded-md border border-[#8fb3b0] bg-[#c6d4d2] px-2 py-1 text-[11px] font-medium text-[#005454] hover:bg-[#e1f1e7] transition-colors"
+                            className="rounded-md border border-[#87a987] bg-[#c1d3c1] px-2 py-1 text-[11px] font-medium text-[#1e3f20] hover:bg-[#e1f1e7] transition-colors"
                           >
                             Mark completed
                           </button>
@@ -314,7 +314,7 @@ export function ReturnManager({
 
                         <button
                           onClick={() => handleDelete(ret.id)}
-                          className="rounded-md border border-[#a59cb0] bg-[#d6d1dc] p-1.5 text-[#3d3745] hover:text-[#991b1b] hover:bg-[#fef2f2] hover:border-[#fecaca] transition-colors"
+                          className="rounded-md border border-[#a59cb0] bg-[#d6d1dc] p-1.5 text-[#3d3745] hover:text-[#7f1d1d] hover:bg-[#dfc5cc] hover:border-[#b98390] transition-colors"
                           title="Delete return record"
                           aria-label="Delete return record"
                         >

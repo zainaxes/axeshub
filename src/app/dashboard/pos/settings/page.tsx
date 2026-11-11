@@ -123,8 +123,8 @@ export default async function PosSettingsPage() {
                   <div className="text-sm font-medium text-[#000000] flex items-center gap-2">
                     Cash management
                     {settings?.reason_codes_enabled && (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] bg-[#bbb4c4] text-[#005454] border border-[#968da3] px-2 py-0.5 rounded-md font-medium">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                      <span className="inline-flex items-center gap-1.5 text-[11px] bg-[#bbb4c4] text-[#1e3f20] border border-[#968da3] px-2 py-0.5 rounded-md font-medium">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                         Reason codes enabled
                       </span>
                     )}

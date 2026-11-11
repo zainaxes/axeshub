@@ -162,15 +162,15 @@ export function UsersManager({
     <div className="space-y-8 max-w-5xl pb-16">
       {/* Notifications */}
       {error && (
-        <div className="flex items-center gap-2 p-3 text-sm text-[#991b1b] bg-[#fef2f2] border border-[#fecaca] rounded-lg">
-          <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-sm text-[#7f1d1d] bg-[#dfc5cc] border border-[#b98390] rounded-lg">
+          <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-[#005454] bg-[#c6d4d2] border border-[#8fb3b0] rounded-lg">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-sm text-[#1e3f20] bg-[#c1d3c1] border border-[#87a987] rounded-lg">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
           <span>{success}</span>
         </div>
       )}
@@ -212,9 +212,9 @@ export function UsersManager({
 
         {/* Limit Warning Banner */}
         {!staffLimitCheck.allowed && (
-          <div className="p-3 rounded-md border border-[#fde68a] bg-[#fef3c7]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs text-[#92400e]">
-              <ShieldAlert className="w-4 h-4 shrink-0 text-[#d97706]" strokeWidth={1.5} />
+          <div className="p-3 rounded-md border border-[#87a987] bg-[#c1d3c1] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs text-[#1e3f20]">
+              <ShieldAlert className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
               <span>
                 <strong className="font-semibold">User limit reached.</strong> Your current {plan.name} plan allows up to {plan.staffAccountsLimit} admin account. Point of Sale only users do not count toward this limit.
               </span>
@@ -252,13 +252,13 @@ export function UsersManager({
                         <span
                           className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full capitalize ${
                             member.status === "active"
-                              ? "bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]"
-                              : "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]"
+                              ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
+                              : "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
                           }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
-                              member.status === "active" ? "bg-[#15803d]" : "bg-[#d97706]"
+                              member.status === "active" ? "bg-[#1e3f20]" : "bg-[#87a987]"
                             }`}
                           />
                           {member.status}
@@ -273,8 +273,8 @@ export function UsersManager({
                         {member.secure_signin_required && (
                           <>
                             <span>•</span>
-                            <span className="flex items-center gap-1 text-[#005454] text-[11px] font-medium">
-                              <ShieldCheck className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} />
+                            <span className="flex items-center gap-1 text-[#1e3f20] text-[11px] font-medium">
+                              <ShieldCheck className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
                               2FA mandated
                             </span>
                           </>
@@ -287,7 +287,7 @@ export function UsersManager({
                     <button
                       type="button"
                       onClick={() => handleRemoveStaff(member.id, member.email)}
-                      className="p-1.5 rounded-md hover:bg-[#fef2f2] text-[#3d3745] hover:text-[#991b1b] transition-colors"
+                      className="p-1.5 rounded-md hover:bg-[#dfc5cc] text-[#3d3745] hover:text-[#7f1d1d] transition-colors"
                       title="Remove staff member"
                     >
                       <Trash2 className="w-4 h-4" strokeWidth={1.5} />
@@ -339,7 +339,7 @@ export function UsersManager({
                   title="Copy access code"
                 >
                   {copiedCode ? (
-                    <Check className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
+                    <Check className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
                   ) : (
                     <Copy className="w-4 h-4" strokeWidth={1.5} />
                   )}
@@ -357,7 +357,7 @@ export function UsersManager({
                   type="button"
                   disabled={loading}
                   onClick={handleRevokeCode}
-                  className="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[#fecaca] bg-[#d6d1dc] text-[#991b1b] hover:bg-[#fef2f2] transition-colors"
+                  className="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[#b98390] bg-[#d6d1dc] text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors"
                   title="Revoke code"
                 >
                   Revoke
@@ -449,7 +449,7 @@ export function UsersManager({
               {/* Email Input */}
               <div>
                 <label className="block text-xs font-medium text-[#000000] mb-1">
-                  Email address <span className="text-[#991b1b]">*</span>
+                  Email address <span className="text-[#7f1d1d]">*</span>
                 </label>
                 <input
                   type="email"

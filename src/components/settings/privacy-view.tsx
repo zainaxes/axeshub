@@ -86,13 +86,13 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
           className={`flex items-center gap-2.5 p-3.5 rounded-xl text-xs font-medium border ${
             feedback.type === "success"
               ? "bg-[#d6d1dc] border-[#a59cb0] text-[#000000] dark:bg-[#1c1a18] dark:border-[#2a2724] dark:text-[#e1dde7]"
-              : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
+              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
           }`}
         >
           {feedback.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           )}
           <span>{feedback.message}</span>
         </div>
@@ -119,8 +119,8 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   : "No policy set"}
               </p>
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                   Automated
                 </span>
               </div>
@@ -147,8 +147,8 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   : "Not required for regions you are selling in"}
               </p>
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                   Automated
                 </span>
               </div>
@@ -175,8 +175,8 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
                   : "Not required for regions you are selling in"}
               </p>
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                   Automated
                 </span>
               </div>
@@ -197,12 +197,12 @@ export function PrivacyView({ initialSettings }: PrivacyViewProps) {
               <h3 className="text-sm font-semibold text-[#000000]">Axes Hub Network Intelligence</h3>
               <div className="pt-0.5">
                 {settings.network_intelligence_enabled ? (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#005454]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#1e3f20]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                     Enabled
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#005454]">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#1e3f20]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#3d3745]" />
                     Disabled
                   </span>

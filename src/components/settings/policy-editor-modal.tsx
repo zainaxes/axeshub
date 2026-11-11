@@ -137,14 +137,14 @@ export function PolicyEditorModal({
           <div
             className={`mx-6 mt-4 p-3 rounded-md text-xs flex items-center gap-2 border ${
               feedback.type === "success"
-                ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]"
-                : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
+                ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
+                : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
             }`}
           >
             {feedback.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
             ) : (
-              <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
+              <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
             )}
             <span>{feedback.message}</span>
           </div>
@@ -188,7 +188,7 @@ export function PolicyEditorModal({
                 onClick={() => setPreviewMode(!previewMode)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors flex items-center gap-1.5 ${
                   previewMode
-                ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]"
+                ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
                     : "border-[#968da3] bg-[#d6d1dc] text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
                 }`}
               >

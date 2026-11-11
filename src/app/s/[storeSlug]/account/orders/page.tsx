@@ -100,8 +100,8 @@ export default async function CustomerOrdersPage({ params }: OrdersPageProps) {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium capitalize ${
                             isFulfilled
-                              ? "bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]"
-                              : "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]"
+                              ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
+                              : "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
                           }`}
                         >
                           {order.fulfillment_status || "Processing"}
@@ -109,8 +109,8 @@ export default async function CustomerOrdersPage({ params }: OrdersPageProps) {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium capitalize ${
                             isPaid
-                              ? "bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]"
-                              : "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]"
+                              ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
+                              : "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
                           }`}
                         >
                           {order.payment_status || "Pending"}

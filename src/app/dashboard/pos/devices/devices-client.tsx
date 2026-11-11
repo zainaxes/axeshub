@@ -97,7 +97,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
             {/* Terminal graphic */}
             <div className="w-16 h-16 rounded-xl bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center mx-auto mb-5 text-[#000000] relative">
               <Tablet className="w-8 h-8 text-[#000000]" strokeWidth={1.5} />
-              <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#000000] rounded-md flex items-center justify-center text-[#4cc38a] ring-2 ring-[#d6d1dc]">
+              <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#000000] rounded-md flex items-center justify-center text-[#87a987] ring-2 ring-[#d6d1dc]">
                 <Wifi className="w-3 h-3" strokeWidth={1.5} />
               </div>
             </div>
@@ -150,18 +150,18 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                       <span
                         className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium capitalize border ${
                           isActive
-                            ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
+                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                             : "bg-[#bbb4c4] text-[#1f1c24] border-[#a59cb0]"
                         }`}
                       >
                         <span
-                          className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-[#15803d]" : "bg-[#3d3745]"}`}
+                          className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-[#1e3f20]" : "bg-[#3d3745]"}`}
                         />
                         {device.status}
                       </span>
                       <button
                         onClick={() => handleUnpair(device.id)}
-                        className="text-xs text-[#1f1c24] hover:text-[#991b1b] font-medium transition-colors"
+                        className="text-xs text-[#1f1c24] hover:text-[#7f1d1d] font-medium transition-colors"
                       >
                         Unpair
                       </button>
@@ -192,7 +192,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
 
             <form onSubmit={handleAddDevice} className="space-y-4 pt-4">
               {errorMsg && (
-                <div className="p-3 bg-[#fef2f2] border border-[#fecaca] rounded-lg text-xs text-[#991b1b] flex items-center gap-2">
+                <div className="p-3 bg-[#dfc5cc] border border-[#b98390] rounded-lg text-xs text-[#7f1d1d] flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                   {errorMsg}
                 </div>
@@ -247,7 +247,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                         onClick={() => setDeviceType("tablet")}
                         className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-colors ${
                           deviceType === "tablet"
-                            ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
+                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                         : "border-[#968da3] bg-[#d6d1dc] text-[#1f1c24] hover:bg-[#c8c2cf]"
                         }`}
                       >
@@ -259,7 +259,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                         onClick={() => setDeviceType("terminal")}
                         className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-colors ${
                           deviceType === "terminal"
-                            ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
+                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                         : "border-[#968da3] bg-[#d6d1dc] text-[#1f1c24] hover:bg-[#c8c2cf]"
                         }`}
                       >
@@ -271,7 +271,7 @@ export function DevicesClient({ initialDevices }: DevicesClientProps) {
                         onClick={() => setDeviceType("phone")}
                         className={`p-2.5 rounded-lg border text-center text-xs font-medium transition-colors ${
                           deviceType === "phone"
-                            ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
+                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                         : "border-[#968da3] bg-[#d6d1dc] text-[#1f1c24] hover:bg-[#c8c2cf]"
                         }`}
                       >

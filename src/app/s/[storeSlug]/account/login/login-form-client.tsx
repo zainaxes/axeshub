@@ -217,14 +217,14 @@ export function LoginFormClient({
             <div
               className={`mb-5 p-3 rounded-md text-xs flex items-start gap-2.5 border ${
                 message.type === "success"
-                  ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
-                  : "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                  ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
+                  : "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
               }`}
             >
               {message.type === "success" ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454] mt-0.5" strokeWidth={1.5} />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20] mt-0.5" strokeWidth={1.5} />
               ) : (
-                <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b] mt-0.5" strokeWidth={1.5} />
+                <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d] mt-0.5" strokeWidth={1.5} />
               )}
               <div className="leading-relaxed">{message.text}</div>
             </div>
@@ -397,7 +397,7 @@ export function LoginFormClient({
 
           {/* Security Guarantee Strip */}
           <div className="mt-8 pt-6 border-t border-[#a59cb0] flex items-center justify-center gap-2 text-[11px] text-[#1f1c24]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
             <span>Store-scoped customer authentication</span>
           </div>
         </div>

@@ -37,7 +37,7 @@ export class AxesBuilderErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div
-          className="rounded-xl border border-red-200 bg-red-50 p-6 text-red-900 space-y-3"
+          className="rounded-xl border border-[#b98390] bg-[#dfc5cc] p-6 text-red-900 space-y-3"
           role="alert"
         >
           <h2 className="text-base font-bold">Axes Builder encountered a runtime error</h2>

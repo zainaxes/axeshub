@@ -121,7 +121,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
         <div className="border border-[#a59cb0] rounded-xl p-4 bg-[#d6d1dc]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#1f1c24]">Health index</span>
-            <ShieldCheck className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
+            <ShieldCheck className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-semibold font-mono text-[#000000] tabular-nums">{stats.healthScore}%</span>
@@ -135,10 +135,10 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
         <div className="border border-[#a59cb0] rounded-xl p-4 bg-[#d6d1dc]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#1f1c24]">Critical failures</span>
-            <span className={`w-2 h-2 rounded-full ${stats.criticalCount > 0 ? "bg-[#b91c1c]" : "bg-[#15803d]"}`} />
+            <span className={`w-2 h-2 rounded-full ${stats.criticalCount > 0 ? "bg-[#b91c1c]" : "bg-[#1e3f20]"}`} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className={`text-2xl font-semibold font-mono tabular-nums ${stats.criticalCount > 0 ? "text-[#991b1b]" : "text-[#000000]"}`}>
+            <span className={`text-2xl font-semibold font-mono tabular-nums ${stats.criticalCount > 0 ? "text-[#7f1d1d]" : "text-[#000000]"}`}>
               {stats.criticalCount}
             </span>
             <span className="text-xs text-[#1f1c24]">unresolved criticals</span>
@@ -243,7 +243,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
       <div className="space-y-3">
         {filteredErrors.length === 0 ? (
           <div className="border border-[#a59cb0] rounded-xl p-12 text-center bg-[#d6d1dc]">
-            <ShieldCheck className="w-10 h-10 text-[#005454] mx-auto mb-3" strokeWidth={1.5} />
+            <ShieldCheck className="w-10 h-10 text-[#1e3f20] mx-auto mb-3" strokeWidth={1.5} />
             <h2 className="text-sm font-semibold text-[#000000]">Zero incidents reported</h2>
             <p className="text-xs text-[#1f1c24] mt-1 max-w-sm mx-auto leading-relaxed">
               Monitored stores are running without unresolved runtime exceptions or checkout failures.
@@ -262,7 +262,7 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                   err.is_resolved
                     ? "border-[#a59cb0] opacity-65"
                     : isCritical
-                    ? "border-[#fecaca] bg-[#fef2f2]/40"
+                    ? "border-[#b98390] bg-[#dfc5cc]"
                     : "border-[#a59cb0]"
                 }`}
               >
@@ -274,9 +274,9 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                       <span
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono font-medium text-[11px] capitalize border ${
                           isCritical
-                            ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                            ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
                             : isWarning
-                            ? "bg-[#fef3c7] text-[#92400e] border-[#fde68a]"
+                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                             : "bg-[#bbb4c4] text-[#000000] border-[#968da3]"
                         }`}
                       >
@@ -356,8 +356,8 @@ export function ErrorConsole({ initialErrors, initialStats, stores }: ErrorConso
                   {/* Actions */}
                   <div className="sm:text-right shrink-0">
                     {err.is_resolved ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#005454]">
-                        <Check className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} />
+                      <span className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#1e3f20]">
+                        <Check className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
                         Resolved
                       </span>
                     ) : (

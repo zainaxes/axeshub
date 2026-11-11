@@ -54,7 +54,7 @@ export function HeroDeskPreview() {
       {/* Window Header */}
       <div className="px-5 py-3.5 border-b border-[#a59cb0] bg-[#bbb4c4] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#15803d] shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20] shrink-0" />
           <span className="text-[13px] font-medium text-[#000000]">Khaadi Pulse</span>
           <span className="text-xs font-mono text-[#3d3745] tabular-nums">PKR</span>
         </div>
@@ -100,7 +100,7 @@ export function HeroDeskPreview() {
             </div>
             <div className="p-3.5 rounded-xl border border-[#a59cb0] bg-[#c8c2cf]">
               <div className="text-xs text-[#3d3745]">COD verified</div>
-              <div className="text-xl font-medium text-[#005454] font-mono tabular-nums mt-1">
+              <div className="text-xl font-medium text-[#1e3f20] font-mono tabular-nums mt-1">
                 96.4%
               </div>
             </div>
@@ -123,8 +123,8 @@ export function HeroDeskPreview() {
                   Ayesha Siddiqui · Lahore, DHA Phase 6
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0] text-xs font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987] text-xs font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                 Trax booked
               </span>
             </div>
@@ -205,13 +205,13 @@ export function HeroDeskPreview() {
               <div className="text-2xl font-medium text-[#000000] font-mono tabular-nums mt-0.5">
                 PKR 1,401,000
               </div>
-              <div className="text-xs text-[#005454] mt-1 tabular-nums">
+              <div className="text-xs text-[#1e3f20] mt-1 tabular-nums">
                 +24.3% vs previous 7 days
               </div>
             </div>
             <div className="flex items-center gap-4 text-xs text-[#1f1c24]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-0.5 bg-[#15803d]" />
+                <span className="w-3 h-0.5 bg-[#1e3f20]" />
                 This week
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -248,7 +248,7 @@ export function HeroDeskPreview() {
               <path
                 d={currentPath}
                 fill="none"
-                stroke="#15803d"
+                stroke="#1e3f20"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -258,7 +258,7 @@ export function HeroDeskPreview() {
                 const y = 14 + (svgH - 28) - (d.current / maxRev) * (svgH - 28);
                 return (
                   <g key={d.day}>
-                    <circle cx={x} cy={y} r="3" fill="#d6d1dc" stroke="#15803d" strokeWidth="2" />
+                    <circle cx={x} cy={y} r="3" fill="#d6d1dc" stroke="#1e3f20" strokeWidth="2" />
                     <text
                       x={x}
                       y={svgH + 6}
@@ -285,8 +285,8 @@ export function HeroDeskPreview() {
                 Opened 09:30 PKT · Cash float synchronized with online stock
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#005454]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1e3f20]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
               Shift open
             </span>
           </div>
@@ -308,7 +308,7 @@ export function HeroDeskPreview() {
 
           <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-3.5 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2 text-[#000000]">
-              <Check className="w-4 h-4 text-[#005454] stroke-[1.5]" />
+              <Check className="w-4 h-4 text-[#1e3f20] stroke-[1.5]" />
               <span>Barcode SKU #KP-204 deducted from shared warehouse ledger</span>
             </div>
             <span className="font-mono text-[#3d3745] tabular-nums">12 left</span>

@@ -7,23 +7,23 @@
   --polaris-bg-surface-active: #ada4b8;
   --polaris-bg-surface-selected: #bbb4c4;
 
-  --polaris-action-primary: #000000;
-  --polaris-action-primary-hover: #1d1a22;
-  --polaris-action-primary-active: #000000;
-  --polaris-action-critical: #991b1b;
-  --polaris-action-critical-hover: #7f1d1d;
-  --polaris-focus-ring: #000000;
+  --polaris-action-primary: #1e3f20;
+  --polaris-action-primary-hover: #142c16;
+  --polaris-action-primary-active: #1e3f20;
+  --polaris-action-critical: #7f1d1d;
+  --polaris-action-critical-hover: #641515;
+  --polaris-focus-ring: #1e3f20;
 
   --polaris-text-primary: #000000;
   --polaris-text-secondary: #1f1c24;
   --polaris-text-disabled: #3d3745;
-  --polaris-text-critical: #991b1b;
+  --polaris-text-critical: #7f1d1d;
   --polaris-text-on-primary: #e1dde7;
 
-  --polaris-status-success-bg: #c6d4d2;
-  --polaris-status-success-text: #005454;
-  --polaris-status-attention-bg: #d9cfa8;
-  --polaris-status-attention-text: #5c3a04;
+  --polaris-status-success-bg: #c1d3c1;
+  --polaris-status-success-text: #1e3f20;
+  --polaris-status-attention-bg: #87a987;
+  --polaris-status-attention-text: #000000;
   --polaris-status-critical-bg: #dfc5cc;
   --polaris-status-critical-text: #7f1d1d;
   --polaris-status-info-bg: #bbb4c4;
@@ -31,7 +31,7 @@
 
   --polaris-border-subdued: rgba(0, 0, 0, 0.14);
   --polaris-border-default: rgba(0, 0, 0, 0.2);
-  --polaris-border-hover: #000000;
+  --polaris-border-hover: #1e3f20;
   --polaris-border-radius-card: 12px;
   --polaris-border-radius-btn: 8px;
   --polaris-border-radius-badge: 6px;

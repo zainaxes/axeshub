@@ -183,7 +183,7 @@ export function AxesAgentTopNotifications() {
               <Link
                 href="/dashboard/settings/notifications"
                 onClick={() => setDropdownOpen(false)}
-                className="text-[11px] text-[#006b6b] hover:underline"
+                className="text-[11px] text-[#1e3f20] hover:underline"
               >
                 Store alerts
               </Link>
@@ -217,7 +217,7 @@ export function AxesAgentTopNotifications() {
                       {n.title}
                     </span>
                     {!n.isRead && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#006b6b] shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20] shrink-0" />
                     )}
                   </div>
                   <p className="text-[11px] text-[#1f1c24] line-clamp-2 mt-0.5">

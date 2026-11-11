@@ -211,7 +211,7 @@ export function AddressesClient({
                   </button>
                   <button
                     onClick={() => handleDelete(addr.id)}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#991b1b] hover:opacity-80 ml-3 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#7f1d1d] hover:opacity-80 ml-3 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} /> Delete
                   </button>

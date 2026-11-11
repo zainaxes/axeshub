@@ -140,14 +140,14 @@ export function PolicyRuleModal({
           <div
             className={`mx-6 mt-4 p-3 rounded-md text-xs flex items-center gap-2 border ${
               feedback.type === "success"
-                ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
-                : "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
+                : "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
             }`}
           >
             {feedback.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
             ) : (
-              <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
+              <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
             )}
             <span>{feedback.message}</span>
           </div>
@@ -271,7 +271,7 @@ export function PolicyRuleModal({
               type="button"
               onClick={handleDelete}
               disabled={isDeleting}
-              className="px-3.5 py-1.5 text-xs font-medium text-[#991b1b] hover:bg-[#fef2f2] rounded-md transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-1.5 text-xs font-medium text-[#7f1d1d] hover:bg-[#dfc5cc] rounded-md transition-colors flex items-center gap-1.5"
             >
               {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} /> : <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />}
               Delete rule

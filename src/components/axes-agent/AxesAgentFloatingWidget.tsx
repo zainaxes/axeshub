@@ -156,17 +156,17 @@ export function AxesAgentFloatingWidget({
         >
           {/* Animated Hover Pill */}
           <div
-            className={`pointer-events-none absolute right-16 whitespace-nowrap rounded-xl border border-white/15 bg-[#000000] px-3.5 py-2 text-[#e1dde7] shadow-xl transition-all duration-200 ${
+            className={`pointer-events-none absolute right-16 whitespace-nowrap rounded-xl border border-[#87a987]/50 bg-[#1e3f20] px-3.5 py-2 text-[#e1dde7] shadow-xl transition-all duration-200 ${
               isHovered
                 ? "opacity-100 translate-x-0 scale-100"
                 : "opacity-0 translate-x-2 scale-95"
             }`}
           >
             <div className="flex items-center gap-2 text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#006b6b] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#87a987] animate-pulse" />
               <span>Axes Agent</span>
             </div>
-            <p className="text-[11px] text-[#c8c2cf] mt-0.5">
+            <p className="text-[11px] text-[#c1d3c1] mt-0.5">
               {isRunning ? "Running in background..." : "Store & Builder Agent"}
             </p>
           </div>
@@ -177,15 +177,15 @@ export function AxesAgentFloatingWidget({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             aria-label="Open Axes Agent"
-            className="relative w-13 h-13 rounded-full bg-[#000000] hover:bg-[#000000] text-[#e1dde7] border border-[#c8c2cf]/35 shadow-[0_10px_28px_rgba(0,0,0,0.35)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none"
+            className="relative w-13 h-13 rounded-full bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] border border-[#87a987]/60 shadow-[0_10px_28px_rgba(0,0,0,0.28)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none"
           >
             {isRunning ? (
-              <Loader2 className="w-5 h-5 animate-spin text-[#c8c2cf]" />
+              <Loader2 className="w-5 h-5 animate-spin text-[#c1d3c1]" />
             ) : (
               <Terminal className="w-5 h-5 text-[#e1dde7]" strokeWidth={1.6} />
             )}
             {isRunning && (
-              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#006b6b] border-2 border-[#000000] animate-ping" />
+              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#87a987] border-2 border-[#1e3f20] animate-ping" />
             )}
           </button>
         </div>

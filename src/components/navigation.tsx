@@ -107,7 +107,7 @@ export function DashboardTopBar({
           </Link>
 
           <div className="flex items-center gap-2 h-8 px-2.5 rounded-lg bg-[#d6d1dc] border border-black/15 text-[#000000] text-xs font-medium max-w-[168px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#006b6b] shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#1e3f20] shrink-0" />
             <span className="truncate">{storeName}</span>
             <ChevronDown className="w-3.5 h-3.5 text-[#3d3745] shrink-0 stroke-[1.5]" />
           </div>
@@ -343,7 +343,7 @@ export function Sidebar({
             href="/dashboard/axes-agent/settings"
             className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
               pathname.startsWith("/dashboard/axes-agent/settings")
-                ? "bg-[#000000] text-[#e1dde7] font-medium border border-[#000000]"
+                ? "bg-[#1e3f20] text-[#e1dde7] font-medium border border-[#1e3f20]"
                 : "text-[#000000]/85 hover:bg-[#bbb4c4] hover:text-[#000000] border border-transparent"
             }`}
           >

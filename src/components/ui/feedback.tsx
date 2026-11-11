@@ -122,9 +122,9 @@ export function FeedbackHost() {
   }, [confirmState, promptState]);
 
   const iconFor = (variant: FeedbackVariant) => {
-    if (variant === "success") return <CheckCircle2 className="w-4 h-4 text-[#005454] shrink-0" />;
-    if (variant === "error") return <AlertCircle className="w-4 h-4 text-[#991b1b] shrink-0" />;
-    if (variant === "warning") return <AlertTriangle className="w-4 h-4 text-[#92400e] shrink-0" />;
+    if (variant === "success") return <CheckCircle2 className="w-4 h-4 text-[#1e3f20] shrink-0" />;
+    if (variant === "error") return <AlertCircle className="w-4 h-4 text-[#7f1d1d] shrink-0" />;
+    if (variant === "warning") return <AlertTriangle className="w-4 h-4 text-[#000000] shrink-0" />;
     return <Info className="w-4 h-4 text-[#000000] shrink-0" />;
   };
 
@@ -143,9 +143,9 @@ export function FeedbackHost() {
                 t.variant === "error"
                   ? "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
                   : t.variant === "success"
-                    ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]"
+                    ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
                     : t.variant === "warning"
-                      ? "bg-[#d9cfa8] border-[#b5a36b] text-[#5c3a04]"
+                      ? "bg-[#87a987] border-[#1e3f20] text-[#000000]"
                       : "bg-[#d6d1dc] border-[#968da3] text-[#000000]"
               }`}
             >
@@ -208,7 +208,7 @@ export function FeedbackHost() {
                 }}
                 className={`h-8 px-4 rounded-lg text-xs font-medium text-[#e1dde7] transition-colors ${
                   confirmState.destructive
-                    ? "bg-[#991b1b] hover:bg-[#7f1d1d]"
+                    ? "bg-[#7f1d1d] hover:bg-[#641515]"
                     : "bg-[#000000] hover:bg-[#1d1a22]"
                 }`}
               >

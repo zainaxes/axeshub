@@ -374,14 +374,14 @@ export function NotificationsView({
       {statusMessage && (
         <div
           className={`p-4 rounded-lg flex items-center gap-3 border text-sm transition-colors ${statusMessage.type === "success"
-              ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]"
-              : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
+              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
+              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
             }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           )}
           <span className="font-medium">{statusMessage.text}</span>
         </div>
@@ -456,8 +456,8 @@ export function NotificationsView({
 
           {/* Public Domain Warning & Fallback Identity */}
           {isPublicDomain && (
-            <div className="p-4 rounded-md border border-[#fde68a] bg-[#fef3c7]/60 text-xs text-[#92400e] flex items-start gap-3">
-              <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#d97706]" strokeWidth={1.5} />
+            <div className="p-4 rounded-md border border-[#87a987] bg-[#c1d3c1] text-xs text-[#1e3f20] flex items-start gap-3">
+              <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#1e3f20]" strokeWidth={1.5} />
               <div className="space-y-1">
                 <span className="font-semibold block">Deliverability notice: free webmail address detected</span>
                 <p className="leading-relaxed">
@@ -559,7 +559,7 @@ export function NotificationsView({
                               {tpl.title}
                             </span>
                             {tpl.is_customized && (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#fef3c7] text-[#92400e] border border-[#fde68a]">
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
                                 Customized
                               </span>
                             )}
@@ -585,7 +585,7 @@ export function NotificationsView({
                             type="button"
                             onClick={() => handleToggleTemplate(tpl.id, tpl.is_enabled)}
                             className={`px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors ${tpl.is_enabled
-                                ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0] hover:bg-[#e5f2e9]"
+                                ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987] hover:bg-[#e5f2e9]"
                                 : "bg-[#bbb4c4] text-[#1f1c24] border-[#968da3] hover:bg-[#bbb4c4]"
                               }`}
                           >
@@ -705,7 +705,7 @@ export function NotificationsView({
                   <button
                     type="button"
                     onClick={() => handleDeleteRecipient(rec.id)}
-                    className="p-1.5 rounded-md hover:bg-[#fef2f2] text-[#991b1b] text-xs transition-colors"
+                    className="p-1.5 rounded-md hover:bg-[#dfc5cc] text-[#7f1d1d] text-xs transition-colors"
                     title="Remove recipient"
                   >
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -799,8 +799,8 @@ export function NotificationsView({
                       <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-[#bbb4c4] text-[#1f1c24] border border-[#a59cb0]">
                       {wh.format}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                       Active
                     </span>
                   </div>
@@ -823,7 +823,7 @@ export function NotificationsView({
                     >
                       {copiedKey === wh.id ? (
                         <>
-                          <Check className="w-3 h-3 text-[#005454]" strokeWidth={1.5} />
+                          <Check className="w-3 h-3 text-[#1e3f20]" strokeWidth={1.5} />
                           Copied
                         </>
                       ) : (
@@ -849,7 +849,7 @@ export function NotificationsView({
                   <button
                     type="button"
                     onClick={() => handleDeleteWebhook(wh.id)}
-                    className="p-1.5 rounded-md hover:bg-[#fef2f2] text-[#991b1b] text-xs transition-colors"
+                    className="p-1.5 rounded-md hover:bg-[#dfc5cc] text-[#7f1d1d] text-xs transition-colors"
                     title="Delete webhook"
                   >
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -874,7 +874,7 @@ export function NotificationsView({
                 >
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-block w-1.5 h-1.5 rounded-full ${del.success ? "bg-[#15803d]" : "bg-[#991b1b]"
+                      className={`inline-block w-1.5 h-1.5 rounded-full ${del.success ? "bg-[#1e3f20]" : "bg-[#7f1d1d]"
                         }`}
                     />
                     <span className="text-[#000000]">{del.event_type}</span>

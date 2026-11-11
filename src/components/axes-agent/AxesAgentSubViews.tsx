@@ -170,7 +170,7 @@ export function AxesAgentAutomationsView({
       </form>
 
       {runFeedback && (
-        <div className="rounded-xl border border-[#006b6b]/25 bg-[#006b6b]/10 p-3.5 text-xs text-[#000000]">
+        <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-3.5 text-xs text-[#000000]">
           {runFeedback}
         </div>
       )}
@@ -203,7 +203,7 @@ export function AxesAgentAutomationsView({
                   onClick={() => handleToggle(auto)}
                   className={`h-7 px-2.5 rounded-md text-[11px] font-medium border cursor-pointer ${
                     auto.isEnabled
-                      ? "bg-[#006b6b]/10 text-[#006b6b] border-[#006b6b]/25"
+                      ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                       : "bg-[#bbb4c4] text-[#3d3745] border-black/10"
                   }`}
                 >
@@ -227,7 +227,7 @@ export function AxesAgentAutomationsView({
                 <button
                   type="button"
                   onClick={() => handleDelete(auto.id)}
-                  className="h-7 w-7 rounded-md border border-black/10 text-[#3d3745] hover:text-red-600 inline-flex items-center justify-center cursor-pointer"
+                  className="h-7 w-7 rounded-md border border-black/10 text-[#3d3745] hover:text-[#7f1d1d] inline-flex items-center justify-center cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -443,7 +443,7 @@ export function AxesAgentCustomizationsView() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-sm font-medium text-[#000000]">{item.name}</span>
                   {item.isEnabled && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#006b6b]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20]" />
                   )}
                 </div>
                 {item.description && (
@@ -457,7 +457,7 @@ export function AxesAgentCustomizationsView() {
                   onClick={() => handleToggle(item)}
                   className={`h-7 px-2.5 rounded-md text-[11px] font-medium border cursor-pointer ${
                     item.isEnabled
-                      ? "bg-[#006b6b]/10 text-[#006b6b] border-[#006b6b]/25"
+                      ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                       : "bg-[#bbb4c4] text-[#3d3745] border-black/10"
                   }`}
                 >
@@ -467,7 +467,7 @@ export function AxesAgentCustomizationsView() {
                   <button
                     type="button"
                     onClick={() => handleDelete(item.id)}
-                  className="h-7 w-7 rounded-md border border-black/10 text-[#3d3745] hover:text-red-600 inline-flex items-center justify-center cursor-pointer"
+                  className="h-7 w-7 rounded-md border border-black/10 text-[#3d3745] hover:text-[#7f1d1d] inline-flex items-center justify-center cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

@@ -21,9 +21,9 @@ export function Badge({
   const variantStyles: Record<BadgeVariant, string> = {
     default: "bg-[#000000] text-[#e1dde7]",
     secondary: "bg-[#bbb4c4] text-[#000000] border border-[#a59cb0]",
-    success: "bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]",
-    warning: "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]",
-    destructive: "bg-[#fef2f2] text-[#991b1b] border border-[#fecaca]",
+    success: "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]",
+    warning: "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]",
+    destructive: "bg-[#dfc5cc] text-[#7f1d1d] border border-[#b98390]",
     outline: "border border-[#a59cb0] text-[#1f1c24] bg-transparent",
   };
 

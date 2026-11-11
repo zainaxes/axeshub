@@ -532,7 +532,7 @@ export function ProductForm({
       {/* Status messages */}
       {error && (
         <div
-          className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-md border border-[#b98390] bg-[#dfc5cc] px-4 py-3 text-sm text-[#7f1d1d]"
           role="alert"
         >
           {error}
@@ -540,7 +540,7 @@ export function ProductForm({
       )}
       {success && (
         <div
-          className="rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700"
+          className="rounded-md border border-[#87a987] bg-[#c1d3c1] px-4 py-3 text-sm text-[#1e3f20]"
           role="status"
         >
           {success}
@@ -572,7 +572,7 @@ export function ProductForm({
                   className="h-full w-full object-contain p-1"
                 />
                 {idx === 0 && (
-                  <span className="absolute bottom-1 left-1 bg-amber-500 text-black text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
+                  <span className="absolute bottom-1 left-1 bg-[#87a987] text-black text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
                     Cover / Hero
                   </span>
                 )}
@@ -582,7 +582,7 @@ export function ProductForm({
                     URL.revokeObjectURL(item.previewUrl);
                     setPendingCreateFiles((prev) => prev.filter((_, i) => i !== idx));
                   }}
-                  className="absolute top-1 right-1 rounded-full bg-[#d6d1dc]/90 p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50 text-red-600 shadow"
+                  className="absolute top-1 right-1 rounded-full bg-[#d6d1dc]/90 p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#dfc5cc] text-[#7f1d1d] shadow"
                   aria-label="Remove photo"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -606,14 +606,14 @@ export function ProductForm({
                   className="h-full w-full object-contain p-1"
                 />
                 {idx === 0 && (
-                  <span className="absolute bottom-1 left-1 bg-amber-500 text-black text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
+                  <span className="absolute bottom-1 left-1 bg-[#87a987] text-black text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
                     Cover / Hero
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => handleDeleteImage(img.id)}
-                  className="absolute top-1 right-1 rounded-full bg-[#d6d1dc]/90 p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50 text-red-600 shadow"
+                  className="absolute top-1 right-1 rounded-full bg-[#d6d1dc]/90 p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#dfc5cc] text-[#7f1d1d] shadow"
                   aria-label="Delete image"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -652,7 +652,7 @@ export function ProductForm({
           <div className="mt-3 p-4 rounded-xl border border-[#a59cb0] bg-[#bbb4c4] space-y-2.5">
             <div className="flex items-center justify-between text-xs font-semibold text-[#000000]">
               <span className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]"></span>
                 <span>{uploadStage || "Compressing & optimizing image..."}</span>
               </span>
               <span className="font-mono text-[#000000] tabular-nums">{uploadPercent + "%"}</span>
@@ -666,7 +666,7 @@ export function ProductForm({
             </div>
 
             <div className="flex flex-wrap items-center justify-between text-[11px] text-[#1f1c24] pt-0.5 gap-2">
-              <span className="flex items-center gap-1 text-[#005454] font-medium">
+              <span className="flex items-center gap-1 text-[#1e3f20] font-medium">
                 <span>Auto-converting to WebP (stripping EXIF/GPS metadata)</span>
               </span>
               {compressionSummary && (
@@ -693,12 +693,12 @@ export function ProductForm({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#a59cb0] pb-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <RotateCw className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
+              <RotateCw className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
               <Box className="w-4 h-4 text-[#000000]" strokeWidth={1.5} />
               <label className="text-sm font-semibold text-[#000000]">
                 3D models &amp; 360 turntable assets
               </label>
-              <span className="text-[11px] font-medium bg-[#c6d4d2] text-[#005454] px-2 py-0.5 rounded-full border border-[#8fb3b0]">
+              <span className="text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] px-2 py-0.5 rounded-full border border-[#87a987]">
                 All themes
               </span>
             </div>
@@ -725,7 +725,7 @@ export function ProductForm({
           <div className="rounded-xl border border-[#262421] bg-[#000000] p-3 space-y-2">
             <div className="flex items-center justify-between px-2">
               <span className="text-xs font-semibold text-[#e1dde7] flex items-center gap-1.5">
-                <RotateCw className="w-3.5 h-3.5 text-[#4cc38a]" strokeWidth={1.5} />
+                <RotateCw className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
                 Storefront 360 &amp; 3D preview
               </span>
               <span className="text-[11px] text-[#3d3745]">
@@ -760,7 +760,7 @@ export function ProductForm({
             <Box className="w-3.5 h-3.5 text-[#000000]" strokeWidth={1.5} />
             3D model (.glb / .gltf)
             {(model3dImage || pending3dFile) && (
-              <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
             )}
           </button>
           <button
@@ -771,10 +771,10 @@ export function ProductForm({
                 : "text-[#1f1c24] hover:text-[#000000]"
               }`}
           >
-            <RotateCw className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} />
+            <RotateCw className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
             360 photo sequence
             {(images360List.length > 0 || pending360Files.length > 0) && (
-              <span className="text-[10px] px-1.5 py-0.5 bg-[#c6d4d2] border border-[#8fb3b0] text-[#005454] font-mono tabular-nums font-medium rounded-full">
+              <span className="text-[10px] px-1.5 py-0.5 bg-[#c1d3c1] border border-[#87a987] text-[#1e3f20] font-mono tabular-nums font-medium rounded-full">
                 {images360List.length || pending360Files.length}
               </span>
             )}
@@ -785,17 +785,17 @@ export function ProductForm({
         {activeMediaTab === "3d" && (
           <div className="space-y-3">
             {model3dImage || pending3dFile ? (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-[#8fb3b0] bg-[#c6d4d2]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-[#87a987] bg-[#c1d3c1]">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#d6d1dc] border border-[#8fb3b0] flex items-center justify-center shrink-0">
-                    <Box className="w-5 h-5 text-[#005454]" strokeWidth={1.5} />
+                  <div className="w-10 h-10 rounded-lg bg-[#d6d1dc] border border-[#87a987] flex items-center justify-center shrink-0">
+                    <Box className="w-5 h-5 text-[#1e3f20]" strokeWidth={1.5} />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-semibold text-[#000000]">
                         {pending3dFile ? pending3dFile.name : "3D model attached"}
                       </span>
-                      <span className="text-[11px] font-medium text-[#005454] bg-[#d6d1dc] border border-[#8fb3b0] px-2 py-0.5 rounded-full">
+                      <span className="text-[11px] font-medium text-[#1e3f20] bg-[#d6d1dc] border border-[#87a987] px-2 py-0.5 rounded-full">
                         Active .glb
                       </span>
                     </div>
@@ -820,7 +820,7 @@ export function ProductForm({
                     type="button"
                     onClick={handleDelete3dModel}
                     disabled={isUploading3d}
-                    className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#fecaca] bg-[#fef2f2] hover:opacity-85 text-[#991b1b] transition-colors flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#b98390] bg-[#dfc5cc] hover:opacity-85 text-[#7f1d1d] transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                     Delete
@@ -888,7 +888,7 @@ export function ProductForm({
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-foreground flex items-center gap-2">
-                    <RotateCw className="w-3.5 h-3.5 text-emerald-500" />
+                    <RotateCw className="w-3.5 h-3.5 text-[#1e3f20]" />
                     {mode === "create" ? pending360Files.length : images360List.length} Rotational Frames Loaded
                   </span>
                   <div className="flex items-center gap-2">
@@ -904,7 +904,7 @@ export function ProductForm({
                       type="button"
                       onClick={handleDelete360}
                       disabled={isUploading360}
-                      className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 transition-colors flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-[#7f1d1d] transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       Clear All
@@ -952,7 +952,7 @@ export function ProductForm({
                 onClick={() => spin360InputRef.current?.click()}
                 className="rounded-xl border-2 border-dashed border-border/80 hover:border-primary/80 bg-background/50 hover:bg-muted/40 p-5 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-2"
               >
-                <div className="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+                <div className="w-10 h-10 rounded-full bg-[#c1d3c1] border border-[#87a987] flex items-center justify-center text-[#1e3f20]">
                   <RotateCw className="w-5 h-5" />
                 </div>
                 <div>
@@ -979,13 +979,13 @@ export function ProductForm({
       </div>
 
       {/* Hero Showcase Option */}
-      <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 flex items-start gap-3">
+      <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-4 flex items-start gap-3">
         <input
           id="hero-featured"
           type="checkbox"
           checked={isHeroFeatured}
           onChange={(e) => setIsHeroFeatured(e.target.checked)}
-          className="mt-1 h-4 w-4 rounded border-gray-300 text-amber-600 focus:ring-amber-500"
+          className="mt-1 h-4 w-4 rounded border-gray-300 text-[#1e3f20] focus:ring-[#87a987]"
         />
         <div>
           <label htmlFor="hero-featured" className="text-sm font-semibold text-foreground cursor-pointer flex items-center gap-1.5">
@@ -1274,7 +1274,7 @@ export function ProductForm({
                 <button
                   type="button"
                   onClick={() => removeVariant(index)}
-                  className="p-2 text-muted-foreground hover:text-red-600 transition-colors"
+                  className="p-2 text-muted-foreground hover:text-[#7f1d1d] transition-colors"
                   aria-label="Remove variant"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

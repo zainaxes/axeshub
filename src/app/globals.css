@@ -42,25 +42,25 @@
   --muted-foreground: #3d3745;
   --text-secondary: #1f1c24;
   --border: rgba(0, 0, 0, 0.14);
-  --border-strong: #000000;
+  --border-strong: #1e3f20;
   --input: rgba(0, 0, 0, 0.2);
-  --primary: #000000;
+  --primary: #1e3f20;
   --primary-foreground: #e1dde7;
   --secondary: #bbb4c4;
   --secondary-foreground: #000000;
-  --destructive: #991b1b;
+  --destructive: #7f1d1d;
   --destructive-foreground: #e1dde7;
-  --accent: #006b6b;
-  --accent-foreground: #e1dde7;
+  --accent: #87a987;
+  --accent-foreground: #000000;
   --card: #d6d1dc;
   --card-foreground: #000000;
   --popover: #e1dde7;
   --popover-foreground: #000000;
-  --ring: #000000;
-  --success: #006b6b;
+  --ring: #1e3f20;
+  --success: #1e3f20;
   --success-foreground: #e1dde7;
-  --warning: #92400e;
-  --warning-foreground: #e1dde7;
+  --warning: #1e3f20;
+  --warning-foreground: #000000;
 
   /* Unified Motion */
   --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);

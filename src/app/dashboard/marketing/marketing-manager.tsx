@@ -172,13 +172,13 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                         onClick={() => handleToggle(rule)}
                         className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium border transition-colors ${
                           rule.is_active
-                            ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
+                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                             : "bg-[#bbb4c4] text-[#1f1c24] border-[#a59cb0]"
                         }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
-                            rule.is_active ? "bg-[#15803d]" : "bg-[#3d3745]"
+                            rule.is_active ? "bg-[#1e3f20]" : "bg-[#3d3745]"
                           }`}
                         />
                         {rule.is_active ? "Active" : "Paused"}
@@ -187,7 +187,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => handleDelete(rule.id)}
-                        className="text-[#3d3745] hover:text-[#991b1b] hover:bg-[#fef2f2] transition-colors p-1.5 rounded-md"
+                        className="text-[#3d3745] hover:text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors p-1.5 rounded-md"
                         title="Delete rule"
                         aria-label="Delete rule"
                       >
@@ -226,7 +226,7 @@ export function MarketingManager({ rules, abandonedCount, storeName, storeSlug }
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               {error && (
-                <div className="rounded-lg bg-[#fef2f2] border border-[#fecaca] p-2.5 text-[#991b1b]">
+                <div className="rounded-lg bg-[#dfc5cc] border border-[#b98390] p-2.5 text-[#7f1d1d]">
                   {error}
                 </div>
               )}

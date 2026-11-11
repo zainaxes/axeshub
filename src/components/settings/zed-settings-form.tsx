@@ -181,7 +181,7 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
             <span className="inline-flex items-center gap-1.5 text-xs text-[#1f1c24] font-mono">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  initialConfig.hasKeyConfigured ? "bg-[#15803d]" : "bg-[#3d3745]"
+                  initialConfig.hasKeyConfigured ? "bg-[#1e3f20]" : "bg-[#3d3745]"
                 }`}
               />
               {initialConfig.hasKeyConfigured ? "Key configured" : "No key saved"}
@@ -241,14 +241,14 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
               <div
                 className={`mt-2 p-2.5 rounded-md text-xs flex items-center gap-2 border ${
                   testResult.success
-                    ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
-                    : "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                    ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
+                    : "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
                 }`}
               >
                 {testResult.success ? (
-                  <CheckCircle2 className="w-4 h-4 text-[#005454] shrink-0" strokeWidth={1.5} />
+                  <CheckCircle2 className="w-4 h-4 text-[#1e3f20] shrink-0" strokeWidth={1.5} />
                 ) : (
-                  <AlertCircle className="w-4 h-4 text-[#991b1b] shrink-0" strokeWidth={1.5} />
+                  <AlertCircle className="w-4 h-4 text-[#7f1d1d] shrink-0" strokeWidth={1.5} />
                 )}
                 <span>{testResult.message}</span>
               </div>
@@ -307,14 +307,14 @@ export function ZedSettingsForm({ initialConfig }: ZedSettingsFormProps) {
         <div
           className={`p-3 rounded-md text-xs flex items-center gap-2 border ${
             statusMessage.type === "success"
-              ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
-              : "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+              ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
+              : "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 text-[#005454] shrink-0" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 text-[#1e3f20] shrink-0" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-4 h-4 text-[#991b1b] shrink-0" strokeWidth={1.5} />
+            <AlertCircle className="w-4 h-4 text-[#7f1d1d] shrink-0" strokeWidth={1.5} />
           )}
           <span>{statusMessage.text}</span>
         </div>

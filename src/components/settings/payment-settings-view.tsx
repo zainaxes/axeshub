@@ -317,14 +317,14 @@ export function PaymentSettingsView({
         <div
           className={`p-3.5 rounded-xl flex items-center gap-2.5 border text-xs font-medium ${
             statusMessage.type === "success"
-              ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]"
-              : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
+              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
+              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           )}
           <span>{statusMessage.text}</span>
         </div>
@@ -355,7 +355,7 @@ export function PaymentSettingsView({
                 key={gw.id}
                 className={`p-4 rounded-xl border transition-colors ${
                   gw.is_enabled
-                    ? "border-[#15803d] bg-[#c6d4d2]/40"
+                    ? "border-[#15803d] bg-[#c1d3c1]"
                     : "border-[#a59cb0] bg-[#c8c2cf]/60 hover:bg-[#bbb4c4]/60"
                 }`}
               >
@@ -366,8 +366,8 @@ export function PaymentSettingsView({
                         {gw.display_name}
                       </span>
                       {gw.is_enabled && (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                           Active
                         </span>
                       )}
@@ -381,12 +381,12 @@ export function PaymentSettingsView({
                     </p>
                     <p className="text-xs flex items-center gap-1.5 pt-1">
                       {isConfigured ? (
-                        <span className="text-[#005454] font-medium flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} /> API keys connected
+                        <span className="text-[#1e3f20] font-medium flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} /> API keys connected
                         </span>
                       ) : (
-                        <span className="text-[#92400e] font-medium flex items-center gap-1">
-                          <AlertCircle className="w-3.5 h-3.5 text-[#d97706]" strokeWidth={1.5} /> Credentials required
+                        <span className="text-[#1e3f20] font-medium flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} /> Credentials required
                         </span>
                       )}
                     </p>
@@ -407,7 +407,7 @@ export function PaymentSettingsView({
                       onClick={() => handleToggleGatewayStatus(gw.provider_key, gw.is_enabled)}
                       className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors ${
                         gw.is_enabled
-                          ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca] hover:bg-[#fee2e2]"
+                          ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390] hover:bg-[#fee2e2]"
                           : "bg-[#000000] text-[#e1dde7] border-transparent hover:bg-[#1d1a22]"
                       }`}
                     >
@@ -461,7 +461,7 @@ export function PaymentSettingsView({
             onClick={() => handleSaveCaptureMethod("automatic")}
             className={`p-4 rounded-xl border cursor-pointer transition-colors ${
               captureMethod === "automatic"
-                ? "border-[#15803d] bg-[#c6d4d2]/50 ring-1 ring-[#15803d]"
+                ? "border-[#15803d] bg-[#c1d3c1] ring-1 ring-[#15803d]"
                 : "border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70"
             }`}
           >
@@ -489,7 +489,7 @@ export function PaymentSettingsView({
             onClick={() => handleSaveCaptureMethod("manual")}
             className={`p-4 rounded-xl border cursor-pointer transition-colors ${
               captureMethod === "manual"
-                ? "border-[#15803d] bg-[#c6d4d2]/50 ring-1 ring-[#15803d]"
+                ? "border-[#15803d] bg-[#c1d3c1] ring-1 ring-[#15803d]"
                 : "border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70"
             }`}
           >
@@ -554,8 +554,8 @@ export function PaymentSettingsView({
         </div>
 
         {/* Informational banner */}
-        <div className="p-3.5 rounded-xl border border-[#fde68a] bg-[#fef3c7] text-xs text-[#92400e] flex items-start gap-2.5">
-          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#d97706]" strokeWidth={1.5} />
+        <div className="p-3.5 rounded-xl border border-[#87a987] bg-[#c1d3c1] text-xs text-[#1e3f20] flex items-start gap-2.5">
+          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#1e3f20]" strokeWidth={1.5} />
           <div className="leading-relaxed">
             <span className="font-semibold">Fulfillment policy:</span> Orders placed via manual payment methods carry payment status <span className="font-mono font-medium">Pending / Unpaid</span> until marked paid or dispatched for COD collection.
           </div>
@@ -581,12 +581,12 @@ export function PaymentSettingsView({
                       {method.type.replace("_", " ")}
                     </span>
                     {method.is_enabled ? (
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                         Enabled
                       </span>
                     ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#3d3745]" />
                         Disabled
                       </span>
@@ -612,7 +612,7 @@ export function PaymentSettingsView({
                     onClick={() => handleToggleManualStatus(method)}
                     className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors ${
                       method.is_enabled
-                          ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca] hover:bg-[#fee2e2]"
+                          ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390] hover:bg-[#fee2e2]"
                           : "bg-[#000000] text-[#e1dde7] border-transparent hover:bg-[#1d1a22]"
                     }`}
                   >
@@ -630,7 +630,7 @@ export function PaymentSettingsView({
                   <button
                     type="button"
                     onClick={() => handleDeleteManual(method.id, method.name)}
-                    className="p-1.5 rounded-lg border border-[#fecaca] bg-[#d6d1dc] hover:bg-[#fef2f2] text-[#991b1b] transition-colors"
+                    className="p-1.5 rounded-lg border border-[#b98390] bg-[#d6d1dc] hover:bg-[#dfc5cc] text-[#7f1d1d] transition-colors"
                     title="Delete method"
                     aria-label={`Delete ${method.name}`}
                   >

@@ -122,15 +122,15 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl pb-16">
       {/* Status Notifications */}
       {error && (
-        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#991b1b] bg-[#fef2f2] border border-[#fecaca] rounded-xl">
+        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#7f1d1d] bg-[#dfc5cc] border border-[#b98390] rounded-xl">
           <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#005454] bg-[#c6d4d2] border border-[#8fb3b0] rounded-xl">
-          <CheckCircle2 className="w-4 h-4 text-[#005454] shrink-0" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#1e3f20] bg-[#c1d3c1] border border-[#87a987] rounded-xl">
+          <CheckCircle2 className="w-4 h-4 text-[#1e3f20] shrink-0" strokeWidth={1.5} />
           <span>{success}</span>
         </div>
       )}
@@ -215,7 +215,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div>
             <label className="block text-xs font-medium text-[#000000] mb-1.5">
-              Store name <span className="text-[#991b1b]">*</span>
+              Store name <span className="text-[#7f1d1d]">*</span>
             </label>
             <input
               type="text"
@@ -254,7 +254,7 @@ export function GeneralSettingsForm({ store }: GeneralSettingsFormProps) {
               className="w-full h-9 px-3 text-xs font-mono tabular-nums rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] focus:outline-none focus:border-[#000000]"
             />
             {!phoneNumber && (
-              <p className="text-[11px] text-[#92400e] mt-1">
+              <p className="text-[11px] text-[#1e3f20] mt-1">
                 Adding a customer support phone number improves buyer confidence at checkout.
               </p>
             )}

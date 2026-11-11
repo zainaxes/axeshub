@@ -11,12 +11,12 @@ export default function DashboardError({
 }) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[50vh] px-4">
-      <div className="rounded-xl border border-[#fecaca] bg-[#fef2f2] p-8 text-center max-w-md space-y-4">
-        <div className="w-11 h-11 rounded-lg bg-[#fee2e2] border border-[#fecaca] flex items-center justify-center mx-auto">
-          <AlertTriangle className="w-5 h-5 text-[#991b1b] stroke-[1.5]" />
+      <div className="rounded-xl border border-[#b98390] bg-[#dfc5cc] p-8 text-center max-w-md space-y-4">
+        <div className="w-11 h-11 rounded-lg bg-[#fee2e2] border border-[#b98390] flex items-center justify-center mx-auto">
+          <AlertTriangle className="w-5 h-5 text-[#7f1d1d] stroke-[1.5]" />
         </div>
         <div className="space-y-1.5">
-          <h2 className="text-base font-medium text-[#991b1b]">
+          <h2 className="text-base font-medium text-[#7f1d1d]">
             Unable to load workspace view
           </h2>
           <p className="text-xs text-[#7f1d1d] leading-relaxed">

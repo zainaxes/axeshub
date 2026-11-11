@@ -41,7 +41,7 @@ export function CashManagementClient({ initialReasonCodesEnabled }: CashManageme
       {/* Toast */}
       {toastMessage && (
         <div className="fixed top-5 right-5 z-50 bg-[#000000] text-[#e1dde7] text-xs px-4 py-2.5 rounded-lg flex items-center gap-2 border border-[#262421]">
-          <Check className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} />
+          <Check className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -99,7 +99,7 @@ export function CashManagementClient({ initialReasonCodesEnabled }: CashManageme
                 onClick={handleToggle}
                 disabled={isPending}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus:ring-2 focus:ring-[#000000] focus:ring-offset-2 ${
-                  reasonCodesEnabled ? "bg-[#15803d]" : "bg-[#ada4b8]"
+                  reasonCodesEnabled ? "bg-[#1e3f20]" : "bg-[#ada4b8]"
                 } ${isPending ? "opacity-60" : ""}`}
               >
                 <span

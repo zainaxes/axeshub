@@ -96,14 +96,14 @@ export function CustomerAccountsView({
         <div
           className={`p-3.5 rounded-xl flex items-center gap-2.5 border text-xs font-medium ${
             statusMessage.type === "success"
-              ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]"
-              : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
+              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
+              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           )}
           <span>{statusMessage.text}</span>
         </div>
@@ -160,7 +160,7 @@ export function CustomerAccountsView({
             onClick={() => setAccountsVersion("new")}
             className={`p-4 rounded-xl border cursor-pointer transition-colors ${
               accountsVersion === "new"
-                ? "border-[#15803d] bg-[#c6d4d2]/50 ring-1 ring-[#15803d]"
+                ? "border-[#15803d] bg-[#c1d3c1] ring-1 ring-[#15803d]"
                 : "border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70"
             }`}
           >
@@ -177,7 +177,7 @@ export function CustomerAccountsView({
                   <span className="font-semibold text-[#000000] text-xs">
                     New customer accounts
                   </span>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
                     Recommended
                   </span>
                 </div>
@@ -314,7 +314,7 @@ export function CustomerAccountsView({
             >
               {copied ? (
                 <>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
                   Copied
                 </>
               ) : (

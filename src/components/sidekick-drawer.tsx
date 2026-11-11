@@ -275,9 +275,9 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
                   m.role === "user"
                     ? "bg-[#000000] text-[#e1dde7] font-mono"
                     : m.status === "error"
-                    ? "bg-[#fef2f2] border border-[#fecaca] text-[#991b1b]"
+                    ? "bg-[#dfc5cc] border border-[#b98390] text-[#7f1d1d]"
                     : m.status === "permission_denied"
-                    ? "bg-[#fef3c7] border border-[#fde68a] text-[#92400e]"
+                    ? "bg-[#c1d3c1] border border-[#87a987] text-[#1e3f20]"
                     : "bg-[#bbb4c4] border border-[#a59cb0] text-[#000000]"
                 }`}
               >
@@ -334,8 +334,8 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
           ))}
 
           {pendingConfirmation && (
-            <div className="p-3.5 rounded-xl border border-[#fde68a] bg-[#fef3c7] space-y-2.5">
-              <div className="flex items-start gap-2 text-[#92400e]">
+            <div className="p-3.5 rounded-xl border border-[#87a987] bg-[#c1d3c1] space-y-2.5">
+              <div className="flex items-start gap-2 text-[#1e3f20]">
                 <ShieldAlert className="w-4 h-4 text-[#b45309] stroke-[1.5] shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-medium text-xs text-[#000000]">Confirmation required</h4>
@@ -372,7 +372,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
         </div>
 
         {speechError && (
-          <div className="px-4 py-2 bg-[#fef3c7] border-t border-[#fde68a] flex items-center justify-between text-xs text-[#92400e]">
+          <div className="px-4 py-2 bg-[#c1d3c1] border-t border-[#87a987] flex items-center justify-between text-xs text-[#1e3f20]">
             <span>{speechError}</span>
             <button onClick={() => setSpeechError(null)} className="underline font-medium cursor-pointer">
               Dismiss
@@ -381,7 +381,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
         )}
 
         {isListening && (
-          <div className="px-4 py-2 bg-[#fef2f2] border-t border-[#fecaca] flex items-center justify-between text-xs text-[#991b1b]">
+          <div className="px-4 py-2 bg-[#dfc5cc] border-t border-[#b98390] flex items-center justify-between text-xs text-[#7f1d1d]">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#b91c1c]" />
               <span className="font-medium">Microphone active</span>
@@ -424,7 +424,7 @@ export function SidekickDrawer({ isOpen, onClose, storeName = "My Store" }: Side
                 disabled={isProcessing}
                 className={`h-9 w-9 inline-flex items-center justify-center rounded-lg transition-colors border cursor-pointer ${
                   isListening
-                    ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                    ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
                     : "bg-[#bbb4c4] hover:bg-[#bbb4c4] text-[#1f1c24] border-[#968da3]"
                 }`}
                 title={isListening ? "Stop listening" : "Speak command"}

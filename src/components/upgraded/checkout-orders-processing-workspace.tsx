@@ -98,7 +98,7 @@ export function CheckoutOrdersProcessingWorkspace() {
         {/* Step Indicator Header */}
         <div className="border-b border-[#a59cb0] bg-[#c8c2cf] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
+            <ShoppingBag className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
             <span className="text-xs font-semibold text-[#000000]">
               Checkout pipeline
             </span>
@@ -109,7 +109,7 @@ export function CheckoutOrdersProcessingWorkspace() {
               onClick={() => setCurrentStep("information")}
               className={`flex items-center gap-1.5 ${
                 currentStep === "information"
-                  ? "text-[#005454] font-semibold"
+                  ? "text-[#1e3f20] font-semibold"
                   : "text-[#1f1c24]"
               }`}
             >
@@ -123,7 +123,7 @@ export function CheckoutOrdersProcessingWorkspace() {
               onClick={() => setCurrentStep("shipping")}
               className={`flex items-center gap-1.5 ${
                 currentStep === "shipping"
-                  ? "text-[#005454] font-semibold"
+                  ? "text-[#1e3f20] font-semibold"
                   : "text-[#1f1c24]"
               }`}
             >
@@ -137,7 +137,7 @@ export function CheckoutOrdersProcessingWorkspace() {
               onClick={() => setCurrentStep("payment")}
               className={`flex items-center gap-1.5 ${
                 currentStep === "payment" || currentStep === "confirmed"
-                  ? "text-[#005454] font-semibold"
+                  ? "text-[#1e3f20] font-semibold"
                   : "text-[#1f1c24]"
               }`}
             >
@@ -273,12 +273,12 @@ export function CheckoutOrdersProcessingWorkspace() {
                     onClick={() => setFormData({ ...formData, shippingMethod: "standard" })}
                     className={`flex items-center justify-between p-3.5 rounded-lg border cursor-pointer transition-colors ${
                       formData.shippingMethod === "standard"
-                        ? "border-[#15803d] bg-[#c6d4d2] ring-1 ring-[#15803d]"
+                        ? "border-[#15803d] bg-[#c1d3c1] ring-1 ring-[#15803d]"
                         : "border-[#a59cb0] hover:bg-[#c8c2cf]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Truck className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
+                      <Truck className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
                       <div>
                         <p className="text-xs font-semibold text-[#000000]">
                           Standard ground delivery
@@ -293,12 +293,12 @@ export function CheckoutOrdersProcessingWorkspace() {
                     onClick={() => setFormData({ ...formData, shippingMethod: "express" })}
                     className={`flex items-center justify-between p-3.5 rounded-lg border cursor-pointer transition-colors ${
                       formData.shippingMethod === "express"
-                        ? "border-[#15803d] bg-[#c6d4d2] ring-1 ring-[#15803d]"
+                        ? "border-[#15803d] bg-[#c1d3c1] ring-1 ring-[#15803d]"
                         : "border-[#a59cb0] hover:bg-[#c8c2cf]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Clock className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
+                      <Clock className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
                       <div>
                         <p className="text-xs font-semibold text-[#000000]">
                           Trax Express priority
@@ -334,7 +334,7 @@ export function CheckoutOrdersProcessingWorkspace() {
                   <h3 className="text-sm font-semibold text-[#000000]">
                     Payment gateway
                   </h3>
-                  <div className="flex items-center gap-1 text-[11px] text-[#005454] font-medium">
+                  <div className="flex items-center gap-1 text-[11px] text-[#1e3f20] font-medium">
                     <Lock className="w-3 h-3" strokeWidth={1.5} /> Encrypted session
                   </div>
                 </div>
@@ -378,9 +378,9 @@ export function CheckoutOrdersProcessingWorkspace() {
                 </div>
 
                 {currentStep === "confirmed" ? (
-                  <div className="p-4 bg-[#c6d4d2] border border-[#8fb3b0] rounded-xl text-center space-y-2">
-                    <CheckCircle2 className="w-7 h-7 text-[#005454] mx-auto" strokeWidth={1.5} />
-                    <h4 className="text-xs font-semibold text-[#005454] tabular-nums">
+                  <div className="p-4 bg-[#c1d3c1] border border-[#87a987] rounded-xl text-center space-y-2">
+                    <CheckCircle2 className="w-7 h-7 text-[#1e3f20] mx-auto" strokeWidth={1.5} />
+                    <h4 className="text-xs font-semibold text-[#1e3f20] tabular-nums">
                       Transaction complete — Order #ZED-89240
                     </h4>
                     <p className="text-[11px] text-[#1f1c24]">
@@ -451,13 +451,13 @@ export function CheckoutOrdersProcessingWorkspace() {
                 </div>
                 <div className="flex justify-between border-t border-[#a59cb0] pt-3 text-sm font-semibold text-[#000000]">
                   <span>Total</span>
-                  <span className="font-mono text-[#005454] tabular-nums">PKR {grandTotal.toFixed(2)}</span>
+                  <span className="font-mono text-[#1e3f20] tabular-nums">PKR {grandTotal.toFixed(2)}</span>
                 </div>
               </div>
             </div>
 
             <div className="mt-6 pt-4 border-t border-[#a59cb0] flex items-center gap-2 text-[11px] text-[#1f1c24]">
-              <ShieldCheck className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
+              <ShieldCheck className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
               <span>Protected by Axes Hub merchant settlement</span>
             </div>
           </div>
@@ -487,9 +487,9 @@ export function CheckoutOrdersProcessingWorkspace() {
               <div
                 className={`absolute -left-[31px] top-0 w-4 h-4 rounded-full border-2 flex items-center justify-center transition-colors ${
                   evt.status === "completed"
-                    ? "bg-[#006b6b] border-[#d6d1dc] ring-2 ring-[#006b6b]"
+                    ? "bg-[#1e3f20] border-[#d6d1dc] ring-2 ring-[#006b6b]"
                     : evt.status === "current"
-                    ? "bg-[#006b6b] border-[#d6d1dc] ring-2 ring-[#006b6b]"
+                    ? "bg-[#1e3f20] border-[#d6d1dc] ring-2 ring-[#006b6b]"
                         : "border-[#a59cb0] hover:bg-[#c8c2cf]"
                 }`}
               >

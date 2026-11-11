@@ -111,7 +111,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               {error && (
-                <div className="rounded-lg bg-[#fef2f2] border border-[#fecaca] p-2.5 text-[#991b1b]">
+                <div className="rounded-lg bg-[#dfc5cc] border border-[#b98390] p-2.5 text-[#7f1d1d]">
                   {error}
                 </div>
               )}
@@ -245,12 +245,12 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                     </td>
                     <td className="py-3.5 px-4">
                       {c.is_active ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c6d4d2] border border-[#8fb3b0] px-2 py-0.5 text-[11px] font-medium text-[#005454]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                           Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c6d4d2] border border-[#8fb3b0] px-2 py-0.5 text-[11px] font-medium text-[#005454]">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#3d3745]" />
                           Disabled
                         </span>
@@ -265,7 +265,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                       </button>
                       <button
                         onClick={() => handleDelete(c.id)}
-                        className="text-xs font-medium text-[#991b1b] hover:underline"
+                        className="text-xs font-medium text-[#7f1d1d] hover:underline"
                       >
                         Delete
                       </button>

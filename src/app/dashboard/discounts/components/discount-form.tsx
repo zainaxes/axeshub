@@ -174,7 +174,7 @@ export function DiscountForm({
       {/* Top sticky action bar */}
       <div className="sticky top-0 z-30 -mt-4 sm:-mt-6 md:-mt-8 -mx-4 sm:-mx-6 md:-mx-8 px-6 py-3 bg-[#000000] text-[#e1dde7] flex items-center justify-between border-b border-[#262421] mb-6">
         <div className="flex items-center gap-2.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#87a987]" />
           <span className="text-xs font-medium text-[#e1dde7]">Unsaved discount</span>
         </div>
         <div className="flex items-center gap-2.5">
@@ -205,7 +205,7 @@ export function DiscountForm({
       </div>
 
       {errorMsg && (
-        <div className="mb-6 p-3.5 rounded-xl bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] text-xs flex items-center gap-2">
+        <div className="mb-6 p-3.5 rounded-xl bg-[#dfc5cc] border border-[#b98390] text-[#7f1d1d] text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
           {errorMsg}
         </div>
@@ -444,8 +444,8 @@ export function DiscountForm({
           <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-5">
               <h3 className="text-xs font-semibold text-[#000000] mb-1.5">Countries</h3>
               <p className="text-xs text-[#1f1c24] mb-3">Applies to standard shipping rates for all customer destinations.</p>
-              <div className="p-3 bg-[#c6d4d2] rounded-lg border border-[#8fb3b0] text-xs text-[#005454] flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
+              <div className="p-3 bg-[#c1d3c1] rounded-lg border border-[#87a987] text-xs text-[#1e3f20] flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
                 All countries and shipping zones enabled by default
               </div>
             </div>
@@ -721,7 +721,7 @@ export function DiscountForm({
                 <button
                   type="button"
                   onClick={() => setHasEndDate(false)}
-                  className="text-xs font-medium text-[#991b1b] hover:underline"
+                  className="text-xs font-medium text-[#7f1d1d] hover:underline"
                 >
                   Remove end date
                 </button>

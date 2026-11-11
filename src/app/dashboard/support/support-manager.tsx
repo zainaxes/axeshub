@@ -162,9 +162,9 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium capitalize border ${
                           t.priority === "urgent"
-                            ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                            ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
                             : t.priority === "low"
-                            ? "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]"
+                            ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
                             : "bg-[#c8c2cf] text-[#000000] border-[#968da3]"
                         }`}
                       >
@@ -205,7 +205,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                         </button>
                         <button
                           onClick={() => handleDelete(t.id)}
-                          className="text-[#3d3745] hover:text-[#991b1b] hover:bg-[#fef2f2] p-1.5 rounded-md transition-colors"
+                          className="text-[#3d3745] hover:text-[#7f1d1d] hover:bg-[#dfc5cc] p-1.5 rounded-md transition-colors"
                           title="Delete ticket"
                           aria-label="Delete ticket"
                         >

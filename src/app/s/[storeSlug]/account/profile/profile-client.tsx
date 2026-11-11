@@ -170,7 +170,7 @@ export function ProfileClient({
       {/* Security & Account Information Card */}
       <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-6">
         <div className="flex items-center gap-2 mb-3 text-[#000000]">
-          <ShieldCheck className="w-4 h-4 text-[#005454]" strokeWidth={1.5} />
+          <ShieldCheck className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
           <h3 className="text-[13px] font-semibold">
             Security &amp; session state
           </h3>

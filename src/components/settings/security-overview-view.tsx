@@ -144,14 +144,14 @@ export function SecurityOverviewView({
         <div
           className={`flex items-center gap-2.5 p-3.5 rounded-lg text-xs font-medium border ${
             feedback.type === "success"
-              ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]"
-              : "bg-[#fef2f2] border-[#fecaca] text-[#991b1b]"
+              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
+              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
           }`}
         >
           {feedback.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#005454]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
           ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 text-[#991b1b]" strokeWidth={1.5} />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           )}
           <span>{feedback.message}</span>
         </div>
@@ -203,7 +203,7 @@ export function SecurityOverviewView({
                 title="Click to copy code"
               >
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-[#005454]" strokeWidth={1.5} />
+                  <Check className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
                 ) : (
                   <Copy className="w-3.5 h-3.5 text-[#3d3745]" strokeWidth={1.5} />
                 )}
@@ -232,7 +232,7 @@ export function SecurityOverviewView({
                 type="button"
                 onClick={handleDeleteCode}
                 disabled={isDeleting}
-                className="p-2 text-xs font-medium rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#3d3745] hover:text-[#991b1b] hover:bg-[#fef2f2] transition-colors"
+                className="p-2 text-xs font-medium rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#3d3745] hover:text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors"
                 title="Invalidate code"
               >
                 {isDeleting ? (
@@ -288,23 +288,23 @@ export function SecurityOverviewView({
                     <span
                       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium capitalize ${
                         req.status === "approved"
-                          ? "bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]"
+                          ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
                           : req.status === "pending"
-                          ? "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]"
+                          ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
                           : req.status === "revoked"
-                          ? "bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]"
-                          : "bg-[#fef2f2] text-[#991b1b] border border-[#fecaca]"
+                          ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
+                          : "bg-[#dfc5cc] text-[#7f1d1d] border border-[#b98390]"
                       }`}
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full ${
                           req.status === "approved"
-                            ? "bg-[#15803d]"
+                            ? "bg-[#1e3f20]"
                             : req.status === "pending"
-                            ? "bg-[#d97706]"
+                            ? "bg-[#87a987]"
                             : req.status === "revoked"
                             ? "bg-[#3d3745]"
-                            : "bg-[#991b1b]"
+                            : "bg-[#7f1d1d]"
                         }`}
                       />
                       {req.status}
@@ -357,7 +357,7 @@ export function SecurityOverviewView({
                       type="button"
                       onClick={() => handleReviewRequest(req.id, "revoked")}
                       disabled={reviewingId === req.id}
-                      className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#fecaca] bg-[#d6d1dc] text-[#991b1b] hover:bg-[#fef2f2] transition-colors flex items-center gap-1.5"
+                      className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#b98390] bg-[#d6d1dc] text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors flex items-center gap-1.5"
                     >
                       {reviewingId === req.id ? (
                         <Loader2 className="w-3 h-3 animate-spin" strokeWidth={1.5} />

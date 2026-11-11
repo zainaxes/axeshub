@@ -48,12 +48,12 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg bg-[#000000] text-[#e1dde7] border border-[#262421] shadow-xl text-xs font-medium"
           >
             {toast.type === 'success' && (
-              <span className="text-[#4cc38a]">
+              <span className="text-[#87a987]">
                 <CheckIcon size={16} />
               </span>
             )}
             {toast.type === 'critical' && (
-              <span className="text-[#fca5a5]">
+              <span className="text-[#dfc5cc]">
                 <AlertCircleIcon size={16} />
               </span>
             )}

@@ -103,8 +103,8 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                 <span
                   className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${
                     isFulfilled
-                      ? "bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]"
-                      : "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]"
+                      ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
+                      : "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
                   }`}
                 >
                   {order.fulfillment_status || "Processing"}
@@ -112,8 +112,8 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                 <span
                   className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${
                     isPaid
-                      ? "bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]"
-                      : "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]"
+                      ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
+                      : "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
                   }`}
                 >
                   {order.payment_status || "Pending"}
@@ -150,18 +150,18 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
               Order timeline
             </div>
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
-              <div className="p-3 bg-[#c6d4d2] rounded-lg border border-[#8fb3b0] text-[#005454]">
-                <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-[#005454]" strokeWidth={1.5} />
+              <div className="p-3 bg-[#c1d3c1] rounded-lg border border-[#87a987] text-[#1e3f20]">
+                <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-[#1e3f20]" strokeWidth={1.5} />
                 <span className="font-semibold block">Confirmed</span>
-                <span className="text-[11px] text-[#005454]">Order received</span>
+                <span className="text-[11px] text-[#1e3f20]">Order received</span>
               </div>
-              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]" : "bg-[#bbb4c4] border-[#a59cb0] text-[#1f1c24]"}`}>
-                <Package className={`w-4 h-4 mx-auto mb-1 ${isFulfilled ? "text-[#005454]" : "text-[#1f1c24]"}`} strokeWidth={1.5} />
+              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]" : "bg-[#bbb4c4] border-[#a59cb0] text-[#1f1c24]"}`}>
+                <Package className={`w-4 h-4 mx-auto mb-1 ${isFulfilled ? "text-[#1e3f20]" : "text-[#1f1c24]"}`} strokeWidth={1.5} />
                 <span className="font-semibold block">Packed</span>
                 <span className="text-[11px]">Quality verified</span>
               </div>
-              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#c6d4d2] border-[#8fb3b0] text-[#005454]" : "bg-[#bbb4c4] border-[#a59cb0] text-[#1f1c24]"}`}>
-                <Truck className={`w-4 h-4 mx-auto mb-1 ${isFulfilled ? "text-[#005454]" : "text-[#1f1c24]"}`} strokeWidth={1.5} />
+              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]" : "bg-[#bbb4c4] border-[#a59cb0] text-[#1f1c24]"}`}>
+                <Truck className={`w-4 h-4 mx-auto mb-1 ${isFulfilled ? "text-[#1e3f20]" : "text-[#1f1c24]"}`} strokeWidth={1.5} />
                 <span className="font-semibold block">{isFulfilled ? "Dispatched" : "In transit"}</span>
                 <span className="text-[11px]">{order.courier_name || "Courier assigned"}</span>
               </div>
@@ -217,7 +217,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
               <span className="font-mono tabular-nums text-[#000000]">PKR {Number(order.subtotal || order.total_price).toLocaleString()}</span>
             </div>
             {Number(order.discount_amount) > 0 && (
-              <div className="flex justify-between text-[#005454]">
+              <div className="flex justify-between text-[#1e3f20]">
                 <span>Discounts</span>
                 <span className="font-mono tabular-nums">-PKR {Number(order.discount_amount).toLocaleString()}</span>
               </div>

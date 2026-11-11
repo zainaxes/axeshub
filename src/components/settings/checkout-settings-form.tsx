@@ -140,15 +140,15 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl pb-16">
       {/* Notifications */}
       {error && (
-        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#991b1b] bg-[#fef2f2] border border-[#fecaca] rounded-xl">
+        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#7f1d1d] bg-[#dfc5cc] border border-[#b98390] rounded-xl">
           <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#005454] bg-[#c6d4d2] border border-[#8fb3b0] rounded-xl">
-          <CheckCircle2 className="w-4 h-4 text-[#005454] shrink-0" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#1e3f20] bg-[#c1d3c1] border border-[#87a987] rounded-xl">
+          <CheckCircle2 className="w-4 h-4 text-[#1e3f20] shrink-0" strokeWidth={1.5} />
           <span>{success}</span>
         </div>
       )}
@@ -158,8 +158,8 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <h2 className="text-sm font-semibold text-[#000000]">Configurations</h2>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
               Active
             </span>
           </div>
@@ -550,7 +550,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                   Restrict bulk cart hoarding per product line item.
                 </span>
               </div>
-              <span className="text-[11px] font-medium text-[#005454] bg-[#c6d4d2] px-2 py-0.5 rounded-md border border-[#8fb3b0]">
+              <span className="text-[11px] font-medium text-[#1e3f20] bg-[#c1d3c1] px-2 py-0.5 rounded-md border border-[#87a987]">
                 Recommended
               </span>
             </div>

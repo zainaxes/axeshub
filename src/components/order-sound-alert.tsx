@@ -159,12 +159,12 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
       {liveOrder && (
         <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full">
           <div className="rounded-xl border border-[rgba(239,233,222,0.14)] bg-[#1c1a18] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.28)] text-[#e1dde7] flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#262421] border border-[rgba(239,233,222,0.12)] text-[#4cc38a] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[#262421] border border-[rgba(239,233,222,0.12)] text-[#1e3f20] flex items-center justify-center shrink-0">
               <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4cc38a]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1e3f20]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
                   New order received
                 </span>
@@ -226,7 +226,7 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
           }}
           className={`inline-flex items-center gap-1.5 h-8 px-2.5 text-xs rounded-lg border transition-colors cursor-pointer ${
             soundEnabled
-              ? "border-[rgba(76,195,138,0.28)] text-[#4cc38a] bg-[#262421] hover:bg-[#2f2c28]"
+              ? "border-[rgba(76,195,138,0.28)] text-[#1e3f20] bg-[#262421] hover:bg-[#2f2c28]"
               : "border-[rgba(239,233,222,0.12)] text-[#3d3745] bg-[#262421] hover:text-[#e1dde7]"
           }`}
           title={soundEnabled ? "Mute order chimes" : "Enable order chimes"}

@@ -190,7 +190,7 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
               <button
                 type="button"
                 onClick={() => removeOptionDimension(opt.id)}
-                className="text-[#3d3745] hover:text-[#991b1b] p-1.5 rounded-md hover:bg-[#fef2f2] transition-colors"
+                className="text-[#3d3745] hover:text-[#7f1d1d] p-1.5 rounded-md hover:bg-[#dfc5cc] transition-colors"
                 title="Remove option"
                 aria-label="Remove option"
               >
@@ -210,7 +210,7 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
                     type="button"
                     onClick={() => removeOptionValue(opt.id, v)}
                     aria-label={`Remove ${v}`}
-                    className="text-[#1f1c24] hover:text-[#991b1b] font-medium text-xs"
+                    className="text-[#1f1c24] hover:text-[#7f1d1d] font-medium text-xs"
                   >
                     ×
                   </button>

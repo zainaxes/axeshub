@@ -18,28 +18,28 @@ export const NetworkStateCard: React.FC<NetworkStateCardProps> = ({
 }) => {
   const configs = {
     'no-internet': {
-      icon: <WifiOff className="w-5 h-5 text-[#991b1b] stroke-[1.5]" />,
+      icon: <WifiOff className="w-5 h-5 text-[#7f1d1d] stroke-[1.5]" />,
       title: 'No internet connection',
       description:
         customMessage || 'Check your network connection and try again.',
       buttonText: 'Retry',
     },
     'slow-connection': {
-      icon: <Clock className="w-5 h-5 text-[#92400e] stroke-[1.5]" />,
+      icon: <Clock className="w-5 h-5 text-[#1e3f20] stroke-[1.5]" />,
       title: 'Slow network connection',
       description:
         customMessage || 'Your request is taking longer than expected.',
       buttonText: 'Retry request',
     },
     'server-error': {
-      icon: <AlertTriangle className="w-5 h-5 text-[#991b1b] stroke-[1.5]" />,
+      icon: <AlertTriangle className="w-5 h-5 text-[#7f1d1d] stroke-[1.5]" />,
       title: 'Unable to reach server',
       description:
         customMessage || 'The server did not respond. Try again shortly.',
       buttonText: 'Try again',
     },
     timeout: {
-      icon: <Clock className="w-5 h-5 text-[#92400e] stroke-[1.5]" />,
+      icon: <Clock className="w-5 h-5 text-[#1e3f20] stroke-[1.5]" />,
       title: 'Verification request timed out',
       description:
         customMessage || 'The verification code request timed out. Try again.',

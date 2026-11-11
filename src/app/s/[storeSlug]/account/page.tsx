@@ -71,16 +71,16 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
       <div className="space-y-6">
         {/* Active Cart Recovery Banner (Section 4.2 Guarantee) */}
         {cartLines.length > 0 && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#c1d3c1] border border-[#87a987] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-full bg-amber-100 flex items-center justify-center shrink-0 text-amber-700">
+              <div className="w-9 h-9 rounded-full bg-[#c1d3c1] flex items-center justify-center shrink-0 text-[#1e3f20]">
                 <ShoppingBag className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-amber-900">
+                <h2 className="text-sm font-bold text-[#1e3f20]">
                   You have {cartLines.length} item{cartLines.length > 1 ? "s" : ""} waiting in your cart
                 </h2>
-                <p className="text-xs text-amber-700 mt-0.5">
+                <p className="text-xs text-[#1e3f20] mt-0.5">
                   Synchronized across your devices — Subtotal: PKR {Number(cartSubtotal).toLocaleString()}
                 </p>
               </div>
@@ -128,7 +128,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
                   <span
                     className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border capitalize ${
                       recentOrder.fulfillment_status === "fulfilled"
-                        ? "bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]"
+                        ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                         : "bg-[#bbb4c4] text-[#000000] border-[#968da3]"
                     }`}
                   >
@@ -205,7 +205,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
 
         {/* Security & Multi-Tenant Isolation Guarantee Card */}
         <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-4 flex items-center gap-3 text-xs text-[#1f1c24]">
-          <CheckCircle2 className="w-4 h-4 text-[#005454] shrink-0" strokeWidth={1.5} />
+          <CheckCircle2 className="w-4 h-4 text-[#1e3f20] shrink-0" strokeWidth={1.5} />
           <span>
             Your customer profile and cart are secured and scoped exclusively to <strong className="font-medium text-[#000000]">{store.name}</strong>. Cross-device sync keeps your cart available when signed in.
           </span>

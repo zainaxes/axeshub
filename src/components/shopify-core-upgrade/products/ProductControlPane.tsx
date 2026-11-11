@@ -247,12 +247,12 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
     <div className="max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
       {/* Messages */}
       {errorMessage && (
-        <div className="p-3.5 bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] text-xs font-medium rounded-xl">
+        <div className="p-3.5 bg-[#dfc5cc] border border-[#b98390] text-[#7f1d1d] text-xs font-medium rounded-xl">
           {errorMessage}
         </div>
       )}
       {successMessage && (
-        <div className="p-3.5 bg-[#c6d4d2] border border-[#8fb3b0] text-[#005454] text-xs font-medium rounded-xl">
+        <div className="p-3.5 bg-[#c1d3c1] border border-[#87a987] text-[#1e3f20] text-xs font-medium rounded-xl">
           {successMessage}
         </div>
       )}
@@ -264,11 +264,11 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
           <span
             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-md capitalize border ${
               status === 'published'
-                ? 'bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]'
-                : 'bg-[#fef3c7] text-[#92400e] border-[#fde68a]'
+                ? 'bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]'
+                : 'bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]'
             }`}
           >
-            <span className={`w-1.5 h-1.5 rounded-full ${status === 'published' ? 'bg-[#15803d]' : 'bg-[#d97706]'}`} />
+            <span className={`w-1.5 h-1.5 rounded-full ${status === 'published' ? 'bg-[#1e3f20]' : 'bg-[#87a987]'}`} />
             {status}
           </span>
         </div>
@@ -376,7 +376,7 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
                     <button
                       type="button"
                       onClick={() => handleRemoveMedia(item)}
-                      className="text-[#e1dde7] p-1 hover:bg-[#991b1b] rounded transition-colors"
+                      className="text-[#e1dde7] p-1 hover:bg-[#641515] rounded transition-colors"
                       title="Delete image"
                       aria-label="Delete image"
                     >

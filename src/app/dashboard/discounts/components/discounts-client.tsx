@@ -237,7 +237,7 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                             >
                               {copiedCode === discount.code ? (
                                 <>
-                                  <Check className="w-3 h-3 text-[#005454]" strokeWidth={1.5} />
+                                  <Check className="w-3 h-3 text-[#1e3f20]" strokeWidth={1.5} />
                                   Copied
                                 </>
                               ) : (
@@ -261,13 +261,13 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
                             Expired
                           </span>
                         ) : discount.is_active ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
                             Active
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#fef3c7] text-[#92400e] border border-[#fde68a]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#87a987]" />
                             Disabled
                           </span>
                         )}

@@ -55,15 +55,15 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
   const getStatusBadge = (policy: StorePolicy) => {
     if (policy.status === "published") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
           Published
         </span>
       );
     }
     if (policy.status === "automated") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
           <span className="w-1.5 h-1.5 rounded-full bg-[#000000]" />
           Automated
         </span>
@@ -99,7 +99,7 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
               <h3 className="text-sm font-semibold text-[#000000]">Default rules</h3>
               <div className="pt-0.5">
                 {activeRulesCount > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0] tabular-nums">
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987] tabular-nums">
                     {activeRulesCount} active rule{activeRulesCount > 1 ? "s" : ""}
                   </span>
                 ) : (

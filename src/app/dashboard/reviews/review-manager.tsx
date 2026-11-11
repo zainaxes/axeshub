@@ -92,7 +92,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                   strokeWidth={1.5}
                   className={`w-3.5 h-3.5 ${
                     s <= Math.round(Number(avgRating))
-                      ? "fill-[#d97706] text-[#d97706]"
+                      ? "fill-[#1e3f20] text-[#1e3f20]"
                       : "fill-[#bbb4c4] text-[#968da3]"
                   }`}
                 />
@@ -121,7 +121,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
               onClick={() => handleFilter(st, currentRating)}
               className={`h-8 px-3 text-xs font-medium rounded-lg capitalize transition-colors ${
                 currentStatus === st
-                      ? "fill-[#d97706] text-[#d97706]"
+                      ? "fill-[#1e3f20] text-[#1e3f20]"
                   : "bg-[#d6d1dc] text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] border border-[#968da3]"
               }`}
             >
@@ -161,7 +161,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
             <div
               key={rev.id}
               className={`rounded-xl border p-4 transition-colors ${
-                rev.is_pinned ? "border-[#d97706]/50 bg-[#fefce8]/40" : "border-[#a59cb0] bg-[#d6d1dc]"
+                rev.is_pinned ? "border-[#87a987] bg-[#c1d3c1]" : "border-[#a59cb0] bg-[#d6d1dc]"
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -172,13 +172,13 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                       <span className="text-[11px] text-[#1f1c24]">({rev.customer_city})</span>
                     )}
                     {rev.is_verified_buyer && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#c6d4d2] px-2 py-0.5 text-[11px] font-medium text-[#005454] border border-[#8fb3b0]">
-                        <Check className="w-3 h-3 text-[#005454]" strokeWidth={1.5} />
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#c1d3c1] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20] border border-[#87a987]">
+                        <Check className="w-3 h-3 text-[#1e3f20]" strokeWidth={1.5} />
                         Verified buyer
                       </span>
                     )}
                     {rev.is_pinned && (
-                      <span className="rounded-md bg-[#fef3c7] px-2 py-0.5 text-[11px] font-medium text-[#92400e] border border-[#fde68a]">
+                      <span className="rounded-md bg-[#c1d3c1] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20] border border-[#87a987]">
                         Pinned feature
                       </span>
                     )}
@@ -196,7 +196,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                           strokeWidth={1.5}
                           className={`w-3 h-3 ${
                             s <= rev.rating
-                              ? "fill-[#d97706] text-[#d97706]"
+                              ? "fill-[#1e3f20] text-[#1e3f20]"
                               : "fill-[#bbb4c4] text-[#968da3]"
                           }`}
                         />
@@ -234,7 +234,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
                     aria-label={rev.is_pinned ? "Unpin review" : "Pin review"}
                     className={`p-1.5 rounded-lg border text-xs transition-colors ${
                       rev.is_pinned
-                        ? "bg-[#fef3c7] text-[#92400e] border-[#fde68a]"
+                        ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
                         : "bg-[#d6d1dc] text-[#1f1c24] border-[#968da3] hover:bg-[#bbb4c4] hover:text-[#000000]"
                     }`}
                   >
@@ -267,7 +267,7 @@ export function ReviewManager({ reviews, currentStatus, currentRating }: ReviewM
 
                   <button
                     onClick={() => handleDelete(rev.id)}
-                    className="p-1.5 rounded-lg text-[#3d3745] hover:text-[#991b1b] hover:bg-[#fef2f2] transition-colors"
+                    className="p-1.5 rounded-lg text-[#3d3745] hover:text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors"
                     title="Delete review"
                     aria-label="Delete review"
                   >

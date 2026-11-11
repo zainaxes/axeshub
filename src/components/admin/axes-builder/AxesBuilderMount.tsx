@@ -106,7 +106,7 @@ export function AxesBuilderMount({
 
       {status === "error" && (
         <div
-          className="rounded-xl border border-red-200 bg-red-50 p-6 text-red-900 space-y-3"
+          className="rounded-xl border border-[#b98390] bg-[#dfc5cc] p-6 text-red-900 space-y-3"
           role="alert"
         >
           <h3 className="text-sm font-bold">Unable to load Axes Builder</h3>

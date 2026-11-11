@@ -100,7 +100,7 @@ export function ProductActions({
               className="w-full text-left px-3 py-2 text-sm hover:bg-accent transition-colors flex items-center justify-between"
             >
               <span>{stockQuantity > 0 ? "Mark Out of stock" : "Mark In stock"}</span>
-              <span className={`w-2 h-2 rounded-full ${stockQuantity > 0 ? "bg-red-500" : "bg-emerald-500"}`}></span>
+              <span className={`w-2 h-2 rounded-full ${stockQuantity > 0 ? "bg-red-500" : "bg-[#1e3f20]"}`}></span>
             </button>
             <button
               onClick={handleToggleStatus}
@@ -120,7 +120,7 @@ export function ProductActions({
                 setShowMenu(false);
                 setShowDeleteConfirm(true);
               }}
-              className="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+              className="w-full text-left px-3 py-2 text-sm text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors"
             >
               Delete
             </button>

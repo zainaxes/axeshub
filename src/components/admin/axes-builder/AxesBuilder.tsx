@@ -37,8 +37,8 @@ export function AxesBuilder({
               Axes Builder — {storeName}
             </h1>
             {isDirty && (
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#fef3c7] border border-[#fde68a] px-2 py-0.5 text-[11px] font-medium text-[#92400e]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#87a987]" />
                 Unsaved edits
               </span>
             )}

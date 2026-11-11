@@ -207,7 +207,7 @@ export default function AuthPage() {
             <form onSubmit={handleSignIn} className="space-y-4">
               {error && (
                 <div
-                  className="rounded-lg border border-[#fecaca] bg-[#fef2f2] px-3.5 py-2.5 text-xs text-[#991b1b]"
+                  className="rounded-lg border border-[#b98390] bg-[#dfc5cc] px-3.5 py-2.5 text-xs text-[#7f1d1d]"
                   role="alert"
                 >
                   {error}
@@ -273,7 +273,7 @@ export default function AuthPage() {
             <div>
               {signupSuccess ? (
                 <div className="text-center py-6 space-y-2">
-                  <div className="w-10 h-10 rounded-lg bg-[#006b6b]/10 border border-[#006b6b]/25 flex items-center justify-center mx-auto text-[#006b6b]">
+                  <div className="w-10 h-10 rounded-lg bg-[#c1d3c1] border border-[#87a987] flex items-center justify-center mx-auto text-[#1e3f20]">
                     <Check className="w-4 h-4 stroke-[1.5]" />
                   </div>
                   <h2 className="text-base font-medium text-[#000000]">Store registered</h2>
@@ -401,7 +401,7 @@ export default function AuthPage() {
             </div>
             {forgotSuccess ? (
               <div className="space-y-4">
-                <p className="text-xs text-[#006b6b] leading-relaxed">
+                <p className="text-xs text-[#1e3f20] leading-relaxed">
                   A password reset link was sent to <strong>{forgotEmail}</strong>.
                 </p>
                 <button
@@ -414,11 +414,11 @@ export default function AuthPage() {
               </div>
             ) : (
               <form onSubmit={handleResetPassword} className="space-y-4">
-                <p className="text-xs text-[#006b6b] leading-relaxed">
+                <p className="text-xs text-[#1e3f20] leading-relaxed">
                   Enter your store owner email address to receive reset instructions.
                 </p>
                 {forgotError && (
-                  <p className="text-xs text-[#991b1b] bg-[#fef2f2] border border-[#fecaca] p-2.5 rounded-lg">
+                  <p className="text-xs text-[#7f1d1d] bg-[#dfc5cc] border border-[#b98390] p-2.5 rounded-lg">
                     {forgotError}
                   </p>
                 )}

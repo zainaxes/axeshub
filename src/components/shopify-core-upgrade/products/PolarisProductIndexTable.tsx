@@ -159,8 +159,8 @@ export function PolarisProductIndexTable({
         <div
           className={`p-3 text-xs font-medium rounded-lg border ${
             feedback.type === 'success'
-              ? 'bg-[#c6d4d2] text-[#005454] border-[#8fb3b0]'
-              : 'bg-[#fef2f2] text-[#991b1b] border-[#fecaca]'
+              ? 'bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]'
+              : 'bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]'
           }`}
         >
           {feedback.msg}
@@ -316,13 +316,13 @@ export function PolarisProductIndexTable({
                         <span
                           className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium ${
                             isPublished
-                              ? 'bg-[#c6d4d2] text-[#005454] border border-[#8fb3b0]'
+                              ? 'bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]'
                               : 'bg-[#bbb4c4] text-[#1f1c24] border border-[#a59cb0]'
                           }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
-                              isPublished ? 'bg-[#15803d]' : 'bg-[#3d3745]'
+                              isPublished ? 'bg-[#1e3f20]' : 'bg-[#3d3745]'
                             }`}
                           />
                           {isPublished ? 'Active' : 'Draft'}
@@ -364,7 +364,7 @@ export function PolarisProductIndexTable({
                           </button>
                           <Link
                             href={`/dashboard/products/${p.id}/edit`}
-                            className="text-xs text-[#005454] font-medium hover:underline"
+                            className="text-xs text-[#1e3f20] font-medium hover:underline"
                           >
                             Edit
                           </Link>

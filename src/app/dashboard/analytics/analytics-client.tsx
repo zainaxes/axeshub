@@ -146,7 +146,7 @@ export function AnalyticsClient({
           <div className="text-[28px] font-medium text-[#000000] mt-2 font-mono tabular-nums leading-none">
             {completedOrdersCount}
           </div>
-          <div className="text-xs text-[#005454] mt-2 tabular-nums">
+          <div className="text-xs text-[#1e3f20] mt-2 tabular-nums">
             {fulfillmentRate}% of total orders
           </div>
         </div>
@@ -175,7 +175,7 @@ export function AnalyticsClient({
               </p>
             </div>
             <div className="flex items-center gap-2 text-xs text-[#1f1c24]">
-              <span className="w-2.5 h-2.5 rounded-sm bg-[#15803d]" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#1e3f20]" />
               <span>Daily order revenue</span>
             </div>
           </div>
@@ -202,7 +202,7 @@ export function AnalyticsClient({
                 <path
                   d={linePath}
                   fill="none"
-                  stroke="#15803d"
+                  stroke="#1e3f20"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -219,7 +219,7 @@ export function AnalyticsClient({
                       cy={pt.y}
                       r={pt.revenue > 0 ? 3.5 : 2.5}
                       fill={pt.revenue > 0 ? "#006b6b" : "#d6d1dc"}
-                      stroke="#006b6b"
+                      stroke="#1e3f20"
                       strokeWidth="1.5"
                     />
                     <title>
@@ -335,7 +335,7 @@ export function AnalyticsClient({
           </div>
           <div className="flex items-center justify-between py-2.5 text-[#1f1c24]">
             <span>Estimated gross profit</span>
-            <span className="font-mono font-medium text-[#005454] tabular-nums">
+            <span className="font-mono font-medium text-[#1e3f20] tabular-nums">
               {currencySymbol} {grossProfit.toLocaleString()}
             </span>
           </div>

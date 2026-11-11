@@ -163,7 +163,7 @@ export function NotificationTemplateModal({
         </div>
 
         {error && (
-          <div className="p-3 rounded-md bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] text-xs flex items-center gap-2">
+          <div className="p-3 rounded-md bg-[#dfc5cc] border border-[#b98390] text-[#7f1d1d] text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             <span>{error}</span>
           </div>
