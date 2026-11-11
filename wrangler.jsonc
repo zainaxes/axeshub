@@ -13,5 +13,16 @@
       "binding": "WORKER_SELF_REFERENCE",
       "service": "axes-hub"
     }
-  ]
+  ],
+  "routes": [
+    {
+      "pattern": "axeshub.zainaxes.com",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_APP_URL": "https://axeshub.zainaxes.com",
+    "NEXT_PUBLIC_SITE_URL": "https://axeshub.zainaxes.com",
+    "NEXT_PUBLIC_STORE_BASE_DOMAIN": "zainaxes.com"
+  }
 }

@@ -72,7 +72,7 @@ export async function proxy(request: NextRequest) {
     (isConfiguredSubdomain ||
       isZianaxesSubdomain ||
       isZainaxesComSubdomain ||
-      (!isLocalDev && !isRootPlatformHost && !host.includes("vercel.app"))) &&
+      (!isLocalDev && !isRootPlatformHost && !host.includes("vercel.app") && !host.includes("workers.dev"))) &&
     !pathname.startsWith("/api") &&
     !pathname.startsWith("/_next");
 
