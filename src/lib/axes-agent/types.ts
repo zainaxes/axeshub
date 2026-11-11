@@ -69,6 +69,7 @@ export interface AxesAgentMessage {
   conversationId: string;
   role: "user" | "assistant" | "system";
   content: string;
+  thinking?: string;
   attachments?: AxesAgentAttachment[];
   steps?: AxesAgentStep[];
   toolCalls?: Array<{

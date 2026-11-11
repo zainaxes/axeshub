@@ -274,24 +274,24 @@ export function ZedBuilderCopilot({
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#141416] text-zinc-100 select-none">
+    <div className="flex flex-col h-full bg-[#c8c2cf] text-[#000000] select-none">
       {/* Header */}
-      <div className="px-3.5 py-3 border-b border-zinc-800 flex items-center justify-between bg-[#18181b]">
+      <div className="px-3.5 py-3 border-b border-[#a59cb0] flex items-center justify-between bg-[#bbb4c4]">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-md bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-zinc-950 shadow-sm">
+          <div className="w-6 h-6 rounded-md bg-[#1e3f20] flex items-center justify-center text-[#e1dde7] shadow-sm">
             <Sparkles className="w-3.5 h-3.5 stroke-[2.2]" />
           </div>
           <div>
-            <h3 className="text-xs font-semibold tracking-tight text-white">Zed AI Co-Pilot</h3>
-            <p className="text-[10px] text-zinc-400">Unconstrained BYOK • Any Model</p>
+            <h3 className="text-xs font-semibold tracking-tight text-[#000000]">Axes AI Co-Pilot</h3>
+            <p className="text-[10px] text-[#3a3642]">Unconstrained BYOK • Any Model</p>
           </div>
         </div>
         <button
           type="button"
           onClick={() => setConfigOpen((v) => !v)}
-          className="flex items-center gap-1 text-[11px] px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 cursor-pointer"
+          className="flex items-center gap-1 text-[11px] px-2 py-1 rounded bg-[#d6d1dc] hover:bg-[#e1dde7] text-[#000000] border border-[#a59cb0] cursor-pointer"
         >
-          <KeyRound className="w-3 h-3 text-amber-400" />
+          <KeyRound className="w-3 h-3 text-[#1e3f20]" />
           <span>{apiKey ? modelId : "Setup Key"}</span>
           {configOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
         </button>
@@ -299,15 +299,15 @@ export function ZedBuilderCopilot({
 
       {/* BYOK & Any-Model Config Drawer */}
       {configOpen && (
-        <div className="p-3.5 border-b border-zinc-800 bg-[#1a1a1e] space-y-2.5 text-xs">
+        <div className="p-3.5 border-b border-[#a59cb0] bg-[#d6d1dc] space-y-2.5 text-xs">
           <div>
-            <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">
+            <label className="block text-[10px] uppercase tracking-wider text-[#3a3642] mb-1">
               AI Provider
             </label>
             <select
               value={provider}
               onChange={(e) => handleProviderChange(e.target.value as ZedBuilderProvider)}
-              className="w-full h-8 rounded-md bg-zinc-900 border border-zinc-700 px-2.5 text-xs text-zinc-100 focus:outline-none focus:border-amber-400"
+              className="w-full h-8 rounded-md bg-[#e1dde7] border border-[#a59cb0] px-2.5 text-xs text-[#000000] focus:outline-none focus:border-[#1e3f20]"
             >
               {Object.entries(PROVIDER_PRESETS).map(([id, info]) => (
                 <option key={id} value={id}>
@@ -319,7 +319,7 @@ export function ZedBuilderCopilot({
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-[10px] uppercase tracking-wider text-zinc-400">
+              <label className="text-[10px] uppercase tracking-wider text-[#3a3642]">
                 Model ID (Any model supported by your key)
               </label>
             </div>
@@ -331,7 +331,7 @@ export function ZedBuilderCopilot({
                 persistSettings(provider, e.target.value, apiKey, customBaseUrl);
               }}
               placeholder={PROVIDER_PRESETS[provider].placeholderModel}
-              className="w-full h-8 rounded-md bg-zinc-900 border border-zinc-700 px-2.5 text-xs font-mono text-amber-200 focus:outline-none focus:border-amber-400"
+              className="w-full h-8 rounded-md bg-[#e1dde7] border border-[#a59cb0] px-2.5 text-xs font-mono text-[#000000] focus:outline-none focus:border-[#1e3f20]"
             />
             <div className="flex flex-wrap gap-1 mt-1.5">
               {PROVIDER_PRESETS[provider].suggestions.map((sug) => (
@@ -344,8 +344,8 @@ export function ZedBuilderCopilot({
                   }}
                   className={`text-[10px] px-1.5 py-0.5 rounded border cursor-pointer transition-colors ${
                     modelId === sug
-                      ? "bg-amber-500/20 border-amber-400 text-amber-200"
-                      : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200"
+                      ? "bg-[#1e3f20] border-[#1e3f20] text-[#e1dde7]"
+                      : "bg-[#c8c2cf] border-[#a59cb0] text-[#1f1c24] hover:text-[#000000]"
                   }`}
                 >
                   {sug}
@@ -356,7 +356,7 @@ export function ZedBuilderCopilot({
 
           {provider === "custom" && (
             <div>
-              <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">
+              <label className="block text-[10px] uppercase tracking-wider text-[#3a3642] mb-1">
                 Custom Base URL
               </label>
               <input
@@ -367,14 +367,14 @@ export function ZedBuilderCopilot({
                   persistSettings(provider, modelId, apiKey, e.target.value);
                 }}
                 placeholder="https://api.your-provider.com/v1"
-                className="w-full h-8 rounded-md bg-zinc-900 border border-zinc-700 px-2.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-amber-400"
+                className="w-full h-8 rounded-md bg-[#e1dde7] border border-[#a59cb0] px-2.5 text-xs font-mono text-[#000000] focus:outline-none focus:border-[#1e3f20]"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">
-              Your API Key (Optional if saved in Settings → Zed)
+            <label className="block text-[10px] uppercase tracking-wider text-[#3a3642] mb-1">
+              Your API Key (Optional if saved in Settings → Agent)
             </label>
             <div className="relative">
               <input
@@ -385,12 +385,12 @@ export function ZedBuilderCopilot({
                   persistSettings(provider, modelId, e.target.value, customBaseUrl);
                 }}
                 placeholder="Paste your key (kept locally in browser)..."
-                className="w-full h-8 rounded-md bg-zinc-900 border border-zinc-700 pl-2.5 pr-8 text-xs font-mono text-zinc-100 focus:outline-none focus:border-amber-400"
+                className="w-full h-8 rounded-md bg-[#e1dde7] border border-[#a59cb0] pl-2.5 pr-8 text-xs font-mono text-[#000000] focus:outline-none focus:border-[#1e3f20]"
               />
               <button
                 type="button"
                 onClick={() => setShowKey((s) => !s)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-[#3a3642] hover:text-[#000000] cursor-pointer"
               >
                 {showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
               </button>
@@ -400,16 +400,16 @@ export function ZedBuilderCopilot({
       )}
 
       {/* Active Target / Scope */}
-      <div className="px-3.5 py-2.5 border-b border-zinc-800 bg-[#141416] space-y-2">
+      <div className="px-3.5 py-2.5 border-b border-[#a59cb0] bg-[#c8c2cf] space-y-2">
         <div className="flex items-center justify-between text-[11px]">
-          <span className="text-zinc-400">Canvas Target:</span>
+          <span className="text-[#3a3642]">Canvas Target:</span>
           {selectedElement ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[10px]">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#c1d3c1] border border-[#5f8261] text-[#142c16] font-mono text-[10px]">
               <MousePointerClick className="w-3 h-3" />
               &lt;{selectedElement.tagName.toLowerCase()}&gt;
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px]">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#d6d1dc] border border-[#a59cb0] text-[#000000] text-[10px]">
               <Layers className="w-3 h-3" />
               Page: /{currentPageSlug}
             </span>
@@ -434,8 +434,8 @@ export function ZedBuilderCopilot({
                 onClick={() => setScope(item.id)}
                 className={`flex items-center justify-center gap-1 py-1.5 rounded text-[10px] font-medium border cursor-pointer transition-colors ${
                   active
-                    ? "bg-amber-500/15 border-amber-400/70 text-amber-200"
-                    : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#1e3f20] border-[#1e3f20] text-[#e1dde7]"
+                    : "bg-[#d6d1dc] border-[#a59cb0] text-[#1f1c24] hover:text-[#000000]"
                 }`}
               >
                 <Icon className="w-3 h-3" />
@@ -449,7 +449,7 @@ export function ZedBuilderCopilot({
       {/* Execution History / Quick Prompts */}
       <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
         {errorMsg && (
-          <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-start gap-2">
+          <div className="p-2.5 rounded-lg bg-[#e8d5d5] border border-[#b45353] text-[#7f1d1d] text-xs flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span className="break-words">{errorMsg}</span>
           </div>
@@ -457,7 +457,7 @@ export function ZedBuilderCopilot({
 
         {logs.length === 0 ? (
           <div className="space-y-2.5">
-            <p className="text-[11px] font-medium text-zinc-400">
+            <p className="text-[11px] font-medium text-[#3a3642]">
               Launch an elite storefront or tweak any single font, button, color, or section:
             </p>
             {QUICK_PROMPTS.map((qp) => (
@@ -469,10 +469,10 @@ export function ZedBuilderCopilot({
                   setScope(qp.scope);
                   setPrompt(qp.prompt);
                 }}
-                className="w-full text-left p-2.5 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 transition-colors cursor-pointer"
+                className="w-full text-left p-2.5 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-[#a59cb0] hover:border-[#5f8261] transition-colors cursor-pointer"
               >
-                <div className="text-[11px] font-semibold text-amber-300 mb-0.5">{qp.label}</div>
-                <div className="text-[11px] text-zinc-400 line-clamp-2 leading-relaxed">
+                <div className="text-[11px] font-semibold text-[#1e3f20] mb-0.5">{qp.label}</div>
+                <div className="text-[11px] text-[#1f1c24] line-clamp-2 leading-relaxed">
                   {qp.prompt}
                 </div>
               </button>
@@ -483,21 +483,21 @@ export function ZedBuilderCopilot({
             {logs.map((entry) => (
               <div
                 key={entry.id}
-                className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 space-y-1.5"
+                className="p-2.5 rounded-lg bg-[#d6d1dc] border border-[#a59cb0] space-y-1.5"
               >
-                <div className="flex items-center justify-between text-[10px] text-zinc-500">
-                  <span className="font-mono text-amber-300">{entry.modelId}</span>
+                <div className="flex items-center justify-between text-[10px] text-[#3a3642]">
+                  <span className="font-mono font-semibold text-[#1e3f20]">{entry.modelId}</span>
                   <span>{entry.timestamp}</span>
                 </div>
-                <p className="text-[11px] text-zinc-300 font-medium line-clamp-2">
+                <p className="text-[11px] text-[#000000] font-medium line-clamp-2">
                   &ldquo;{entry.prompt}&rdquo;
                 </p>
-                <div className="pt-1 border-t border-zinc-800/80 flex items-start gap-1.5 text-[11px] text-emerald-300">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <div className="pt-1 border-t border-[#a59cb0] flex items-start gap-1.5 text-[11px] text-[#142c16]">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1e3f20]" />
                   <div>
-                    <p className="text-zinc-200 leading-relaxed">{entry.explanation}</p>
+                    <p className="text-[#000000] leading-relaxed">{entry.explanation}</p>
                     {(entry.createdProductsCount > 0 || entry.createdCategoriesCount > 0) && (
-                      <p className="text-[10px] text-amber-300 mt-1">
+                      <p className="text-[10px] font-medium text-[#1e3f20] mt-1">
                         Created {entry.createdCategoriesCount} categories &amp;{" "}
                         {entry.createdProductsCount} live products in catalog.
                       </p>
@@ -511,7 +511,7 @@ export function ZedBuilderCopilot({
       </div>
 
       {/* Prompt Composer */}
-      <div className="p-3 border-t border-zinc-800 bg-[#18181b]">
+      <div className="p-3 border-t border-[#a59cb0] bg-[#bbb4c4]">
         <div className="relative">
           <textarea
             value={prompt}
@@ -528,14 +528,14 @@ export function ZedBuilderCopilot({
                 ? `Edit <${selectedElement.tagName.toLowerCase()}> (font, size, colors, layout, code)...`
                 : "Describe your elite store, section, products, or custom code... (Ctrl+Enter)"
             }
-            className="w-full rounded-lg bg-zinc-900 border border-zinc-700 p-2.5 pr-10 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-amber-400 resize-none"
+            className="w-full rounded-lg bg-[#e1dde7] border border-[#a59cb0] p-2.5 pr-10 text-xs text-[#000000] placeholder:text-[#4e4956] focus:outline-none focus:border-[#1e3f20] resize-none"
           />
           <button
             type="button"
             disabled={isGenerating || !prompt.trim()}
             onClick={() => handleRunZed()}
-            title="Run Zed AI (Ctrl+Enter)"
-            className="absolute right-2 bottom-2.5 w-7 h-7 rounded-md bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 flex items-center justify-center hover:opacity-90 disabled:opacity-40 cursor-pointer transition-opacity"
+            title="Run Axes AI (Ctrl+Enter)"
+            className="absolute right-2 bottom-2.5 w-7 h-7 rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] flex items-center justify-center disabled:opacity-40 cursor-pointer transition-colors"
           >
             {isGenerating ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />

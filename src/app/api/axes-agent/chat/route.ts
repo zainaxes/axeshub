@@ -95,10 +95,24 @@ export async function POST(req: Request) {
       notifyIfMinimized: Boolean(body.notifyIfMinimized),
     });
 
+    const persistedSteps = result.thinking
+      ? [
+          {
+            id: crypto.randomUUID(),
+            label: "Thinking",
+            detail: result.thinking,
+            toolName: "__thinking__",
+            status: "done" as const,
+          },
+          ...result.steps,
+        ]
+      : result.steps;
+
     const assistantMsg = await appendAxesMessage(client, storeId, conversationId, {
       role: "assistant",
       content: result.reply,
-      steps: result.steps,
+      thinking: result.thinking,
+      steps: persistedSteps,
       toolCalls: result.toolCalls,
       pendingApproval: result.pendingApproval || null,
       status:

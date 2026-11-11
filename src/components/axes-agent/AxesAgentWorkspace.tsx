@@ -146,6 +146,7 @@ export function AxesAgentWorkspace({
   const [showMentionMenu, setShowMentionMenu] = useState(false);
 
   const [isRunning, setIsRunning] = useState(false);
+  const [expandedThinkingMsgIds, setExpandedThinkingMsgIds] = useState<Record<string, boolean>>({});
   const [expandedStepsMsgIds, setExpandedStepsMsgIds] = useState<Record<string, boolean>>({});
 
   // Voice Dictation & Real-Time Live Interaction
@@ -944,6 +945,32 @@ export function AxesAgentWorkspace({
                   {messages.map((msg) => {
                     const isUser = msg.role === "user";
                     const stepsOpen = Boolean(expandedStepsMsgIds[msg.id]);
+                    const thinkingOpen = Boolean(expandedThinkingMsgIds[msg.id]);
+
+                    const thinkingSteps = (msg.steps || []).filter(
+                      (st) => st.toolName === "__thinking__" && st.detail
+                    );
+                    const actionSteps = (msg.steps || []).filter(
+                      (st) => st.toolName !== "__thinking__"
+                    );
+
+                    const embeddedThoughts: string[] = [];
+                    const cleanAnswer = String(msg.content || "")
+                      .replace(/<(think|thought|reasoning)>([\s\S]*?)<\/\1>/gi, (_, _tag, inner) => {
+                        const t = String(inner || "").trim();
+                        if (t) embeddedThoughts.push(t);
+                        return "";
+                      })
+                      .trim();
+
+                    const thinkingText = [
+                      msg.thinking,
+                      ...thinkingSteps.map((s) => s.detail),
+                      ...embeddedThoughts,
+                    ]
+                      .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+                      .join("\n\n")
+                      .trim();
 
                     return (
                       <div
@@ -968,8 +995,36 @@ export function AxesAgentWorkspace({
                           </div>
                         ) : (
                           <div className="w-full space-y-2.5">
+                            {/* Collapsible Thinking Trace (collapsed by default) */}
+                            {thinkingText && (
+                              <div className="rounded-xl border border-[#a59cb0] bg-[#bbb4c4] overflow-hidden">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedThinkingMsgIds((prev) => ({
+                                      ...prev,
+                                      [msg.id]: !prev[msg.id],
+                                    }))
+                                  }
+                                  className="w-full px-3 py-1.5 flex items-center justify-between text-[11px] font-medium text-[#1f1c24] hover:bg-[#ada4b8] cursor-pointer"
+                                >
+                                  <span>Thought process</span>
+                                  {thinkingOpen ? (
+                                    <ChevronUp className="w-3.5 h-3.5" />
+                                  ) : (
+                                    <ChevronDown className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                                {thinkingOpen && (
+                                  <div className="px-3 pb-2.5 pt-2 text-xs text-[#1f1c24] whitespace-pre-wrap leading-relaxed border-t border-[#a59cb0] bg-[#d6d1dc]/60 max-h-72 overflow-y-auto">
+                                    {thinkingText}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
                             {/* Collapsible Steps Timeline */}
-                            {msg.steps && msg.steps.length > 0 && (
+                            {actionSteps.length > 0 && (
                               <div className="rounded-xl border border-[#a59cb0] bg-[#bbb4c4] overflow-hidden">
                                 <button
                                   type="button"
@@ -984,7 +1039,7 @@ export function AxesAgentWorkspace({
                                   <span className="inline-flex items-center gap-1.5">
                                     <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20]" />
                                     <span>
-                                      {msg.steps.length} step{msg.steps.length > 1 ? "s" : ""} executed
+                                      {actionSteps.length} step{actionSteps.length > 1 ? "s" : ""} executed
                                     </span>
                                   </span>
                                   {stepsOpen ? (
@@ -995,14 +1050,14 @@ export function AxesAgentWorkspace({
                                 </button>
                                 {stepsOpen && (
                                   <div className="px-3 pb-2.5 pt-1 space-y-1.5 border-t border-[#a59cb0]">
-                                    {msg.steps.map((st) => (
+                                    {actionSteps.map((st) => (
                                       <div
                                         key={st.id}
                                         className="flex items-start justify-between gap-2 text-[11px]"
                                       >
                                         <div className="flex items-start gap-1.5 min-w-0">
                                           {st.status === "error" ? (
-                                            <AlertCircle className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                                            <AlertCircle className="w-3.5 h-3.5 text-[#7f1d1d] shrink-0 mt-0.5" />
                                           ) : (
                                             <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20] shrink-0 mt-0.5" />
                                           )}
@@ -1027,10 +1082,12 @@ export function AxesAgentWorkspace({
                               </div>
                             )}
 
-                            {/* Assistant Markdown-style Content */}
-                            <div className="text-sm text-[#000000] leading-relaxed whitespace-pre-wrap px-1">
-                              {msg.content}
-                            </div>
+                            {/* Final Assistant Answer */}
+                            {cleanAnswer && (
+                              <div className="text-sm text-[#000000] leading-relaxed whitespace-pre-wrap px-1">
+                                {cleanAnswer}
+                              </div>
+                            )}
 
                             {/* Interactive Review / Permission Gate Card */}
                             {msg.pendingApproval && (

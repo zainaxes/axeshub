@@ -67,6 +67,7 @@ export interface RunAxesAgentInput {
 export interface RunAxesAgentResult {
   status: "done" | "waiting_approval" | "error";
   reply: string;
+  thinking?: string;
   steps: AxesAgentStep[];
   toolCalls: Array<{
     name: string;
@@ -366,6 +367,22 @@ async function executeSingleTool(
   return { result, builderPatch };
 }
 
+function splitEmbeddedThinking(raw: string): { text: string; thinking: string } {
+  if (!raw) return { text: "", thinking: "" };
+  const extracted: string[] = [];
+  const cleaned = raw
+    .replace(/<(think|thought|reasoning)>([\s\S]*?)<\/\1>/gi, (_, _tag, inner) => {
+      const trimmed = String(inner || "").trim();
+      if (trimmed) extracted.push(trimmed);
+      return "";
+    })
+    .trim();
+  return {
+    text: cleaned,
+    thinking: extracted.join("\n\n"),
+  };
+}
+
 async function callModelTurn(params: {
   providerId: AxesAgentProviderId;
   apiKey: string;
@@ -378,6 +395,7 @@ async function callModelTurn(params: {
   tools: Array<{ fnName: string; description: string; parameters: any }>;
 }): Promise<{
   text: string;
+  thinking: string;
   toolCalls: Array<{ id: string; name: string; args: Record<string, any> }>;
   rawAssistantMessage?: any;
 }> {
@@ -420,10 +438,17 @@ async function callModelTurn(params: {
 
     const parts: any[] = data?.candidates?.[0]?.content?.parts || [];
     const textParts: string[] = [];
+    const thinkingParts: string[] = [];
     const toolCalls: Array<{ id: string; name: string; args: Record<string, any> }> = [];
 
     for (const part of parts) {
-      if (part.text) textParts.push(part.text);
+      if (part.thought && part.text) {
+        thinkingParts.push(part.text);
+      } else if (part.text) {
+        const split = splitEmbeddedThinking(part.text);
+        if (split.thinking) thinkingParts.push(split.thinking);
+        if (split.text) textParts.push(split.text);
+      }
       if (part.functionCall) {
         toolCalls.push({
           id: crypto.randomUUID(),
@@ -435,6 +460,7 @@ async function callModelTurn(params: {
 
     return {
       text: textParts.join("\n").trim(),
+      thinking: thinkingParts.join("\n\n").trim(),
       toolCalls,
       rawAssistantMessage: { role: "model", parts },
     };
@@ -473,10 +499,17 @@ async function callModelTurn(params: {
     const data = await res.json();
     const contentBlocks: any[] = data?.content || [];
     const textParts: string[] = [];
+    const thinkingParts: string[] = [];
     const toolCalls: Array<{ id: string; name: string; args: Record<string, any> }> = [];
 
     for (const block of contentBlocks) {
-      if (block.type === "text") textParts.push(block.text);
+      if (block.type === "thinking" && block.thinking) {
+        thinkingParts.push(String(block.thinking));
+      } else if (block.type === "text" && block.text) {
+        const split = splitEmbeddedThinking(String(block.text));
+        if (split.thinking) thinkingParts.push(split.thinking);
+        if (split.text) textParts.push(split.text);
+      }
       if (block.type === "tool_use") {
         toolCalls.push({
           id: block.id,
@@ -488,6 +521,7 @@ async function callModelTurn(params: {
 
     return {
       text: textParts.join("\n").trim(),
+      thinking: thinkingParts.join("\n\n").trim(),
       toolCalls,
       rawAssistantMessage: { role: "assistant", content: contentBlocks },
     };
@@ -551,8 +585,14 @@ async function callModelTurn(params: {
       })
     : [];
 
+  const split = splitEmbeddedThinking(String(choice.content || ""));
+  const reasoningExtras = [choice.reasoning_content, choice.reasoning, split.thinking]
+    .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+    .map((v) => v.trim());
+
   return {
-    text: String(choice.content || "").trim(),
+    text: split.text,
+    thinking: reasoningExtras.join("\n\n").trim(),
     toolCalls,
     rawAssistantMessage: choice,
   };
@@ -789,6 +829,7 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
 
   const maxIterations = mode === "turbo" ? 8 : 5;
   let finalReply = "";
+  const collectedThinking: string[] = [];
 
   try {
     for (let iter = 0; iter < maxIterations; iter++) {
@@ -804,9 +845,18 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
         tools: toolsForModel,
       });
 
+      if (turn.thinking) {
+        collectedThinking.push(turn.thinking);
+      }
+
       if (turn.toolCalls.length === 0) {
         finalReply = turn.text;
         break;
+      }
+
+      // Intermediate narration before tool execution stays collapsed under thinking
+      if (turn.text) {
+        collectedThinking.push(turn.text);
       }
 
       // Check mode permission gates before executing mutating tool calls
@@ -832,9 +882,8 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
 
         return {
           status: "waiting_approval",
-          reply:
-            (turn.text ? `${turn.text}\n\n` : "") +
-            `**Permission requested (${mode.toUpperCase()} mode):**\n${previewLines}`,
+          reply: `**Permission requested (${mode.toUpperCase()} mode):**\n${previewLines}`,
+          thinking: collectedThinking.join("\n\n").trim() || undefined,
           steps: [
             ...steps,
             ...mutatingCalls.map((tc) => ({
@@ -935,9 +984,12 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
       }).catch(() => {});
     }
 
+    const combinedThinking = collectedThinking.join("\n\n").trim() || undefined;
+
     return {
       status: "done",
       reply: finalReply,
+      thinking: combinedThinking,
       steps,
       toolCalls: executedToolsLog,
       builderPatch: mergedBuilderPatch,

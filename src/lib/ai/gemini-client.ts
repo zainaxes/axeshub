@@ -117,8 +117,8 @@ export async function fetchGeminiWithResilience<T = GeminiGenerateContentRespons
   }
 
   const now = Date.now();
-  const perRequestTimeoutMs = params.perRequestTimeoutMs ?? 12000;
-  const totalBudgetMs = params.totalBudgetMs ?? 24000;
+  const perRequestTimeoutMs = params.perRequestTimeoutMs ?? 8000;
+  const totalBudgetMs = params.totalBudgetMs ?? 20000;
   const deadline = now + totalBudgetMs;
 
   const extraFallbacks = (params.fallbackModels || [])
@@ -134,7 +134,11 @@ export async function fetchGeminiWithResilience<T = GeminiGenerateContentRespons
   const healthyCandidates = rawUnique.filter((m) => (unhealthyModelUntil.get(m) ?? 0) <= now);
   const candidates = healthyCandidates.length > 0 ? healthyCandidates : rawUnique;
 
-  const maxAttempts = Math.max(1, params.maxRetriesPerModel ?? 2);
+  // Fail over immediately on 503/429 when fallback models are available instead of waiting on a congested model
+  const maxAttempts = Math.max(
+    1,
+    params.maxRetriesPerModel ?? (candidates.length > 1 ? 1 : 2)
+  );
   let lastStatus = 503;
   let lastErrorText = "Gemini service temporarily unavailable.";
 

@@ -496,22 +496,22 @@ export function GrapesStudio({
       : `/s/${storeSlug}/pages/${currentSlug}`;
 
   return (
-    <div className="axes-gjs-studio flex flex-col h-screen w-full bg-[#0e0e10] text-zinc-100 overflow-hidden">
+    <div className="axes-gjs-studio flex flex-col h-screen w-full bg-[#c8c2cf] text-[#000000] overflow-hidden">
       {/* Top Studio Bar */}
-      <header className="h-12 shrink-0 border-b border-zinc-800 bg-[#141416] px-3 flex items-center justify-between gap-3">
+      <header className="h-12 shrink-0 border-b border-[#a59cb0] bg-[#bbb4c4] px-3 flex items-center justify-between gap-3">
         {/* Left: Back + Store + Page Switcher */}
         <div className="flex items-center gap-2.5 min-w-0">
           <Link
             href={backHref}
-            className="h-8 px-2.5 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 inline-flex items-center gap-1.5 shrink-0"
+            className="h-8 px-2.5 rounded-md bg-[#d6d1dc] hover:bg-[#e1dde7] border border-[#968da3] text-xs text-[#000000] inline-flex items-center gap-1.5 shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Dashboard</span>
           </Link>
 
-          <div className="h-4 w-px bg-zinc-800" />
+          <div className="h-4 w-px bg-[#968da3]" />
 
-          <span className="text-xs font-semibold text-zinc-200 truncate max-w-[140px] hidden md:inline">
+          <span className="text-xs font-semibold text-[#000000] truncate max-w-[140px] hidden md:inline">
             {storeName}
           </span>
 
@@ -522,7 +522,7 @@ export function GrapesStudio({
                 loadPageData(e.target.value, editorRef.current);
               }
             }}
-            className="h-8 rounded-md bg-zinc-900 border border-zinc-700 px-2.5 text-xs text-zinc-100 focus:outline-none focus:border-amber-400"
+            className="h-8 rounded-md bg-[#e1dde7] border border-[#968da3] px-2.5 text-xs text-[#000000] focus:outline-none focus:border-[#1e3f20]"
           >
             {pages.map((p) => (
               <option key={p.pageSlug} value={p.pageSlug}>
@@ -535,7 +535,7 @@ export function GrapesStudio({
             type="button"
             onClick={() => setNewPageModalOpen(true)}
             title="Create new page"
-            className="h-8 px-2 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 inline-flex items-center gap-1 cursor-pointer"
+            className="h-8 px-2 rounded-md bg-[#d6d1dc] hover:bg-[#e1dde7] border border-[#968da3] text-xs text-[#000000] inline-flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span className="hidden lg:inline">New Page</span>
@@ -543,7 +543,7 @@ export function GrapesStudio({
         </div>
 
         {/* Center: Devices & Canvas Tools */}
-        <div className="flex items-center gap-1 bg-zinc-900 p-1 rounded-lg border border-zinc-800">
+        <div className="flex items-center gap-1 bg-[#d6d1dc] p-1 rounded-lg border border-[#968da3]">
           {(
             [
               { id: "Desktop", icon: Monitor },
@@ -560,8 +560,8 @@ export function GrapesStudio({
                 title={d.id}
                 className={`p-1.5 rounded cursor-pointer transition-colors ${
                   device === d.id
-                    ? "bg-zinc-700 text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#1e3f20] text-[#e1dde7]"
+                    : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#c8c2cf]"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -569,13 +569,13 @@ export function GrapesStudio({
             );
           })}
 
-          <div className="w-px h-4 bg-zinc-800 mx-1" />
+          <div className="w-px h-4 bg-[#968da3] mx-1" />
 
           <button
             type="button"
             onClick={() => editorRef.current?.UndoManager.undo()}
             title="Undo"
-            className="p-1.5 rounded text-zinc-400 hover:text-zinc-200 cursor-pointer"
+            className="p-1.5 rounded text-[#1f1c24] hover:text-[#000000] cursor-pointer"
           >
             <Undo2 className="w-3.5 h-3.5" />
           </button>
@@ -583,7 +583,7 @@ export function GrapesStudio({
             type="button"
             onClick={() => editorRef.current?.UndoManager.redo()}
             title="Redo"
-            className="p-1.5 rounded text-zinc-400 hover:text-zinc-200 cursor-pointer"
+            className="p-1.5 rounded text-[#1f1c24] hover:text-[#000000] cursor-pointer"
           >
             <Redo2 className="w-3.5 h-3.5" />
           </button>
@@ -592,7 +592,7 @@ export function GrapesStudio({
             onClick={handleToggleOutlines}
             title="Toggle element outlines"
             className={`p-1.5 rounded cursor-pointer ${
-              showOutlines ? "text-amber-400 bg-amber-500/10" : "text-zinc-400 hover:text-zinc-200"
+              showOutlines ? "text-[#1e3f20] bg-[#c1d3c1]" : "text-[#1f1c24] hover:text-[#000000]"
             }`}
           >
             <SquareDashedBottom className="w-3.5 h-3.5" />
@@ -601,9 +601,9 @@ export function GrapesStudio({
             type="button"
             onClick={handleOpenCodeEditor}
             title="Edit Raw HTML & CSS"
-            className="px-2 py-1 rounded text-xs text-zinc-300 hover:bg-zinc-800 inline-flex items-center gap-1 cursor-pointer"
+            className="px-2 py-1 rounded text-xs text-[#000000] hover:bg-[#c8c2cf] inline-flex items-center gap-1 cursor-pointer"
           >
-            <Code2 className="w-3.5 h-3.5 text-sky-400" />
+            <Code2 className="w-3.5 h-3.5 text-[#1e3f20]" />
             <span className="hidden md:inline">Code</span>
           </button>
           <button
@@ -621,7 +621,7 @@ export function GrapesStudio({
               }
             }}
             title="Clear canvas"
-            className="p-1.5 rounded text-zinc-400 hover:text-red-400 cursor-pointer"
+            className="p-1.5 rounded text-[#1f1c24] hover:text-[#7f1d1d] cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -630,7 +630,7 @@ export function GrapesStudio({
         {/* Right: Axes Agent + Save + Publish + Live Link */}
         <div className="flex items-center gap-2 shrink-0">
           {toastMsg && (
-            <span className="hidden xl:inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <span className="hidden xl:inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
               <Check className="w-3 h-3" />
               {toastMsg}
             </span>
@@ -641,8 +641,8 @@ export function GrapesStudio({
             onClick={() => setAgentOpen((o) => !o)}
             className={`h-8 px-2.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 border cursor-pointer transition-colors ${
               agentOpen
-                ? "bg-[#c8c2cf] border-[#c8c2cf] text-[#101214]"
-                : "bg-zinc-900 border-zinc-700 text-zinc-200 hover:bg-zinc-800"
+                ? "bg-[#1e3f20] border-[#1e3f20] text-[#e1dde7]"
+                : "bg-[#d6d1dc] border-[#968da3] text-[#000000] hover:bg-[#c1d3c1] hover:border-[#87a987]"
             }`}
           >
             <Terminal className="w-3.5 h-3.5" />
@@ -653,7 +653,7 @@ export function GrapesStudio({
             type="button"
             onClick={handleSaveDraft}
             disabled={isSaving}
-            className="h-8 px-3 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-100 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-8 px-3 rounded-md bg-[#d6d1dc] hover:bg-[#e1dde7] border border-[#968da3] text-xs font-medium text-[#000000] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save</span>
@@ -663,7 +663,7 @@ export function GrapesStudio({
             type="button"
             onClick={handlePublish}
             disabled={isPublishing}
-            className="h-8 px-3.5 rounded-md bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-8 px-3.5 rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {isPublishing ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -678,7 +678,7 @@ export function GrapesStudio({
             target="_blank"
             rel="noopener noreferrer"
             title="Open live page"
-            className="h-8 w-8 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 inline-flex items-center justify-center"
+            className="h-8 w-8 rounded-md bg-[#d6d1dc] hover:bg-[#e1dde7] border border-[#968da3] text-[#000000] inline-flex items-center justify-center"
           >
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
@@ -688,15 +688,15 @@ export function GrapesStudio({
       {/* Main 3-Pane Studio */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Left Sidebar: Blocks & Layers */}
-        <aside className="w-60 shrink-0 border-r border-zinc-800 bg-[#141416] flex flex-col min-h-0">
-          <div className="grid grid-cols-2 border-b border-zinc-800 bg-[#18181b] shrink-0">
+        <aside className="w-60 shrink-0 border-r border-[#a59cb0] bg-[#bbb4c4] flex flex-col min-h-0">
+          <div className="grid grid-cols-2 border-b border-[#a59cb0] bg-[#c8c2cf] shrink-0">
             <button
               type="button"
               onClick={() => setLeftTab("blocks")}
               className={`h-9 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer border-b-2 ${
                 leftTab === "blocks"
-                  ? "border-amber-400 text-white"
-                  : "border-transparent text-zinc-400 hover:text-zinc-200"
+                  ? "border-[#1e3f20] text-[#000000] bg-[#d6d1dc]"
+                  : "border-transparent text-[#3d3745] hover:text-[#000000]"
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -707,8 +707,8 @@ export function GrapesStudio({
               onClick={() => setLeftTab("layers")}
               className={`h-9 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer border-b-2 ${
                 leftTab === "layers"
-                  ? "border-amber-400 text-white"
-                  : "border-transparent text-zinc-400 hover:text-zinc-200"
+                  ? "border-[#1e3f20] text-[#000000] bg-[#d6d1dc]"
+                  : "border-transparent text-[#3d3745] hover:text-[#000000]"
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -728,10 +728,10 @@ export function GrapesStudio({
         </aside>
 
         {/* Center Canvas */}
-        <main className="flex-1 relative bg-[#1f1f23] min-w-0 min-h-0">
+        <main className="flex-1 relative bg-[#c8c2cf] min-w-0 min-h-0">
           {isLoadingPage && (
-            <div className="absolute inset-0 z-20 bg-[#141416]/80 backdrop-blur-sm flex items-center justify-center gap-2 text-xs text-zinc-300">
-              <Loader2 className="w-4 h-4 animate-spin text-amber-400" />
+            <div className="absolute inset-0 z-20 bg-[#c8c2cf]/85 backdrop-blur-sm flex items-center justify-center gap-2 text-xs text-[#000000]">
+              <Loader2 className="w-4 h-4 animate-spin text-[#1e3f20]" />
               Loading studio canvas...
             </div>
           )}
@@ -739,15 +739,15 @@ export function GrapesStudio({
         </main>
 
         {/* Right Sidebar: Styles + Properties (clean manual workspace) */}
-        <aside className="w-80 shrink-0 border-l border-zinc-800 bg-[#141416] flex flex-col min-h-0">
-          <div className="grid grid-cols-2 border-b border-zinc-800 bg-[#18181b] shrink-0">
+        <aside className="w-80 shrink-0 border-l border-[#a59cb0] bg-[#bbb4c4] flex flex-col min-h-0">
+          <div className="grid grid-cols-2 border-b border-[#a59cb0] bg-[#c8c2cf] shrink-0">
             <button
               type="button"
               onClick={() => setRightTab("styles")}
               className={`h-9 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer border-b-2 ${
                 rightTab === "styles"
-                  ? "border-[#c8c2cf] text-white"
-                  : "border-transparent text-zinc-400 hover:text-zinc-200"
+                  ? "border-[#1e3f20] text-[#000000] bg-[#d6d1dc]"
+                  : "border-transparent text-[#3d3745] hover:text-[#000000]"
               }`}
             >
               <Sliders className="w-3.5 h-3.5" />
@@ -758,8 +758,8 @@ export function GrapesStudio({
               onClick={() => setRightTab("traits")}
               className={`h-9 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer border-b-2 ${
                 rightTab === "traits"
-                  ? "border-[#c8c2cf] text-white"
-                  : "border-transparent text-zinc-400 hover:text-zinc-200"
+                  ? "border-[#1e3f20] text-[#000000] bg-[#d6d1dc]"
+                  : "border-transparent text-[#3d3745] hover:text-[#000000]"
               }`}
             >
               <Settings2 className="w-3.5 h-3.5" />
@@ -784,8 +784,8 @@ export function GrapesStudio({
           <div
             className={
               agentExpanded
-                ? "fixed inset-4 z-50 rounded-2xl border border-black/15 bg-white shadow-2xl overflow-hidden"
-                : "w-[420px] shrink-0 border-l border-zinc-800 bg-white flex flex-col min-h-0"
+                ? "fixed inset-4 z-50 rounded-2xl border border-[#968da3] bg-[#d6d1dc] shadow-2xl overflow-hidden"
+                : "w-[420px] shrink-0 border-l border-[#a59cb0] bg-[#d6d1dc] flex flex-col min-h-0"
             }
           >
             <AxesAgentWorkspace
@@ -812,57 +812,57 @@ export function GrapesStudio({
 
       {/* Raw HTML / CSS Code Modal */}
       {codeModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-5xl h-[82vh] bg-[#141416] border border-zinc-800 rounded-xl flex flex-col overflow-hidden shadow-2xl">
-            <div className="px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-5xl h-[82vh] bg-[#d6d1dc] border border-[#968da3] rounded-xl flex flex-col overflow-hidden shadow-2xl text-[#000000]">
+            <div className="px-4 py-3 border-b border-[#a59cb0] bg-[#bbb4c4] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-sky-400" />
+                <Code2 className="w-4 h-4 text-[#1e3f20]" />
                 <h3 className="text-sm font-semibold">Custom HTML &amp; CSS Inspector</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setCodeModalOpen(false)}
-                className="p-1 text-zinc-400 hover:text-white cursor-pointer"
+                className="p-1 text-[#3d3745] hover:text-[#000000] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="flex-1 grid md:grid-cols-2 gap-0 min-h-0">
-              <div className="flex flex-col border-r border-zinc-800 min-h-0">
-                <div className="px-3 py-1.5 bg-zinc-900 border-b border-zinc-800 text-[11px] font-mono text-zinc-400">
+              <div className="flex flex-col border-r border-[#a59cb0] min-h-0">
+                <div className="px-3 py-1.5 bg-[#bbb4c4] border-b border-[#a59cb0] text-[11px] font-mono text-[#1f1c24]">
                   HTML Markup
                 </div>
                 <textarea
                   value={rawHtml}
                   onChange={(e) => setRawHtml(e.target.value)}
                   spellCheck={false}
-                  className="flex-1 w-full bg-[#0c0c0e] p-3 font-mono text-xs text-emerald-200 focus:outline-none resize-none"
+                  className="flex-1 w-full bg-[#e1dde7] p-3 font-mono text-xs text-[#000000] focus:outline-none resize-none"
                 />
               </div>
               <div className="flex flex-col min-h-0">
-                <div className="px-3 py-1.5 bg-zinc-900 border-b border-zinc-800 text-[11px] font-mono text-zinc-400">
+                <div className="px-3 py-1.5 bg-[#bbb4c4] border-b border-[#a59cb0] text-[11px] font-mono text-[#1f1c24]">
                   CSS Stylesheet
                 </div>
                 <textarea
                   value={rawCss}
                   onChange={(e) => setRawCss(e.target.value)}
                   spellCheck={false}
-                  className="flex-1 w-full bg-[#0c0c0e] p-3 font-mono text-xs text-sky-200 focus:outline-none resize-none"
+                  className="flex-1 w-full bg-[#e1dde7] p-3 font-mono text-xs text-[#1e3f20] focus:outline-none resize-none"
                 />
               </div>
             </div>
-            <div className="px-4 py-3 border-t border-zinc-800 flex items-center justify-end gap-2 bg-[#18181b]">
+            <div className="px-4 py-3 border-t border-[#a59cb0] flex items-center justify-end gap-2 bg-[#bbb4c4]">
               <button
                 type="button"
                 onClick={() => setCodeModalOpen(false)}
-                className="h-8 px-3 rounded-md bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 cursor-pointer"
+                className="h-8 px-3 rounded-md bg-[#d6d1dc] hover:bg-[#c8c2cf] border border-[#968da3] text-xs text-[#000000] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleApplyRawCode}
-                className="h-8 px-4 rounded-md bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-semibold cursor-pointer"
+                className="h-8 px-4 rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-semibold cursor-pointer"
               >
                 Apply Code to Canvas
               </button>
@@ -873,23 +873,23 @@ export function GrapesStudio({
 
       {/* New Page Modal */}
       {newPageModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleCreatePage}
-            className="w-full max-w-sm bg-[#141416] border border-zinc-800 rounded-xl p-5 space-y-4 shadow-2xl"
+            className="w-full max-w-sm bg-[#d6d1dc] border border-[#968da3] rounded-xl p-5 space-y-4 shadow-2xl text-[#000000]"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold">Create Store Page</h3>
               <button
                 type="button"
                 onClick={() => setNewPageModalOpen(false)}
-                className="text-zinc-400 hover:text-white cursor-pointer"
+                className="text-[#3d3745] hover:text-[#000000] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div>
-              <label className="block text-xs text-zinc-400 mb-1.5">
+              <label className="block text-xs text-[#1f1c24] mb-1.5">
                 Page Title (e.g. Lookbook, About Us, VIP Drop)
               </label>
               <input
@@ -899,20 +899,20 @@ export function GrapesStudio({
                 value={newPageName}
                 onChange={(e) => setNewPageName(e.target.value)}
                 placeholder="Summer Lookbook"
-                className="w-full h-9 rounded-md bg-zinc-900 border border-zinc-700 px-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                className="w-full h-9 rounded-md bg-[#e1dde7] border border-[#968da3] px-3 text-sm text-[#000000] focus:outline-none focus:border-[#1e3f20]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setNewPageModalOpen(false)}
-                className="h-8 px-3 rounded-md bg-zinc-800 text-xs text-zinc-200 cursor-pointer"
+                className="h-8 px-3 rounded-md bg-[#bbb4c4] hover:bg-[#ada4b8] text-xs text-[#000000] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="h-8 px-4 rounded-md bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-semibold cursor-pointer"
+                className="h-8 px-4 rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-semibold cursor-pointer"
               >
                 Create &amp; Edit
               </button>
