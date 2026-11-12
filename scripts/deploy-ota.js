@@ -91,14 +91,14 @@ async function upload(key, contentBuffer, contentType) {
 
 async function run() {
   const apkCandidatePaths = [
+    process.env.APK_PATH,
     path.resolve(process.cwd(), '../zainaxes-android-app/android/app/build/outputs/apk/debug/app-debug.apk'),
     path.resolve(process.cwd(), '../zainaxes-android-app/android/app/build/outputs/apk/release/app-release-unsigned.apk'),
     path.resolve(process.cwd(), '../zainaxes-android-app/android/app/build/outputs/apk/release/app-release.apk'),
-    path.resolve('E:/Projects/Apps/zainaxes-android-app/android/app/build/outputs/apk/debug/app-debug.apk'),
     path.resolve(process.cwd(), '../legacy/zainaxes-engine-manager.apk'),
-    path.resolve('E:/Projects/legacy/zainaxes-engine-manager.apk'),
-    path.resolve(process.cwd(), '../legacy/app/build/outputs/apk/release/app-release.apk')
-  ];
+    path.resolve(process.cwd(), '../legacy/app/build/outputs/apk/release/app-release.apk'),
+    path.resolve(process.cwd(), './android/app/build/outputs/apk/release/app-release.apk')
+  ].filter(Boolean);
 
   const apkPath = apkCandidatePaths.find(p => fs.existsSync(p));
   if (!apkPath) {
