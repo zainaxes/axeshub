@@ -101,27 +101,9 @@ export async function proxy(request: NextRequest) {
     return rewriteResponse;
   }
 
-  // ─── ENGINE ROUTE GUARD (Production only) ────────────────────────────────────
-  // Block internal platform-facing routes from unauthenticated public visitors on main domain.
-  // Storefront routes (/s/...) are always public and accessible.
-  const engineRoutes = [
-    "/login",
-    "/create-store",
-    "/dashboard",
-    "/builder",
-  ];
-  const isEngineRoute = engineRoutes.some(
-    (r) => pathname === r || pathname.startsWith(r)
-  );
-
-  if (!isLocalDev && isEngineRoute && !pathname.startsWith("/s/")) {
-    // If not local dev and visiting private admin tools, verify session
-    if (!user && (pathname.startsWith("/dashboard") || pathname.startsWith("/builder"))) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/login";
-      return NextResponse.redirect(url);
-    }
-  }
+  // ─── ENGINE ROUTE GUARD ───────────────────────────────────────────────────────
+  // /login and /create-store are publicly accessible to all visitors.
+  // Only /dashboard and /builder require authentication.
 
   // Redirect unauthenticated users away from dashboard and builder (applies in dev and prod)
   if (!user && (pathname.startsWith("/dashboard") || pathname.startsWith("/builder"))) {
