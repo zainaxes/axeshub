@@ -1,0 +1,81 @@
+Implement the new agent runtime described in
+docs/agent/NEW_SYSTEM_ARCHITECTURE.md.
+
+Build it as an independent, modular subsystem.
+
+CORE COMPONENTS:
+
+1. Agent Orchestrator
+2. Model Provider Adapter
+3. Tool Registry
+4. Task Planner
+5. Context Manager
+6. Memory Manager
+7. Permission Engine
+8. Execution Engine
+9. Approval Manager
+10. Event and Streaming Manager
+11. Persistent Task Manager
+12. Trace and Audit Manager
+13. Recovery and Retry Manager
+14. Usage and Cost Manager
+
+AGENT EXECUTION LIFECYCLE:
+
+User request
+-> Understand intent
+-> Retrieve relevant store context
+-> Identify required capabilities
+-> Build an execution plan
+-> Validate permissions
+-> Execute tools
+-> Inspect tool results
+-> Adjust plan when necessary
+-> Verify completed work
+-> Return actual results.
+
+REQUIREMENTS:
+
+The agent must support:
+- Long-running tasks.
+- Multi-step tasks.
+- Tool calling.
+- Streaming responses.
+- Cancellation.
+- Task resumption.
+- Persistent execution state.
+- Configurable execution limits.
+- Configurable API spending limits.
+- Error recovery.
+- Idempotent actions.
+- Structured task events.
+- Human approval checkpoints.
+
+Do not implement unlimited autonomous loops.
+
+Every execution must have:
+- Run ID.
+- Store ID.
+- User ID.
+- Selected model.
+- Provider.
+- Execution status.
+- Tool call history.
+- Usage metrics.
+- Start and completion timestamps.
+
+Never allow model-generated SQL to bypass
+the application's authorization and business logic.
+
+All store operations must pass through authorized
+server-side service functions.
+
+Implement typed interfaces and validation.
+
+Do not create fake providers, fake tool calls or mock
+successful backend operations.
+
+Use the existing project's framework and conventions
+where appropriate.
+
+Create real tests for every core subsystem.

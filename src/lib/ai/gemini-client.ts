@@ -125,10 +125,8 @@ export async function fetchGeminiWithResilience<T = GeminiGenerateContentRespons
     .map(normalizeModelId)
     .filter((id) => id && isSuitableChatFallback(id));
 
-  // Cap candidate list tightly so requests never stall iterating dozens of models
-  const rawUnique = Array.from(
-    new Set([primary, ...DEFAULT_CHAT_FALLBACKS, ...extraFallbacks])
-  ).slice(0, 6);
+  // Strict model selection by default: never silently consume another model's quota unless explicit fallbackModels provided
+  const rawUnique = Array.from(new Set([primary, ...extraFallbacks])).slice(0, 4);
 
   // Move models currently flagged unhealthy to the back (or skip if healthy alternatives exist)
   const healthyCandidates = rawUnique.filter((m) => (unhealthyModelUntil.get(m) ?? 0) <= now);

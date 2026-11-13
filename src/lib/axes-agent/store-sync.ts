@@ -1,5 +1,12 @@
 import { slugify } from "@/lib/slugify";
 import {
+  AgentCredentialVault,
+  decryptSecret,
+  encryptSecret,
+  isEncryptedSecret,
+  maskApiKey,
+} from "@/lib/agent/security/vault";
+import {
   DEFAULT_AXES_AGENT_SETTINGS,
   type AxesAgentAutomation,
   type AxesAgentConversation,
@@ -124,22 +131,46 @@ export async function getAxesAgentSettings(
     tc.metafields_config?.zed_config ||
     {};
 
-  const apiKey = typeof stored.apiKey === "string" ? stored.apiKey.trim() : "";
   const providerId: AxesAgentProviderId =
     stored.providerId && stored.providerId !== "local"
       ? stored.providerId
-      : apiKey
-        ? "gemini"
-        : DEFAULT_AXES_AGENT_SETTINGS.providerId;
+      : DEFAULT_AXES_AGENT_SETTINGS.providerId;
 
+  const vault = new AgentCredentialVault(client);
+  const vaultSummaries = await vault.listSummaries(storeId).catch(() => []);
+  const vaultMatch = vaultSummaries.find((s) => s.providerId === providerId);
+
+  let legacyHint: string | undefined;
+  let hasLegacyKey = false;
+  const legacyRaw =
+    typeof stored.providerKeys?.[providerId] === "string"
+      ? stored.providerKeys[providerId]
+      : typeof stored.apiKey === "string"
+        ? stored.apiKey
+        : "";
+
+  if (legacyRaw.trim()) {
+    try {
+      const plain = decryptSecret(legacyRaw.trim());
+      if (plain) {
+        hasLegacyKey = true;
+        legacyHint = maskApiKey(plain);
+      }
+    } catch {
+      hasLegacyKey = false;
+    }
+  }
+
+  const hasKeyConfigured = Boolean(vaultMatch?.hasKeyConfigured || hasLegacyKey);
+  const maskedKey = vaultMatch?.keyHint || legacyHint;
   const modelId = typeof stored.modelId === "string" ? stored.modelId.trim() : "";
 
   return {
-    keySource: apiKey ? "byok" : stored.keySource === "platform" ? "platform" : "byok",
+    keySource: hasKeyConfigured ? "byok" : stored.keySource === "platform" ? "platform" : "byok",
     providerId,
-    hasKeyConfigured: Boolean(apiKey),
-    maskedKey: maskKey(apiKey),
-    customBaseUrl: stored.customBaseUrl || "",
+    hasKeyConfigured,
+    maskedKey,
+    customBaseUrl: vaultMatch?.customBaseUrl || stored.customBaseUrl || "",
     modelId,
     availableModels: Array.isArray(stored.availableModels) ? stored.availableModels : [],
     reasoningLevel: stored.reasoningLevel || DEFAULT_AXES_AGENT_SETTINGS.reasoningLevel,
@@ -160,8 +191,8 @@ export async function getAxesAgentSettings(
 }
 
 /**
- * Server-only raw key resolution (BYOK first; platform env hook supported on backend).
- * Per merchant startup policy, BYOK is the active key source unless platform mode is explicitly enabled.
+ * Server-only raw key resolution (encrypted Vault first, encrypted theme_config fallback, optional platform env).
+ * Never silently downgrades providerId to "local" when an external provider is selected.
  */
 export async function resolveAxesAgentRuntimeCredentials(
   client: any,
@@ -180,18 +211,39 @@ export async function resolveAxesAgentRuntimeCredentials(
   const stored = tc.axes_agent_config || tc.zed_config || {};
   const settings = await getAxesAgentSettings(client, storeId);
 
-  const providerId = overrideProvider || settings.providerId || "gemini";
-  const savedByokMap =
-    typeof stored.providerKeys === "object" && stored.providerKeys !== null
-      ? (stored.providerKeys as Record<string, string>)
-      : {};
+  const providerId: AxesAgentProviderId =
+    overrideProvider && overrideProvider !== "local"
+      ? overrideProvider
+      : settings.providerId !== "local"
+        ? settings.providerId
+        : "gemini";
+
+  const vault = new AgentCredentialVault(client);
+  const vaultSecret = await vault.resolveSecret(storeId, providerId).catch(() => null);
 
   let apiKey = (overrideApiKey || "").trim();
+  let customBaseUrl = vaultSecret?.customBaseUrl || settings.customBaseUrl;
+
+  if (!apiKey && vaultSecret?.apiKey) {
+    apiKey = vaultSecret.apiKey;
+  }
+
   if (!apiKey) {
-    if (savedByokMap[providerId]) {
-      apiKey = String(savedByokMap[providerId]).trim();
-    } else if (stored.apiKey && (!stored.providerId || stored.providerId === providerId)) {
-      apiKey = String(stored.apiKey).trim();
+    const savedByokMap =
+      typeof stored.providerKeys === "object" && stored.providerKeys !== null
+        ? (stored.providerKeys as Record<string, string>)
+        : {};
+    const candidate = savedByokMap[providerId]
+      ? String(savedByokMap[providerId]).trim()
+      : stored.apiKey && (!stored.providerId || stored.providerId === providerId)
+        ? String(stored.apiKey).trim()
+        : "";
+    if (candidate) {
+      try {
+        apiKey = decryptSecret(candidate);
+      } catch {
+        apiKey = "";
+      }
     }
   }
 
@@ -200,7 +252,7 @@ export async function resolveAxesAgentRuntimeCredentials(
       providerId,
       apiKey,
       modelId: settings.modelId,
-      customBaseUrl: settings.customBaseUrl,
+      customBaseUrl,
       keySource: "byok",
       settings,
     };
@@ -208,24 +260,25 @@ export async function resolveAxesAgentRuntimeCredentials(
 
   // Platform-key backend hook (disabled unless explicitly configured and enabled)
   const allowPlatformFallback = process.env.AXES_AGENT_ENABLE_PLATFORM_KEY === "true";
-  const platformGeminiKey = process.env.AXES_PLATFORM_GEMINI_API_KEY || process.env.GEMINI_API_KEY || "";
+  const platformGeminiKey =
+    process.env.AXES_PLATFORM_GEMINI_API_KEY || process.env.GEMINI_API_KEY || "";
   if (allowPlatformFallback && providerId === "gemini" && platformGeminiKey) {
     return {
       providerId: "gemini",
       apiKey: platformGeminiKey,
       modelId: settings.modelId,
-      customBaseUrl: settings.customBaseUrl,
+      customBaseUrl,
       keySource: "platform",
       settings,
     };
   }
 
   return {
-    providerId: "local",
+    providerId,
     apiKey: "",
     modelId: settings.modelId,
-    customBaseUrl: settings.customBaseUrl,
-    keySource: "local",
+    customBaseUrl,
+    keySource: "byok",
     settings,
   };
 }
@@ -233,77 +286,110 @@ export async function resolveAxesAgentRuntimeCredentials(
 export async function saveAxesAgentSettings(
   client: any,
   storeId: string,
-  patch: Partial<AxesAgentSettings> & { apiKey?: string; clearApiKey?: boolean }
+  patch: Partial<AxesAgentSettings> & { apiKey?: string; clearApiKey?: boolean; userId?: string }
 ): Promise<AxesAgentSettings> {
-  await writeThemeConfig(client, storeId, (tc) => {
-    const existing = tc.axes_agent_config || tc.zed_config || {};
-    const providerId = patch.providerId || existing.providerId || "gemini";
-    const providerKeys: Record<string, string> = {
-      ...(typeof existing.providerKeys === "object" && existing.providerKeys ? existing.providerKeys : {}),
-    };
+  const currentTc = await readThemeConfig(client, storeId);
+  const existing = currentTc.axes_agent_config || currentTc.zed_config || {};
+  const providerId =
+    (patch.providerId && patch.providerId !== "local"
+      ? patch.providerId
+      : existing.providerId && existing.providerId !== "local"
+        ? existing.providerId
+        : "gemini") as AxesAgentProviderId;
 
-    let nextApiKey = existing.apiKey || "";
-    if (patch.clearApiKey) {
-      nextApiKey = "";
-      delete providerKeys[providerId];
-    } else if (patch.apiKey && patch.apiKey.trim()) {
-      nextApiKey = patch.apiKey.trim();
-      providerKeys[providerId] = nextApiKey;
-    } else if (providerKeys[providerId]) {
-      nextApiKey = providerKeys[providerId];
+  const vault = new AgentCredentialVault(client);
+  if (patch.clearApiKey) {
+    await vault.revokeCredential(storeId, providerId).catch(() => {});
+  } else if (patch.apiKey && patch.apiKey.trim()) {
+    await vault
+      .saveCredential({
+        storeId,
+        userId: patch.userId || existing.updatedBy || storeId,
+        providerId,
+        apiKey: patch.apiKey.trim(),
+        customBaseUrl: patch.customBaseUrl ?? existing.customBaseUrl,
+      })
+      .catch(() => {});
+  }
+
+  await writeThemeConfig(client, storeId, (tc) => {
+    const curr = tc.axes_agent_config || tc.zed_config || {};
+    const encryptedMap: Record<string, string> = {};
+
+    // Migrate or preserve encrypted entries ONLY (never persist plaintext keys in theme_config)
+    const rawMap =
+      typeof curr.providerKeys === "object" && curr.providerKeys ? curr.providerKeys : {};
+    for (const [k, v] of Object.entries(rawMap)) {
+      if (typeof v === "string" && v.trim()) {
+        encryptedMap[k] = isEncryptedSecret(v.trim()) ? v.trim() : encryptSecret(v.trim());
+      }
     }
 
+    if (patch.clearApiKey) {
+      delete encryptedMap[providerId];
+    } else if (patch.apiKey && patch.apiKey.trim()) {
+      encryptedMap[providerId] = encryptSecret(patch.apiKey.trim());
+    }
+
+    const activeHint = encryptedMap[providerId]
+      ? maskApiKey(decryptSecret(encryptedMap[providerId]))
+      : undefined;
+
     const updated = {
-      ...existing,
-      keySource: patch.keySource || (nextApiKey ? "byok" : existing.keySource || "byok"),
+      keySource: patch.keySource || (encryptedMap[providerId] ? "byok" : curr.keySource || "byok"),
       providerId,
-      apiKey: nextApiKey,
-      providerKeys,
+      // Explicitly scrub legacy plaintext apiKey field
+      apiKey: "",
+      maskedKey: activeHint || null,
+      providerKeys: encryptedMap,
       customBaseUrl:
-        patch.customBaseUrl !== undefined ? patch.customBaseUrl.trim() : existing.customBaseUrl || "",
-      modelId: patch.modelId !== undefined ? patch.modelId : existing.modelId || "",
+        patch.customBaseUrl !== undefined ? patch.customBaseUrl.trim() : curr.customBaseUrl || "",
+      modelId: patch.modelId !== undefined ? patch.modelId : curr.modelId || "",
       availableModels:
         patch.availableModels !== undefined
           ? patch.availableModels
-          : Array.isArray(existing.availableModels)
-            ? existing.availableModels
+          : Array.isArray(curr.availableModels)
+            ? curr.availableModels
             : [],
       reasoningLevel:
-        patch.reasoningLevel || existing.reasoningLevel || DEFAULT_AXES_AGENT_SETTINGS.reasoningLevel,
-      defaultMode: patch.defaultMode || existing.defaultMode || DEFAULT_AXES_AGENT_SETTINGS.defaultMode,
+        patch.reasoningLevel || curr.reasoningLevel || DEFAULT_AXES_AGENT_SETTINGS.reasoningLevel,
+      defaultMode: patch.defaultMode || curr.defaultMode || DEFAULT_AXES_AGENT_SETTINGS.defaultMode,
       requireHighRiskConfirmation:
-        patch.requireHighRiskConfirmation ?? existing.requireHighRiskConfirmation ?? true,
-      voiceEnabled: patch.voiceEnabled ?? existing.voiceEnabled ?? true,
+        patch.requireHighRiskConfirmation ?? curr.requireHighRiskConfirmation ?? true,
+      voiceEnabled: patch.voiceEnabled ?? curr.voiceEnabled ?? true,
       liveVoiceName:
-        patch.liveVoiceName || existing.liveVoiceName || DEFAULT_AXES_AGENT_SETTINGS.liveVoiceName,
+        patch.liveVoiceName || curr.liveVoiceName || DEFAULT_AXES_AGENT_SETTINGS.liveVoiceName,
       notificationDisplay:
         patch.notificationDisplay ||
-        existing.notificationDisplay ||
+        curr.notificationDisplay ||
         DEFAULT_AXES_AGENT_SETTINGS.notificationDisplay,
       notificationSoundEnabled:
-        patch.notificationSoundEnabled ?? existing.notificationSoundEnabled ?? true,
-      chatHistoryPermanent: patch.chatHistoryPermanent ?? existing.chatHistoryPermanent ?? true,
+        patch.notificationSoundEnabled ?? curr.notificationSoundEnabled ?? true,
+      chatHistoryPermanent: patch.chatHistoryPermanent ?? curr.chatHistoryPermanent ?? true,
       customSystemInstructions:
         patch.customSystemInstructions !== undefined
           ? patch.customSystemInstructions
-          : existing.customSystemInstructions || "",
+          : curr.customSystemInstructions || "",
       updatedAt: new Date().toISOString(),
     };
 
-    return {
+    const nextTc: Record<string, any> = {
       ...tc,
       axes_agent_config: updated,
-      // Keep legacy zed_config synchronized for any legacy server actions
-      zed_config: {
-        mode: nextApiKey ? "mode_b_byok" : "mode_a_local",
-        providerId: nextApiKey ? providerId : "local",
-        apiKey: nextApiKey,
+    };
+    // Remove legacy zed_config plaintext key blob if present
+    if (nextTc.zed_config && typeof nextTc.zed_config === "object") {
+      nextTc.zed_config = {
+        ...nextTc.zed_config,
+        apiKey: "",
+        providerId,
         modelId: updated.modelId,
         requireHighRiskConfirmation: updated.requireHighRiskConfirmation,
         voiceEnabled: updated.voiceEnabled,
         updated_at: updated.updatedAt,
-      },
-    };
+      };
+    }
+    return nextTc;
   });
 
   return getAxesAgentSettings(client, storeId);

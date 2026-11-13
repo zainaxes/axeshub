@@ -1,0 +1,162 @@
+Implement the complete Commerce Tool Registry.
+
+The agent must interact with the existing ecommerce engine
+through real, typed, permission-controlled business services.
+
+Do not use simulated tools.
+
+TOOL GROUP 1 — STORE MANAGEMENT
+
+- Read store settings.
+- Update store settings.
+- Manage business profiles.
+- Manage store languages.
+- Manage currencies.
+- Manage shipping zones.
+- Manage tax configuration.
+- Manage checkout configuration.
+- Manage store policies.
+
+TOOL GROUP 2 — PRODUCT OPERATIONS
+
+- Create products.
+- Edit products.
+- Delete products.
+- Duplicate products.
+- Import products.
+- Export products.
+- Manage variants.
+- Manage SKUs.
+- Manage product descriptions.
+- Manage product images.
+- Manage collections.
+- Manage categories.
+- Manage attributes.
+- Manage product availability.
+- Manage digital downloads.
+- Manage product bundles.
+
+TOOL GROUP 3 — INVENTORY
+
+- Read inventory.
+- Update stock.
+- Adjust stock.
+- Transfer stock.
+- Manage warehouses.
+- Track inventory movements.
+- Detect low-stock products.
+- Identify dead stock.
+- Generate inventory reports.
+- Create purchase-order drafts.
+
+TOOL GROUP 4 — ORDERS
+
+- Search orders.
+- Read order details.
+- Create orders.
+- Update orders.
+- Cancel orders.
+- Manage fulfillment.
+- Manage shipment information.
+- Process return requests.
+- Prepare refund requests.
+- Track order status.
+- Generate order reports.
+
+TOOL GROUP 5 — CUSTOMERS
+
+- Search customers.
+- Read customer profiles.
+- Manage customer information.
+- Manage customer groups.
+- Add customer notes.
+- Manage customer tags.
+- Review customer history.
+- Prepare customer-support responses.
+- Handle supported privacy requests.
+
+TOOL GROUP 6 — MARKETING
+
+- Create discount codes.
+- Configure promotions.
+- Create marketing campaigns.
+- Prepare email campaigns.
+- Generate product descriptions.
+- Generate SEO metadata.
+- Analyse campaign performance.
+- Research competitors.
+- Research market opportunities.
+- Analyse customer segments.
+
+TOOL GROUP 7 — STOREFRONT
+
+- Create pages.
+- Edit pages.
+- Create navigation.
+- Modify menus.
+- Modify themes.
+- Edit supported theme code.
+- Update storefront components.
+- Modify banners.
+- Update product layouts.
+- Improve mobile layouts.
+- Preview changes.
+- Publish approved changes.
+
+TOOL GROUP 8 — FINANCE AND ANALYTICS
+
+- Read sales reports.
+- Calculate gross revenue.
+- Calculate net revenue from available data.
+- Analyse expenses.
+- Analyse margins.
+- Prepare accounting exports.
+- Reconcile available transaction records.
+- Analyse refunds.
+- Generate financial summaries.
+
+TOOL GROUP 9 — ADVANCED COMMERCE
+
+Implement applicable operations for:
+
+- B2B pricing.
+- Wholesale catalogues.
+- Subscription products.
+- Recurring orders.
+- Multi-vendor operations.
+- Marketplace commissions.
+- Vendor management.
+- POS operations.
+- Booking and appointment services.
+- Digital-product licensing.
+- Dropshipping workflows.
+- International selling.
+- Multi-currency catalogues.
+
+TOOL CONTRACT:
+
+Every tool must define:
+
+- Tool name.
+- Description.
+- Input JSON schema.
+- Output JSON schema.
+- Required permissions.
+- Tenant scope.
+- Risk category.
+- Validation rules.
+- Idempotency requirements.
+- Timeout.
+- Error responses.
+- Audit requirements.
+
+IMPLEMENTATION RULE:
+
+Expose only capabilities supported by the current
+store's actual integrations and enabled features.
+
+Never pretend an unsupported operation succeeded.
+
+Never bypass normal application business logic.
+
+Implement real integration tests.

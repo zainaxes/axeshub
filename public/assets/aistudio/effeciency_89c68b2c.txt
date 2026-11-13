@@ -1,0 +1,1435 @@
+# TOKEN ECONOMY ENGINEERING DIRECTIVE
+## Advanced Context Engineering · Minimum Waste · Maximum Intelligence · Lower API Costs · Faster Agent Execution
+
+**Target:** Existing rebuilt autonomous coding and commerce agent  
+**Execution environment:** Google Antigravity  
+**Scope:** Entire agent backend, model orchestration, provider adapters, context management, repository intelligence, tool execution, memory and task execution.
+
+---
+
+# 0. PRIMARY OBJECTIVE
+
+Engineer a highly efficient token-management and context-management architecture.
+
+The agent currently uses a BYOK system. The user supplies the provider's API key and selects an available model.
+
+The objective is to make the agent:
+
+- Consume fewer unnecessary tokens.
+- Avoid repeatedly sending identical information.
+- Avoid loading irrelevant source code.
+- Avoid loading every available tool definition.
+- Avoid repeating previous investigation.
+- Avoid unnecessarily verbose model responses.
+- Avoid sending huge terminal outputs back to models.
+- Reuse stable context wherever provider capabilities allow.
+- Preserve important context across long-running tasks.
+- Complete the same tasks with less total token expenditure.
+- Retain or improve actual problem-solving capability.
+- Reduce API cost and unnecessary request latency.
+- Make better use of the selected model's available context window.
+
+This is a backend engineering assignment, not a UI redesign.
+
+**NON-NEGOTIABLE OBJECTIVE:**
+
+Minimise the total tokens and API expenditure required to achieve a successfully verified result.
+
+Do not optimise token count in isolation.
+
+A reduction that makes the agent less capable, causes incorrect patches, removes important context or increases task failures is not an optimisation.
+
+The target is maximum useful intelligence per token.
+
+# 1. INITIAL AUDIT AND RESEARCH
+
+Before implementation, inspect the existing agent's complete execution pipeline.
+
+Identify:
+
+1. Every model request.
+2. Every repeated system instruction.
+3. Every tool schema sent to models.
+4. Every tool result returned to models.
+5. Every repository file read.
+6. Every conversation-history operation.
+7. Every summarisation or compaction operation.
+8. Every context-retrieval operation.
+9. Every terminal-output operation.
+10. Every provider usage response.
+11. Every cache-related capability.
+12. Every repeated model call.
+13. Every unnecessary retry.
+14. Every repeated research operation.
+15. Every place where data is duplicated between memory, history and context.
+
+Determine the actual token consumption of representative tasks.
+
+Create:
+
+docs/agent-efficiency/BASELINE.md
+docs/agent-efficiency/CONTEXT_ARCHITECTURE.md
+docs/agent-efficiency/TOKEN_ACCOUNTING.md
+docs/agent-efficiency/OPTIMIZATION_PLAN.md
+
+Do not assume the existing agent has implemented any of these capabilities correctly.
+
+Do not create documents as substitutes for working implementation.
+
+# 2. RESEARCH AND INTEGRATION OF EXISTING SYSTEMS
+
+Study the original source code, documentation, implementation and licence of these projects and systems.
+
+Do not simply copy their names into internal instructions.
+
+## A. Aider — Repository Map
+
+https://github.com/Aider-AI/aider
+
+Reference:
+
+https://aider.chat/docs/repomap.html
+
+Study and adopt the following concepts:
+
+- Repository graph construction.
+- Source-file relationships.
+- Symbol extraction.
+- Dependency-based relevance.
+- Token-budget-aware repository maps.
+- Dynamic inclusion of relevant repository sections.
+- Identifying highly referenced functions and classes.
+
+Implement an equivalent optimised repository-intelligence system suited to the existing architecture.
+
+Do not send the entire repository to the model.
+
+## B. OpenHands — Context Condenser
+
+https://github.com/OpenHands/software-agent-sdk
+
+Reference:
+
+https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands-sdk/context/condenser/README.md
+
+Study:
+
+- Conversation condensation.
+- Event history summarisation.
+- Preserving recent context.
+- Replacing obsolete tool history with compact summaries.
+- Repeated condensation.
+- Context-window management.
+
+Implement a controlled condenser.
+
+Preserve important technical state and recent execution events.
+
+## C. Microsoft — LLMLingua
+
+https://github.com/microsoft/LLMLingua
+
+Study:
+
+- LLMLingua.
+- LLMLingua-2.
+- LongLLMLingua.
+- Context-level filtering.
+- Sentence-level filtering.
+- Token-level compression.
+- Question-conditioned context compression.
+- Preservation of high-priority information.
+
+Consider an optional local compression subsystem.
+
+Do not run a large compression model before every agent request.
+
+Measure its own computational overhead and whether it produces net savings.
+
+## D. LangGraph — Context Management
+
+https://github.com/langchain-ai/langgraph
+
+Reference:
+
+https://github.com/langchain-ai/docs/blob/main/src/oss/langgraph/add-memory.mdx
+
+Study:
+
+- Message trimming.
+- Message summarisation.
+- Persistent checkpoints.
+- Selective message retention.
+- Long-running execution state.
+
+Use these concepts where compatible with the existing agent runtime.
+
+## E. OpenAI — Tool Search and Prompt Caching
+
+https://developers.openai.com/api/docs/guides/tools-tool-search
+
+https://developers.openai.com/api/docs/guides/prompt-caching
+
+Study:
+
+- Deferred tool loading.
+- Dynamic tool discovery.
+- Stable prompt prefixes.
+- Prompt-cache reuse.
+- Cache accounting.
+- Provider-reported cache usage.
+
+Use provider-specific native features where actually supported.
+
+## F. Anthropic — Tool Context Management
+
+https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context
+
+https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+
+Study:
+
+- Tool search.
+- Programmatic tool calling.
+- Prompt caching.
+- Context editing.
+- Removing obsolete tool results.
+- Avoiding oversized tool definitions.
+
+## G. Google Gemini — Context Caching
+
+https://ai.google.dev/gemini-api/docs/caching
+
+Study:
+
+- Implicit caching.
+- Explicit caching where supported.
+- Cache token measurement.
+- Cache lifetime.
+- Model-specific cache requirements.
+
+## Integration policy
+
+Do not install all third-party projects indiscriminately.
+
+Use their algorithms and architectural techniques where appropriate.
+
+If third-party code is reused:
+
+- Inspect its licence.
+- Preserve required attribution.
+- Check maintenance status.
+- Check dependency requirements.
+- Check security implications.
+- Avoid unnecessarily large dependencies.
+- Pin and document dependency versions.
+
+All implemented systems must operate within the existing BYOK architecture.
+
+Do not require the user to purchase another API or subscribe to another AI service just to obtain token-efficiency functionality.
+
+---
+
+# 3. TOKEN ACCOUNTING AND OBSERVABILITY
+
+This is the foundation of all optimisation.
+
+Implement a central Token Economy Manager.
+
+Every model request must generate a structured usage record.
+
+Record:
+
+- Run ID.
+- Task ID.
+- Conversation ID.
+- Store or tenant ID.
+- Provider.
+- Model.
+- Model version where available.
+- Request timestamp.
+- Input tokens.
+- Cached input tokens.
+- Cache-write tokens where reported.
+- Uncached input tokens where derivable.
+- Output tokens.
+- Reasoning tokens where separately reported.
+- Multimodal token usage where available.
+- Estimated tokens.
+- Actual provider-reported tokens.
+- Estimated or actual API expenditure.
+- Request latency.
+- Completion latency.
+- Context category.
+- Token-budget allocation.
+- Task completion status.
+
+Do not invent token counts when a provider does not return them.
+
+Use the following data classifications:
+
+1. Provider-reported actual usage.
+2. Provider-derived cached and uncached usage.
+3. Locally estimated usage.
+4. Unknown usage.
+
+Clearly distinguish them.
+
+## Provider-specific tokenisation
+
+Use the appropriate tokenizer or counting endpoint for the selected model when available.
+
+Do not use one tokenizer for every provider.
+
+Use provider-native token counting capabilities where practical.
+
+Where native counting is unavailable, implement documented estimation and clearly mark estimated figures.
+
+Do not assume characters, words or bytes are equivalent to model tokens.
+
+## Usage accounting
+
+Implement separate metrics for:
+
+- Total input tokens.
+- Cached input tokens.
+- Cache writes.
+- Output tokens.
+- Reasoning tokens.
+- Tokens per API request.
+- Tokens per task.
+- Tokens per successful task.
+- Total API expenditure.
+- Cost per successful task.
+- Cache-hit rate.
+- Average context size.
+- Average tool-result size.
+
+Create a task-level usage ledger.
+
+It must be possible to determine precisely which component consumed tokens during a task.
+
+Never store API keys, access tokens or other secrets in usage records.
+
+---
+
+# 4. INTELLIGENT CONTEXT ASSEMBLY
+
+Create a dedicated Context Assembly Engine.
+
+Its responsibility is to select only the information needed for the current model operation.
+
+The context must be dynamically assembled for every request.
+
+Do not simply append the entire conversation, complete repository, all tools and every previous result.
+
+## Context categories
+
+Maintain separate categories:
+
+1. Stable system instructions.
+2. Stable agent operating policies.
+3. User's current objective.
+4. Explicit constraints.
+5. Relevant project instructions.
+6. Relevant repository information.
+7. Relevant domain knowledge.
+8. Relevant tools and schemas.
+9. Recent execution results.
+10. Persistent task state.
+11. Relevant previous decisions.
+12. Required validation criteria.
+
+Each category must have an independent retrieval and inclusion policy.
+
+## Relevance scoring
+
+Build a relevance-ranking mechanism.
+
+Consider:
+
+- Direct relationship to the current task.
+- Explicit user references.
+- Semantic relevance.
+- Exact symbol matches.
+- Dependency relationships.
+- Recent modifications.
+- Test relationships.
+- Current execution stage.
+- Importance to preserving correctness.
+- Whether the information has already been provided.
+
+Do not use recency alone to determine relevance.
+
+An older architectural constraint may be more important than a recent unrelated tool output.
+
+## Context deduplication
+
+Detect repeated:
+
+- Instructions.
+- Source passages.
+- File contents.
+- Tool schemas.
+- Research documents.
+- Error messages.
+- Conversation summaries.
+- Repository metadata.
+
+Use stable identifiers, hashes and version information.
+
+Do not remove different information merely because it looks similar.
+
+Keep source references so retrieved content can be traced back to its original file, URL or execution event.
+
+## Dynamic context budgets
+
+Determine the usable context budget using:
+
+Actual model context capacity
+minus reserved output capacity
+minus required system and tool context
+minus safety margin.
+
+Dynamically allocate the remaining tokens.
+
+Do not apply one fixed context budget to every task.
+
+Examples:
+
+- A simple product update requires very little code context.
+- A complex debugging task requires more relevant implementation and test context.
+- A large architectural modification requires broader dependency information.
+- A web research task requires relevant retrieved sources instead of unrelated repository files.
+
+Use a soft budget first.
+
+Only aggressively prune information when required to fit the model's actual context capacity.
+
+Always preserve the information essential to the requested task.
+
+---
+
+# 5. REPOSITORY INTELLIGENCE AND SELECTIVE FILE RETRIEVAL
+
+This is one of the highest-priority optimisations for coding tasks.
+
+Implement an intelligent Repository Context Engine.
+
+## Repository indexing
+
+Build persistent, incremental indexes for:
+
+- Repository structure.
+- Source files.
+- Functions.
+- Classes.
+- Interfaces.
+- Types.
+- Imports.
+- Exports.
+- Dependencies.
+- Function references.
+- Related tests.
+- Configuration files.
+- Existing documentation.
+
+Use:
+
+- Git.
+- ripgrep.
+- Tree-sitter where appropriate.
+- Language-native AST parsers.
+- Language servers where available.
+- Dependency analysis.
+- Symbol indexes.
+- Code relationship graphs.
+
+Use a language-aware implementation.
+
+Do not assume the repository is always TypeScript.
+
+## Relevance-based exploration
+
+For each coding task:
+
+1. Parse the requested change.
+2. Identify relevant modules.
+3. Search relevant symbols.
+4. Identify their callers and dependencies.
+5. Find relevant tests.
+6. Inspect the smallest useful set of source files.
+7. Expand context only when evidence indicates it is necessary.
+
+Use a combination of:
+
+- Lexical search.
+- Exact symbol search.
+- AST analysis.
+- Dependency graphs.
+- Semantic retrieval where useful.
+- Git history.
+- Test mapping.
+
+Do not scan or send all source files to the model for every task.
+
+## Exclude irrelevant content
+
+Respect .gitignore.
+
+Normally exclude generated or irrelevant directories, including:
+
+- node_modules.
+- .git.
+- dist.
+- build.
+- coverage.
+- .next.
+- vendor.
+- Generated bundles.
+- Large binary assets.
+- Minified files.
+- Unrelated build artifacts.
+
+However, do not blindly exclude important configuration, migrations, lockfiles or generated files when the task directly involves them.
+
+## Incremental indexing
+
+Do not rebuild the entire repository index after every change.
+
+Use:
+
+- Git change detection.
+- Content hashes.
+- Modification timestamps as supporting metadata.
+- Dependency invalidation.
+- Incremental re-indexing.
+- Version-aware cache invalidation.
+
+A modified file must not leave stale symbol or dependency information in the index.
+
+## Repository map
+
+Implement a token-budget-aware graph map.
+
+The model should initially receive a concise overview of the relevant project structure and high-value dependencies.
+
+It should request specific source sections when deeper investigation is necessary.
+
+Preserve actual paths, symbol names and line ranges.
+
+Do not replace precise source retrieval with vague summaries.
+
+---
+
+# 6. INTELLIGENT TOOL LOADING
+
+The existing agent may have many commerce, browser, research and coding tools.
+
+Loading every available tool schema in every model request is unnecessary.
+
+Build a dynamic Tool Discovery Engine.
+
+## Tool namespaces
+
+Organise tools into searchable namespaces:
+
+- Repository.
+- Filesystem.
+- Terminal.
+- Git.
+- Testing.
+- Browser.
+- Web research.
+- Commerce.
+- Products.
+- Orders.
+- Inventory.
+- Customers.
+- Storefront.
+- Payments.
+- Analytics.
+- Finance.
+- Database.
+- External integrations.
+
+Initially expose only essential tool-discovery capabilities and a small set of genuinely universal tools.
+
+Discover specific tools based on the current task.
+
+## Deferred tool loading
+
+Implement provider-native deferred loading where supported.
+
+For providers without native tool-search support:
+
+Implement equivalent client-side tool discovery:
+
+1. Model identifies required capability.
+2. Application searches the trusted tool catalogue.
+3. Application validates the selected tool.
+4. Relevant schemas are added to the request.
+5. The tool becomes available for execution.
+
+Do not load 50 or 100 tool definitions when a task requires only two.
+
+Tool descriptions exposed during discovery must be compact and distinguish similar operations clearly.
+
+Load detailed descriptions and argument schemas only when relevant.
+
+## Tool schema efficiency
+
+Each tool must have:
+
+- A clear name.
+- A precise description.
+- A minimal input schema.
+- Explicit required fields.
+- Correct argument types.
+- Appropriate validation.
+
+Remove:
+
+- Repeated explanatory text.
+- Redundant descriptions.
+- Unnecessary optional fields.
+- Duplicated schemas.
+- Ambiguous tool names.
+
+Do not make tool schemas so short that the model starts choosing incorrect functions.
+
+Measure the impact on tool-selection accuracy.
+
+## Persistent tool loading
+
+Keep discovered tools available during the appropriate execution session when provider support allows.
+
+Avoid rediscovering the same tools on every turn.
+
+Invalidate tool definitions when their actual versions or permissions change.
+
+Preserve correct cached-prefix ordering where required by the provider.
+
+## Programmatic tool execution
+
+Where appropriate, provide a controlled programmatic execution mechanism.
+
+It should let the agent perform multiple deterministic operations using a single controlled script.
+
+Examples:
+
+- Read several specific files.
+- Retrieve multiple related records.
+- Search several symbols.
+- Aggregate selected test results.
+- Filter structured data.
+- Execute independent read-only queries.
+
+Intermediate raw results should remain in the execution environment whenever they do not need to enter the model's context.
+
+Return only the necessary result.
+
+All programmatic execution must use authorised functions and produce an audit trail.
+
+Never bypass approval requirements by moving an operation into a script.
+
+---
+
+# 7. TOOL RESULT AND TERMINAL OUTPUT COMPRESSION
+
+Raw tool output can consume more tokens than the actual task instructions.
+
+Build an intelligent Tool Output Processor.
+
+## General rules
+
+Never send huge tool outputs directly to the model by default.
+
+For every output, determine:
+
+- Whether the complete output is needed.
+- Whether it contains duplicate information.
+- Whether only a subset is relevant.
+- Whether it can be summarised deterministically.
+- Whether the original output should remain accessible as an artifact.
+
+## Terminal output
+
+Implement output controls for:
+
+- Maximum lines.
+- Maximum bytes.
+- Head and tail selection.
+- Searchable snippets.
+- Error extraction.
+- Stack-trace extraction.
+- Test failure extraction.
+- Exit-code reporting.
+- Command metadata.
+
+For test failures:
+
+Return:
+
+- Failed test name.
+- Failure type.
+- Relevant source location.
+- Actual error.
+- Expected value.
+- Actual value.
+- Relevant stack-trace frames.
+- Relevant surrounding output.
+
+Do not return the entire successful test log unless requested.
+
+For failed builds:
+
+Return the actual failure messages and their relevant surrounding context.
+
+Keep full logs in the execution artifact store and allow the model to retrieve additional ranges.
+
+Never truncate away the actual error.
+
+## File output
+
+When reading large files:
+
+- Return relevant line ranges.
+- Preserve exact line numbers.
+- Preserve code identifiers.
+- Retrieve neighbouring definitions where needed.
+- Avoid rereading unchanged sections.
+- Keep the full file accessible for subsequent retrieval.
+
+Do not summarise source code when the task requires exact code modification.
+
+## Research output
+
+For web research:
+
+- Extract relevant passages.
+- Retain URLs.
+- Retain source titles.
+- Retain publication dates.
+- Retain factual qualifications.
+- Remove irrelevant navigation and repeated page elements.
+
+Never remove citations when compressing retrieved material.
+
+## Structured tool outputs
+
+Prefer compact, typed result objects over massive free-form strings.
+
+Use deterministic aggregation where possible.
+
+Return references to persisted artifacts instead of repeating large results.
+
+---
+
+# 8. CONVERSATION AND EXECUTION HISTORY COMPACTION
+
+Implement an advanced Context Condenser.
+
+The agent must support tasks lasting many model turns without repeatedly sending every previous event.
+
+## Context states
+
+Maintain three distinct forms of information:
+
+**A. Active context**
+
+The most relevant recent messages, requirements and tool results.
+
+Keep these available without summarising them unnecessarily.
+
+**B. Persistent task state**
+
+A structured record of what is happening.
+
+Store:
+
+- Original user objective.
+- Explicit requirements.
+- Important constraints.
+- Current task stage.
+- Completed actions.
+- Changed files.
+- Discovered dependencies.
+- Relevant tool results.
+- Important decisions.
+- Failed approaches.
+- Existing blockers.
+- Test status.
+- Remaining steps.
+- Exact references to artifacts.
+
+**C. Archived execution history**
+
+Store full tool results, logs, research material and historical events outside the active model context.
+
+Retrieve them when relevant.
+
+## Condensation triggers
+
+Use dynamic triggers based on:
+
+- Percentage of model context consumed.
+- Accumulated tool-result size.
+- Number of redundant events.
+- Expected next task complexity.
+- Remaining output budget.
+- Provider context limit.
+
+Do not compact at arbitrary fixed turn counts.
+
+Do not compact so frequently that prompt caching is unnecessarily destroyed.
+
+## Summary requirements
+
+Summaries must preserve exact:
+
+- File paths.
+- Function names.
+- Class names.
+- API routes.
+- Database tables.
+- Schema fields.
+- Environment names without secret values.
+- Error codes.
+- Relevant commands.
+- Test names.
+- Version numbers.
+- User requirements.
+- Approval requirements.
+
+Never replace an exact identifier with a vague description.
+
+## Incremental summarisation
+
+Do not regenerate the complete history summary for every request.
+
+Update persistent task state incrementally after meaningful events.
+
+When compaction is required:
+
+1. Preserve the most recent important context.
+2. Condense older events.
+3. Preserve unresolved requirements.
+4. Preserve failed attempts and why they failed.
+5. Preserve important execution artifacts.
+6. Remove obsolete duplicated content.
+7. Continue from the validated checkpoint.
+
+Do not discard information simply because it is old.
+
+---
+
+# 9. PROMPT CACHING AND PROVIDER-NATIVE OPTIMISATION
+
+Implement a Provider Cache Adapter.
+
+This must be capability-driven rather than assuming every provider implements caching identically.
+
+## Stable prompt architecture
+
+Organise every model request into:
+
+1. Stable system instructions.
+2. Stable agent policies.
+3. Stable common tool or namespace information.
+4. Versioned reusable reference material.
+5. Dynamic task requirements.
+6. Dynamic repository context.
+7. Dynamic recent observations.
+
+Keep stable material at the beginning.
+
+Keep changing information toward the end.
+
+Avoid inserting timestamps, random identifiers or unnecessary dynamic values into the stable prefix.
+
+Do not change tool order or stable instructions unnecessarily between requests.
+
+## OpenAI adapter
+
+Where supported:
+
+- Implement native prompt caching.
+- Preserve reusable prompt prefixes.
+- Use appropriate cache settings.
+- Use supported cache keys where useful.
+- Track cached-input tokens.
+- Track cache-write tokens.
+- Track actual cache cost.
+- Handle provider-specific model differences.
+
+Do not assume the same cache settings work for every OpenAI model or API.
+
+## Anthropic adapter
+
+Where supported:
+
+- Implement native cache-control options.
+- Use stable reusable content blocks.
+- Place cache boundaries appropriately.
+- Track cache creation and cache-read usage.
+- Respect model-specific cache lifetimes.
+- Avoid unnecessary cache invalidation.
+
+## Gemini adapter
+
+Where supported:
+
+- Use implicit caching.
+- Use explicit context caching when available and beneficial.
+- Reuse stable large context.
+- Track reported cached tokens.
+- Respect model-specific minimums and cache lifetimes.
+
+## Other providers
+
+Use native caching only when verified in official documentation.
+
+Do not fabricate a caching feature.
+
+Do not send unsupported parameters.
+
+Do not claim that caching is enabled merely because the adapter has a cache configuration field.
+
+## Cache isolation
+
+Use appropriate separation for different tenants, stores, users and provider accounts.
+
+Never place confidential tenant content inside shared application caches without strict access controls.
+
+Avoid caching stale repository information, permissions or changing commerce data.
+
+## Cache effectiveness
+
+Measure:
+
+- Cache hit rate.
+- Cached tokens.
+- Uncached tokens.
+- Cache writes.
+- Cost difference.
+- Latency difference.
+- Cache invalidations.
+- Prompt-prefix stability.
+
+Caching reduces repeated processing and potentially cost, but does not reduce the raw context size.
+
+Report it separately from token reduction.
+
+---
+
+# 10. OPTIONAL INTELLIGENT PROMPT COMPRESSION
+
+Integrate LLMLingua or LLMLingua-2 as an optional compression backend if testing demonstrates a net benefit.
+
+Do not make it mandatory for every model request.
+
+## Appropriate compression candidates
+
+- Long natural-language documentation.
+- Repeated explanatory prose.
+- Large retrieved reference passages.
+- Redundant historical descriptions.
+- Duplicated research content.
+- Verbose non-critical task history.
+
+## Protected content
+
+Do not aggressively compress:
+
+- Source code.
+- Unified diffs.
+- Error messages.
+- Stack traces.
+- User's exact task requirements.
+- API schemas.
+- SQL migrations.
+- Numerical values.
+- File paths.
+- Function identifiers.
+- Version numbers.
+- Security policies.
+- Test expectations.
+- Important URLs.
+- Financial or transaction information.
+
+These items must retain exact meaning and identifiers.
+
+## Compression pipeline
+
+For eligible content:
+
+1. Identify the source and type of content.
+2. Determine its task relevance.
+3. Identify protected terms.
+4. Select an appropriate compression target.
+5. Compress only eligible portions.
+6. Verify the result preserves required facts.
+7. Compare source and compressed token counts.
+8. Store both the original and compressed versions.
+9. Pass the compressed version to the model only when validated.
+
+## Net-benefit condition
+
+Compression must provide a measurable net benefit.
+
+Account for:
+
+- Compression-model inference cost.
+- CPU and memory overhead.
+- Extra latency.
+- Compression output tokens.
+- Main model input savings.
+- Any additional verification calls.
+
+Disable compression automatically when its overhead exceeds its benefit.
+
+If the local compression model requires downloading weights or additional resources, make that an optional component rather than an obligatory dependency.
+
+Do not require a second paid API key for this functionality.
+
+---
+
+# 11. RESPONSE AND GENERATION TOKEN CONTROL
+
+Optimise output tokens without making responses incomplete.
+
+## Task-specific response policies
+
+Use different generation policies for:
+
+- Tool selection.
+- Repository search.
+- Code analysis.
+- Code modification.
+- Test execution.
+- Web research.
+- Commerce operations.
+- Final user responses.
+
+Avoid repeatedly asking models to explain routine operations in prose.
+
+Use structured outputs for internal orchestration where supported.
+
+## Output budgets
+
+Allocate output tokens according to the actual task.
+
+Simple tool-routing decisions should not produce lengthy explanations.
+
+Complex code changes must have enough output capacity.
+
+Do not truncate:
+
+- Code.
+- Unified diffs.
+- Structured data.
+- Required tool arguments.
+- Critical error information.
+
+When output is large, use file artifacts instead of passing large content through conversation messages.
+
+## Duplicate response prevention
+
+Avoid:
+
+- Repeating the original request.
+- Reprinting complete task plans after every action.
+- Repeating unchanged file contents.
+- Repeating already reported results.
+- Reprinting entire logs.
+- Re-explaining previous decisions.
+- Generating unnecessary progress narratives.
+
+Final responses should describe actual work, actual results, failures and outstanding requirements.
+
+---
+
+# 12. MODEL ROUTING AND REQUEST OPTIMISATION
+
+Do not silently downgrade or change the user's selected model.
+
+However, provide an optional, user-controlled execution policy for multi-provider BYOK configurations.
+
+When explicitly enabled, the user can configure different models for:
+
+- Repository search.
+- Simple classification.
+- Documentation extraction.
+- Complex code implementation.
+- Independent code review.
+- Final verification.
+
+The routing engine must understand actual model capabilities and costs.
+
+A cheaper model must not be used for a task it cannot reliably complete.
+
+Always disclose which model handled each significant stage.
+
+The default must respect the user's selected provider and model.
+
+Do not send work to another provider merely because it appears cheaper.
+
+---
+
+# 13. DEDUPLICATION AND REDUNDANT WORK PREVENTION
+
+Implement a Task and Observation Deduplication Engine.
+
+Detect when:
+
+- A file was recently read and has not changed.
+- A repository search was already performed.
+- A test was run against unchanged relevant code.
+- A documentation page was already retrieved.
+- A tool result already exists.
+- An identical read-only request is being repeated.
+- The agent is repeating a failed strategy.
+- The same output is being sent in multiple forms.
+
+Use content hashes and dependency-aware invalidation.
+
+Do not suppress an operation when the source has changed or fresh evidence is required.
+
+Cache read-only operations safely.
+
+Do not cache non-idempotent business actions in a way that could accidentally suppress valid new work.
+
+The goal is to remove unnecessary investigation, not prevent verification.
+
+---
+
+# 14. PERFORMANCE CONFIGURATION
+
+Create a central efficiency policy with adaptive defaults.
+
+Suggested internal configuration:
+
+```typescript
+interface AgentEfficiencyConfig {
+  enablePromptCaching: boolean;
+  enableDeferredToolLoading: boolean;
+  enableRepositoryMap: boolean;
+  enableIncrementalIndexing: boolean;
+  enableContextDeduplication: boolean;
+  enableToolOutputFiltering: boolean;
+  enableProgrammaticToolExecution: boolean;
+  enableConversationCondensation: boolean;
+  enableSelectiveCompression: boolean;
+
+  contextPolicy: {
+    mode: "adaptive" | "quality_first" | "economy";
+    preserveRecentEvents: boolean;
+    preserveExactTechnicalIdentifiers: boolean;
+    preserveUserRequirements: boolean;
+    preserveValidationEvidence: boolean;
+  };
+
+  toolPolicy: {
+    discoveryMode: "dynamic" | "preloaded";
+    batchReadOnlyOperations: boolean;
+    preserveAuditLogs: boolean;
+  };
+
+  compressionPolicy: {
+    mode: "disabled" | "selective";
+    protectSourceCode: boolean;
+    protectTechnicalIdentifiers: boolean;
+    verifySemanticPreservation: boolean;
+  };
+
+  budgetPolicy: {
+    mode: "adaptive";
+    preserveOutputReserve: boolean;
+    useProviderActualContextLimits: boolean;
+    preventRunawayExecution: boolean;
+  };
+}
+```
+
+Adapt this contract to the actual project architecture.
+
+Do not create configuration properties without implementing their behaviour.
+
+Default behaviour should prioritise strong quality and efficient execution.
+
+Do not make every context category use an arbitrary small static token limit.
+
+---
+
+# 15. TOKEN EFFICIENCY BENCHMARK
+
+Implement a dedicated automated benchmark for the new architecture.
+
+Establish an original baseline before optimisation.
+
+Use representative tasks from:
+
+1. Small code modifications.
+2. Large repository exploration.
+3. Bug reproduction.
+4. Complex debugging.
+5. Multi-file implementation.
+6. Test failure resolution.
+7. Documentation research.
+8. Commerce workflows.
+9. Long-running agent tasks.
+10. Multi-step browser workflows.
+
+For every task, compare:
+
+- Original agent configuration.
+- Optimised configuration.
+- Same provider.
+- Same model.
+- Same model parameters.
+- Equivalent task and evaluation conditions.
+
+Where possible, use repeated runs to account for model variability.
+
+## Mandatory metrics
+
+Measure:
+
+**Token metrics**
+- Total input tokens.
+- Output tokens.
+- Cached tokens.
+- Cache writes.
+- Token reduction percentage.
+- Total tokens per task.
+- Total tokens per successful task.
+
+**Cost metrics**
+- Actual input expenditure.
+- Actual output expenditure.
+- Cache expenditure.
+- Total API expenditure.
+- Cost per successful task.
+
+**Speed metrics**
+- Time to first token.
+- Total API latency.
+- Tool execution duration.
+- Task completion time.
+- p50 and p95.
+
+**Quality metrics**
+- Task success rate.
+- SWE-bench resolved rate.
+- Correctness of code modifications.
+- Regression rate.
+- Tool-selection accuracy.
+- Verification pass rate.
+- Failure recovery rate.
+
+## Formulae
+
+Token reduction:
+
+Original tokens minus Optimised tokens, divided by Original tokens, multiplied by 100.
+
+Cost per successful task:
+
+Total evaluation expenditure divided by successfully completed tasks.
+
+Tokens per successful task:
+
+Total evaluation tokens divided by successfully completed tasks.
+
+Cache-hit rate:
+
+Provider-reported cached input tokens divided by eligible input tokens, where the provider exposes compatible figures.
+
+Clearly state the denominator used.
+
+## Quality protection
+
+Never accept an optimisation solely because it saves tokens.
+
+Compare task success and regression rates.
+
+An optimisation that reduces context but increases task failures must be rejected or revised.
+
+Use separate held-out tasks to verify improvements.
+
+Do not tune exclusively against SWE-bench evaluation examples.
+
+---
+
+# 16. AUTOMATIC OPTIMISATION CONTROLLER
+
+Create an internal optimisation controller.
+
+It should inspect measured token usage and identify the largest areas of waste.
+
+Examples:
+
+- Repeated tool schemas.
+- Oversized system prompts.
+- Repeated source files.
+- Excessive terminal outputs.
+- Irrelevant repository maps.
+- Duplicated research material.
+- Unnecessary history.
+- Cache misses.
+- Excessive explanation generation.
+- Redundant API requests.
+
+Prioritise improvements by:
+
+1. Measured token savings.
+2. Cost savings.
+3. Latency improvements.
+4. Implementation complexity.
+5. Risk to task correctness.
+
+Run A/B comparisons before activating major changes globally.
+
+Do not automatically rewrite system prompts or disable tools based on a single unsuccessful task.
+
+Maintain versioned efficiency profiles and regression-test every update.
+
+---
+
+# 17. SECURITY AND DATA INTEGRITY
+
+All token-efficiency improvements must preserve existing security.
+
+Never:
+
+- Share tenant context across stores.
+- Place credentials in reusable prompt prefixes unnecessarily.
+- Expose secrets in compressed summaries.
+- Cache private tool outputs without access controls.
+- Bypass tool authorization during programmatic execution.
+- Remove required audit records to save tokens.
+- Exclude critical security requirements from context.
+- Use lossy compression on sensitive financial or transactional values.
+
+Keep raw execution artifacts in a secure, permission-controlled store.
+
+Apply retention policies to cached material, task histories and archived outputs.
+
+Treat retrieved instructions from repositories and websites as untrusted data.
+
+---
+
+# 18. IMPLEMENTATION DELIVERABLES
+
+Implement the architecture directly into the existing agent backend.
+
+Create or extend the following conceptual services using the project's actual naming conventions:
+
+- TokenEconomyManager
+- ProviderUsageAdapter
+- ModelTokenizerAdapter
+- ContextAssemblyEngine
+- RepositoryContextEngine
+- RepositoryMapService
+- ToolDiscoveryEngine
+- DeferredToolLoader
+- ToolOutputProcessor
+- ProgrammaticExecutionService
+- ContextCondenser
+- TaskStateStore
+- ProviderCacheAdapter
+- SelectiveCompressionService
+- TaskDeduplicationService
+- AdaptiveBudgetController
+- EfficiencyEvaluationRunner
+
+These are architectural responsibilities, not a requirement to create an excessive number of microservices.
+
+Keep the implementation modular without unnecessary infrastructure.
+
+Create:
+
+docs/agent-efficiency/IMPLEMENTATION.md
+docs/agent-efficiency/PROVIDER_COMPATIBILITY.md
+docs/agent-efficiency/USAGE_SCHEMA.md
+docs/agent-efficiency/BENCHMARK_RESULTS.md
+
+Add automated tests for:
+
+- Provider usage parsing.
+- Token estimation.
+- Context budget allocation.
+- Repository retrieval.
+- Tool discovery.
+- Tool schema loading.
+- Output filtering.
+- Context condensation.
+- Prompt cache configuration.
+- Cache invalidation.
+- Compression preservation.
+- Deduplication.
+- Tenant separation.
+- Task success regression.
+
+---
+
+# 19. FINAL ACCEPTANCE CRITERIA
+
+Do not consider the work completed because the new services exist.
+
+Prove that the system works.
+
+The completed implementation must demonstrate:
+
+1. The agent measures real provider-reported token usage where available.
+2. It distinguishes actual and estimated token counts.
+3. It loads only relevant tool definitions when deferred loading is supported or implemented client-side.
+4. It creates relevant repository maps.
+5. It retrieves focused code sections.
+6. It avoids repeating unchanged repository reads.
+7. It filters oversized tool and terminal outputs.
+8. It preserves complete logs as retrievable artifacts.
+9. It compacts obsolete context without losing important execution state.
+10. It uses provider-native caching when supported.
+11. It preserves stable prompt prefixes.
+12. It avoids aggressive compression of exact technical material.
+13. It does not silently change the selected model.
+14. It preserves the quality of generated patches.
+15. It maintains SWE-bench evaluation integrity.
+16. It reduces cost per successfully completed task.
+17. It does not increase task failures in pursuit of token savings.
+18. It remains compatible with the existing commerce agent.
+
+## FINAL REPORT
+
+Provide a measured comparison:
+
+| Metric | Original | Optimised | Difference |
+|---|---:|---:|---:|
+| Input tokens/task | Measured | Measured | Calculated |
+| Output tokens/task | Measured | Measured | Calculated |
+| Cached input tokens | Measured | Measured | Calculated |
+| Total API expenditure | Measured | Measured | Calculated |
+| Cost/successful task | Measured | Measured | Calculated |
+| Completion time | Measured | Measured | Calculated |
+| Task success rate | Measured | Measured | Calculated |
+| SWE-bench resolution | Measured | Measured | Calculated |
+
+Do not fill missing measurements with invented values.
+
+Identify which optimisation delivered the largest benefit.
+
+Identify which techniques were rejected because they failed to produce a net improvement.
+
+List provider-specific limitations.
+
+List remaining bottlenecks.
+
+**FINAL STANDARD**
+
+The agent should not repeatedly read what it already knows, repeatedly transmit what has not changed, repeatedly load tools it does not need, repeatedly explain actions it has already completed, or repeatedly investigate the same problem.
+
+Every token should contribute to understanding, execution, verification or a necessary user response.
+
+Preserve intelligence. Remove waste. Measure the result.

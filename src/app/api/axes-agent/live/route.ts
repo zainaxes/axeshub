@@ -16,6 +16,45 @@ import type { ZedExecutionContext } from "@/lib/zed/types";
 
 export const dynamic = "force-dynamic";
 
+async function mintGeminiLiveEphemeralToken(apiKey: string): Promise<{
+  token: string | null;
+  error?: string;
+}> {
+  try {
+    const expireTime = new Date(Date.now() + 30 * 60_000).toISOString();
+    const newSessionExpireTime = new Date(Date.now() + 2 * 60_000).toISOString();
+
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1alpha/auth_tokens?key=${encodeURIComponent(
+        apiKey.trim()
+      )}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          uses: 1,
+          expireTime,
+          newSessionExpireTime,
+        }),
+        signal: AbortSignal.timeout(10_000),
+      }
+    );
+
+    if (!res.ok) {
+      const errText = await res.text();
+      return { token: null, error: `Live token provisioning failed (${res.status}): ${errText.slice(0, 180)}` };
+    }
+
+    const data = (await res.json()) as { name?: string };
+    return { token: data?.name || null };
+  } catch (err) {
+    return {
+      token: null,
+      error: err instanceof Error ? err.message : "Failed to mint ephemeral live token.",
+    };
+  }
+}
+
 export async function GET() {
   try {
     const { storeId, client, ctx } = await getStoreAndClient();
@@ -35,13 +74,18 @@ Always confirm concrete results briefly (e.g. updated stock, created product, up
 ${activeSkills ? `\nActive Skills:\n${activeSkills}` : ""}
 ${creds.settings.customSystemInstructions ? `\nCustom Instructions:\n${creds.settings.customSystemInstructions}` : ""}`;
 
-    const hasGeminiLive = Boolean(creds.apiKey && creds.providerId === "gemini");
+    const hasGemini = Boolean(creds.apiKey && creds.providerId === "gemini");
+    const minted = hasGemini
+      ? await mintGeminiLiveEphemeralToken(creds.apiKey)
+      : { token: null };
 
+    // Security guarantee: NEVER transmit raw permanent BYOK apiKey to the browser
     return NextResponse.json({
       success: true,
-      liveSupported: hasGeminiLive,
-      apiKey: hasGeminiLive ? creds.apiKey : null,
-      model: "models/gemini-2.0-flash-exp",
+      liveSupported: Boolean(minted.token),
+      ephemeralToken: minted.token,
+      liveError: minted.error || undefined,
+      model: "models/gemini-2.5-flash-native-audio-preview-12-2025",
       voiceName: creds.settings.liveVoiceName || "Aoede",
       systemInstruction,
       tools: toolSchemas.map((t) => ({

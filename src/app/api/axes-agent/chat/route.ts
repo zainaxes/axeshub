@@ -1,16 +1,111 @@
+import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { getStoreAndClient } from "@/lib/current-store";
-import { runAxesAgent } from "@/lib/axes-agent/agent-engine";
 import {
   appendAxesMessage,
   createAxesConversation,
   getAxesConversationWithMessages,
+  listAxesCustomizations,
   pushAxesNotification,
+  resolveAxesAgentRuntimeCredentials,
 } from "@/lib/axes-agent/store-sync";
-import type { ZedExecutionContext } from "@/lib/zed/types";
+import {
+  createServerAgentRuntime,
+  detectStoreBusinessProfile,
+  redactSecrets,
+  type AgentExecutionMode,
+  type AgentProviderId,
+  type AgentReasoningLevel,
+  type AgentRunRecord,
+  type CanonicalMessage,
+} from "@/lib/agent";
 
 export const maxDuration = 120;
 export const dynamic = "force-dynamic";
+
+function mapRunToLegacyResponse(run: AgentRunRecord) {
+  const steps = run.toolHistory.map((t) => ({
+    id: t.id,
+    label: t.toolName,
+    detail: t.message,
+    toolName: t.fnName,
+    status: t.success ? ("done" as const) : ("error" as const),
+    durationMs: t.durationMs,
+  }));
+
+  const toolCalls = run.toolHistory.map((t) => ({
+    name: t.fnName,
+    args: t.args,
+    resultSummary: t.message,
+    ok: t.success,
+  }));
+
+  let builderPatch: any = null;
+  let catalogMutated = false;
+
+  for (const rec of run.toolHistory) {
+    if (!rec.success) continue;
+    if (rec.mutated) catalogMutated = true;
+    const summaryData = (rec.dataSummary || {}) as Record<string, any>;
+    if (rec.fnName === "builder_apply_canvas_edit") {
+      builderPatch = {
+        action: summaryData.action || "replace_page",
+        html: summaryData.html,
+        css: summaryData.css,
+        stylePatch: summaryData.stylePatch,
+        externalLibraries: summaryData.externalLibraries,
+      };
+    } else if (rec.fnName === "storefront_page_save_or_publish" && summaryData.slug) {
+      builderPatch = {
+        action: "replace_page",
+        targetSlug: summaryData.slug,
+        pagesUpdated: [
+          {
+            slug: summaryData.slug,
+            title: summaryData.title || summaryData.slug,
+            liveUrl: summaryData.liveUrl || "",
+          },
+        ],
+      };
+    }
+  }
+
+  const pendingApproval =
+    run.status === "waiting_approval" && run.pendingApproval
+      ? {
+          id: run.pendingApproval.approvalId,
+          actionTitle: run.pendingApproval.actionTitle,
+          summary: run.pendingApproval.summary,
+          commandId: run.pendingApproval.calls[0]?.toolName,
+          riskLevel: run.pendingApproval.riskLevel,
+          payload: {
+            runId: run.id,
+            approvedToolBatch: run.pendingApproval.calls.map((c) => ({
+              toolName: c.fnName,
+              args: c.args,
+            })),
+          },
+        }
+      : null;
+
+  const status =
+    run.status === "waiting_approval"
+      ? ("waiting_approval" as const)
+      : run.status === "failed"
+        ? ("error" as const)
+        : ("done" as const);
+
+  return {
+    status,
+    reply: run.finalReply || run.errorMessage || "Completed.",
+    thinking: run.thinkingSummary,
+    steps,
+    toolCalls,
+    pendingApproval,
+    builderPatch,
+    catalogMutated,
+  };
+}
 
 export async function POST(req: Request) {
   try {
@@ -31,17 +126,25 @@ export async function POST(req: Request) {
     }
 
     let conversationId = typeof body.conversationId === "string" ? body.conversationId : "";
-    let existingHistory: Array<{ role: "user" | "assistant"; content: string }> = [];
+    let existingHistory: CanonicalMessage[] = [];
+    let waitingRunIdFromHistory = "";
 
     if (conversationId) {
       const conv = await getAxesConversationWithMessages(client, storeId, conversationId);
       if (conv) {
         existingHistory = (conv.messages || [])
           .filter((m) => m.role === "user" || m.role === "assistant")
+          .slice(-16)
           .map((m) => ({
+            id: m.id,
             role: m.role as "user" | "assistant",
-            content: m.content,
+            parts: [{ type: "text", text: m.content }],
+            createdAt: m.createdAt,
           }));
+        const waitingMsg = [...(conv.messages || [])]
+          .reverse()
+          .find((m) => m.status === "waiting_approval" && (m.pendingApproval?.payload as any)?.runId);
+        waitingRunIdFromHistory = String((waitingMsg?.pendingApproval?.payload as any)?.runId || "");
       } else {
         conversationId = "";
       }
@@ -58,7 +161,6 @@ export async function POST(req: Request) {
       conversationId = conv.id;
     }
 
-    // Save user message if not purely a confirmation click
     if (prompt) {
       await appendAxesMessage(client, storeId, conversationId, {
         role: "user",
@@ -69,82 +171,169 @@ export async function POST(req: Request) {
       });
     }
 
-    const zedCtx: ZedExecutionContext = {
+    const requestedProvider = (body.providerOverride || undefined) as AgentProviderId | undefined;
+    const creds = await resolveAxesAgentRuntimeCredentials(client, storeId, requestedProvider);
+    const providerId = (requestedProvider ||
+      (creds.providerId !== "local" ? creds.providerId : creds.settings.providerId) ||
+      "gemini") as AgentProviderId;
+    const modelId = String(body.modelId || creds.modelId || creds.settings.modelId || "").trim();
+
+    if (!modelId) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `No model configured for "${providerId}". Select a model in Axes Agent Settings.`,
+        },
+        { status: 400 }
+      );
+    }
+    if (providerId !== "local" && !creds.apiKey) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `No API key configured for "${providerId}". Save your BYOK key in Axes Agent Settings.`,
+        },
+        { status: 400 }
+      );
+    }
+
+    const { orchestrator, providerRegistry, repository } = createServerAgentRuntime({ client });
+    if (!providerRegistry.get(providerId)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Provider adapter "${providerId}" is not available in runtime.`,
+        },
+        { status: 501 }
+      );
+    }
+
+    let storeProfile = await repository.getStoreProfile(storeId);
+    if (!storeProfile) {
+      storeProfile = await detectStoreBusinessProfile({ client, storeId });
+      await repository.saveStoreProfile(storeProfile);
+    }
+
+    const customizations = await listAxesCustomizations(client, storeId);
+    const activeDirectives = customizations
+      .filter((c) => c.isEnabled && (c.kind === "skill" || c.kind === "rule"))
+      .map((c) => `- [${c.kind.toUpperCase()}: ${c.name}] ${c.description}\n  ${c.content}`)
+      .join("\n");
+    const activeMcps = customizations
+      .filter((c) => c.isEnabled && c.kind === "mcp")
+      .map((c) => `- MCP "${c.name}" (slug: ${c.slug}): ${c.description}`)
+      .join("\n");
+
+    const actor = {
       storeId,
       storeName: ctx.storeName,
       storeSlug: ctx.storeSlug,
       userId: ctx.userId,
       userEmail: ctx.userEmail,
       isSuperAdmin: ctx.isSuperAdmin,
-      conversationId,
-      client,
     };
 
-    const result = await runAxesAgent({
-      ctx: zedCtx,
-      prompt: prompt || (approvedToolBatch ? "Execute approved actions" : "Cancel pending action"),
-      history: existingHistory,
-      mode: body.mode,
-      modelId: body.modelId,
-      reasoningLevel: body.reasoningLevel,
-      providerOverride: body.providerOverride,
-      attachments: Array.isArray(body.attachments) ? body.attachments : [],
-      builderContext: body.builderContext,
-      approvedToolBatch,
-      rejectedApproval,
-      notifyIfMinimized: Boolean(body.notifyIfMinimized),
-    });
+    const resumeRunId = String(body.runId || waitingRunIdFromHistory || "");
+    let run: AgentRunRecord;
 
-    const persistedSteps = result.thinking
+    if ((approvedToolBatch || rejectedApproval) && resumeRunId) {
+      run = await orchestrator.resumeRun({
+        storeId,
+        runId: resumeRunId,
+        approved: !rejectedApproval,
+        apiKey: creds.apiKey,
+        customBaseUrl: creds.customBaseUrl,
+        actor,
+        client,
+        requireHighRiskConfirmation: creds.settings.requireHighRiskConfirmation,
+        customSystemInstructions: creds.settings.customSystemInstructions,
+        activeSkillsSummary: [activeDirectives, activeMcps].filter(Boolean).join("\n\n"),
+        storeProfile,
+      });
+    } else {
+      const builderCtx = body.builderContext;
+      const volatileBuilderBlock = builderCtx?.inBuilder
+        ? [
+            `ACTIVE PAGE BUILDER: slug="${builderCtx.pageSlug || "home"}", title="${builderCtx.pageTitle || "Home"}"`,
+            builderCtx.selectedElement?.html
+              ? `SELECTED ELEMENT (<${builderCtx.selectedElement.tagName || "div"}>): ${builderCtx.selectedElement.html.slice(0, 1500)}`
+              : "No element selected; operate on full page via builder_apply_canvas_edit or storefront_page_save_or_publish.",
+          ].join("\n")
+        : undefined;
+
+      run = await orchestrator.startRun({
+        actor,
+        conversationId,
+        prompt:
+          prompt ||
+          (approvedToolBatch ? "Execute the approved action and verify completion." : "Action declined."),
+        history: existingHistory,
+        attachments: Array.isArray(body.attachments) ? body.attachments : [],
+        providerId,
+        modelId,
+        apiKey: creds.apiKey,
+        customBaseUrl: creds.customBaseUrl,
+        mode: (body.mode || creds.settings.defaultMode || "auto") as AgentExecutionMode,
+        reasoningLevel: (body.reasoningLevel || creds.settings.reasoningLevel || "medium") as AgentReasoningLevel,
+        requireHighRiskConfirmation: creds.settings.requireHighRiskConfirmation,
+        customSystemInstructions: creds.settings.customSystemInstructions,
+        activeSkillsSummary: [activeDirectives, activeMcps].filter(Boolean).join("\n\n"),
+        volatileContextBlock: volatileBuilderBlock,
+        inBuilder: Boolean(builderCtx?.inBuilder),
+        hasMcpTools: activeMcps.length > 0,
+        storeProfile,
+        client,
+      });
+    }
+
+    const mapped = mapRunToLegacyResponse(run);
+    const persistedSteps = mapped.thinking
       ? [
           {
             id: crypto.randomUUID(),
             label: "Thinking",
-            detail: result.thinking,
+            detail: mapped.thinking,
             toolName: "__thinking__",
             status: "done" as const,
           },
-          ...result.steps,
+          ...mapped.steps,
         ]
-      : result.steps;
+      : mapped.steps;
 
     const assistantMsg = await appendAxesMessage(client, storeId, conversationId, {
       role: "assistant",
-      content: result.reply,
-      thinking: result.thinking,
+      content: mapped.reply,
+      thinking: mapped.thinking,
       steps: persistedSteps,
-      toolCalls: result.toolCalls,
-      pendingApproval: result.pendingApproval || null,
-      status:
-        result.status === "waiting_approval"
-          ? "waiting_approval"
-          : result.status === "error"
-            ? "error"
-            : "done",
+      toolCalls: mapped.toolCalls,
+      pendingApproval: mapped.pendingApproval,
+      status: mapped.status,
     });
 
-    if (result.status === "waiting_approval" && body.notifyIfMinimized) {
+    if (mapped.status === "waiting_approval" && body.notifyIfMinimized) {
       await pushAxesNotification(client, storeId, {
         conversationId,
         title: "Axes Agent needs approval",
-        message: result.pendingApproval?.actionTitle || "Review pending action",
+        message: mapped.pendingApproval?.actionTitle || "Review pending action",
         status: "needs_approval",
       }).catch(() => {});
     }
 
     return NextResponse.json({
-      success: result.status !== "error",
+      success: mapped.status !== "error",
+      runId: run.id,
       conversationId,
       message: assistantMsg,
-      status: result.status,
-      steps: result.steps,
-      toolCalls: result.toolCalls,
-      pendingApproval: result.pendingApproval || null,
-      builderPatch: result.builderPatch || null,
-      catalogMutated: Boolean(result.catalogMutated),
+      status: mapped.status,
+      steps: mapped.steps,
+      toolCalls: mapped.toolCalls,
+      pendingApproval: mapped.pendingApproval,
+      builderPatch: mapped.builderPatch,
+      catalogMutated: mapped.catalogMutated,
+      usage: run.usage,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Axes Agent request failed.";
-    return NextResponse.json({ success: false, error: message }, { status: 500 });
+    return NextResponse.json({ success: false, error: redactSecrets(message) }, { status: 500 });
   }
 }

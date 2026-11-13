@@ -1,31 +1,36 @@
 import { createServerClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { createAdminClient } from "./admin";
+import { createMockSupabaseClient } from "./mock";
 
-export async function createClient() {
+export async function createClient(): Promise<SupabaseClient<any, "public">> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !anonKey) {
+    return createMockSupabaseClient() as SupabaseClient<any, "public">;
+  }
+
   const cookieStore = await cookies();
 
-  return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          } catch {
-            // setAll called from a Server Component — safe to ignore
-            // if middleware is refreshing user sessions.
-          }
-        },
+  return createServerClient(url, anonKey, {
+    cookies: {
+      getAll() {
+        return cookieStore.getAll();
       },
-    }
-  );
+      setAll(cookiesToSet) {
+        try {
+          cookiesToSet.forEach(({ name, value, options }) =>
+            cookieStore.set(name, value, options)
+          );
+        } catch {
+          // setAll called from a Server Component — safe to ignore
+          // if middleware is refreshing user sessions.
+        }
+      },
+    },
+  });
 }
 
 /**
@@ -33,6 +38,6 @@ export async function createClient() {
  * Used by public store routes (/s/[storeSlug]/*) to read store details,
  * published themes, and commerce context without RLS blocking unauthenticated shoppers.
  */
-export async function createStorefrontClient() {
+export async function createStorefrontClient(): Promise<SupabaseClient<any, "public">> {
   return createAdminClient();
 }

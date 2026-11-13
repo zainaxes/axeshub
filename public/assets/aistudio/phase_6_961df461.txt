@@ -1,0 +1,108 @@
+Implement the Software Engineering Agent mode.
+
+OBJECTIVE:
+
+The agent must solve real software engineering tasks
+inside real codebases.
+
+CORE CAPABILITIES:
+
+- Understand repository structure.
+- Read source files.
+- Search symbols.
+- Search code references.
+- Understand dependencies.
+- Analyse architecture.
+- Identify bugs.
+- Reproduce errors.
+- Plan code changes.
+- Create files.
+- Modify files.
+- Delete files.
+- Refactor code.
+- Install dependencies.
+- Execute terminal commands.
+- Run scripts.
+- Run tests.
+- Interpret error output.
+- Debug failures.
+- Inspect Git history.
+- Create Git diffs.
+- Apply patches.
+- Verify changes.
+
+SUPPORTED DEVELOPMENT OPERATIONS:
+
+Git.
+Filesystem.
+Shell.
+Package managers.
+Build systems.
+Unit testing.
+Integration testing.
+Static analysis.
+Linting.
+Type checking.
+Application preview.
+
+REPOSITORY WORKFLOW:
+
+Receive repository and task.
+
+Clone or prepare the requested repository
+at the exact requested commit.
+
+Inspect the repository.
+
+Understand the issue.
+
+Locate relevant implementation.
+
+Reproduce the problem where possible.
+
+Identify the root cause.
+
+Implement the smallest correct fix.
+
+Create or update regression tests.
+
+Run relevant tests.
+
+Run broader tests where practical.
+
+Inspect the final Git diff.
+
+Remove unrelated modifications.
+
+Return the final patch and validation report.
+
+EXECUTION SECURITY:
+
+Run all untrusted repository code in isolated,
+non-privileged containers.
+
+Never expose:
+- Production database credentials.
+- Customer information.
+- Merchant API keys.
+- Provider API keys.
+- Host machine secrets.
+
+Enforce:
+- CPU limits.
+- Memory limits.
+- Disk limits.
+- Execution timeouts.
+- Network restrictions.
+- Workspace isolation.
+- Container cleanup.
+
+Do not mount production application secrets
+inside the development workspace.
+
+The coding agent must never silently deploy
+unreviewed code to a production store.
+
+Integrate repository operations with the
+existing agent runtime without exposing
+unrestricted host execution.
