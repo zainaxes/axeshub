@@ -1,163 +1,148 @@
 -- ==============================================================================
--- FULL COMBINED AGENT MIGRATION BUNDLE (032 + 033)
+-- PREREQUISITE: STORE ROLES, PERMISSIONS & STORE STAFF (IF NOT ALREADY CREATED)
 -- ==============================================================================
 
--- >>> START FILE: 032_axes_agent_system.sql <<<
--- ==============================================================================
--- MIGRATION 032: AXES AGENT SYSTEM (CONVERSATIONS, CUSTOMIZATIONS, AUTOMATIONS, NOTIFICATIONS)
--- Strict tenant isolation per store_id with RLS.
--- ==============================================================================
-
--- 1. Axes Agent Conversations (Permanent by default, clearable in Axes Agent Settings)
-CREATE TABLE IF NOT EXISTS public.axes_agent_conversations (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
-  user_id UUID NOT NULL,
-  title TEXT NOT NULL DEFAULT 'New conversation',
-  mode TEXT NOT NULL DEFAULT 'auto' CHECK (mode IN ('turbo', 'auto', 'review', 'default')),
-  model_id TEXT NOT NULL DEFAULT 'gemini-3.8-flash',
-  reasoning_level TEXT NOT NULL DEFAULT 'medium' CHECK (reasoning_level IN ('low', 'medium', 'high')),
-  context_scope TEXT NOT NULL DEFAULT 'store' CHECK (context_scope IN ('store', 'builder')),
-  is_archived BOOLEAN NOT NULL DEFAULT FALSE,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+CREATE TABLE IF NOT EXISTS public.store_roles (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    description TEXT DEFAULT '',
+    scope TEXT NOT NULL DEFAULT 'point_of_sale' CHECK (scope IN ('point_of_sale', 'store', 'organization')),
+    grant_manager_approval BOOLEAN NOT NULL DEFAULT FALSE,
+    is_system BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT unique_store_role_name UNIQUE (store_id, name)
 );
 
-CREATE INDEX IF NOT EXISTS idx_axes_agent_conv_store_updated
-  ON public.axes_agent_conversations (store_id, updated_at DESC);
+CREATE INDEX IF NOT EXISTS idx_store_roles_store ON public.store_roles (store_id);
+
+CREATE TABLE IF NOT EXISTS public.store_role_permissions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    role_id UUID NOT NULL REFERENCES public.store_roles(id) ON DELETE CASCADE,
+    permission_key TEXT NOT NULL,
+    requires_manager_approval BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT unique_role_perm UNIQUE (role_id, permission_key)
+);
+
+CREATE INDEX IF NOT EXISTS idx_role_perms_role ON public.store_role_permissions (role_id);
+CREATE INDEX IF NOT EXISTS idx_role_perms_key ON public.store_role_permissions (permission_key);
+
+CREATE TABLE IF NOT EXISTS public.store_staff (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
+    user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+    email TEXT NOT NULL,
+    user_type TEXT NOT NULL DEFAULT 'admin' CHECK (user_type IN ('admin', 'pos')),
+    role_id UUID REFERENCES public.store_roles(id) ON DELETE SET NULL,
+    secure_signin_required BOOLEAN NOT NULL DEFAULT FALSE,
+    status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'invited', 'suspended')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT unique_store_staff_email UNIQUE (store_id, email)
+);
+
+CREATE INDEX IF NOT EXISTS idx_store_staff_store ON public.store_staff (store_id);
+CREATE INDEX IF NOT EXISTS idx_store_staff_user ON public.store_staff (user_id);
+
+ALTER TABLE public.store_staff ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE tablename = 'store_staff' AND policyname = 'Store staff can view staff within their store'
+  ) THEN
+    CREATE POLICY "Store staff can view staff within their store"
+      ON public.store_staff FOR SELECT
+      TO authenticated
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = store_staff.store_id
+        ) OR user_id = auth.uid()
+      );
+  END IF;
+END $$;
+
+-- ==============================================================================
+-- 1. AXES AGENT CONVERSATIONS & CHANNELS (MIGRATION 032)
+-- ==============================================================================
+
+CREATE TABLE IF NOT EXISTS public.axes_agent_conversations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
+    user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+    title TEXT NOT NULL DEFAULT 'New Conversation',
+    model TEXT NOT NULL DEFAULT 'gemini-1.5-flash',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_axes_agent_conv_store ON public.axes_agent_conversations(store_id);
+CREATE INDEX IF NOT EXISTS idx_axes_agent_conv_user ON public.axes_agent_conversations(user_id);
+
+CREATE TABLE IF NOT EXISTS public.axes_agent_messages (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    conversation_id UUID NOT NULL REFERENCES public.axes_agent_conversations(id) ON DELETE CASCADE,
+    sender TEXT NOT NULL CHECK (sender IN ('user', 'assistant', 'system')),
+    content TEXT NOT NULL,
+    thought_process TEXT,
+    actions_taken JSONB DEFAULT '[]'::jsonb,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_axes_agent_msg_conv ON public.axes_agent_messages(conversation_id);
+CREATE INDEX IF NOT EXISTS idx_axes_agent_msg_created ON public.axes_agent_messages(created_at ASC);
+
+CREATE TABLE IF NOT EXISTS public.axes_agent_automations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    description TEXT,
+    trigger_type TEXT NOT NULL,
+    trigger_config JSONB NOT NULL DEFAULT '{}'::jsonb,
+    action_type TEXT NOT NULL,
+    action_config JSONB NOT NULL DEFAULT '{}'::jsonb,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    last_triggered_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_axes_agent_auto_store ON public.axes_agent_automations(store_id);
+
+CREATE TABLE IF NOT EXISTS public.axes_agent_notifications (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    message TEXT NOT NULL,
+    type TEXT NOT NULL DEFAULT 'info' CHECK (type IN ('info', 'warning', 'critical', 'success')),
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    action_url TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_axes_agent_notif_store ON public.axes_agent_notifications(store_id);
+
+CREATE TABLE IF NOT EXISTS public.axes_agent_settings (
+    store_id UUID PRIMARY KEY REFERENCES public.stores(id) ON DELETE CASCADE,
+    is_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    preferred_model TEXT NOT NULL DEFAULT 'gemini-1.5-flash',
+    autonomous_actions BOOLEAN NOT NULL DEFAULT FALSE,
+    daily_spend_limit NUMERIC(10,2) DEFAULT 0.00,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
 
 ALTER TABLE public.axes_agent_conversations ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "Merchants can manage own store agent conversations" ON public.axes_agent_conversations;
-CREATE POLICY "Merchants can manage own store agent conversations"
-  ON public.axes_agent_conversations FOR ALL
-  TO authenticated
-  USING (store_id = (SELECT public.get_user_store_id()))
-  WITH CHECK (store_id = (SELECT public.get_user_store_id()));
-
--- 2. Axes Agent Messages
-CREATE TABLE IF NOT EXISTS public.axes_agent_messages (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  conversation_id UUID NOT NULL REFERENCES public.axes_agent_conversations(id) ON DELETE CASCADE,
-  store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
-  role TEXT NOT NULL CHECK (role IN ('user', 'assistant', 'system')),
-  content TEXT NOT NULL DEFAULT '',
-  attachments JSONB NOT NULL DEFAULT '[]'::jsonb,
-  steps JSONB NOT NULL DEFAULT '[]'::jsonb,
-  tool_calls JSONB NOT NULL DEFAULT '[]'::jsonb,
-  pending_approval JSONB,
-  status TEXT NOT NULL DEFAULT 'done' CHECK (status IN ('pending', 'running', 'waiting_approval', 'done', 'error')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_axes_agent_msgs_conv_created
-  ON public.axes_agent_messages (conversation_id, created_at ASC);
-
-CREATE INDEX IF NOT EXISTS idx_axes_agent_msgs_store
-  ON public.axes_agent_messages (store_id, created_at DESC);
-
 ALTER TABLE public.axes_agent_messages ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "Merchants can manage own store agent messages" ON public.axes_agent_messages;
-CREATE POLICY "Merchants can manage own store agent messages"
-  ON public.axes_agent_messages FOR ALL
-  TO authenticated
-  USING (store_id = (SELECT public.get_user_store_id()))
-  WITH CHECK (store_id = (SELECT public.get_user_store_id()));
-
--- 3. Axes Agent Customizations (Skills, MCP Servers, Custom Rules — strictly per store)
-CREATE TABLE IF NOT EXISTS public.axes_agent_customizations (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
-  kind TEXT NOT NULL CHECK (kind IN ('skill', 'mcp', 'rule')),
-  name TEXT NOT NULL,
-  slug TEXT NOT NULL,
-  description TEXT NOT NULL DEFAULT '',
-  content TEXT NOT NULL DEFAULT '',
-  config_json JSONB NOT NULL DEFAULT '{}'::jsonb,
-  is_enabled BOOLEAN NOT NULL DEFAULT TRUE,
-  is_builtin BOOLEAN NOT NULL DEFAULT FALSE,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  UNIQUE(store_id, kind, slug)
-);
-
-CREATE INDEX IF NOT EXISTS idx_axes_agent_custom_store_kind
-  ON public.axes_agent_customizations (store_id, kind);
-
-ALTER TABLE public.axes_agent_customizations ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "Merchants can manage own store agent customizations" ON public.axes_agent_customizations;
-CREATE POLICY "Merchants can manage own store agent customizations"
-  ON public.axes_agent_customizations FOR ALL
-  TO authenticated
-  USING (store_id = (SELECT public.get_user_store_id()))
-  WITH CHECK (store_id = (SELECT public.get_user_store_id()));
-
--- 4. Axes Agent Automations
-CREATE TABLE IF NOT EXISTS public.axes_agent_automations (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
-  name TEXT NOT NULL,
-  prompt TEXT NOT NULL,
-  trigger_type TEXT NOT NULL DEFAULT 'manual' CHECK (trigger_type IN ('manual', 'schedule', 'event')),
-  schedule_cron TEXT,
-  event_name TEXT,
-  mode TEXT NOT NULL DEFAULT 'turbo' CHECK (mode IN ('turbo', 'auto', 'default')),
-  is_enabled BOOLEAN NOT NULL DEFAULT TRUE,
-  last_run_at TIMESTAMPTZ,
-  last_status TEXT,
-  last_summary TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_axes_agent_auto_store
-  ON public.axes_agent_automations (store_id, updated_at DESC);
-
 ALTER TABLE public.axes_agent_automations ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "Merchants can manage own store agent automations" ON public.axes_agent_automations;
-CREATE POLICY "Merchants can manage own store agent automations"
-  ON public.axes_agent_automations FOR ALL
-  TO authenticated
-  USING (store_id = (SELECT public.get_user_store_id()))
-  WITH CHECK (store_id = (SELECT public.get_user_store_id()));
-
--- 5. Axes Agent Background Completion Notifications
-CREATE TABLE IF NOT EXISTS public.axes_agent_notifications (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
-  conversation_id UUID REFERENCES public.axes_agent_conversations(id) ON DELETE SET NULL,
-  title TEXT NOT NULL,
-  message TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'completed' CHECK (status IN ('completed', 'needs_approval', 'error', 'info')),
-  action_link TEXT,
-  is_read BOOLEAN NOT NULL DEFAULT FALSE,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_axes_agent_notif_store_unread
-  ON public.axes_agent_notifications (store_id, is_read, created_at DESC);
-
 ALTER TABLE public.axes_agent_notifications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.axes_agent_settings ENABLE ROW LEVEL SECURITY;
 
-DROP POLICY IF EXISTS "Merchants can manage own store agent notifications" ON public.axes_agent_notifications;
-CREATE POLICY "Merchants can manage own store agent notifications"
-  ON public.axes_agent_notifications FOR ALL
-  TO authenticated
-  USING (store_id = (SELECT public.get_user_store_id()))
-  WITH CHECK (store_id = (SELECT public.get_user_store_id()));
-
-
--- >>> START FILE: 033_agent_runtime_v2.sql <<<
 -- ==============================================================================
--- MIGRATION 033: AXES AGENT V2 RUNTIME, ENCRYPTED CREDENTIALS, RUNS & LEDGER
--- Strict tenant isolation per store_id with owner + active store_staff RLS.
+-- 2. AXES AGENT V2 RUNTIME, ENCRYPTED CREDENTIALS, RUNS & LEDGER (MIGRATION 033)
 -- ==============================================================================
 
--- 1. Store Access Helper supporting both Primary Owners (profiles.store_id)
---    and Active Store Staff (store_staff.user_id with status = 'active').
 CREATE OR REPLACE FUNCTION public.user_has_store_access(p_store_id UUID)
 RETURNS BOOLEAN
 LANGUAGE sql
@@ -175,7 +160,6 @@ AS $$
   );
 $$;
 
--- 2. Encrypted BYOK Provider Credentials (Server-Only Access for Ciphertext)
 CREATE TABLE IF NOT EXISTS public.agent_provider_credentials (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
@@ -199,15 +183,12 @@ CREATE INDEX IF NOT EXISTS idx_agent_creds_store_provider
 
 ALTER TABLE public.agent_provider_credentials ENABLE ROW LEVEL SECURITY;
 
--- Deny direct browser/authenticated reads of encrypted key blobs;
--- credential reads & writes happen strictly through verified server-side admin client APIs.
 DROP POLICY IF EXISTS "No direct client read on agent_provider_credentials" ON public.agent_provider_credentials;
 CREATE POLICY "No direct client read on agent_provider_credentials"
   ON public.agent_provider_credentials FOR SELECT
   TO authenticated
   USING (FALSE);
 
--- 3. Persistent Agent Runs (State, Plan, Checkpoints, Cancellation, Budgets)
 CREATE TABLE IF NOT EXISTS public.agent_runs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
@@ -252,7 +233,6 @@ CREATE POLICY "Store members can access own agent runs"
   USING (public.user_has_store_access(store_id))
   WITH CHECK (public.user_has_store_access(store_id));
 
--- 4. Structured Append-Only Run Events (Streaming Replay & Trace Audit)
 CREATE TABLE IF NOT EXISTS public.agent_run_events (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   run_id UUID NOT NULL REFERENCES public.agent_runs(id) ON DELETE CASCADE,
@@ -276,7 +256,6 @@ CREATE POLICY "Store members can read own agent run events"
   USING (public.user_has_store_access(store_id))
   WITH CHECK (public.user_has_store_access(store_id));
 
--- 5. Usage & Cost Accounting Ledger
 CREATE TABLE IF NOT EXISTS public.agent_usage_ledger (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   run_id UUID NOT NULL REFERENCES public.agent_runs(id) ON DELETE CASCADE,
@@ -313,7 +292,6 @@ CREATE POLICY "Store members can view own agent usage ledger"
   USING (public.user_has_store_access(store_id))
   WITH CHECK (public.user_has_store_access(store_id));
 
--- 6. Store Business Profiles (Commerce Ontology Cache)
 CREATE TABLE IF NOT EXISTS public.agent_store_profiles (
   store_id UUID PRIMARY KEY REFERENCES public.stores(id) ON DELETE CASCADE,
   business_models TEXT[] NOT NULL DEFAULT ARRAY['b2c_ecommerce']::TEXT[],
@@ -333,7 +311,6 @@ CREATE POLICY "Store members can manage own agent store profile"
   USING (public.user_has_store_access(store_id))
   WITH CHECK (public.user_has_store_access(store_id));
 
--- 7. Store-Scoped Long-Term Agent Memory
 CREATE TABLE IF NOT EXISTS public.agent_memories (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   store_id UUID NOT NULL REFERENCES public.stores(id) ON DELETE CASCADE,
@@ -357,5 +334,3 @@ CREATE POLICY "Store members can manage own agent memories"
   TO authenticated
   USING (public.user_has_store_access(store_id))
   WITH CHECK (public.user_has_store_access(store_id));
-
-
