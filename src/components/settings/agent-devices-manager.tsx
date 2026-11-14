@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Loader2,
   X,
+  Download,
 } from "lucide-react";
 
 interface AgentDevice {
@@ -167,7 +168,16 @@ export function AgentDevicesManager() {
               Axes Agent executes development commands, builds, tests, and file edits locally on your personal computer through the installable Desktop Companion. The AxesHub web application coordinates execution while your computer performs the work.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <a
+              href="/axes-agent-companion.zip"
+              download="axes-agent-companion.zip"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium transition-colors shadow-sm"
+              title="Download Desktop Companion application"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download GUI Companion</span>
+            </a>
             <button
               type="button"
               disabled={isGenerating}

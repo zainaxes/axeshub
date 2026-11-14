@@ -16,6 +16,8 @@ import {
   Truck,
   Globe,
   ExternalLink,
+  Download,
+  Laptop,
 } from "lucide-react";
 
 import type { Metadata } from "next";
@@ -246,22 +248,32 @@ export default async function DashboardPage() {
                 </span>
               </div>
               <p className="text-xs text-[#1f1c24] mt-1">
-                Floating autonomous agent for store operations and builder edits.
+                Install Axes Agent Companion for AI-powered autonomous management and development of your store.
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center flex-wrap gap-2 shrink-0">
+            <a
+              href="/axes-agent-companion.zip"
+              download="axes-agent-companion.zip"
+              title="Download & install visual GUI companion application"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-xs font-medium text-[#e1dde7] transition-colors shadow-sm"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Install Axes Agent</span>
+            </a>
+            <Link
+              href="/dashboard/settings/devices"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 text-xs font-medium text-[#000000] transition-colors"
+            >
+              <Laptop className="w-3.5 h-3.5" />
+              <span>Pair Device</span>
+            </Link>
             <Link
               href="/dashboard/axes-agent/settings"
               className="inline-flex items-center h-8 px-3 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 text-xs font-medium text-[#000000] transition-colors"
             >
-              Agent settings
-            </Link>
-            <Link
-              href="/dashboard/pos"
-              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-xs font-medium text-[#e1dde7] transition-colors"
-            >
-              Open POS
+              Settings
             </Link>
           </div>
         </div>
