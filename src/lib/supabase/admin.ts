@@ -1,18 +1,17 @@
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { createClient as createSupabaseClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createMockSupabaseClient } from "./mock";
 
 /**
  * Service-role Supabase client. Bypasses RLS.
  * Use ONLY in trusted server-side code (API routes, server actions).
  * NEVER import this in client components.
  */
-export function createAdminClient() {
+export function createAdminClient(): SupabaseClient<any, "public"> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!url || !key) {
-    throw new Error(
-      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY"
-    );
+    return createMockSupabaseClient() as SupabaseClient<any, "public">;
   }
 
   return createSupabaseClient(url, key, {

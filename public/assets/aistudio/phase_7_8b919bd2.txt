@@ -1,0 +1,109 @@
+Implement a dedicated SWE-bench evaluation adapter.
+
+This is not an ordinary coding-agent demo.
+
+It must be compatible with the official SWE-bench
+task and evaluation workflow.
+
+IMPLEMENT:
+
+1. Dataset task loader.
+2. Repository preparation.
+3. Commit checkout.
+4. Issue statement ingestion.
+5. Isolated development workspace.
+6. Agent execution.
+7. Tool event collection.
+8. Patch extraction.
+9. Prediction generation.
+10. Evaluation result ingestion.
+11. Execution trace storage.
+12. Reproducibility metadata.
+
+INPUT:
+
+- SWE-bench instance ID.
+- Repository.
+- Base commit.
+- Problem statement.
+- Task environment.
+
+AGENT PROCESS:
+
+Prepare the exact repository revision.
+
+Pass the issue statement to the coding agent.
+
+Allow the agent to inspect and modify the repository.
+
+Allow shell execution and test execution inside
+the isolated workspace.
+
+Do not provide the reference patch or hidden test answers.
+
+When the agent finishes:
+
+- Extract the Git diff.
+- Validate patch formatting.
+- Save the final patch.
+- Save execution logs.
+- Save the actual tool-operation trajectory.
+- Save environment metadata.
+- Save the real provider and model identity.
+
+PREDICTION FORMAT:
+
+Generate official JSONL predictions.
+
+Every record must contain:
+
+{
+  "instance_id": "repository__repository-issue",
+  "model_name_or_path": "actual-model-or-system-identity",
+  "model_patch": "generated unified diff"
+}
+
+TRACE REQUIREMENTS:
+
+Generate one human-readable operational trace
+for every task.
+
+Include:
+- Task information.
+- Repository and commit.
+- Files inspected.
+- Relevant commands executed.
+- Files modified.
+- Tests executed.
+- Test results.
+- Final patch.
+- Completion status.
+
+Do not expose private model chain-of-thought.
+Record actual intermediate actions and concise
+technical decision summaries.
+
+REPRODUCIBILITY:
+
+Record:
+- Agent version.
+- Runtime version.
+- Agent instruction version.
+- Provider.
+- Exact model identifier.
+- Available model parameters.
+- Tool versions.
+- Dataset version.
+- Repository commit.
+- Container configuration.
+- Execution timestamp.
+
+Never claim a task was solved unless the
+official evaluator reports successful resolution.
+
+Support SWE-bench Lite first.
+
+Keep the adapter compatible with Verified
+for separate local testing.
+
+Do not modify the official benchmark evaluator.

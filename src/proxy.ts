@@ -4,10 +4,12 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  let user: { id: string; email?: string } | null = null;
+  if (supabaseUrl && supabaseAnonKey) {
+    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
       cookies: {
         getAll() {
           return request.cookies.getAll();
@@ -22,13 +24,12 @@ export async function proxy(request: NextRequest) {
           );
         },
       },
-    }
-  );
+    });
 
-  // Refresh session — important for Server Components
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    // Refresh session — important for Server Components
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
+  }
 
   const { pathname } = request.nextUrl;
   const hostHeader = request.headers.get("host")?.toLowerCase() || "";
@@ -40,10 +41,15 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // ─── LOCAL DEV DETECTION ─────────────────────────────────────────────────────
-  // Only localhost / 127.0.0.1 get unrestricted engine access.
+  // ─── LOCAL DEV & PREVIEW DETECTION ───────────────────────────────────────────
   const isLocalDev =
-    host === "localhost" || host === "127.0.0.1";
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "0.0.0.0" ||
+    host.endsWith(".run.app") ||
+    host.endsWith(".aistudio.google.com") ||
+    host.endsWith(".googleusercontent.com") ||
+    host.endsWith(".cloudworkstations.dev");
 
   // ─── CUSTOM DOMAIN & SUBDOMAIN TENANT RESOLUTION (Option B: Edge Router) ─────
   const configuredBaseDomain = (process.env.NEXT_PUBLIC_STORE_BASE_DOMAIN || "zainaxes.com").toLowerCase().trim();

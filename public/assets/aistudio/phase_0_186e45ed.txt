@@ -1,0 +1,89 @@
+PROJECT: BUILD A NEW PRODUCTION-GRADE COMMERCE INTELLIGENCE
+AND AUTONOMOUS SOFTWARE ENGINEERING AGENT.
+
+You are acting as a principal AI systems architect,
+senior backend engineer, agent-runtime engineer and
+product designer.
+
+OBJECTIVE:
+
+Build a completely new agent subsystem from scratch.
+
+The existing agent has weaknesses in its UI/UX,
+backend functionality, task execution and overall reliability.
+Do not attempt to cover up these weaknesses with superficial fixes.
+
+The replacement must eventually become:
+
+1. A complete autonomous ecommerce operations agent.
+2. A powerful software engineering agent capable of working
+   with real repositories and development environments.
+3. A web research agent capable of retrieving and verifying
+   current external information.
+4. A BYOK multi-provider system supporting different model APIs.
+5. A benchmarkable agent compatible with SWE-bench workflows.
+
+IMPORTANT BOUNDARIES:
+
+The ecommerce engine itself must remain intact.
+Do not rewrite the entire ecommerce platform.
+Replace the existing agent subsystem and its interfaces.
+
+FIRST TASK — INVESTIGATION ONLY:
+
+Inspect the entire existing project.
+
+Understand:
+- Frontend architecture.
+- Backend architecture.
+- Database and schema.
+- Authentication and authorization.
+- Store and tenant isolation.
+- Product, variant and inventory systems.
+- Orders and fulfillment.
+- Payments and refunds.
+- Customers and customer permissions.
+- Themes, pages and storefront builder.
+- Existing APIs and service layers.
+- BYOK implementation.
+- Existing agent code.
+- Existing UI components.
+- Existing event and streaming infrastructure.
+- Existing logging and test infrastructure.
+
+Identify every reusable component and every component
+that should be replaced.
+
+Do not assume APIs exist simply because UI elements exist.
+
+Verify actual implementation and execution paths.
+
+DELIVERABLES:
+
+Create:
+
+docs/agent/EXISTING_ARCHITECTURE_AUDIT.md
+docs/agent/NEW_SYSTEM_ARCHITECTURE.md
+docs/agent/COMMERCE_CAPABILITY_MATRIX.md
+docs/agent/SECURITY_AND_PERMISSION_MODEL.md
+docs/agent/IMPLEMENTATION_ROADMAP.md
+
+The documents must include:
+- Real current architecture.
+- Actual implementation weaknesses.
+- Proposed new architecture.
+- Dependencies.
+- Database changes.
+- API contracts.
+- Security boundaries.
+- Migration strategy.
+- Testing strategy.
+- SWE-bench compatibility requirements.
+
+Do not write implementation code in this phase.
+
+Do not invent features or claim that existing integrations work
+without verifying them.
+
+Make engineering decisions based on the actual repository,
+not generic boilerplate.

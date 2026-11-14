@@ -500,7 +500,7 @@ export function AxesAgentWorkspace({
       const res = await fetch("/api/axes-agent/live");
       const cfg = await res.json();
 
-      if (cfg.success && cfg.liveSupported && cfg.apiKey) {
+      if (cfg.success && cfg.liveSupported && cfg.ephemeralToken) {
         const client = new GeminiLiveVoiceClient({
           onStatusChange: (st, detail) => {
             if (st === "closed") {
@@ -520,7 +520,7 @@ export function AxesAgentWorkspace({
         });
         liveClientRef.current = client;
         await client.start({
-          apiKey: cfg.apiKey,
+          ephemeralToken: cfg.ephemeralToken,
           model: cfg.model,
           voiceName: cfg.voiceName,
           systemInstruction: cfg.systemInstruction,

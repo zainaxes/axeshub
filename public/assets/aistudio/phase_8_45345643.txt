@@ -1,0 +1,81 @@
+Build an independent Commerce Agent Benchmark.
+
+OBJECTIVE:
+
+Measure the ability of the agent to complete
+real ecommerce business workflows.
+
+Create an isolated synthetic commerce environment
+with realistic stores, products, customers, orders,
+inventory and business configurations.
+
+Do not use production customer data.
+
+INITIAL EVALUATION SUITE:
+
+1. Product creation and enrichment.
+2. Product categorisation.
+3. Bulk catalogue updates.
+4. Inventory correction.
+5. Low-stock detection.
+6. Order investigation.
+7. Fulfillment preparation.
+8. Return and refund handling.
+9. Customer segmentation.
+10. Competitor research.
+11. SEO optimisation.
+12. Marketing campaign preparation.
+13. Storefront modifications.
+14. Sales analysis.
+15. Margin analysis.
+16. Wholesale pricing.
+17. Subscription workflows.
+18. Digital-product operations.
+19. Marketplace vendor operations.
+20. International store configuration.
+
+Each workflow must contain:
+- User request.
+- Store state.
+- Expected actions.
+- Expected final state.
+- Acceptance criteria.
+- Forbidden actions.
+- Required approvals.
+- Failure conditions.
+
+TEST MULTIPLE VARIATIONS:
+
+Ambiguous instructions.
+Incomplete information.
+Conflicting store data.
+Missing integrations.
+Invalid input.
+External API failures.
+Permission restrictions.
+Duplicate requests.
+Partial execution failures.
+Malicious content.
+Concurrent modifications.
+
+METRICS:
+
+- End-to-end task success.
+- Exact state correctness.
+- Tool selection accuracy.
+- Unnecessary tool calls.
+- Unsupported claims.
+- Data integrity.
+- Permission violations.
+- Unapproved high-risk actions.
+- Recovery from failures.
+- Execution time.
+- API cost.
+- Token consumption.
+
+A successful response must not count as a
+successful task if the requested store changes
+were not actually completed.
+
+Produce machine-readable results and a
+human-readable evaluation report.

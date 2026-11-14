@@ -2,6 +2,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
 import type { PublicStore } from "@/lib/types";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { sanitizePublicThemeConfig } from "@/lib/agent/security/public-sanitizer";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +37,7 @@ export async function GET(
     whatsappNumber: store.whatsapp_number,
     instagramUrl: store.instagram_url,
     contactNumber: store.contact_number,
-    themeConfig: (store as any).theme_config || null,
+    themeConfig: sanitizePublicThemeConfig((store as any).theme_config) as PublicStore["themeConfig"],
   };
 
   return NextResponse.json(

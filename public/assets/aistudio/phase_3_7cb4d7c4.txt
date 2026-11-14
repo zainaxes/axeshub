@@ -1,0 +1,115 @@
+Build the Commerce Intelligence and Domain Knowledge System.
+
+The agent must develop deep practical knowledge of
+the ecommerce industry before attempting advanced
+autonomous store operations.
+
+It must understand how real commerce businesses operate.
+
+CREATE A COMMERCE ONTOLOGY.
+
+SUPPORT THESE BUSINESS MODELS:
+
+1. B2C ecommerce.
+2. D2C brands.
+3. B2B ecommerce.
+4. Wholesale.
+5. Dropshipping.
+6. Print-on-demand.
+7. Marketplace businesses.
+8. Multi-vendor marketplaces.
+9. Subscription commerce.
+10. Recurring billing.
+11. Digital products.
+12. Downloadable products.
+13. Online services.
+14. Booking and appointment commerce.
+15. Rental commerce.
+16. Retail and POS.
+17. Omnichannel commerce.
+18. Cross-border ecommerce.
+19. Pre-orders.
+20. Custom and made-to-order products.
+21. Hybrid business models.
+
+For each business model, understand:
+
+- Business structure.
+- Product structure.
+- Customer relationships.
+- Pricing methods.
+- Inventory handling.
+- Order lifecycle.
+- Payment methods.
+- Fulfillment methods.
+- Returns and refunds.
+- Tax considerations.
+- Marketing strategies.
+- Operational workflows.
+- Common problems.
+- Business metrics.
+
+CREATE KNOWLEDGE DOMAINS:
+
+A. Commerce fundamentals.
+B. Product management.
+C. Catalog and merchandising.
+D. Inventory and warehousing.
+E. Order management.
+F. Payment operations.
+G. Fulfillment and shipping.
+H. Returns and refunds.
+I. Customer relationship management.
+J. Marketing and advertising.
+K. Search engine optimization.
+L. Conversion optimization.
+M. Store design and merchandising.
+N. Pricing and promotions.
+O. Analytics and reporting.
+P. Customer support.
+Q. Finance and bookkeeping workflows.
+R. B2B and wholesale operations.
+S. International commerce.
+T. Subscription management.
+U. Digital commerce.
+V. Marketplace operations.
+W. Retail and POS operations.
+
+KNOWLEDGE ARCHITECTURE:
+
+Use a hybrid knowledge system:
+
+1. Structured domain ontology.
+2. Versioned knowledge documents.
+3. Retrieval augmented generation.
+4. Store-specific context retrieval.
+5. Workflow and procedure library.
+6. Reference documentation index.
+7. Verified execution examples.
+
+Knowledge sources should favour:
+- Official platform documentation.
+- Official payment provider documentation.
+- Official shipping provider documentation.
+- Official tax authority documentation.
+- Industry standards.
+- Trustworthy technical documentation.
+
+Each retrieved source must retain its origin,
+publication or update date where available,
+applicability and reliability.
+
+Do not invent industry rules.
+
+Distinguish verified facts, assumptions,
+recommendations and jurisdiction-specific requirements.
+
+Build a store business-profile system.
+
+The agent must identify which commerce models
+and features are enabled for the current store.
+
+Do not retrieve one tenant's private information
+while processing another tenant's task.
+
+Build automated knowledge tests.

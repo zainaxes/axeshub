@@ -7,7 +7,7 @@ export interface LiveToolDeclaration {
 }
 
 export interface LiveSessionConfig {
-  apiKey: string;
+  ephemeralToken: string;
   model: string;
   voiceName: string;
   systemInstruction: string;
@@ -27,6 +27,7 @@ export class GeminiLiveVoiceClient {
   private ws: WebSocket | null = null;
   private audioCtx: AudioContext | null = null;
   private mediaStream: MediaStream | null = null;
+  private workletNode: AudioWorkletNode | null = null;
   private processorNode: ScriptProcessorNode | null = null;
   private sourceNode: MediaStreamAudioSourceNode | null = null;
   private nextPlayTime = 0;
@@ -57,8 +58,8 @@ export class GeminiLiveVoiceClient {
       return;
     }
 
-    const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(
-      config.apiKey
+    const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=${encodeURIComponent(
+      config.ephemeralToken
     )}`;
 
     this.ws = new WebSocket(wsUrl);
@@ -68,7 +69,7 @@ export class GeminiLiveVoiceClient {
 
       const setupPayload = {
         setup: {
-          model: config.model || "models/gemini-2.0-flash-exp",
+          model: config.model || "models/gemini-2.5-flash-native-audio-preview-12-2025",
           generationConfig: {
             responseModalities: ["AUDIO"],
             speechConfig: {
@@ -194,28 +195,59 @@ export class GeminiLiveVoiceClient {
     }
 
     this.sourceNode = this.audioCtx.createMediaStreamSource(this.mediaStream);
-    this.processorNode = this.audioCtx.createScriptProcessor(4096, 1, 1);
 
-    this.processorNode.onaudioprocess = (ev) => {
+    const pushPcmFrame = (input: Float32Array) => {
       if (!this.active || !this.ws || this.ws.readyState !== WebSocket.OPEN) return;
-      const input = ev.inputBuffer.getChannelData(0);
       const pcm16 = float32ToPcm16(input);
       const base64 = arrayBufferToBase64(pcm16.buffer as ArrayBuffer);
-
       this.ws.send(
         JSON.stringify({
           realtimeInput: {
-            mediaChunks: [
-              {
-                mimeType: "audio/pcm;rate=16000",
-                data: base64,
-              },
-            ],
+            mediaChunks: [{ mimeType: "audio/pcm;rate=16000", data: base64 }],
           },
         })
       );
     };
 
+    if (this.audioCtx.audioWorklet) {
+      const workletCode = `
+        class PcmCaptureProcessor extends AudioWorkletProcessor {
+          constructor() {
+            super();
+            this._buf = [];
+          }
+          process(inputs) {
+            const ch = inputs[0]?.[0];
+            if (ch) {
+              for (let i = 0; i < ch.length; i++) this._buf.push(ch[i]);
+              if (this._buf.length >= 2048) {
+                this.port.postMessage(new Float32Array(this._buf));
+                this._buf = [];
+              }
+            }
+            return true;
+          }
+        }
+        registerProcessor("pcm-capture-processor", PcmCaptureProcessor);
+      `;
+      const blobUrl = URL.createObjectURL(
+        new Blob([workletCode], { type: "application/javascript" })
+      );
+      try {
+        await this.audioCtx.audioWorklet.addModule(blobUrl);
+        this.workletNode = new AudioWorkletNode(this.audioCtx, "pcm-capture-processor");
+        this.workletNode.port.onmessage = (ev) => pushPcmFrame(ev.data as Float32Array);
+        this.sourceNode.connect(this.workletNode);
+        this.workletNode.connect(this.audioCtx.destination);
+        return;
+      } finally {
+        URL.revokeObjectURL(blobUrl);
+      }
+    }
+
+    // Fallback for environments without AudioWorklet
+    this.processorNode = this.audioCtx.createScriptProcessor(4096, 1, 1);
+    this.processorNode.onaudioprocess = (ev) => pushPcmFrame(ev.inputBuffer.getChannelData(0));
     this.sourceNode.connect(this.processorNode);
     this.processorNode.connect(this.audioCtx.destination);
   }
@@ -253,6 +285,7 @@ export class GeminiLiveVoiceClient {
   public stop(): void {
     this.active = false;
     try {
+      this.workletNode?.disconnect();
       this.processorNode?.disconnect();
       this.sourceNode?.disconnect();
       this.mediaStream?.getTracks().forEach((t) => t.stop());
@@ -261,6 +294,7 @@ export class GeminiLiveVoiceClient {
     } catch {
       // Ignore cleanup errors
     }
+    this.workletNode = null;
     this.processorNode = null;
     this.sourceNode = null;
     this.mediaStream = null;

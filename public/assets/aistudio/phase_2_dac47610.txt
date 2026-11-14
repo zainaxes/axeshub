@@ -1,0 +1,61 @@
+Build a production-grade multi-provider model abstraction.
+
+BYOK PROVIDERS:
+
+Support a modular provider architecture for:
+
+- OpenAI
+- Google Gemini
+- Anthropic Claude
+- OpenAI-compatible providers.
+
+Do not assume all providers have identical API behaviour.
+
+Implement individual provider adapters.
+
+STANDARDISE:
+
+- Authentication.
+- Model selection.
+- Message formatting.
+- System instructions.
+- Function/tool calling.
+- Streaming.
+- Structured outputs.
+- Context limits.
+- Token accounting.
+- Usage reporting.
+- Timeout handling.
+- Retry policies.
+- Provider-specific errors.
+
+MODEL CAPABILITIES:
+
+Create a capability registry.
+
+Each model must have declared and tested capabilities,
+including tool calling, structured outputs, image input,
+context capacity and streaming support.
+
+Do not assume that every model can perform
+every agent operation.
+
+The user must be able to select their provider and model.
+
+SECURITY:
+
+API keys must:
+- Never be returned to the frontend after storage.
+- Never appear in logs.
+- Never be exposed to sandbox processes.
+- Be encrypted at rest.
+- Be scoped to their owner and tenant.
+- Be revocable.
+- Be excluded from analytics and traces.
+
+Support request-specific provider selection.
+
+Create provider compatibility tests.
+
+Do not silently switch providers or consume a different
+provider's credits without explicit user permission.
