@@ -92,6 +92,10 @@ export function createMockSupabaseClient(): any {
       onAuthStateChange: () => ({
         data: { subscription: { unsubscribe: () => {} } },
       }),
+      signInWithOAuth: async () => ({
+        data: { provider: null, url: null },
+        error: { message: "Supabase environment variables are not configured." },
+      }),
       admin: {
         createUser: async () => ({
           data: { user: null },
