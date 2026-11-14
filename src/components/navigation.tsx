@@ -32,6 +32,8 @@ import {
   ArrowLeft,
   LayoutTemplate,
   Sliders,
+  Sparkles,
+  Bot,
 } from "lucide-react";
 
 interface NavigationProps {
@@ -44,6 +46,7 @@ interface NavigationProps {
 
 const mainNavItems = [
   { label: "Home", href: "/dashboard", icon: Home },
+  { label: "Axes Agent", href: "/dashboard/axes-agent", icon: Bot },
   { label: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
   { label: "Products", href: "/dashboard/products", icon: Tag },
   { label: "Categories", href: "/dashboard/categories", icon: FolderTree },

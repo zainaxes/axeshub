@@ -353,7 +353,7 @@ export function AxesAgentWorkspace({
         const res = await fetch("/api/axes-agent/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          signal: AbortSignal.timeout(40000),
+          signal: AbortSignal.timeout(120000),
           body: JSON.stringify({
             conversationId: activeConversationId,
             prompt: clean,
@@ -423,13 +423,21 @@ export function AxesAgentWorkspace({
           );
         }
       } catch (err) {
+        let errorMsg = "Network error.";
+        if (err instanceof Error) {
+          if (err.name === "TimeoutError" || err.message?.includes("timed out") || err.message?.includes("signal")) {
+            errorMsg = "Request took longer than expected. If your model is running a long multi-step action, you can retry or check Settings.";
+          } else {
+            errorMsg = err.message;
+          }
+        }
         setMessages((prev) => [
           ...prev,
           {
             id: `err_${Date.now()}`,
             conversationId: activeConversationId || "",
             role: "assistant",
-            content: err instanceof Error ? err.message : "Network error.",
+            content: errorMsg,
             status: "error",
             createdAt: new Date().toISOString(),
           },

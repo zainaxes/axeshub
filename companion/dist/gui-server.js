@@ -89,8 +89,8 @@ async function verifyPairing(params) {
             res.on("end", () => {
                 try {
                     const data = JSON.parse(body);
-                    if (res.statusCode && res.statusCode >= 200 && res.statusCode < 300 && data.success) {
-                        resolve(data);
+                    if (res.statusCode && res.statusCode >= 200 && res.statusCode < 300 && data.success && data.session) {
+                        resolve(data.session);
                     }
                     else {
                         reject(new Error(data.error || `HTTP ${res.statusCode}: Failed to pair`));
@@ -106,141 +106,359 @@ async function verifyPairing(params) {
         req.end();
     });
 }
+/**
+ * Developer-focused minimal, high-contrast, brand-aligned GUI
+ * Palette: #1e3f20, #d6d1dc, #bbb4c4, #c8c2cf, #000000
+ */
 const HTML_APP = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Axes Agent Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #131215; color: #e1dde7; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-    header { background: #1b191f; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo { width: 28px; height: 28px; border-radius: 8px; background: #1e3f20; color: #87a987; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 1px solid #87a987; font-size: 14px; }
-    .brand h1 { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
-    .brand span { font-size: 11px; background: rgba(135,169,135,0.15); color: #87a987; border: 1px solid rgba(135,169,135,0.3); padding: 2px 8px; border-radius: 12px; font-family: monospace; }
-    
-    main { flex: 1; display: grid; grid-template-columns: 340px 1fr; overflow: hidden; }
-    .sidebar { background: #17151b; border-right: 1px solid rgba(255,255,255,0.08); padding: 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
-    .content { padding: 24px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
-    
-    .card { background: #1f1d24; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }
-    .card h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #a59cb0; margin-bottom: 12px; }
-    
-    .status-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 20px; }
-    .status-online { background: rgba(30,63,32,0.4); border: 1px solid #87a987; color: #87a987; }
-    .status-offline { background: rgba(220,38,38,0.15); border: 1px solid rgba(220,38,38,0.3); color: #f87171; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-    
-    label { font-size: 11px; font-weight: 500; color: #bbb4c4; display: block; margin-bottom: 6px; }
-    input { width: 100%; background: #131215; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none; margin-bottom: 12px; transition: border-color 0.2s; }
-    input:focus { border-color: #87a987; }
-    
-    button { background: #1e3f20; color: #e1dde7; border: 1px solid #87a987; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; width: 100%; }
-    button:hover { background: #28542b; }
-    button.secondary { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.12); color: #bbb4c4; margin-top: 8px; }
-    button.secondary:hover { background: rgba(255,255,255,0.08); color: #fff; }
-    button.danger { background: rgba(220,38,38,0.15); border-color: rgba(220,38,38,0.4); color: #f87171; margin-top: 8px; }
-    button.danger:hover { background: rgba(220,38,38,0.25); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #c8c2cf;
+      color: #000000;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      background: #bbb4c4;
+      border-bottom: 1px solid rgba(0,0,0,0.15);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #1e3f20;
+      color: #d6d1dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #000000;
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(30,63,32,0.12);
+      color: #1e3f20;
+      border: 1px solid rgba(30,63,32,0.25);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e3f20;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #d6d1dc;
+      border: 1px solid rgba(0,0,0,0.15);
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+    .btn-link:hover {
+      background: #bbb4c4;
+    }
 
-    .kv { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .kv span:first-child { color: #8e8896; }
-    .kv span:last-child { color: #e1dde7; font-family: monospace; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    main {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
 
-    .logbox { flex: 1; background: #0c0b0e; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #c1d3c1; overflow-y: auto; min-height: 220px; line-height: 1.6; }
-    .log-line { margin-bottom: 4px; word-break: break-all; }
+    /* Unpaired Screen: Minimal pairing card */
+    #unpairedView {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .pair-card {
+      background: #d6d1dc;
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .pair-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .pair-card p {
+      font-size: 12px;
+      color: #3d3745;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #1f1c24;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      height: 38px;
+      background: #e1dde7;
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 13px;
+      color: #000;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: #1e3f20;
+    }
+    .field input.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+    .btn-primary {
+      width: 100%;
+      height: 40px;
+      background: #1e3f20;
+      color: #e1dde7;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 6px;
+    }
+    .btn-primary:hover {
+      background: #162e17;
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .settings-hint {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      color: #3d3745;
+    }
+    .settings-hint a {
+      color: #1e3f20;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Paired Screen: Native AxesHub Workspace Embedded */
+    #pairedView {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+    .agent-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #d6d1dc;
+    }
+
+    /* Stream Terminal Drawer (Togglable for developers) */
+    .stream-drawer {
+      height: 130px;
+      background: #19171d;
+      color: #c1d3c1;
+      border-top: 1px solid rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+    .stream-header {
+      padding: 6px 14px;
+      background: #131215;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #8e8896;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stream-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 14px;
+      line-height: 1.6;
+    }
+    .log-line {
+      margin-bottom: 2px;
+      word-break: break-all;
+    }
+    .dot-online {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1e3f20;
+      box-shadow: 0 0 6px #1e3f20;
+      margin-right: 6px;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <div class="logo">A</div>
-      <div>
-        <h1>Axes Agent Desktop Companion</h1>
-      </div>
-      <span>v1.0.0 Local Runtime</span>
+      <div class="brand-title">Axes Agent Companion</div>
+      <span class="badge" id="runtimeBadge">Local Engine</span>
     </div>
-    <div id="statusPill"></div>
+    <div class="header-actions">
+      <span id="connectionStatus" style="font-size: 12px; font-weight: 500; display: flex; items-center;"></span>
+      <a href="https://axeshub.zainaxes.com/dashboard/settings/devices" target="_blank" class="btn-link" id="settingsBtn">
+        Open Settings
+      </a>
+      <button class="btn-link" style="color: #801818;" id="unpairBtn" onclick="handleUnpair()" style="display:none;">
+        Unpair
+      </button>
+    </div>
   </header>
 
   <main>
-    <div class="sidebar">
-      <div class="card" id="pairCard">
-        <h2>Pairing & Authorization</h2>
-        <div id="pairForm">
-          <label>Pairing Credential Code</label>
-          <input type="text" id="credentialInput" placeholder="Paste axh_pair_... code" />
-          
+    <!-- View 1: Unpaired Setup -->
+    <div id="unpairedView">
+      <div class="pair-card">
+        <h2>Pairing Companion</h2>
+        <p>Connect this machine to execute local file edits, git commands, and workspace tasks.</p>
+
+        <div class="field">
+          <label>Pairing Credential</label>
+          <input type="text" id="credentialInput" class="mono" placeholder="Paste axh_pair_... code" />
+        </div>
+
+        <div class="field">
           <label>AxesHub Server URL</label>
           <input type="text" id="serverUrlInput" value="https://axeshub.zainaxes.com" />
-
-          <label>Local Repository Workspace</label>
-          <input type="text" id="workspaceInput" placeholder="C:\\path\\to\\your\\store" />
-
-          <label>Device Name</label>
-          <input type="text" id="deviceNameInput" value="My-Workstation" />
-
-          <button onclick="handlePair()" id="pairBtn">Pair with AxesHub</button>
         </div>
 
-        <div id="pairedDetails" style="display:none;">
-          <div class="kv"><span>Device Name</span><span id="dName">-</span></div>
-          <div class="kv"><span>Device ID</span><span id="dId">-</span></div>
-          <div class="kv"><span>Server</span><span id="dServer">-</span></div>
-          <div class="kv"><span>Workspace</span><span id="dPath">-</span></div>
-          <button class="secondary" onclick="handleReconnect()">Reconnect</button>
-          <button class="danger" onclick="handleUnpair()">Disconnect & Unpair</button>
+        <div class="field">
+          <label>Local Store Workspace Directory</label>
+          <input type="text" id="workspaceInput" class="mono" placeholder="C:\\path\\to\\store" />
         </div>
-      </div>
 
-      <div class="card">
-        <h2>Security & Vault</h2>
-        <div class="kv"><span>Key Storage</span><span>Windows DPAPI</span></div>
-        <div class="kv"><span>Crypto Suite</span><span>Ed25519 PoP</span></div>
-        <div class="kv"><span>Process Jail</span><span>Path Strict</span></div>
-        <div class="kv"><span>Token Scrub</span><span>Active</span></div>
+        <button class="btn-primary" id="pairBtn" onclick="handlePair()">
+          Connect Device
+        </button>
+
+        <div class="settings-hint">
+          Need a pairing credential? Generate one in
+          <a href="https://axeshub.zainaxes.com/dashboard/settings/devices" target="_blank">Settings → Agent Devices</a>
+        </div>
       </div>
     </div>
 
-    <div class="content">
-      <div class="card" style="flex:1; display:flex; flex-direction:column;">
-        <h2>Local Execution Stream</h2>
-        <div class="logbox" id="logBox">
-          <div class="log-line">Waiting for connection...</div>
+    <!-- View 2: Paired Workspace (Matches AxesHub Web UI exactly) -->
+    <div id="pairedView">
+      <iframe id="agentFrame" class="agent-iframe" src="about:blank"></iframe>
+      <div class="stream-drawer" id="streamDrawer">
+        <div class="stream-header">
+          <div><span class="dot-online"></span> Local Task Relay Stream</div>
+          <div id="workspaceLabel" style="font-family: inherit;">-</div>
+        </div>
+        <div class="stream-body" id="logBox">
+          <div class="log-line">[System] Companion connected. Waiting for tasks from Axes Agent.</div>
         </div>
       </div>
     </div>
   </main>
 
   <script>
+    let isCurrentlyPaired = false;
+    let loadedIframeUrl = "";
+
     async function loadState() {
       try {
         const res = await fetch("/api/status");
         const data = await res.json();
-        
-        const pill = document.getElementById("statusPill");
-        if (data.connected) {
-          pill.innerHTML = '<div class="status-badge status-online"><span class="dot"></span> Online & Executing</div>';
-        } else if (data.paired) {
-          pill.innerHTML = '<div class="status-badge status-online" style="opacity:0.8;"><span class="dot"></span> Paired (Idle)</div>';
-        } else {
-          pill.innerHTML = '<div class="status-badge status-offline"><span class="dot"></span> Not Paired</div>';
-        }
 
-        const pairForm = document.getElementById("pairForm");
-        const pairedDetails = document.getElementById("pairedDetails");
+        const unpairedView = document.getElementById("unpairedView");
+        const pairedView = document.getElementById("pairedView");
+        const connStatus = document.getElementById("connectionStatus");
+        const settingsBtn = document.getElementById("settingsBtn");
+        const unpairBtn = document.getElementById("unpairBtn");
+        const agentFrame = document.getElementById("agentFrame");
+        const workspaceLabel = document.getElementById("workspaceLabel");
 
         if (data.paired) {
-          pairForm.style.display = "none";
-          pairedDetails.style.display = "block";
-          document.getElementById("dName").innerText = data.deviceName || "-";
-          document.getElementById("dId").innerText = (data.deviceId || "-").slice(0, 16) + "...";
-          document.getElementById("dServer").innerText = data.serverUrl || "-";
-          document.getElementById("dPath").innerText = data.workspacePath || "-";
+          isCurrentlyPaired = true;
+          unpairedView.style.display = "none";
+          pairedView.style.display = "flex";
+          unpairBtn.style.display = "inline-flex";
+          
+          if (settingsBtn) {
+            settingsBtn.href = (data.serverUrl || "https://axeshub.zainaxes.com") + "/dashboard/settings/devices";
+          }
+
+          connStatus.innerHTML = '<span class="dot-online"></span><span style="color:#1e3f20; font-weight:600;">Connected</span>';
+          workspaceLabel.innerText = data.workspacePath || "-";
+
+          // Load Axes Agent Chat UI inside iframe with exact same web interface
+          const targetUrl = (data.serverUrl || "https://axeshub.zainaxes.com") + "/dashboard/axes-agent";
+          if (loadedIframeUrl !== targetUrl) {
+            loadedIframeUrl = targetUrl;
+            agentFrame.src = targetUrl;
+          }
         } else {
-          pairForm.style.display = "block";
-          pairedDetails.style.display = "none";
+          isCurrentlyPaired = false;
+          unpairedView.style.display = "flex";
+          pairedView.style.display = "none";
+          unpairBtn.style.display = "none";
+          connStatus.innerHTML = '<span style="color:#6d7175;">Not Connected</span>';
         }
 
         const logBox = document.getElementById("logBox");
@@ -254,48 +472,42 @@ const HTML_APP = `<!DOCTYPE html>
     async function handlePair() {
       const code = document.getElementById("credentialInput").value.trim();
       const serverUrl = document.getElementById("serverUrlInput").value.trim();
-      const workspace = document.getElementById("workspaceInput").value.trim();
-      const deviceName = document.getElementById("deviceNameInput").value.trim();
+      const workspace = document.getElementById("workspaceInput").value.trim() || ".";
 
-      if (!code) return alert("Please enter the pairing code from AxesHub.");
-      if (!workspace) return alert("Please enter your local workspace directory path.");
+      if (!code) return alert("Please enter the pairing credential from AxesHub.");
 
       const btn = document.getElementById("pairBtn");
-      btn.innerText = "Pairing...";
+      btn.innerText = "Authorizing...";
       btn.disabled = true;
 
       try {
         const res = await fetch("/api/pair", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code, serverUrl, workspace, deviceName })
+          body: JSON.stringify({ code, serverUrl, workspace, deviceName: "Local-Workstation" })
         });
         const d = await res.json();
         if (d.success) {
           loadState();
         } else {
-          alert("Pairing failed: " + d.error);
+          alert("Pairing failed: " + (d.error || "Invalid code"));
         }
       } catch (e) {
         alert("Error connecting: " + e.message);
       } finally {
-        btn.innerText = "Pair with AxesHub";
+        btn.innerText = "Connect Device";
         btn.disabled = false;
       }
     }
 
-    async function handleReconnect() {
-      await fetch("/api/reconnect", { method: "POST" });
-      loadState();
-    }
-
     async function handleUnpair() {
-      if (!confirm("Are you sure you want to unpair this computer?")) return;
+      if (!confirm("Are you sure you want to disconnect this computer from AxesHub?")) return;
       await fetch("/api/unpair", { method: "POST" });
+      loadedIframeUrl = "";
       loadState();
     }
 
-    setInterval(loadState, 2000);
+    setInterval(loadState, 3000);
     loadState();
   </script>
 </body>
@@ -338,7 +550,7 @@ function startCompanionGuiServer(onReady) {
                         refreshToken: result.refreshToken,
                         privateKey: keyPair.privateKeyPem,
                         publicKey: keyPair.publicKeyPem,
-                        workspacePath: node_path_1.default.resolve(workspace),
+                        workspacePath: node_path_1.default.resolve(workspace || process.cwd()),
                         serverUrl: serverUrl.replace(/\/+$/, ""),
                     };
                     (0, vault_js_1.saveVaultCredentials)(creds);
