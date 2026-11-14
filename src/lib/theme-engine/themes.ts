@@ -158,7 +158,7 @@ const HORIZON_PRESET: ThemePreset = {
           blocks: [
             { id: "rev-1", type: "review-card", settings: { clientName: "Hamza Malik", location: "Lahore", rating: 5, quote: "Fabric quality and stitching exceeded all expectations. Delivered in 48 hours via COD." } },
             { id: "rev-2", type: "review-card", settings: { clientName: "Ayesha Tariq", location: "Islamabad", rating: 5, quote: "Clean cuts and perfect modern fit. Finally a Pakistani brand offering true international finish." } },
-            { id: "rev-3", type: "review-card", settings: { clientName: "Bilal Raza", location: "Karachi", rating: 5, quote: "Responsive customer support on WhatsApp and zero hassle size replacement." } },
+            { id: "rev-3", type: "review-card", settings: { clientName: "Bilal Raza", location: "Karachi", rating: 5, quote: "Responsive customer support and zero hassle size replacement." } },
           ],
         },
         { id: "sec-newsletter", type: "newsletter-signup", settings: { heading: "Join The Inner Circle", subheading: "Receive priority access to limited seasonal capsules and members-only events." }, blocks: [] },
@@ -234,7 +234,7 @@ const HORIZON_PRESET: ThemePreset = {
       sections: [
         { id: "sec-ann", type: "announcement-bar", settings: {}, blocks: [] },
         { id: "sec-hdr", type: "main-header", settings: {}, blocks: [] },
-        { id: "sec-contact", type: "contact-form-main", settings: { title: "Client Concierge", subtitle: "Connect with our dedicated support team via direct WhatsApp or message." }, blocks: [] },
+        { id: "sec-contact", type: "contact-form-main", settings: { title: "Client Concierge", subtitle: "Connect with our dedicated support team via direct message or email." }, blocks: [] },
         { id: "sec-faq", type: "faq-accordion", settings: { title: "Frequently Asked Questions" }, blocks: [] },
         { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
       ],
@@ -1506,7 +1506,7 @@ const SURGE_PRESET: ThemePreset = {
       sections: [
         { id: "sec-ann", type: "announcement-bar", settings: { bgColor: "#09090B", textColor: "#FACC15" }, blocks: [] },
         { id: "sec-hdr", type: "main-header", settings: { layout: "left", isSticky: true }, blocks: [] },
-        { id: "sec-contact", type: "contact-form-main", settings: { title: "Contact Support", subtitle: "Questions about your order? We respond within 2 hours on WhatsApp." }, blocks: [] },
+        { id: "sec-contact", type: "contact-form-main", settings: { title: "Contact Support", subtitle: "Questions about your order? We respond within 2 hours." }, blocks: [] },
         { id: "sec-faq", type: "faq-accordion", settings: { title: "Frequently Asked Questions" }, blocks: [] },
         { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
       ],

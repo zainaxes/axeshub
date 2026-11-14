@@ -26,6 +26,7 @@
     "NEXT_PUBLIC_SITE_URL": "https://axeshub.zainaxes.com",
     "NEXT_PUBLIC_STORE_BASE_DOMAIN": "zainaxes.com",
     "NEXT_PUBLIC_SUPABASE_URL": "https://qdfresnjlausbeqsjyez.supabase.co",
-    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_X4wMZ-S1Tq8Z4A9tM6FZTQ_-eXGXoJD"
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_X4wMZ-S1Tq8Z4A9tM6FZTQ_-eXGXoJD",
+    "SUPABASE_SERVICE_ROLE_KEY": "sb_secret_gIwGLqDV7cbeELQjKGacGQ_l1VfBrLB"
   }
 }

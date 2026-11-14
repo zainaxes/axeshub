@@ -48,5 +48,10 @@ supabase/.temp/
 # agent IDE directories
 .agents/
 .aagent/
+
+# android binary builds
+*.apk
+*.apk.idsig
+android/app/debug-release.keystore
 .qodo/
 .kilo/

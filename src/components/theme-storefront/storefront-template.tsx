@@ -209,7 +209,6 @@ export function StorefrontTemplate({
             ? commerce.store.shipping.freeShippingThreshold
             : null
         }
-        storeWhatsapp={commerce.store.whatsappNumber}
         globalSettings={localGlobalSettings}
       />
     </div>

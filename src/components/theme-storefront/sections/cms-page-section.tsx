@@ -39,7 +39,7 @@ Every garment is built with heavyweight cotton weaves, reinforced seams, and cal
 We partner with courier carriers to provide doorstep Cash on Delivery across Pakistan. Orders are dispatched within 24 to 48 hours.
 
 ### Transparent exchanges
-If a size does not fit, our support team coordinates 7-day exchanges via WhatsApp.`;
+If a size does not fit, our support team coordinates 7-day doorstep exchanges with zero hassle.`;
 
   return (
     <section className="w-full py-12 sm:py-20 bg-[#fdfcf9]">

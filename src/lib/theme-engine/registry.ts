@@ -70,7 +70,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
     settings: [
       { id: "eyebrow", type: "text", label: "Category / Label", default: "LIMITED DROP PIECE" },
       { id: "heading", type: "text", label: "Title", default: "Engineered For The Everyday Merchant" },
-      { id: "bodyText", type: "textarea", label: "Body Copy", default: "Crafted without compromise. Direct courier integration and instant WhatsApp styling on demand." },
+      { id: "bodyText", type: "textarea", label: "Body Copy", default: "Crafted without compromise. Direct courier integration and instant styling on demand." },
       { id: "imageSide", type: "select", label: "Image Position", default: "right", options: [{ label: "Image Right / Text Left", value: "right" }, { label: "Image Left / Text Right", value: "left" }] },
       { id: "imageUrl", type: "image", label: "Showcase Image", default: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" },
       { id: "ctaText", type: "text", label: "Action Button", default: "Discover The Drop" },
@@ -228,7 +228,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
       { id: "feature2Desc", type: "text", label: "Feature 2 Subtitle", default: "24-48 hour courier processing" },
       { id: "feature3Title", type: "text", label: "Feature 3 Title", default: "7-Day Seamless Exchanges" },
       { id: "feature3Desc", type: "text", label: "Feature 3 Subtitle", default: "Hassle-free size & fit replacement" },
-      { id: "feature4Title", type: "text", label: "Feature 4 Title", default: "WhatsApp Concierge Support" },
+      { id: "feature4Title", type: "text", label: "Feature 4 Title", default: "Dedicated Concierge Support" },
       { id: "feature4Desc", type: "text", label: "Feature 4 Subtitle", default: "Personalized styling team on call" },
     ],
   },
@@ -398,7 +398,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
     name: "Full Cart Review & Checkout",
     category: "merchandising",
     allowedTemplates: ["cart"],
-    description: "Authoritative order line item review, free-delivery indicator, promo voucher, and WhatsApp/COD checkout.",
+    description: "Authoritative order line item review, free-delivery indicator, promo voucher, and express COD checkout.",
     settings: [
       { id: "showShippingThreshold", type: "toggle", label: "Show Free Shipping Progress", default: true },
       { id: "showOrderNotes", type: "toggle", label: "Enable Delivery Instructions Box", default: true },
@@ -413,7 +413,7 @@ export const SECTION_REGISTRY: Record<string, SectionDefinition> = {
     name: "Contact Concierge & Inquiry Form",
     category: "content",
     allowedTemplates: ["contact"],
-    description: "Validated client inquiry form, WhatsApp priority helpline, operating hours, and atelier address.",
+    description: "Validated client inquiry form, priority helpline, operating hours, and atelier address.",
     settings: [
       { id: "showLocation", type: "toggle", label: "Show Physical Address", default: true },
       { id: "showHours", type: "toggle", label: "Show Operating Schedule", default: true },

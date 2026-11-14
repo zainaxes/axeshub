@@ -35,6 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { path: "/login", changeFrequency: "monthly" as const, priority: 0.6 },
     { path: "/create-store", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/privacy", changeFrequency: "monthly" as const, priority: 0.6 },
+    { path: "/terms", changeFrequency: "monthly" as const, priority: 0.6 },
     { path: "/llms.txt", changeFrequency: "weekly" as const, priority: 0.6 },
     { path: "/openapi.yaml", changeFrequency: "monthly" as const, priority: 0.6 },
   ];

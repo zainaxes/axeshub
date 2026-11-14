@@ -66,15 +66,6 @@
     .w-webflow-badge,
     a[href*="webflow.com?utm_campaign=brandjs"] {
       display: none !important;
-      opacity: 0 !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      position: absolute !important;
-      left: -99999px !important;
-      width: 0 !important;
-      height: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
     }
   </style>
   <script type="application/ld+json">
@@ -88,7 +79,12 @@
       "alternateName": ["Axes Hub Commerce OS", "Axes Hub"],
       "url": "https://axeshub.zainaxes.com",
       "email": "hello@axeshub.zainaxes.com",
-      "telephone": "axeshub.zainaxes.com/contact",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://axeshub.zainaxes.com/contact",
+        "email": "hello@axeshub.zainaxes.com"
+      },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Fatehpur",
@@ -499,7 +495,7 @@
                         data-name="Your name" placeholder="Your name" type="text" id="Your-name" required="" /><input
                         class="text-input w-input" maxlength="256" name="Your-name" data-name="Your name"
                         placeholder="you@company.com" type="text" id="Your-name" required="" /><textarea
-                        placeholder="Tell us a little about the project..." maxlength="5000" id="field" name="field"
+                        placeholder="Tell us a little about the project." maxlength="5000" id="field" name="field"
                         data-name="Field" class="messege-box w-input"></textarea>
                       <div class="checkbox-header">
                         <div class="text-size-base">How can we help?</div>
@@ -535,7 +531,7 @@
                               Developer APIs</span>
                           </label></div>
                       </div>
-                    </div><input type="submit" data-wait="Please wait..." class="submit-button w-button"
+                    </div><input type="submit" data-wait="Please wait." class="submit-button w-button"
                       value="Submit" />
                   </form>
                   <div class="w-form-done">
@@ -875,8 +871,7 @@
                 <div class="faq-answare">
                   <div class="faq-answare-padding">
                     <p class="text-size-base">Fill out the contact form on this page or reach out directly to founder
-                      Zain Ul Abidin (zainaxes) via WhatsApp at or email
-                      hello@axeshub.zainaxes.com for
+                      Zain Ul Abidin (zainaxes) via email at hello@axeshub.zainaxes.com for
                       founding-user onboarding.</p>
                   </div>
                 </div>
@@ -954,8 +949,7 @@
                 </div>
                 <div class="location-des">
                   <p class="text-size-base white-text">Axes Hub - Developed by Zain Ul Abidin (zainaxes). Location:
-                    Fatehpur 31050 Punjab, Pakistan. Inquiries: sales@zainaxes.com WhatsApp:
-                    axeshub.zainaxes.com/contact.
+                    Fatehpur 31050 Punjab, Pakistan. Inquiries: sales@zainaxes.com.
                   </p>
                 </div>
               </div><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 85 133" fill="none"
@@ -989,15 +983,12 @@
         </div>
         <div class="tempalte-long">
           <div class="text-size-base">Axes Hub • Powered by Zainaxes</div>
-          <div class="right-all-credit"><a href="https://instagram.com/zainaxes" target="_blank"
+          <div class="right-all-credit"><a href="/privacy" class="text-size-base credit w-inline-block"><div class="text-size-base">Privacy Policy</div></a><a href="/terms" class="text-size-base credit w-inline-block"><div class="text-size-base">Terms of Service</div></a><a href="https://instagram.com/zainaxes" target="_blank"
               rel="noopener noreferrer" class="text-size-base credit w-inline-block">
               <div class="text-size-base">Instagram</div>
             </a><a href="https://facebook.com/zainaxes" target="_blank" rel="noopener noreferrer"
               class="text-size-base credit w-inline-block">
               <div class="text-size-base">Facebook</div>
-            </a><a href="https://axeshub.zainaxes.com/contact" target="_blank" rel="noopener noreferrer"
-              class="text-size-base credit w-inline-block">
-              <div class="text-size-base">WhatsApp</div>
             </a><a href="https://linkedin.com/company/zainaxes" target="_blank" rel="noopener noreferrer"
               class="text-size-base credit w-inline-block">
               <div class="text-size-base">LinkedIn</div>

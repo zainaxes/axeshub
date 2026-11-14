@@ -308,20 +308,17 @@ export function HeaderSection({
               </div>
             </nav>
 
-            {commerce.store.whatsappNumber && (
-              <div className="pt-4 border-t border-[#e4e2da]">
-                <p className="text-xs text-[#5c5952]">Need styling assistance?</p>
-                <a
-                  href={`https://wa.me/${commerce.store.whatsappNumber.replace(/[^0-9]/g, "")}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 block w-full py-2.5 text-center text-xs font-medium text-white rounded-md transition-opacity hover:opacity-90"
-                  style={{ backgroundColor: globalSettings.colors.primary }}
-                >
-                  WhatsApp concierge
-                </a>
-              </div>
-            )}
+            <div className="pt-4 border-t border-[#e4e2da]">
+              <p className="text-xs text-[#5c5952]">Need styling or order assistance?</p>
+              <Link
+                href={`/s/${commerce.store.slug}/contact`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-2 block w-full py-2.5 text-center text-xs font-medium text-white rounded-md transition-opacity hover:opacity-90"
+                style={{ backgroundColor: globalSettings.colors.primary }}
+              >
+                Contact Concierge
+              </Link>
+            </div>
           </div>
         </div>
       )}

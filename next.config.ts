@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
       { source: "/contact.html", destination: "/contact", permanent: true },
       { source: "/blog.html", destination: "/blog", permanent: true },
       { source: "/login.html", destination: "/login", permanent: true },
+      { source: "/privacy.html", destination: "/privacy", permanent: true },
+      { source: "/terms.html", destination: "/terms", permanent: true },
     ];
   },
   async rewrites() {
@@ -55,6 +57,8 @@ const nextConfig: NextConfig = {
         { source: "/about", destination: "/site/about.html" },
         { source: "/contact", destination: "/site/contact.html" },
         { source: "/blog", destination: "/site/blog.html" },
+        { source: "/privacy", destination: "/site/privacy.html" },
+        { source: "/terms", destination: "/site/terms.html" },
         { source: "/work/command-os", destination: "/site/work/flowgrid.html" },
         { source: "/work/axes-builder", destination: "/site/work/uxora.html" },
         { source: "/work/storefront-engine", destination: "/site/work/e-m-dsgn.html" },

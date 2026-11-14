@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { X, Trash2, ShieldCheck, ShoppingBag, Lock, MessageSquare } from "lucide-react";
+import { X, Trash2, ShieldCheck, ShoppingBag, Lock } from "lucide-react";
 import { PublicProduct } from "@/lib/types";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 
@@ -23,7 +23,6 @@ interface CartDrawerProps {
   storeSlug: string;
   currency?: string;
   freeShippingThreshold?: number | null;
-  storeWhatsapp?: string | null;
   globalSettings: GlobalThemeSettings;
 }
 
@@ -37,7 +36,6 @@ export function CartDrawer({
   storeSlug,
   currency = "PKR",
   freeShippingThreshold: rawThreshold = 3000,
-  storeWhatsapp,
   globalSettings,
 }: CartDrawerProps) {
   if (!isOpen) return null;
@@ -55,20 +53,6 @@ export function CartDrawer({
       : 100;
   const amountRemaining =
     freeShippingThreshold > 0 ? Math.max(0, freeShippingThreshold - subtotal) : 0;
-
-  // Build WhatsApp pre-filled checkout link
-  const buildWhatsAppOrderUrl = () => {
-    const phone = (storeWhatsapp || "").replace(/[^0-9]/g, "");
-    const itemsText = items
-      .map(
-        (i, idx) =>
-          `${idx + 1}. ${i.product.name}${i.variantName ? ` (${i.variantName})` : ""} x ${i.quantity} = ${currency} ${((i.product.salePrice || i.product.price) * i.quantity).toLocaleString()}`
-      )
-      .join("\n");
-
-    const message = `*NEW ORDER INQUIRY — ${storeName}*\n\n${itemsText}\n\n*Subtotal: ${currency} ${subtotal.toLocaleString()}*\n\nPlease confirm availability and dispatch via Cash on Delivery.`;
-    return phone ? `https://wa.me/${phone}?text=${encodeURIComponent(message)}` : `/s/${storeSlug}/checkout`;
-  };
 
   return (
     <div className="fixed inset-0 z-[100] flex justify-end">
@@ -216,7 +200,7 @@ export function CartDrawer({
             <Link
               href={`/s/${storeSlug}/checkout`}
               onClick={onClose}
-              className="w-full py-3 px-4 text-xs font-medium text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
+              className="w-full py-3.5 px-4 text-xs font-medium text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90 shadow-sm"
               style={{
                 backgroundColor: globalSettings.colors.primary,
                 borderRadius: `${globalSettings.buttons.borderRadius}px`,
@@ -226,18 +210,7 @@ export function CartDrawer({
               Proceed to checkout
             </Link>
 
-            {/* Secondary Action: WhatsApp / Quick COD */}
-            <a
-              href={buildWhatsAppOrderUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 text-xs font-medium text-[#1a1917] bg-[#efeee8] hover:bg-[#e8e6de] border border-[#dcd9cf] rounded-md flex items-center justify-center gap-2 transition-colors"
-            >
-              <MessageSquare className="w-3.5 h-3.5 text-[#15803d]" strokeWidth={1.5} />
-              Quick order via WhatsApp (COD)
-            </a>
-
-            <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#5c5952]">
+            <div className="pt-1 flex items-center justify-center gap-1.5 text-[11px] text-[#5c5952]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#68645b]" strokeWidth={1.5} />
               <span>Safe delivery • Cash on Delivery • 7-day exchange</span>
             </div>

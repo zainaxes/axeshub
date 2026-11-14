@@ -88,27 +88,23 @@ export function FooterSection({
             <h4 className="text-[#efe9de] font-semibold text-xs">{col2Title}</h4>
             <ul className="space-y-2">
               <li>
-                <a
-                  href={`https://wa.me/${(commerce.store.whatsappNumber || "923215925249").replace(/[^0-9]/g, "")}?text=Hi%2C%20I%20need%20assistance%20tracking%20my%20order.`}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  href={`/s/${storeSlug}/account`}
                   className="hover:text-[#efe9de] transition-colors"
                 >
-                  Order tracking
-                </a>
+                  Order tracking & status
+                </Link>
               </li>
               <li>
                 <span className="text-[#8e887d]">Doorstep 7-day size exchanges</span>
               </li>
               <li>
-                <a
-                  href={`https://wa.me/${(commerce.store.whatsappNumber || "923215925249").replace(/[^0-9]/g, "")}`}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  href={`/s/${storeSlug}/contact`}
                   className="hover:text-[#efe9de] transition-colors"
                 >
-                  WhatsApp concierge
-                </a>
+                  Customer support desk
+                </Link>
               </li>
             </ul>
           </div>

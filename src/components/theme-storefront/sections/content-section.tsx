@@ -29,7 +29,7 @@ export function ContentSection({
     const defaultFaqs = [
       { question: "What are your delivery timelines?", answer: "Orders are processed within 24 hours. Delivery takes 2-4 business days across Pakistan via Trax and Leopards courier." },
       { question: "Is Cash on Delivery (COD) supported nationwide?", answer: "Yes, you can order with zero advance payment and pay cash directly to the courier rider upon delivery." },
-      { question: "How do I exchange my size if it doesn't fit?", answer: "We offer a 7-day doorstep size replacement. Simply message our WhatsApp team with your order number." },
+      { question: "How do I exchange my size if it doesn't fit?", answer: "We offer a 7-day doorstep size replacement. Simply contact our support team with your order number." },
       { question: "Are your garments true to size?", answer: "All garments follow calibrated international sizing standards. Detailed measurements are provided on each product page." },
     ];
 

@@ -29,8 +29,8 @@ export function SocialProofSection({
     const f2Desc = settings.feature2Desc || "Dispatched within 24-48 hours";
     const f3Title = settings.feature3Title || "7-Day Size Exchanges";
     const f3Desc = settings.feature3Desc || "Hassle-free doorstep exchanges";
-    const f4Title = settings.feature4Title || "WhatsApp Styling Support";
-    const f4Desc = settings.feature4Desc || "Direct team assistance on call";
+    const f4Title = settings.feature4Title || "Dedicated Concierge Support";
+    const f4Desc = settings.feature4Desc || "Direct styling assistance on demand";
 
     return (
       <section className="w-full py-8 bg-[#f7f6f2] border-b border-[#e4e2da]">

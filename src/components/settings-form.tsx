@@ -185,7 +185,7 @@ export function SettingsForm({ store }: SettingsFormProps) {
             htmlFor="whatsapp-number"
             className="block text-sm font-medium mb-1.5"
           >
-            WhatsApp ordering number
+            Store phone number
           </label>
           <input
             id="whatsapp-number"
@@ -198,7 +198,7 @@ export function SettingsForm({ store }: SettingsFormProps) {
             className="block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
           />
           <p className="text-xs text-muted-foreground mt-1">
-            Customers use this to send WhatsApp order inquiries directly from your storefront.
+            Official store helpline number for customer inquiries and order notifications.
           </p>
         </div>
 

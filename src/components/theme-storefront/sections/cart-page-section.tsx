@@ -28,7 +28,6 @@ export function CartPageSection({
 }: CartPageSectionProps) {
   const storeSlug = commerce.store.slug;
   const storeName = commerce.store.name;
-  const storeWhatsapp = (commerce.store as any).whatsappNumber;
   const currency = commerce.store.currency || "PKR";
   const shippingCfg = commerce.store.shipping || {
     deliveryFee: 250,
@@ -100,20 +99,6 @@ export function CartPageSection({
       setValidatingCoupon(false);
     }
   }
-
-  // WhatsApp checkout builder
-  const buildWhatsAppOrderUrl = () => {
-    const phone = (storeWhatsapp || "").replace(/[^0-9]/g, "");
-    const itemsText = items
-      .map(
-        (i, idx) =>
-          `${idx + 1}. ${i.product.name}${i.variantName ? ` (${i.variantName})` : ""} x ${i.quantity} = ${currency} ${((i.product.salePrice || i.product.price) * i.quantity).toLocaleString()}`
-      )
-      .join("\n");
-
-    const message = `*NEW ORDER CONFIRMATION — ${storeName}*\n\n${itemsText}\n\n*Subtotal: ${currency} ${subtotal.toLocaleString()}*${discountAmount > 0 ? `\n*Discount: -${currency} ${discountAmount.toLocaleString()}*` : ""}\n*Shipping: ${estimatedShipping === 0 ? "FREE" : `${currency} ${estimatedShipping.toLocaleString()}`}*\n*Total Payable: ${currency} ${finalTotal.toLocaleString()}*${orderNote ? `\n*Note:* ${orderNote}` : ""}\n\nPlease confirm availability and dispatch.`;
-    return phone ? `https://wa.me/${phone}?text=${encodeURIComponent(message)}` : `/s/${storeSlug}/checkout`;
-  };
 
   if (items.length === 0) {
     return (
@@ -393,24 +378,14 @@ export function CartPageSection({
               {/* Primary Action: Direct Secure Online Checkout */}
               <Link
                 href={`/s/${storeSlug}/checkout`}
-                className="w-full py-3.5 px-4 rounded-md text-white text-xs font-medium flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
+                className="w-full py-3.5 px-4 rounded-md text-white text-xs font-medium flex items-center justify-center gap-2 transition-opacity hover:opacity-90 shadow-sm"
                 style={{ backgroundColor: globalSettings.colors.primary }}
               >
                 <span>Proceed to checkout</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
 
-              {/* Secondary Action: Instant WhatsApp COD */}
-              <a
-                href={buildWhatsAppOrderUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-md border border-[#dcd9cf] bg-[#efeee8] text-[#1a1917] text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#e8e6de] transition-colors"
-              >
-                <span>Confirm order via WhatsApp (COD)</span>
-              </a>
-
-              <div className="flex items-center justify-center gap-2 text-[11px] text-[#5c5952] text-center">
+              <div className="pt-1 flex items-center justify-center gap-2 text-[11px] text-[#5c5952] text-center">
                 <ShieldCheck className="w-4 h-4 text-[#68645b] shrink-0" strokeWidth={1.5} />
                 <span>Doorstep Cash on Delivery with safe inspection</span>
               </div>

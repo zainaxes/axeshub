@@ -38,7 +38,7 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
         name: "Daniyal S.",
         city: "Karachi",
         rating: 5,
-        comment: "True to size and high quality hardware. Excellent WhatsApp styling support.",
+        comment: "True to size and high quality hardware. Excellent styling support and fast delivery.",
       },
     ],
   },

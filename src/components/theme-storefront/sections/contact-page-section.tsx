@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageSquare, Mail, Clock, MapPin, Send, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Phone, Mail, Clock, MapPin, Send, CheckCircle2, ShieldCheck } from "lucide-react";
 import { GlobalThemeSettings } from "@/lib/theme-engine/types";
 import { CommerceContext } from "@/lib/theme-engine/bindings";
 
@@ -17,7 +17,7 @@ export function ContactPageSection({
   globalSettings,
   commerce,
 }: ContactPageSectionProps) {
-  const storeWhatsapp = (commerce.store as any).whatsappNumber || "";
+  const storePhone = (commerce.store as any).contact_number || (commerce.store as any).contactNumber || "";
   const storeEmail = (commerce.store as any).supportEmail || `support@${commerce.store.slug}.zainaxes.com`;
 
   const [name, setName] = useState("");
@@ -95,31 +95,16 @@ export function ContactPageSection({
               </h2>
 
               <div className="space-y-5 text-xs sm:text-sm">
-                {storeWhatsapp && (
-                  <a
-                    href={`https://wa.me/${storeWhatsapp.replace(/[^0-9]/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-3.5 text-[#1a1917] hover:opacity-80 transition-opacity"
-                  >
-                    <div
-                      className="w-9 h-9 rounded-md flex items-center justify-center shrink-0"
-                      style={{
-                        backgroundColor: `${globalSettings.colors.accent}15`,
-                        color: globalSettings.colors.accent,
-                      }}
-                    >
-                      <MessageSquare className="w-4 h-4" strokeWidth={1.5} />
+                {storePhone && (
+                  <div className="flex items-start gap-3.5 text-[#1a1917]">
+                    <div className="w-9 h-9 rounded-md bg-[#efeee8] border border-[#dcd9cf] text-[#5c5952] flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4" strokeWidth={1.5} />
                     </div>
                     <div>
-                      <div className="font-semibold text-[#1a1917]">
-                        WhatsApp concierge
-                      </div>
-                      <div className="text-[#5c5952] font-mono tabular-nums mt-0.5">
-                        {storeWhatsapp.startsWith("+") ? storeWhatsapp : `+${storeWhatsapp}`}
-                      </div>
+                      <div className="font-semibold text-[#1a1917]">Phone helpline</div>
+                      <div className="text-[#5c5952] font-mono tabular-nums mt-0.5">{storePhone}</div>
                     </div>
-                  </a>
+                  </div>
                 )}
 
                 <div className="flex items-start gap-3.5 text-[#1a1917]">
@@ -178,7 +163,7 @@ export function ContactPageSection({
                     Inquiry received
                   </h3>
                   <p className="text-xs sm:text-sm text-[#5c5952] max-w-md mx-auto">
-                    Thank you, {name}. Our support desk has logged your ticket and will contact you via WhatsApp or email shortly.
+                    Thank you, {name}. Our support desk has logged your ticket and will contact you via email or phone shortly.
                   </p>
                   <button
                     onClick={() => {
@@ -224,7 +209,7 @@ export function ContactPageSection({
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-[#1a1917] mb-1">
-                        Phone / WhatsApp or email <span className="text-[#991b1b]">*</span>
+                        Phone or email address <span className="text-[#991b1b]">*</span>
                       </label>
                       <input
                         type="text"

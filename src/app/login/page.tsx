@@ -123,7 +123,7 @@ export default function AuthPage() {
         body: JSON.stringify({
           name: signupStoreName,
           email: signupEmail,
-          message: signupWhatsapp ? `Early Access store signup | WhatsApp: ${signupWhatsapp}` : "Early Access store signup",
+          message: signupWhatsapp ? `Early Access store signup | Phone: ${signupWhatsapp}` : "Early Access store signup",
           interests: ["Free Early Access"],
           source: "/login",
         }),
@@ -397,7 +397,7 @@ export default function AuthPage() {
 
                   <div className="space-y-1.5">
                     <label htmlFor="signupWhatsapp" className="block text-[13px] font-medium text-[#000000]">
-                      WhatsApp number
+                      Phone number
                     </label>
                     <input
                       id="signupWhatsapp"

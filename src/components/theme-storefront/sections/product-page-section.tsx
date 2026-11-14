@@ -395,20 +395,6 @@ export function ProductPageSection({
                   Virtual try-on
                 </button>
               </div>
-
-              {/* Direct WhatsApp Ordering when configured */}
-              {commerce.store.whatsappNumber && (
-                <a
-                  href={`https://wa.me/${commerce.store.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                    `Hi, I want to order "${p.name}" (Qty: ${quantity}, Price: ${commerce.store.currency || "PKR"} ${(p.salePrice || p.price) * quantity}). Please confirm availability.`
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full py-3 px-4 text-xs font-medium text-[#1a1917] bg-[#f7f6f2] hover:bg-[#efeee8] border border-[#dcd9cf] flex items-center justify-center gap-2 rounded-md transition-colors"
-                >
-                  Order via WhatsApp concierge
-                </a>
-              )}
             </div>
 
             {/* Guarantee Strips */}

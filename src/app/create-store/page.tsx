@@ -299,16 +299,16 @@ export default function CreateStorePage() {
             <div className="space-y-5">
               <div>
                 <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
-                  Contact and WhatsApp orders
+                  Contact and store phone
                 </h1>
                 <p className="text-sm text-[#1f1c24] mt-1">
-                  Connect your WhatsApp business number for direct customer order confirmations.
+                  Connect your business phone number for order confirmations and customer support.
                 </p>
               </div>
 
               <div className="space-y-1.5">
                 <label className="block text-[13px] font-medium text-[#000000]">
-                  Official WhatsApp number
+                  Official phone number
                 </label>
                 <input
                   type="tel"
@@ -320,7 +320,7 @@ export default function CreateStorePage() {
                   className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none tabular-nums"
                 />
                 <p className="text-xs text-[#3d3745]">
-                  Customers can place WhatsApp orders directly from product pages.
+                  Used for order confirmations and courier dispatch alerts.
                 </p>
               </div>
 
