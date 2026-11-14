@@ -1,5 +1,5 @@
 -- ==============================================================================
--- PREREQUISITE: STORE ROLES, PERMISSIONS & STORE STAFF (IF NOT ALREADY CREATED)
+-- PREREQUISITE: STORE ROLES, PERMISSIONS & STORE STAFF (ALL WITH EXPLICIT RLS)
 -- ==============================================================================
 
 CREATE TABLE IF NOT EXISTS public.store_roles (
@@ -16,6 +16,22 @@ CREATE TABLE IF NOT EXISTS public.store_roles (
 );
 
 CREATE INDEX IF NOT EXISTS idx_store_roles_store ON public.store_roles (store_id);
+ALTER TABLE public.store_roles ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE tablename = 'store_roles' AND policyname = 'Store staff can view roles within their store'
+  ) THEN
+    CREATE POLICY "Store staff can view roles within their store"
+      ON public.store_roles FOR SELECT
+      TO authenticated
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = store_roles.store_id
+        )
+      );
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS public.store_role_permissions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -28,6 +44,24 @@ CREATE TABLE IF NOT EXISTS public.store_role_permissions (
 
 CREATE INDEX IF NOT EXISTS idx_role_perms_role ON public.store_role_permissions (role_id);
 CREATE INDEX IF NOT EXISTS idx_role_perms_key ON public.store_role_permissions (permission_key);
+ALTER TABLE public.store_role_permissions ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE tablename = 'store_role_permissions' AND policyname = 'Store staff can view role permissions'
+  ) THEN
+    CREATE POLICY "Store staff can view role permissions"
+      ON public.store_role_permissions FOR SELECT
+      TO authenticated
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.store_roles sr
+          JOIN public.profiles p ON p.store_id = sr.store_id
+          WHERE sr.id = store_role_permissions.role_id AND p.user_id = auth.uid()
+        )
+      );
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS public.store_staff (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -45,7 +79,6 @@ CREATE TABLE IF NOT EXISTS public.store_staff (
 
 CREATE INDEX IF NOT EXISTS idx_store_staff_store ON public.store_staff (store_id);
 CREATE INDEX IF NOT EXISTS idx_store_staff_user ON public.store_staff (user_id);
-
 ALTER TABLE public.store_staff ENABLE ROW LEVEL SECURITY;
 
 DO $$ BEGIN
@@ -79,6 +112,27 @@ CREATE TABLE IF NOT EXISTS public.axes_agent_conversations (
 
 CREATE INDEX IF NOT EXISTS idx_axes_agent_conv_store ON public.axes_agent_conversations(store_id);
 CREATE INDEX IF NOT EXISTS idx_axes_agent_conv_user ON public.axes_agent_conversations(user_id);
+ALTER TABLE public.axes_agent_conversations ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE tablename = 'axes_agent_conversations' AND policyname = 'Users can view their store agent conversations'
+  ) THEN
+    CREATE POLICY "Users can view their store agent conversations"
+      ON public.axes_agent_conversations FOR ALL
+      TO authenticated
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = axes_agent_conversations.store_id
+        ) OR user_id = auth.uid()
+      )
+      WITH CHECK (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = axes_agent_conversations.store_id
+        ) OR user_id = auth.uid()
+      );
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS public.axes_agent_messages (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -92,6 +146,37 @@ CREATE TABLE IF NOT EXISTS public.axes_agent_messages (
 
 CREATE INDEX IF NOT EXISTS idx_axes_agent_msg_conv ON public.axes_agent_messages(conversation_id);
 CREATE INDEX IF NOT EXISTS idx_axes_agent_msg_created ON public.axes_agent_messages(created_at ASC);
+ALTER TABLE public.axes_agent_messages ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE tablename = 'axes_agent_messages' AND policyname = 'Users can access messages for their conversations'
+  ) THEN
+    CREATE POLICY "Users can access messages for their conversations"
+      ON public.axes_agent_messages FOR ALL
+      TO authenticated
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.axes_agent_conversations c
+          WHERE c.id = axes_agent_messages.conversation_id AND (
+            c.user_id = auth.uid() OR EXISTS (
+              SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = c.store_id
+            )
+          )
+        )
+      )
+      WITH CHECK (
+        EXISTS (
+          SELECT 1 FROM public.axes_agent_conversations c
+          WHERE c.id = axes_agent_messages.conversation_id AND (
+            c.user_id = auth.uid() OR EXISTS (
+              SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = c.store_id
+            )
+          )
+        )
+      );
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS public.axes_agent_automations (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -109,6 +194,27 @@ CREATE TABLE IF NOT EXISTS public.axes_agent_automations (
 );
 
 CREATE INDEX IF NOT EXISTS idx_axes_agent_auto_store ON public.axes_agent_automations(store_id);
+ALTER TABLE public.axes_agent_automations ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE tablename = 'axes_agent_automations' AND policyname = 'Store owners manage automations'
+  ) THEN
+    CREATE POLICY "Store owners manage automations"
+      ON public.axes_agent_automations FOR ALL
+      TO authenticated
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = axes_agent_automations.store_id
+        )
+      )
+      WITH CHECK (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = axes_agent_automations.store_id
+        )
+      );
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS public.axes_agent_notifications (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -122,6 +228,27 @@ CREATE TABLE IF NOT EXISTS public.axes_agent_notifications (
 );
 
 CREATE INDEX IF NOT EXISTS idx_axes_agent_notif_store ON public.axes_agent_notifications(store_id);
+ALTER TABLE public.axes_agent_notifications ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE tablename = 'axes_agent_notifications' AND policyname = 'Store owners read notifications'
+  ) THEN
+    CREATE POLICY "Store owners read notifications"
+      ON public.axes_agent_notifications FOR ALL
+      TO authenticated
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = axes_agent_notifications.store_id
+        )
+      )
+      WITH CHECK (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = axes_agent_notifications.store_id
+        )
+      );
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS public.axes_agent_settings (
     store_id UUID PRIMARY KEY REFERENCES public.stores(id) ON DELETE CASCADE,
@@ -133,11 +260,27 @@ CREATE TABLE IF NOT EXISTS public.axes_agent_settings (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-ALTER TABLE public.axes_agent_conversations ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.axes_agent_messages ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.axes_agent_automations ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.axes_agent_notifications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.axes_agent_settings ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE tablename = 'axes_agent_settings' AND policyname = 'Store owners manage agent settings'
+  ) THEN
+    CREATE POLICY "Store owners manage agent settings"
+      ON public.axes_agent_settings FOR ALL
+      TO authenticated
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = axes_agent_settings.store_id
+        )
+      )
+      WITH CHECK (
+        EXISTS (
+          SELECT 1 FROM public.profiles WHERE user_id = auth.uid() AND store_id = axes_agent_settings.store_id
+        )
+      );
+  END IF;
+END $$;
 
 -- ==============================================================================
 -- 2. AXES AGENT V2 RUNTIME, ENCRYPTED CREDENTIALS, RUNS & LEDGER (MIGRATION 033)
