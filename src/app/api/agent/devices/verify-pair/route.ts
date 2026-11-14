@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getScopedClient } from "@/lib/current-store";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { verifyAndConsumePairingCredential } from "@/lib/agent/devices/device-manager";
 import { redactSecrets } from "@/lib/agent";
 
@@ -29,7 +29,8 @@ export async function POST(req: Request) {
       );
     }
 
-    const client = await getScopedClient(false);
+    // Use admin client to lookup pairing token and register device without requiring browser cookie session
+    const client = createAdminClient();
     const session = await verifyAndConsumePairingCredential({
       client,
       rawCredential: parsed.data.rawCredential,
