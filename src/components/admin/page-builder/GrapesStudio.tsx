@@ -5,6 +5,9 @@ import Link from "next/link";
 import grapesjs, { type Editor, type Component } from "grapesjs";
 import "grapesjs/dist/css/grapes.min.css";
 import "./grapes-studio.css";
+import gjsBlocksBasic from "grapesjs-blocks-basic";
+import gjsPluginForms from "grapesjs-plugin-forms";
+import gjsCustomCode from "grapesjs-custom-code";
 import { confirmDialog } from "@/components/ui/feedback";
 import {
   ArrowLeft,
@@ -166,6 +169,12 @@ export function GrapesStudio({
       width: "auto",
       fromElement: false,
       storageManager: false,
+      plugins: [gjsBlocksBasic, gjsPluginForms, gjsCustomCode],
+      pluginsOpts: {
+        [gjsBlocksBasic as any]: { flexGrid: true },
+        [gjsPluginForms as any]: {},
+        [gjsCustomCode as any]: {},
+      },
       ...({ allowScripts: true } as any),
       showOffsets: true,
       noticeOnUnload: false,

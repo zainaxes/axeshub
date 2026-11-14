@@ -14,6 +14,11 @@ interface StoreProductSummary {
   categories?: { name: string } | null;
 }
 
+interface NavigationLink {
+  label: string;
+  href: string;
+}
+
 interface GrapesStorefrontPageProps {
   storeName: string;
   storeSlug: string;
@@ -21,6 +26,8 @@ interface GrapesStorefrontPageProps {
   css: string;
   products: StoreProductSummary[];
   externalLibraries?: string[];
+  navLinks?: NavigationLink[];
+  footerLinks?: NavigationLink[];
 }
 
 export function GrapesStorefrontPage({
@@ -30,6 +37,8 @@ export function GrapesStorefrontPage({
   css,
   products,
   externalLibraries = [],
+  navLinks,
+  footerLinks,
 }: GrapesStorefrontPageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -140,15 +149,27 @@ export function GrapesStorefrontPage({
       />
       <script src="https://cdn.tailwindcss.com" async={false} />
 
-      <nav className="w-full border-b border-black/10 bg-white/90 backdrop-blur-md px-4 sm:px-8 h-14 flex items-center justify-between text-xs font-medium text-neutral-900 sticky top-0 z-40">
+      {/* Single Source of Truth Navigation Header */}
+      <nav className="w-full border-b border-black/10 bg-white/95 backdrop-blur-md px-4 sm:px-8 h-16 flex items-center justify-between text-xs font-medium text-neutral-900 sticky top-0 z-40">
         <Link href={`/s/${storeSlug}`} className="font-semibold tracking-tight text-base text-neutral-900">
           {storeName}
         </Link>
         <div className="flex items-center gap-6">
-          <Link href={`/s/${storeSlug}`} className="hover:opacity-70 transition-opacity">Home</Link>
-          <Link href={`/s/${storeSlug}/shop`} className="hover:opacity-70 transition-opacity">Shop</Link>
-          <Link href={`/s/${storeSlug}/cart`} className="hover:opacity-70 transition-opacity">Cart</Link>
-          <Link href={`/s/${storeSlug}/account`} className="hover:opacity-70 transition-opacity">Account</Link>
+          {(navLinks && navLinks.length > 0 ? navLinks : [
+            { label: "Home", href: `/s/${storeSlug}` },
+            { label: "Shop", href: `/s/${storeSlug}/shop` },
+            { label: "Collections", href: `/s/${storeSlug}#collections` },
+            { label: "Cart", href: `/s/${storeSlug}/cart` },
+            { label: "Account", href: `/s/${storeSlug}/account` },
+          ]).map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="hover:opacity-70 transition-opacity font-medium"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
       </nav>
 
@@ -158,6 +179,31 @@ export function GrapesStorefrontPage({
         className="flex-1 w-full"
         dangerouslySetInnerHTML={{ __html: resolvedHtml }}
       />
+
+      {/* Single Source of Truth Global Footer */}
+      <footer className="w-full border-t border-neutral-200 bg-neutral-50 px-6 sm:px-12 py-12 text-xs text-neutral-600 mt-auto">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <span className="font-semibold text-sm text-neutral-900 block mb-1">{storeName}</span>
+            <p className="text-neutral-500 text-[11px]">Powered by Appify Unified Commerce Engine</p>
+          </div>
+          <div className="flex items-center flex-wrap gap-5">
+            {(footerLinks && footerLinks.length > 0 ? footerLinks : [
+              { label: "About Us", href: `/s/${storeSlug}/pages/about` },
+              { label: "Contact", href: `/s/${storeSlug}/pages/contact` },
+              { label: "FAQ", href: `/s/${storeSlug}/pages/faq` },
+              { label: "Terms & Conditions", href: `/s/${storeSlug}/pages/terms-and-conditions` },
+              { label: "Privacy Policy", href: `/s/${storeSlug}/pages/privacy-policy` },
+              { label: "Refund Policy", href: `/s/${storeSlug}/pages/refund-policy` },
+              { label: "Shipping Policy", href: `/s/${storeSlug}/pages/shipping-policy` },
+            ]).map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-neutral-900 transition-colors">
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

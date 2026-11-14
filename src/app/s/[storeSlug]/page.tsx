@@ -81,12 +81,33 @@ export default async function LiveStorefrontPage({ params }: StorefrontProps) {
     : [];
 
   // 2. Check for a published Axes Builder home page first; otherwise load VFS / StorefrontTemplate
-  const [axesHome, vfsAST, { doc: themeDoc }, commerce] = await Promise.all([
+  const [axesHome, vfsAST, { doc: themeDoc }, commerce, pagesRes] = await Promise.all([
     getPublishedBuilderPage(supabase, store.id, "home"),
     VfsEngine.getTemplateAST(supabase, store.id, store.id, "index"),
     getStoreThemeDocument(store.id, supabase),
     loadStoreCommerceContext(store.id, supabase),
+    supabase
+      .from("builder_pages")
+      .select("page_name, page_slug, show_in_navigation, nav_location, is_enabled")
+      .eq("store_id", store.id)
+      .eq("is_enabled", true)
+      .eq("show_in_navigation", true)
+      .order("sort_order", { ascending: true }),
   ]);
+
+  const navLinks = (pagesRes.data || [])
+    .filter((p) => p.nav_location === "main" || p.nav_location === "both")
+    .map((p) => ({
+      label: p.page_name,
+      href: p.page_slug === "home" ? `/s/${store.slug}` : p.page_slug === "shop" ? `/s/${store.slug}/shop` : p.page_slug === "cart" ? `/s/${store.slug}/cart` : `/s/${store.slug}/pages/${p.page_slug}`,
+    }));
+
+  const footerLinks = (pagesRes.data || [])
+    .filter((p) => p.nav_location === "footer" || p.nav_location === "both")
+    .map((p) => ({
+      label: p.page_name,
+      href: p.page_slug === "home" ? `/s/${store.slug}` : p.page_slug === "shop" ? `/s/${store.slug}/shop` : p.page_slug === "cart" ? `/s/${store.slug}/cart` : `/s/${store.slug}/pages/${p.page_slug}`,
+    }));
 
   if (axesHome && !axesHome.published_document_json && (axesHome.compiled_html || axesHome.html)) {
     return (
@@ -97,6 +118,8 @@ export default async function LiveStorefrontPage({ params }: StorefrontProps) {
         css={axesHome.compiled_css || axesHome.css || ""}
         products={commerce.products as any}
         externalLibraries={externalLibraries}
+        navLinks={navLinks}
+        footerLinks={footerLinks}
       />
     );
   }

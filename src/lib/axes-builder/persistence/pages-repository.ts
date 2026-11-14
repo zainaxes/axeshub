@@ -7,6 +7,16 @@ export interface StoredBuilderPageRow {
   store_id: string;
   page_name: string;
   page_slug: string;
+  theme_id?: string;
+  page_type?: string;
+  is_system?: boolean;
+  is_required?: boolean;
+  is_enabled?: boolean;
+  show_in_navigation?: boolean;
+  nav_location?: "main" | "footer" | "both" | "none";
+  sort_order?: number;
+  seo_title?: string | null;
+  seo_description?: string | null;
   html?: string | null;
   css?: string | null;
   components_json?: unknown;
@@ -130,6 +140,16 @@ function toSummary(row: {
   is_published?: boolean | null;
   revision?: number | null;
   updated_at?: string | null;
+  theme_id?: string | null;
+  page_type?: string | null;
+  is_system?: boolean | null;
+  is_required?: boolean | null;
+  is_enabled?: boolean | null;
+  show_in_navigation?: boolean | null;
+  nav_location?: string | null;
+  sort_order?: number | null;
+  seo_title?: string | null;
+  seo_description?: string | null;
 }): BuilderPageSummary {
   return {
     id: row.id,
@@ -138,6 +158,16 @@ function toSummary(row: {
     isPublished: Boolean(row.is_published),
     revision: Number(row.revision ?? 1),
     updatedAt: row.updated_at || new Date().toISOString(),
+    themeId: row.theme_id || "appify",
+    pageType: row.page_type || (row.page_slug === "home" ? "home" : "custom"),
+    isSystem: Boolean(row.is_system),
+    isRequired: Boolean(row.is_required),
+    isEnabled: row.is_enabled !== false,
+    showInNavigation: Boolean(row.show_in_navigation),
+    navLocation: (row.nav_location as any) || "none",
+    sortOrder: Number(row.sort_order ?? 0),
+    seoTitle: row.seo_title || null,
+    seoDescription: row.seo_description || null,
   };
 }
 
@@ -147,7 +177,7 @@ export async function listStoreBuilderPages(
 ): Promise<{ pages: BuilderPageSummary[]; storageMode: "builder_pages" | "theme_config_fallback"; error?: string }> {
   const { data: pagesData, error: pagesError } = await client
     .from("builder_pages")
-    .select("id, page_name, page_slug, is_published, revision, updated_at")
+    .select("id, page_name, page_slug, is_published, revision, updated_at, theme_id, page_type, is_system, is_required, is_enabled, show_in_navigation, nav_location, sort_order, seo_title, seo_description")
     .eq("store_id", storeId)
     .order("updated_at", { ascending: false });
 

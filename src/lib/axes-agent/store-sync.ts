@@ -74,12 +74,19 @@ const BUILTIN_CUSTOMIZATIONS: Array<{
 ];
 
 function isMissingTableError(error: any): boolean {
+  if (!error) return false;
   const msg = String(error?.message || error?.details || "").toLowerCase();
+  const code = String(error?.code || "");
+  // If the error mentions missing columns, the table itself DOES exist
+  if (msg.includes("column") && msg.includes("schema cache")) {
+    return false;
+  }
   return (
     error?.code === "42P01" ||
-    msg.includes("does not exist") ||
-    msg.includes("schema cache") ||
-    msg.includes("could not find the table")
+    code === "PGRST205" ||
+    msg.includes("could not find the table") ||
+    (msg.includes("relation") && msg.includes("does not exist")) ||
+    (msg.includes("table") && msg.includes("does not exist"))
   );
 }
 
@@ -403,7 +410,7 @@ export async function listAxesConversations(
   client: any,
   storeId: string
 ): Promise<AxesAgentConversation[]> {
-  const { data, error } = await client
+  let { data, error } = await client
     .from("axes_agent_conversations")
     .select("*")
     .eq("store_id", storeId)
@@ -411,14 +418,28 @@ export async function listAxesConversations(
     .order("updated_at", { ascending: false })
     .limit(60);
 
+  // If is_archived column is missing on a legacy schema, retry query without is_archived filter
+  if (error && (String(error.message || "").includes("is_archived") || String(error.message || "").includes("schema cache"))) {
+    const legacyRes = await client
+      .from("axes_agent_conversations")
+      .select("*")
+      .eq("store_id", storeId)
+      .order("updated_at", { ascending: false })
+      .limit(60);
+    if (!legacyRes.error && legacyRes.data) {
+      data = legacyRes.data;
+      error = null;
+    }
+  }
+
   if (!error && data) {
     return data.map((row: any) => ({
       id: row.id,
       storeId: row.store_id,
       title: row.title,
-      mode: row.mode,
-      modelId: row.model_id,
-      reasoningLevel: row.reasoning_level,
+      mode: row.mode || "auto",
+      modelId: row.model_id || row.model || "gemini-3.8-flash",
+      reasoningLevel: row.reasoning_level || "medium",
       contextScope: row.context_scope || "store",
       createdAt: row.created_at,
       updatedAt: row.updated_at,
@@ -452,31 +473,52 @@ export async function getAxesConversationWithMessages(
 
   if (!error) {
     if (!conv) return null;
-    const { data: msgs } = await client
+    let msgsData: any[] = [];
+    const { data: msgs, error: msgsError } = await client
       .from("axes_agent_messages")
       .select("*")
       .eq("conversation_id", conversationId)
       .eq("store_id", storeId)
       .order("created_at", { ascending: true });
 
+    if (!msgsError && msgs) {
+      msgsData = msgs;
+    } else if (
+      msgsError &&
+      (String(msgsError.message || "").includes("store_id") ||
+        String(msgsError.message || "").includes("schema cache"))
+    ) {
+      // Legacy messages schema without store_id column
+      const { data: legacyMsgs } = await client
+        .from("axes_agent_messages")
+        .select("*")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: true });
+      msgsData = legacyMsgs || [];
+    }
+
     return {
       id: conv.id,
       storeId: conv.store_id,
       title: conv.title,
-      mode: conv.mode,
-      modelId: conv.model_id,
-      reasoningLevel: conv.reasoning_level,
+      mode: conv.mode || "auto",
+      modelId: conv.model_id || conv.model || "gemini-3.8-flash",
+      reasoningLevel: conv.reasoning_level || "medium",
       contextScope: conv.context_scope || "store",
       createdAt: conv.created_at,
       updatedAt: conv.updated_at,
-      messages: (msgs || []).map((m: any) => ({
+      messages: msgsData.map((m: any) => ({
         id: m.id,
         conversationId: m.conversation_id,
-        role: m.role,
-        content: m.content,
+        role: m.role || m.sender || "user",
+        content: m.content || "",
         attachments: m.attachments || [],
-        steps: m.steps || [],
-        toolCalls: m.tool_calls || [],
+        steps:
+          m.steps ||
+          (m.thought_process
+            ? [{ id: "tp", label: "Thinking", detail: m.thought_process, status: "done" }]
+            : []),
+        toolCalls: m.tool_calls || m.actions_taken || [],
         pendingApproval: m.pending_approval || null,
         status: m.status || "done",
         createdAt: m.created_at,
@@ -513,28 +555,54 @@ export async function createAxesConversation(
     user_id: userId,
     title: (input.title || "New conversation").slice(0, 120),
     mode: input.mode || "auto",
-    model_id: input.modelId || "gemini-3-flash-preview",
+    model_id: input.modelId || "gemini-3.8-flash",
     reasoning_level: input.reasoningLevel || "medium",
     context_scope: input.contextScope || "store",
     created_at: now,
     updated_at: now,
   };
 
-  const { data, error } = await client
+  let { data, error } = await client
     .from("axes_agent_conversations")
     .insert(payload)
     .select("*")
     .single();
+
+  // If table exists but has legacy schema (e.g. 'model' instead of 'model_id', missing 'mode', etc.)
+  if (
+    error &&
+    (String(error.message || "").includes("column") ||
+      String(error.message || "").includes("schema cache"))
+  ) {
+    const legacyPayload = {
+      store_id: storeId,
+      user_id: userId,
+      title: (input.title || "New conversation").slice(0, 120),
+      model: input.modelId || "gemini-3.8-flash",
+      created_at: now,
+      updated_at: now,
+    };
+    const legacyRes = await client
+      .from("axes_agent_conversations")
+      .insert(legacyPayload)
+      .select("*")
+      .single();
+
+    if (!legacyRes.error && legacyRes.data) {
+      data = legacyRes.data;
+      error = null;
+    }
+  }
 
   if (!error && data) {
     return {
       id: data.id,
       storeId: data.store_id,
       title: data.title,
-      mode: data.mode,
-      modelId: data.model_id,
-      reasoningLevel: data.reasoning_level,
-      contextScope: data.context_scope || "store",
+      mode: data.mode || input.mode || "auto",
+      modelId: data.model_id || data.model || input.modelId || "gemini-3.8-flash",
+      reasoningLevel: data.reasoning_level || input.reasoningLevel || "medium",
+      contextScope: data.context_scope || input.contextScope || "store",
       createdAt: data.created_at,
       updatedAt: data.updated_at,
       messages: [],
@@ -581,7 +649,7 @@ export async function appendAxesMessage(
 ): Promise<AxesAgentMessage> {
   const now = new Date().toISOString();
 
-  const { data, error } = await client
+  let { data, error } = await client
     .from("axes_agent_messages")
     .insert({
       conversation_id: conversationId,
@@ -597,6 +665,35 @@ export async function appendAxesMessage(
     })
     .select("*")
     .single();
+
+  // If table exists with legacy schema (missing store_id / role, has sender / thought_process / actions_taken)
+  if (
+    error &&
+    (String(error.message || "").includes("column") ||
+      String(error.message || "").includes("schema cache"))
+  ) {
+    const legacyPayload = {
+      conversation_id: conversationId,
+      sender: message.role || "user",
+      content: message.content || "",
+      thought_process: (message.steps || [])
+        .map((s: any) => s.detail || s.label || "")
+        .filter(Boolean)
+        .join("\n"),
+      actions_taken: message.toolCalls || [],
+      created_at: now,
+    };
+    const legacyRes = await client
+      .from("axes_agent_messages")
+      .insert(legacyPayload)
+      .select("*")
+      .single();
+
+    if (!legacyRes.error && legacyRes.data) {
+      data = legacyRes.data;
+      error = null;
+    }
+  }
 
   if (!error && data) {
     const convPatch: Record<string, any> = { updated_at: now };
@@ -618,13 +715,13 @@ export async function appendAxesMessage(
     return {
       id: data.id,
       conversationId: data.conversation_id,
-      role: data.role,
+      role: data.role || data.sender || message.role,
       content: data.content,
-      attachments: data.attachments || [],
-      steps: data.steps || [],
-      toolCalls: data.tool_calls || [],
-      pendingApproval: data.pending_approval || null,
-      status: data.status || "done",
+      attachments: data.attachments || message.attachments || [],
+      steps: data.steps || message.steps || [],
+      toolCalls: data.tool_calls || data.actions_taken || message.toolCalls || [],
+      pendingApproval: data.pending_approval || message.pendingApproval || null,
+      status: data.status || message.status || "done",
       createdAt: data.created_at,
     };
   }

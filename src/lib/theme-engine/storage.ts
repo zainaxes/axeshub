@@ -11,12 +11,12 @@ import {
   PublishedThemeState, 
   ThemeRevision 
 } from "./types";
-import { findThemeAndPreset, AVAILABLE_THEMES, THEME_HORIZON } from "./themes";
+import { findThemeAndPreset, AVAILABLE_THEMES, THEME_APPIFY } from "./themes";
 
 /**
  * Creates initial default state from theme or preset
  */
-export function createInitialThemeState(themeOrPresetId: string = "theme_horizon"): PublishedThemeState {
+export function createInitialThemeState(themeOrPresetId: string = "appify"): PublishedThemeState {
   const { theme, preset } = findThemeAndPreset(themeOrPresetId);
 
   return {
@@ -37,7 +37,7 @@ export function createInitialThemeState(themeOrPresetId: string = "theme_horizon
  * Upgrades legacy theme_config to modern StoreThemeDocument without losing merchant content
  */
 export function migrateLegacyThemeConfig(legacyConfig: any, storeName: string): StoreThemeDocument {
-  const baseState = createInitialThemeState("theme_horizon");
+  const baseState = createInitialThemeState("appify");
 
   if (legacyConfig && typeof legacyConfig === "object") {
     // 1. Preserve brand name & accent color

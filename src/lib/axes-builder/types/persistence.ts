@@ -7,6 +7,16 @@ export interface BuilderPageSummary {
   isPublished: boolean;
   revision: number;
   updatedAt: string;
+  themeId?: string;
+  pageType?: string;
+  isSystem?: boolean;
+  isRequired?: boolean;
+  isEnabled?: boolean;
+  showInNavigation?: boolean;
+  navLocation?: "main" | "footer" | "both" | "none";
+  sortOrder?: number;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
 }
 
 export interface BuilderPageRecord {
@@ -14,6 +24,16 @@ export interface BuilderPageRecord {
   store_id: string;
   page_name: string;
   page_slug: string;
+  theme_id?: string;
+  page_type?: string;
+  is_system?: boolean;
+  is_required?: boolean;
+  is_enabled?: boolean;
+  show_in_navigation?: boolean;
+  nav_location?: "main" | "footer" | "both" | "none";
+  sort_order?: number;
+  seo_title?: string | null;
+  seo_description?: string | null;
   html: string | null;
   css: string | null;
   components_json: unknown;

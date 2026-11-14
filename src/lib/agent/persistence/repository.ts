@@ -136,36 +136,54 @@ export class SupabaseAgentRepository implements AgentPersistenceRepository {
   constructor(private client: any) {}
 
   async createRun(run: AgentRunRecord): Promise<AgentRunRecord> {
-    const { data, error } = await this.client
+    const payload: Record<string, any> = {
+      id: run.id,
+      store_id: run.storeId,
+      conversation_id: run.conversationId || null,
+      user_id: run.userId,
+      provider_id: run.providerId,
+      model_id: run.modelId,
+      mode: run.mode,
+      reasoning_level: run.reasoningLevel,
+      status: run.status,
+      goal: run.goal,
+      plan_json: run.plan,
+      checkpoint_json: run.checkpoint || null,
+      pending_approval_json: run.pendingApproval || null,
+      tool_history_json: run.toolHistory,
+      final_reply: run.finalReply,
+      cancel_requested: run.cancelRequested,
+      max_iterations: run.limits.maxIterations,
+      iterations_used: run.iterationsUsed,
+      max_tokens_budget: run.limits.maxTokensPerRun,
+      max_cost_usd: run.limits.maxCostUsdPerRun,
+      error_message: run.errorMessage || null,
+      started_at: run.startedAt,
+      completed_at: run.completedAt || null,
+      updated_at: run.updatedAt,
+    };
+
+    let { data, error } = await this.client
       .from("agent_runs")
-      .insert({
-        id: run.id,
-        store_id: run.storeId,
-        conversation_id: run.conversationId || null,
-        user_id: run.userId,
-        provider_id: run.providerId,
-        model_id: run.modelId,
-        mode: run.mode,
-        reasoning_level: run.reasoningLevel,
-        status: run.status,
-        goal: run.goal,
-        plan_json: run.plan,
-        checkpoint_json: run.checkpoint || null,
-        pending_approval_json: run.pendingApproval || null,
-        tool_history_json: run.toolHistory,
-        final_reply: run.finalReply,
-        cancel_requested: run.cancelRequested,
-        max_iterations: run.limits.maxIterations,
-        iterations_used: run.iterationsUsed,
-        max_tokens_budget: run.limits.maxTokensPerRun,
-        max_cost_usd: run.limits.maxCostUsdPerRun,
-        error_message: run.errorMessage || null,
-        started_at: run.startedAt,
-        completed_at: run.completedAt || null,
-        updated_at: run.updatedAt,
-      })
+      .insert(payload)
       .select("*")
       .single();
+
+    // If conversation_id foreign key failed (e.g. conversation was from in-memory fallback),
+    // retry inserting without linking conversation_id so the run persists and proceeds without crashing.
+    if (error && String(error.message || "").includes("agent_runs_conversation_id_fkey")) {
+      console.warn(
+        `[agent_runs] conversation_id ${run.conversationId} not in database, persisting run without conversation FK.`
+      );
+      payload.conversation_id = null;
+      const retry = await this.client
+        .from("agent_runs")
+        .insert(payload)
+        .select("*")
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
 
     if (error || !data) {
       throw new Error(`Failed to persist agent run: ${error?.message || "Unknown DB error"}`);

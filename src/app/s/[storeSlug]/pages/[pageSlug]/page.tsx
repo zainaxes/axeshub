@@ -55,11 +55,32 @@ export default async function LiveCmsContentPage({ params }: CmsPageRouteProps) 
 
   if (!store) notFound();
 
-  const [axesPage, { doc: themeDoc }, commerce] = await Promise.all([
+  const [axesPage, { doc: themeDoc }, commerce, pagesRes] = await Promise.all([
     getPublishedBuilderPage(supabase, store.id, pageSlug),
     getStoreThemeDocument(store.id, supabase),
     loadStoreCommerceContext(store.id, supabase),
+    supabase
+      .from("builder_pages")
+      .select("page_name, page_slug, show_in_navigation, nav_location, is_enabled")
+      .eq("store_id", store.id)
+      .eq("is_enabled", true)
+      .eq("show_in_navigation", true)
+      .order("sort_order", { ascending: true }),
   ]);
+
+  const navLinks = (pagesRes.data || [])
+    .filter((p) => p.nav_location === "main" || p.nav_location === "both")
+    .map((p) => ({
+      label: p.page_name,
+      href: p.page_slug === "home" ? `/s/${store.slug}` : p.page_slug === "shop" ? `/s/${store.slug}/shop` : p.page_slug === "cart" ? `/s/${store.slug}/cart` : `/s/${store.slug}/pages/${p.page_slug}`,
+    }));
+
+  const footerLinks = (pagesRes.data || [])
+    .filter((p) => p.nav_location === "footer" || p.nav_location === "both")
+    .map((p) => ({
+      label: p.page_name,
+      href: p.page_slug === "home" ? `/s/${store.slug}` : p.page_slug === "shop" ? `/s/${store.slug}/shop` : p.page_slug === "cart" ? `/s/${store.slug}/cart` : `/s/${store.slug}/pages/${p.page_slug}`,
+    }));
 
   const externalLibraries = Array.isArray((store.theme_config as any)?.axes_store_libraries)
     ? ((store.theme_config as any).axes_store_libraries as string[])
@@ -75,6 +96,8 @@ export default async function LiveCmsContentPage({ params }: CmsPageRouteProps) 
         css={axesPage.compiled_css || axesPage.css || ""}
         products={commerce.products as any}
         externalLibraries={externalLibraries}
+        navLinks={navLinks}
+        footerLinks={footerLinks}
       />
     );
   }

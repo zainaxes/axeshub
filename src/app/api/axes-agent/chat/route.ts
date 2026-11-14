@@ -145,6 +145,38 @@ export async function POST(req: Request) {
           .reverse()
           .find((m) => m.status === "waiting_approval" && (m.pendingApproval?.payload as any)?.runId);
         waitingRunIdFromHistory = String((waitingMsg?.pendingApproval?.payload as any)?.runId || "");
+
+        // If conversation exists in fallback but not in database table, sync or promote it
+        const { data: dbExists } = await client
+          .from("axes_agent_conversations")
+          .select("id")
+          .eq("id", conversationId)
+          .maybeSingle();
+
+        if (!dbExists) {
+          // Try inserting into database so foreign key constraints on agent_runs are satisfied
+          const syncRes = await client.from("axes_agent_conversations").insert({
+            id: conversationId,
+            store_id: storeId,
+            user_id: ctx.userId,
+            title: conv.title || "New conversation",
+            model: conv.modelId || "gemini-3.8-flash",
+            created_at: conv.createdAt,
+            updated_at: conv.updatedAt,
+          });
+
+          if (syncRes.error) {
+            // If ID-specific insert fails, create a fresh persistent conversation
+            const freshConv = await createAxesConversation(client, storeId, ctx.userId, {
+              title: conv.title,
+              mode: conv.mode,
+              modelId: conv.modelId,
+              reasoningLevel: conv.reasoningLevel,
+              contextScope: conv.contextScope,
+            });
+            conversationId = freshConv.id;
+          }
+        }
       } else {
         conversationId = "";
       }
