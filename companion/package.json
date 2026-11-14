@@ -1,0 +1,18 @@
+{
+  "name": "axes-agent-companion",
+  "version": "1.0.0",
+  "description": "Axes Agent Desktop Companion — Local execution runtime for AxesHub",
+  "main": "dist/index.js",
+  "bin": {
+    "axes-companion": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js start",
+    "pair": "node dist/cli.js pair"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20"
+  }
+}

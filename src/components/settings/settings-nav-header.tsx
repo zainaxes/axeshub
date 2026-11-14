@@ -18,6 +18,7 @@ import {
   Shield,
   Zap,
   ChevronDown,
+  Laptop,
 } from "lucide-react";
 
 interface SettingsNavHeaderProps {
@@ -76,6 +77,11 @@ export function SettingsNavHeader({
       href: "/dashboard/settings/security",
       icon: <ShieldCheck className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
       exact: true,
+    },
+    {
+      label: "Agent devices",
+      href: "/dashboard/settings/devices",
+      icon: <Laptop className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
       label: "Plan & billing",

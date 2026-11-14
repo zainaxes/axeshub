@@ -1,6 +1,6 @@
 import path from "path";
 import { z } from "zod";
-import type { AgentToolDefinition, AgentToolExecutionContext } from "../types";
+import type { AgentToolDefinition, AgentToolExecutionContext, AgentToolResult } from "../types";
 import { TaskDeduplicationTracker } from "./efficiency";
 import { RepositoryIndexer } from "./repo-map";
 import {
@@ -9,6 +9,10 @@ import {
   readWorkspaceFileSlice,
   searchWorkspaceCode,
 } from "./sandbox";
+import {
+  isStoreCompanionOnline,
+  executeToolOnLocalCompanion,
+} from "../execution/local-transport";
 
 function getWorkspaceRoot(ctx: AgentToolExecutionContext): string {
   const override = ctx.workingMemory?.__codingWorkspaceRoot;
@@ -37,6 +41,48 @@ function getDedupTracker(ctx: AgentToolExecutionContext): TaskDeduplicationTrack
   return ctx.workingMemory.__readDedupTracker as TaskDeduplicationTracker;
 }
 
+/**
+ * Route tool execution:
+ * 1. If user's desktop companion is connected, dispatches to companion.
+ * 2. If running under test suite with explicit workspace root, executes in-process sandbox.
+ * 3. Otherwise prompts user to connect their desktop companion in Developer Settings.
+ */
+async function routeToolExecution(
+  toolName: string,
+  args: any,
+  ctx: AgentToolExecutionContext,
+  localFallbackFn: () => Promise<AgentToolResult> | AgentToolResult
+): Promise<AgentToolResult> {
+  const storeId = ctx.actor.storeId;
+  const isOnline = isStoreCompanionOnline(storeId);
+  const isTestingOverride = Boolean(
+    ctx.workingMemory?.__forceLocalInProcess ||
+    ctx.workingMemory?.__codingWorkspaceRoot
+  );
+
+  if (isOnline) {
+    return executeToolOnLocalCompanion({
+      storeId,
+      toolName,
+      args,
+      timeoutMs: 65_000,
+      signal: ctx.signal,
+    });
+  }
+
+  if (isTestingOverride) {
+    return localFallbackFn();
+  }
+
+  return {
+    success: false,
+    errorCode: "NOT_FOUND",
+    message:
+      "Axes Agent execution is configured to run on your personal computer. " +
+      "Please connect your desktop companion in Developer Settings → Agent Devices to execute local repository and terminal commands.",
+  };
+}
+
 export function createCodingTools(): AgentToolDefinition<any>[] {
   const repoMapSchema = z.object({
     query: z.string().max(300).optional(),
@@ -57,17 +103,19 @@ export function createCodingTools(): AgentToolDefinition<any>[] {
     auditPolicy: "none",
     keywords: ["repo map", "repository", "architecture", "symbols", "dependencies", "codebase"],
     handler: async (args, ctx) => {
-      const indexer = getIndexer(ctx);
-      const map = indexer.generateRepoMap({
-        query: args.query,
-        focusFiles: args.focusFiles,
-        maxTokens: args.maxTokens,
+      return routeToolExecution("coding.repo_map", args, ctx, () => {
+        const indexer = getIndexer(ctx);
+        const map = indexer.generateRepoMap({
+          query: args.query,
+          focusFiles: args.focusFiles,
+          maxTokens: args.maxTokens,
+        });
+        return {
+          success: true,
+          message: `Generated Repo Map covering ${map.includedFilesCount}/${map.totalIndexedFiles} indexed files (~${map.estimatedTokens} tokens; reused=${map.incrementalStats.reusedCachedFiles}, reindexed=${map.incrementalStats.reindexedFiles}).`,
+          data: map,
+        };
       });
-      return {
-        success: true,
-        message: `Generated Repo Map covering ${map.includedFilesCount}/${map.totalIndexedFiles} indexed files (~${map.estimatedTokens} tokens; reused=${map.incrementalStats.reusedCachedFiles}, reindexed=${map.incrementalStats.reindexedFiles}).`,
-        data: map,
-      };
     },
   };
 
@@ -91,30 +139,32 @@ export function createCodingTools(): AgentToolDefinition<any>[] {
     auditPolicy: "none",
     keywords: ["read file", "source code", "inspect", "lines"],
     handler: async (args, ctx) => {
-      try {
-        const res = readWorkspaceFileSlice({
-          workspaceRoot: getWorkspaceRoot(ctx),
-          filePath: args.filePath,
-          startLine: args.startLine,
-          endLine: args.endLine,
-          dedupTracker: getDedupTracker(ctx),
-          forceRefresh: args.forceRefresh,
-        });
-        return {
-          success: true,
-          message: `Read ${res.relPath}:${res.startLine}-${res.endLine} (${res.totalLines} total lines${res.deduplicated ? ", deduplicated" : ""}).`,
-          data: res,
-        };
-      } catch (err) {
-        return {
-          success: false,
-          errorCode:
-            err instanceof Error && /blocked|denied|traversal/i.test(err.message)
-              ? "PERMISSION_DENIED"
-              : "NOT_FOUND",
-          message: err instanceof Error ? err.message : String(err),
-        };
-      }
+      return routeToolExecution("coding.repo_read_file", args, ctx, () => {
+        try {
+          const res = readWorkspaceFileSlice({
+            workspaceRoot: getWorkspaceRoot(ctx),
+            filePath: args.filePath,
+            startLine: args.startLine,
+            endLine: args.endLine,
+            dedupTracker: getDedupTracker(ctx),
+            forceRefresh: args.forceRefresh,
+          });
+          return {
+            success: true,
+            message: `Read ${res.relPath}:${res.startLine}-${res.endLine} (${res.totalLines} total lines${res.deduplicated ? ", deduplicated" : ""}).`,
+            data: res,
+          };
+        } catch (err) {
+          return {
+            success: false,
+            errorCode:
+              err instanceof Error && /blocked|denied|traversal/i.test(err.message)
+                ? "PERMISSION_DENIED"
+                : "NOT_FOUND",
+            message: err instanceof Error ? err.message : String(err),
+          };
+        }
+      });
     },
   };
 
@@ -136,25 +186,27 @@ export function createCodingTools(): AgentToolDefinition<any>[] {
     auditPolicy: "none",
     keywords: ["search", "grep", "symbol", "references", "find"],
     handler: async (args, ctx) => {
-      try {
-        const matches = searchWorkspaceCode({
-          workspaceRoot: getWorkspaceRoot(ctx),
-          query: args.query,
-          pathPrefix: args.pathPrefix,
-          maxMatches: args.maxMatches,
-        });
-        return {
-          success: true,
-          message: `Found ${matches.length} match(es) for "${args.query}".`,
-          data: { matches },
-        };
-      } catch (err) {
-        return {
-          success: false,
-          errorCode: "PERMISSION_DENIED",
-          message: err instanceof Error ? err.message : String(err),
-        };
-      }
+      return routeToolExecution("coding.repo_search", args, ctx, () => {
+        try {
+          const matches = searchWorkspaceCode({
+            workspaceRoot: getWorkspaceRoot(ctx),
+            query: args.query,
+            pathPrefix: args.pathPrefix,
+            maxMatches: args.maxMatches,
+          });
+          return {
+            success: true,
+            message: `Found ${matches.length} match(es) for "${args.query}".`,
+            data: { matches },
+          };
+        } catch (err) {
+          return {
+            success: false,
+            errorCode: "PERMISSION_DENIED",
+            message: err instanceof Error ? err.message : String(err),
+          };
+        }
+      });
     },
   };
 
@@ -185,24 +237,26 @@ export function createCodingTools(): AgentToolDefinition<any>[] {
     auditPolicy: "none",
     keywords: ["batch read", "programmatic", "multi file", "inspect"],
     handler: async (args, ctx) => {
-      const root = getWorkspaceRoot(ctx);
-      const dedup = getDedupTracker(ctx);
-      const readResults = (args.reads || []).map((r) => {
-        try {
-          return { ok: true, ...readWorkspaceFileSlice({ workspaceRoot: root, ...r, dedupTracker: dedup }) };
-        } catch (err) {
-          return { ok: false, filePath: r.filePath, error: err instanceof Error ? err.message : String(err) };
-        }
+      return routeToolExecution("coding.repo_batch_inspect", args, ctx, () => {
+        const root = getWorkspaceRoot(ctx);
+        const dedup = getDedupTracker(ctx);
+        const readResults = (args.reads || []).map((r) => {
+          try {
+            return { ok: true, ...readWorkspaceFileSlice({ workspaceRoot: root, ...r, dedupTracker: dedup }) };
+          } catch (err) {
+            return { ok: false, filePath: r.filePath, error: err instanceof Error ? err.message : String(err) };
+          }
+        });
+        const searchResults = (args.searches || []).map((q) => ({
+          query: q,
+          matches: searchWorkspaceCode({ workspaceRoot: root, query: q, maxMatches: 12 }),
+        }));
+        return {
+          success: true,
+          message: `Completed batched inspection: ${readResults.length} read(s), ${searchResults.length} search(es).`,
+          data: { reads: readResults, searches: searchResults },
+        };
       });
-      const searchResults = (args.searches || []).map((q) => ({
-        query: q,
-        matches: searchWorkspaceCode({ workspaceRoot: root, query: q, maxMatches: 12 }),
-      }));
-      return {
-        success: true,
-        message: `Completed batched inspection: ${readResults.length} read(s), ${searchResults.length} search(es).`,
-        data: { reads: readResults, searches: searchResults },
-      };
     },
   };
 
@@ -227,33 +281,35 @@ export function createCodingTools(): AgentToolDefinition<any>[] {
     auditPolicy: "always",
     keywords: ["edit file", "patch", "write file", "refactor", "fix bug", "create file"],
     handler: async (args, ctx) => {
-      try {
-        const res = applyWorkspaceFileEdit({
-          workspaceRoot: getWorkspaceRoot(ctx),
-          action: args.action,
-          filePath: args.filePath,
-          content: args.content,
-          targetText: args.targetText,
-          replacementText: args.replacementText,
-          dedupTracker: getDedupTracker(ctx),
-        });
-        return {
-          success: true,
-          mutated: true,
-          affectedEntity: { type: "file", id: res.relPath, name: res.relPath },
-          message: `${res.action} "${res.relPath}" inside workspace.`,
-          data: res,
-        };
-      } catch (err) {
-        return {
-          success: false,
-          errorCode:
-            err instanceof Error && /blocked|denied|traversal/i.test(err.message)
-              ? "PERMISSION_DENIED"
-              : "VALIDATION_ERROR",
-          message: err instanceof Error ? err.message : String(err),
-        };
-      }
+      return routeToolExecution("coding.repo_edit_file", args, ctx, () => {
+        try {
+          const res = applyWorkspaceFileEdit({
+            workspaceRoot: getWorkspaceRoot(ctx),
+            action: args.action,
+            filePath: args.filePath,
+            content: args.content,
+            targetText: args.targetText,
+            replacementText: args.replacementText,
+            dedupTracker: getDedupTracker(ctx),
+          });
+          return {
+            success: true,
+            mutated: true,
+            affectedEntity: { type: "file", id: res.relPath, name: res.relPath },
+            message: `${res.action} "${res.relPath}" inside workspace.`,
+            data: res,
+          };
+        } catch (err) {
+          return {
+            success: false,
+            errorCode:
+              err instanceof Error && /blocked|denied|traversal/i.test(err.message)
+                ? "PERMISSION_DENIED"
+                : "VALIDATION_ERROR",
+            message: err instanceof Error ? err.message : String(err),
+          };
+        }
+      });
     },
   };
 
@@ -275,27 +331,29 @@ export function createCodingTools(): AgentToolDefinition<any>[] {
     auditPolicy: "none",
     keywords: ["git", "diff", "status", "history", "commit"],
     handler: async (args, ctx) => {
-      const gitArgs =
-        args.operation === "status"
-          ? ["status", "--short"]
-          : args.operation === "log"
-            ? ["log", `-n${args.limit ?? 10}`, "--oneline"]
-            : args.filePath
-              ? ["diff", "--", args.filePath]
-              : ["diff"];
+      return routeToolExecution("coding.repo_git_inspect", args, ctx, async () => {
+        const gitArgs =
+          args.operation === "status"
+            ? ["status", "--short"]
+            : args.operation === "log"
+              ? ["log", `-n${args.limit ?? 10}`, "--oneline"]
+              : args.filePath
+                ? ["diff", "--", args.filePath]
+                : ["diff"];
 
-      const out = await executeSandboxedCommand({
-        workspaceRoot: getWorkspaceRoot(ctx),
-        executable: "git",
-        args: gitArgs,
-        signal: ctx.signal,
+        const out = await executeSandboxedCommand({
+          workspaceRoot: getWorkspaceRoot(ctx),
+          executable: "git",
+          args: gitArgs,
+          signal: ctx.signal,
+        });
+        return {
+          success: out.exitCode === 0,
+          errorCode: out.exitCode === 0 ? undefined : "EXTERNAL_ERROR",
+          message: `git ${args.operation} exited with code ${out.exitCode}.`,
+          data: { output: out.summaryOutput, exitCode: out.exitCode, truncated: out.truncated },
+        };
       });
-      return {
-        success: out.exitCode === 0,
-        errorCode: out.exitCode === 0 ? undefined : "EXTERNAL_ERROR",
-        message: `git ${args.operation} exited with code ${out.exitCode}.`,
-        data: { output: out.summaryOutput, exitCode: out.exitCode, truncated: out.truncated },
-      };
     },
   };
 
@@ -318,36 +376,38 @@ export function createCodingTools(): AgentToolDefinition<any>[] {
     auditPolicy: "always",
     keywords: ["run tests", "lint", "typecheck", "build", "terminal", "command", "tsc", "pytest"],
     handler: async (args, ctx) => {
-      const out = await executeSandboxedCommand({
-        workspaceRoot: getWorkspaceRoot(ctx),
-        executable: args.executable,
-        args: args.args,
-        timeoutMs: args.timeoutMs,
-        signal: ctx.signal,
-      });
+      return routeToolExecution("coding.repo_run_command", args, ctx, async () => {
+        const out = await executeSandboxedCommand({
+          workspaceRoot: getWorkspaceRoot(ctx),
+          executable: args.executable,
+          args: args.args,
+          timeoutMs: args.timeoutMs,
+          signal: ctx.signal,
+        });
 
-      const ok = out.exitCode === 0 && !out.timedOut;
-      return {
-        success: ok,
-        errorCode: ok ? undefined : out.timedOut ? "TIMEOUT" : "EXTERNAL_ERROR",
-        message: `${out.command} exited ${out.exitCode} in ${out.durationMs}ms${out.truncated ? " (compressed; full log in artifact)" : ""}.`,
-        data: {
-          exitCode: out.exitCode,
-          timedOut: out.timedOut,
-          durationMs: out.durationMs,
-          extractedErrors: out.extractedErrors,
-          summaryOutput: out.summaryOutput,
-        },
-        artifacts: out.truncated
-          ? [
-              {
-                type: "command_log",
-                label: `${args.executable} full redacted log (${out.totalLines} lines)`,
-                content: out.fullRedactedLog,
-              },
-            ]
-          : undefined,
-      };
+        const ok = out.exitCode === 0 && !out.timedOut;
+        return {
+          success: ok,
+          errorCode: ok ? undefined : out.timedOut ? "TIMEOUT" : "EXTERNAL_ERROR",
+          message: `${out.command} exited ${out.exitCode} in ${out.durationMs}ms${out.truncated ? " (compressed; full log in artifact)" : ""}.`,
+          data: {
+            exitCode: out.exitCode,
+            timedOut: out.timedOut,
+            durationMs: out.durationMs,
+            extractedErrors: out.extractedErrors,
+            summaryOutput: out.summaryOutput,
+          },
+          artifacts: out.truncated
+            ? [
+                {
+                  type: "command_log",
+                  label: `${args.executable} full redacted log (${out.totalLines} lines)`,
+                  content: out.fullRedactedLog,
+                },
+              ]
+            : undefined,
+        };
+      });
     },
   };
 
