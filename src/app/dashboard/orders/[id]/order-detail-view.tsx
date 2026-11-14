@@ -23,6 +23,11 @@ import {
   CheckCircle2,
   Image as ImageIcon,
   ExternalLink,
+  Building2,
+  Check,
+  Eye,
+  FileText,
+  X,
 } from "lucide-react";
 
 interface OrderDetailProps {
@@ -39,6 +44,8 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
   const [courierName, setCourierName] = useState(order.courier_name || "Trax");
   const [trackingNumber, setTrackingNumber] = useState(order.tracking_number || "");
   const [showShipModal, setShowShipModal] = useState(false);
+  const [showReceiptLightbox, setShowReceiptLightbox] = useState(false);
+  const [verifyingPayment, setVerifyingPayment] = useState(false);
 
   function cleanPhone(phone: string) {
     let p = phone.replace(/[^0-9]/g, "");
@@ -130,6 +137,25 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
     await cancelAndRestockOrder(order.id, true);
     setLoading(false);
     router.refresh();
+  }
+
+  async function handleVerifyPayment() {
+    const confirm = await confirmDialog({
+      title: "Verify & mark paid",
+      message: "Have you confirmed the incoming funds in your store bank account? This will mark the order payment status as Paid.",
+      confirmLabel: "Verify & mark paid",
+    });
+    if (!confirm) return;
+    setVerifyingPayment(true);
+    try {
+      await updatePaymentStatus(order.id, "paid");
+      showFeedback("Payment verified successfully and marked as Paid.", "success");
+      router.refresh();
+    } catch (err: any) {
+      showFeedback(err.message || "Failed to update payment status.", "error");
+    } finally {
+      setVerifyingPayment(false);
+    }
   }
 
   function handlePrint() {
@@ -466,6 +492,112 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
 
         {/* Right Column */}
         <div className="space-y-6">
+          {/* Bank Payment Verification Card */}
+          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4 print:hidden">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#1e3f20]" />
+                <h2 className="text-sm font-semibold text-[#000000]">Payment verification</h2>
+              </div>
+              {order.payment_status === "paid" ? (
+                <span className="rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-semibold text-[#1e3f20] flex items-center gap-1">
+                  <Check className="w-3 h-3" />
+                  Paid
+                </span>
+              ) : order.payment_receipt_url ? (
+                <span className="rounded-md bg-amber-100 border border-amber-300 px-2 py-0.5 text-[11px] font-semibold text-amber-900 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                  Slip uploaded
+                </span>
+              ) : (
+                <span className="rounded-md bg-[#bbb4c4] border border-[#a59cb0] px-2 py-0.5 text-[11px] font-medium text-[#3d3745]">
+                  Unpaid
+                </span>
+              )}
+            </div>
+
+            {order.payment_receipt_url ? (
+              <div className="space-y-3 pt-2 border-t border-[#a59cb0]">
+                <div className="text-xs text-[#3d3745]">
+                  The customer uploaded this transfer receipt at checkout:
+                </div>
+
+                <div className="relative group rounded-lg overflow-hidden border border-[#a59cb0] bg-[#c8c2cf] max-h-48 flex items-center justify-center cursor-pointer"
+                     onClick={() => setShowReceiptLightbox(true)}>
+                  {order.payment_receipt_url.toLowerCase().endsWith(".pdf") ? (
+                    <div className="p-6 text-center space-y-1">
+                      <FileText className="w-10 h-10 mx-auto text-[#1e3f20]" />
+                      <div className="text-xs font-semibold text-[#000000]">PDF receipt attached</div>
+                      <div className="text-[10px] text-[#3d3745]">Click to open document</div>
+                    </div>
+                  ) : (
+                    <img
+                      src={order.payment_receipt_url}
+                      alt="Customer Payment Slip"
+                      className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-200"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold gap-1.5">
+                    <Eye className="w-4 h-4" />
+                    <span>Click to zoom</span>
+                  </div>
+                </div>
+
+                {order.payment_receipt_uploaded_at && (
+                  <div className="text-[10px] text-[#3d3745] font-mono">
+                    Uploaded: {new Date(order.payment_receipt_uploaded_at).toLocaleString()}
+                  </div>
+                )}
+
+                {order.payment_status !== "paid" && (
+                  <button
+                    type="button"
+                    onClick={handleVerifyPayment}
+                    disabled={verifyingPayment}
+                    className="w-full py-2.5 rounded-lg bg-[#1e3f20] hover:bg-[#162e17] text-white text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5"
+                  >
+                    <Check className="w-4 h-4" />
+                    {verifyingPayment ? "Verifying..." : "Verify & mark as paid"}
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="text-xs text-[#3d3745] pt-2 border-t border-[#a59cb0]">
+                {order.payment_method === "bank_deposit" ? (
+                  <div className="space-y-2">
+                    <p>No receipt image was uploaded by the customer for this bank transfer.</p>
+                    {order.payment_status !== "paid" && (
+                      <button
+                        type="button"
+                        onClick={handleVerifyPayment}
+                        disabled={verifyingPayment}
+                        className="w-full py-2 rounded-lg bg-[#1e3f20] hover:bg-[#162e17] text-white text-xs font-medium transition"
+                      >
+                        Manually mark as paid
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <p>Order is set to {order.payment_method?.toUpperCase() || "COD"}. Collect payment upon courier delivery.</p>
+                )}
+              </div>
+            )}
+
+            {/* Bank Snapshot (if captured at order time) */}
+            {order.bank_account_snapshot && order.bank_account_snapshot.bank_name && (
+              <div className="p-3 bg-[#c8c2cf] rounded-lg border border-[#a59cb0] text-[11px] space-y-1">
+                <div className="font-semibold text-[#000000]">Store bank details given:</div>
+                <div className="text-[#3d3745]">{order.bank_account_snapshot.bank_name} • {order.bank_account_snapshot.account_title}</div>
+                {order.bank_account_snapshot.iban && (
+                  <div className="font-mono text-[#000000] text-[10px] truncate">IBAN: {order.bank_account_snapshot.iban}</div>
+                )}
+                {order.bank_account_snapshot.raast_id && (
+                  <div className="font-mono text-[#1e3f20] text-[10px]">Raast: {order.bank_account_snapshot.raast_id}</div>
+                )}
+              </div>
+            )}
+          </div>
+
           <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4 print:hidden">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-medium text-[#000000]">Customer profile</h2>
@@ -638,6 +770,82 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
           </div>
         </div>
       </div>
+
+      {/* Receipt Lightbox Modal */}
+      {showReceiptLightbox && order.payment_receipt_url && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 print:hidden"
+          onClick={() => setShowReceiptLightbox(false)}
+        >
+          <div
+            className="relative max-w-4xl max-h-[90vh] bg-white rounded-2xl overflow-hidden shadow-2xl flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 border-b border-[#e1e3e5] flex items-center justify-between bg-[#f8faf8]">
+              <div className="flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#1e3f20]" />
+                <h3 className="text-xs font-bold text-[#1e3f20] uppercase tracking-wider">
+                  Payment Slip — Order {order.order_code || `#${order.order_number}`}
+                </h3>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={order.payment_receipt_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-1.5 text-xs text-[#1e3f20] hover:bg-[#c1d3c1]/30 rounded transition flex items-center gap-1 font-semibold"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Open full size</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowReceiptLightbox(false)}
+                  className="p-1.5 text-[#6d7175] hover:text-[#202223] rounded-lg hover:bg-[#e1e3e5]/60 transition"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-4 overflow-auto flex items-center justify-center bg-[#f6f6f7] min-h-[300px]">
+              {order.payment_receipt_url.toLowerCase().endsWith(".pdf") ? (
+                <iframe
+                  src={order.payment_receipt_url}
+                  title="Payment Slip PDF"
+                  className="w-full h-[70vh] border-0 rounded-lg"
+                />
+              ) : (
+                <img
+                  src={order.payment_receipt_url}
+                  alt="Customer Payment Slip Full View"
+                  className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-sm"
+                />
+              )}
+            </div>
+
+            <div className="p-4 border-t border-[#e1e3e5] bg-white flex items-center justify-between">
+              <div className="text-xs text-[#6d7175]">
+                Verify that the amount matches: <strong className="text-[#202223]">{CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}</strong>
+              </div>
+              {order.payment_status !== "paid" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowReceiptLightbox(false);
+                    handleVerifyPayment();
+                  }}
+                  disabled={verifyingPayment}
+                  className="px-4 py-2 bg-[#1e3f20] hover:bg-[#162e17] text-white text-xs font-bold rounded-lg shadow-sm transition flex items-center gap-1.5"
+                >
+                  <Check className="w-4 h-4" />
+                  <span>Confirm Receipt & Mark Paid</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

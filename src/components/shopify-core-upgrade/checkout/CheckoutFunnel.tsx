@@ -6,6 +6,7 @@ import { CheckIcon, AlertCircleIcon } from '../icons/PolarisIcons';
 import { OrderTimelineStepper } from './OrderTimelineStepper';
 import type { StoreManualPaymentMethod } from '@/lib/settings/checkout-payment-types';
 import { sanitizeDigitsOnly } from '@/lib/validation/auth-inputs';
+import { Copy, Check, Upload, Building2, X as CloseIcon, Image as ImageIcon } from 'lucide-react';
 
 export interface CheckoutCartItem {
   id: string;
@@ -94,6 +95,65 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
     orderNumber: number;
     paymentStatus?: string;
   } | null>(null);
+
+  // Bank Transfer Payment Slip Upload State
+  const [receiptFile, setReceiptFile] = useState<File | null>(null);
+  const [receiptUrl, setReceiptUrl] = useState<string | null>(null);
+  const [uploadingReceipt, setUploadingReceipt] = useState(false);
+  const [receiptUploadError, setReceiptUploadError] = useState<string | null>(null);
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+
+  const handleCopyText = (text: string, fieldName: string) => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+      setCopiedField(fieldName);
+      setTimeout(() => setCopiedField(null), 2000);
+    }
+  };
+
+  const uploadReceiptFile = async (file: File) => {
+    if (file.size > 10 * 1024 * 1024) {
+      setReceiptUploadError('Receipt file must be under 10 MB.');
+      return;
+    }
+
+    setReceiptFile(file);
+    setReceiptUploadError(null);
+    setUploadingReceipt(true);
+
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const res = await fetch(`/api/public/${storeSlug}/orders/upload-receipt`, {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Failed to upload receipt image.');
+      }
+
+      setReceiptUrl(data.url);
+    } catch (err: any) {
+      setReceiptUploadError(err.message || 'Failed to upload payment receipt.');
+      setReceiptUrl(null);
+    } finally {
+      setUploadingReceipt(false);
+    }
+  };
+
+  const handleReceiptFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) uploadReceiptFile(file);
+  };
+
+  const handleRemoveReceipt = () => {
+    setReceiptFile(null);
+    setReceiptUrl(null);
+    setReceiptUploadError(null);
+  };
 
   const cartStorageKey = `axeshub_cart_${storeSlug}`;
 
@@ -213,6 +273,22 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
         postalCode: postalCode.trim() || undefined,
         paymentMethod: selectedPaymentMethod || 'cod',
         couponCode: appliedCoupon?.code || undefined,
+        paymentReceiptUrl: receiptUrl || undefined,
+        bankAccountSnapshot:
+          activeManualMethod &&
+          (activeManualMethod.type === 'bank_deposit' ||
+            activeManualMethod.bank_name ||
+            activeManualMethod.iban ||
+            activeManualMethod.account_number)
+            ? {
+                bank_name: activeManualMethod.bank_name || '',
+                account_title: activeManualMethod.account_title || '',
+                account_number: activeManualMethod.account_number || '',
+                iban: activeManualMethod.iban || '',
+                raast_id: activeManualMethod.raast_id || '',
+                branch_code: activeManualMethod.branch_code || '',
+              }
+            : undefined,
         items: cartItems.map((item) => ({
           productId: item.productId || item.id,
           variantId: item.variantId || null,
@@ -477,6 +553,26 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                   </p>
 
                   <div className="border border-[#e1e3e5] rounded-md divide-y divide-[#e1e3e5] bg-[#fcfcfd]">
+                    {/* Online Gateway Notice: Integrated in backend, Coming Soon for customer frontend */}
+                    <div className="p-4 flex items-center justify-between bg-[#fbfbfa] text-xs opacity-75">
+                      <div className="flex items-center gap-3">
+                        <div className="w-4 h-4 rounded-full border-2 border-[#bbb4c4] flex items-center justify-center">
+                          <div className="w-1.5 h-1.5 rounded-full bg-[#bbb4c4]" />
+                        </div>
+                        <div>
+                          <div className="font-medium text-[#202223] flex items-center gap-2">
+                            <span>Credit / Debit Card Online Payment</span>
+                            <span className="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-[#d6d1dc]/60 text-[#1e3f20] rounded-full border border-[#bbb4c4]/40">
+                              Coming Soon
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-[#6d7175]">
+                            Instant secure card processing (Visa, Mastercard, PayPak) is currently in setup mode.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
                     {(enabledManualMethods.length > 0
                       ? enabledManualMethods
                       : [
@@ -491,17 +587,26 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                     ).map((method) => (
                       <label
                         key={method.id}
-                        className="p-4 flex items-start gap-3 cursor-pointer hover:bg-[#f6f6f7]/80 text-xs"
+                        className={`p-4 flex items-start gap-3 cursor-pointer transition text-xs ${
+                          selectedPaymentMethod === method.type ? 'bg-[#1e3f20]/5' : 'hover:bg-[#f6f6f7]/80'
+                        }`}
                       >
                         <input
                           type="radio"
                           name="payment_method"
                           checked={selectedPaymentMethod === method.type}
                           onChange={() => setSelectedPaymentMethod(method.type)}
-                          className="mt-0.5 accent-[#1a1917]"
+                          className="mt-0.5 accent-[#1e3f20]"
                         />
-                        <div className="space-y-1">
-                          <div className="font-semibold text-[#202223]">{method.name}</div>
+                        <div className="space-y-1 flex-1">
+                          <div className="font-semibold text-[#202223] flex items-center justify-between">
+                            <span>{method.name}</span>
+                            {method.type === 'bank_deposit' && (
+                              <span className="text-[11px] font-medium text-[#1e3f20] bg-[#c1d3c1]/40 px-2 py-0.5 rounded">
+                                Direct Bank Transfer
+                              </span>
+                            )}
+                          </div>
                           {method.additional_details && (
                             <div className="text-[#6d7175]">{method.additional_details}</div>
                           )}
@@ -510,9 +615,209 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                     ))}
                   </div>
 
+                  {/* If Bank Transfer / Deposit is selected, show Bank Details & Slip Uploader */}
+                  {activeManualMethod &&
+                    (activeManualMethod.type === 'bank_deposit' ||
+                      activeManualMethod.bank_name ||
+                      activeManualMethod.iban ||
+                      activeManualMethod.account_number) && (
+                      <div className="mt-4 p-4 rounded-xl border border-[#c1d3c1] bg-[#f8faf8] space-y-4">
+                        <div className="flex items-center gap-2 pb-2 border-b border-[#c1d3c1]/60">
+                          <Building2 className="w-4 h-4 text-[#1e3f20]" />
+                          <h3 className="text-xs font-bold text-[#1e3f20] uppercase tracking-wider">
+                            Store Bank Account Details
+                          </h3>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                          {activeManualMethod.bank_name && (
+                            <div className="p-3 bg-white rounded-lg border border-[#e1e3e5]">
+                              <div className="text-[10px] text-[#6d7175] uppercase font-semibold">Bank Name</div>
+                              <div className="text-[#202223] font-bold text-sm mt-0.5">
+                                {activeManualMethod.bank_name}
+                              </div>
+                            </div>
+                          )}
+
+                          {activeManualMethod.account_title && (
+                            <div className="p-3 bg-white rounded-lg border border-[#e1e3e5]">
+                              <div className="text-[10px] text-[#6d7175] uppercase font-semibold">Account Title</div>
+                              <div className="text-[#202223] font-bold text-sm mt-0.5">
+                                {activeManualMethod.account_title}
+                              </div>
+                            </div>
+                          )}
+
+                          {activeManualMethod.account_number && (
+                            <div className="p-3 bg-white rounded-lg border border-[#e1e3e5] flex items-center justify-between">
+                              <div>
+                                <div className="text-[10px] text-[#6d7175] uppercase font-semibold">Account Number</div>
+                                <div className="text-[#202223] font-mono font-semibold text-xs mt-0.5">
+                                  {activeManualMethod.account_number}
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleCopyText(activeManualMethod.account_number!, 'acc')}
+                                className="p-1.5 text-xs text-[#1e3f20] hover:bg-[#c1d3c1]/30 rounded transition flex items-center gap-1 font-semibold"
+                              >
+                                {copiedField === 'acc' ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5 text-green-700" />
+                                    <span>Copied</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Copy</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          )}
+
+                          {activeManualMethod.iban && (
+                            <div className="p-3 bg-white rounded-lg border border-[#e1e3e5] flex items-center justify-between">
+                              <div>
+                                <div className="text-[10px] text-[#6d7175] uppercase font-semibold">IBAN</div>
+                                <div className="text-[#202223] font-mono font-semibold text-xs mt-0.5">
+                                  {activeManualMethod.iban}
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleCopyText(activeManualMethod.iban!, 'iban')}
+                                className="p-1.5 text-xs text-[#1e3f20] hover:bg-[#c1d3c1]/30 rounded transition flex items-center gap-1 font-semibold"
+                              >
+                                {copiedField === 'iban' ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5 text-green-700" />
+                                    <span>Copied</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Copy</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          )}
+
+                          {activeManualMethod.raast_id && (
+                            <div className="p-3 bg-white rounded-lg border border-[#e1e3e5] flex items-center justify-between sm:col-span-2">
+                              <div>
+                                <div className="text-[10px] text-[#6d7175] uppercase font-semibold">Raast ID / Instant Mobile Pay</div>
+                                <div className="text-[#1e3f20] font-mono font-bold text-xs mt-0.5">
+                                  {activeManualMethod.raast_id}
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleCopyText(activeManualMethod.raast_id!, 'raast')}
+                                className="p-1.5 text-xs text-[#1e3f20] hover:bg-[#c1d3c1]/30 rounded transition flex items-center gap-1 font-semibold"
+                              >
+                                {copiedField === 'raast' ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5 text-green-700" />
+                                    <span>Copied</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Copy</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Interactive Payment Receipt / Slip Uploader */}
+                        <div className="pt-2 border-t border-[#c1d3c1]/60">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-xs font-semibold text-[#1e3f20] flex items-center gap-1.5">
+                              <Upload className="w-3.5 h-3.5" />
+                              Attach Payment Slip / Screenshot (Recommended)
+                            </span>
+                            <span className="text-[11px] text-[#6d7175]">Max 10MB</span>
+                          </div>
+
+                          {!receiptUrl ? (
+                            <div className="relative border-2 border-dashed border-[#c1d3c1] hover:border-[#1e3f20] rounded-xl p-4 text-center bg-white transition cursor-pointer">
+                              <input
+                                type="file"
+                                accept="image/png,image/jpeg,image/webp,application/pdf"
+                                onChange={handleReceiptFileChange}
+                                disabled={uploadingReceipt}
+                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                              />
+                              <div className="flex flex-col items-center justify-center space-y-1">
+                                {uploadingReceipt ? (
+                                  <div className="flex items-center gap-2 text-xs text-[#1e3f20] font-medium py-2">
+                                    <div className="w-4 h-4 border-2 border-[#1e3f20] border-t-transparent rounded-full animate-spin" />
+                                    <span>Uploading receipt to secure store vault...</span>
+                                  </div>
+                                ) : (
+                                  <>
+                                    <div className="w-8 h-8 rounded-full bg-[#1e3f20]/10 text-[#1e3f20] flex items-center justify-center mb-1">
+                                      <ImageIcon className="w-4 h-4" />
+                                    </div>
+                                    <p className="text-xs font-semibold text-[#202223]">
+                                      Click or drag transfer screenshot here
+                                    </p>
+                                    <p className="text-[11px] text-[#6d7175]">
+                                      PNG, JPG, WEBP, or PDF up to 10MB
+                                    </p>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="flex items-center justify-between p-3 bg-white rounded-xl border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#e1e3e5] bg-[#f6f6f7] flex items-center justify-center shrink-0">
+                                  {receiptFile?.type?.includes('pdf') || receiptUrl.endsWith('.pdf') ? (
+                                    <span className="text-[10px] font-bold text-red-600">PDF</span>
+                                  ) : (
+                                    <img
+                                      src={receiptUrl}
+                                      alt="Payment Slip"
+                                      className="w-full h-full object-cover"
+                                    />
+                                  )}
+                                </div>
+                                <div>
+                                  <div className="text-xs font-semibold text-[#202223] flex items-center gap-1.5">
+                                    <Check className="w-3.5 h-3.5 text-green-700" />
+                                    <span>Payment slip uploaded successfully</span>
+                                  </div>
+                                  <div className="text-[11px] text-[#6d7175] truncate max-w-[200px]">
+                                    {receiptFile?.name || 'receipt-attached'}
+                                  </div>
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={handleRemoveReceipt}
+                                className="p-1.5 text-[#6d7175] hover:text-red-600 hover:bg-red-50 rounded transition"
+                                title="Remove slip"
+                              >
+                                <CloseIcon className="w-4 h-4" />
+                              </button>
+                            </div>
+                          )}
+
+                          {receiptUploadError && (
+                            <p className="text-xs text-red-600 mt-2">{receiptUploadError}</p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
                   {activeManualMethod?.payment_instructions && (
                     <div className="mt-3 p-3.5 rounded-md border border-[#e1e3e5] bg-[#f6f6f7] text-xs text-[#202223]">
-                      <div className="font-semibold mb-1">Payment Instructions</div>
+                      <div className="font-semibold mb-1">Additional Instructions</div>
                       <p className="text-[#5c5952] leading-relaxed">{activeManualMethod.payment_instructions}</p>
                     </div>
                   )}

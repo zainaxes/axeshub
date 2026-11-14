@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { provisionStoreSubdomain, STORE_BASE_DOMAIN } from "@/lib/domains/cloudflare";
 import { isDigitsOnlyPhone, isPasswordValid } from "@/lib/validation/auth-inputs";
+import { seedAppifyDefaultPages } from "@/lib/theme-engine/appify-defaults";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,13 @@ export async function POST(req: NextRequest) {
       password,
       whatsappNumber,
       currency = "PKR Rs.",
-      category = "General"
+      category = "General",
+      bankName,
+      accountTitle,
+      accountNumber,
+      iban,
+      raastId,
+      branchCode,
     } = body;
 
     // 1. Validation
@@ -153,6 +160,95 @@ export async function POST(req: NextRequest) {
 
     if (profileError) {
       console.warn("[Register] Profile link notice:", profileError.message);
+    }
+
+    // 5b. Idempotently Seed Appify Default Pages (13 Connected Pages)
+    try {
+      await seedAppifyDefaultPages(admin, newStore.id);
+    } catch (seedPagesErr) {
+      console.warn("[Register] Appify pages seeding notice:", seedPagesErr);
+    }
+
+    // 5c. Seed Default Shipping Zone & Shipping Methods (Domestic Pakistan)
+    try {
+      const { data: defaultZone } = await admin
+        .from("shipping_zones")
+        .insert({
+          store_id: newStore.id,
+          name: "Domestic (All Pakistan)",
+          zone_type: "country",
+          regions: ["PK"],
+          is_enabled: true,
+          sort_order: 1,
+        })
+        .select()
+        .single();
+
+      if (defaultZone) {
+        await admin.from("shipping_methods").insert([
+          {
+            zone_id: defaultZone.id,
+            store_id: newStore.id,
+            name: "Standard Courier Delivery",
+            method_type: "flat_rate",
+            cost: 250,
+            is_enabled: true,
+            sort_order: 1,
+          },
+          {
+            zone_id: defaultZone.id,
+            store_id: newStore.id,
+            name: "Free Express Shipping (Orders over 3,000)",
+            method_type: "free_shipping",
+            cost: 0,
+            min_order_amount: 3000,
+            is_enabled: true,
+            sort_order: 2,
+          },
+        ]);
+      }
+    } catch (shippingSeedErr) {
+      console.warn("[Register] Shipping zone seed notice:", shippingSeedErr);
+    }
+
+    // 5d. Seed Default Payment Methods (COD & Bank Deposit with custom bank details)
+    try {
+      const manualMethods: any[] = [
+        {
+          id: crypto.randomUUID(),
+          type: "cod",
+          name: "Cash on Delivery (COD)",
+          additional_details: "Pay with cash directly to courier rider upon delivery at your doorstep.",
+          payment_instructions: "Please keep exact change ready for the courier rider.",
+          is_enabled: true,
+        },
+      ];
+
+      if (bankName || accountTitle || accountNumber || iban || raastId) {
+        manualMethods.push({
+          id: crypto.randomUUID(),
+          type: "bank_deposit",
+          name: "Direct Bank Transfer / Raast",
+          additional_details: "Transfer payment directly to our store bank account or instant Raast ID.",
+          payment_instructions: "Please upload the transfer screenshot/receipt at checkout for faster dispatch verification.",
+          is_enabled: true,
+          bank_name: bankName?.trim() || null,
+          account_title: accountTitle?.trim() || null,
+          account_number: accountNumber?.trim() || null,
+          iban: iban?.trim() || null,
+          raast_id: raastId?.trim() || null,
+          branch_code: branchCode?.trim() || null,
+        });
+      }
+
+      await admin.from("checkout_configurations").insert({
+        store_id: newStore.id,
+        manual_payment_methods: manualMethods,
+        enable_manual_payments: true,
+        is_active: true,
+      });
+    } catch (paymentSeedErr) {
+      console.warn("[Register] Payment configuration seed notice:", paymentSeedErr);
     }
 
     // 6. Provision subdomain routing on Cloudflare DNS when configured

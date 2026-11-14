@@ -65,6 +65,12 @@ export interface StoreManualPaymentMethod {
   is_enabled: boolean;
   requires_approval_before_fulfillment: boolean;
   sort_order: number;
+  bank_name?: string;
+  account_title?: string;
+  account_number?: string;
+  iban?: string;
+  raast_id?: string;
+  branch_code?: string;
   created_at: string;
   updated_at: string;
 }

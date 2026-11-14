@@ -68,6 +68,12 @@ export function PaymentSettingsView({
   const [manualFormDetails, setManualFormDetails] = useState("");
   const [manualFormInstructions, setManualFormInstructions] = useState("");
   const [manualFormEnabled, setManualFormEnabled] = useState(true);
+  const [manualBankName, setManualBankName] = useState("");
+  const [manualAccountTitle, setManualAccountTitle] = useState("");
+  const [manualAccountNumber, setManualAccountNumber] = useState("");
+  const [manualIban, setManualIban] = useState("");
+  const [manualRaastId, setManualRaastId] = useState("");
+  const [manualBranchCode, setManualBranchCode] = useState("");
   const [savingManual, setSavingManual] = useState(false);
 
   // 4. Gift Card Expiration State
@@ -168,6 +174,12 @@ export function PaymentSettingsView({
   const openCreateManual = (type: ManualPaymentType = "custom") => {
     setEditingManual(null);
     setManualFormType(type);
+    setManualBankName("");
+    setManualAccountTitle("");
+    setManualAccountNumber("");
+    setManualIban("");
+    setManualRaastId("");
+    setManualBranchCode("");
     if (type === "cod") {
       setManualFormName("Cash on Delivery (COD)");
       setManualFormDetails("Pay in cash upon doorstep delivery anywhere across Pakistan.");
@@ -176,7 +188,7 @@ export function PaymentSettingsView({
       setManualFormName("Bank Deposit / Raast / IBFT");
       setManualFormDetails("Direct transfer to our official bank account or Raast ID.");
       setManualFormInstructions(
-        "Enter your store bank account title, IBAN / Raast ID, and transfer confirmation details before enabling."
+        "Please transfer order total to our bank account and upload your payment slip/screenshot below."
       );
     } else if (type === "money_order") {
       setManualFormName("Money Order");
@@ -198,6 +210,12 @@ export function PaymentSettingsView({
     setManualFormDetails(method.additional_details);
     setManualFormInstructions(method.payment_instructions);
     setManualFormEnabled(method.is_enabled);
+    setManualBankName(method.bank_name || "");
+    setManualAccountTitle(method.account_title || "");
+    setManualAccountNumber(method.account_number || "");
+    setManualIban(method.iban || "");
+    setManualRaastId(method.raast_id || "");
+    setManualBranchCode(method.branch_code || "");
     setManualModalOpen(true);
   };
 
@@ -216,6 +234,12 @@ export function PaymentSettingsView({
       additionalDetails: manualFormDetails,
       paymentInstructions: manualFormInstructions,
       isEnabled: manualFormEnabled,
+      bankName: manualBankName,
+      accountTitle: manualAccountTitle,
+      accountNumber: manualAccountNumber,
+      iban: manualIban,
+      raastId: manualRaastId,
+      branchCode: manualBranchCode,
     });
     setSavingManual(false);
 
@@ -233,6 +257,12 @@ export function PaymentSettingsView({
                 additional_details: manualFormDetails,
                 payment_instructions: manualFormInstructions,
                 is_enabled: manualFormEnabled,
+                bank_name: manualBankName,
+                account_title: manualAccountTitle,
+                account_number: manualAccountNumber,
+                iban: manualIban,
+                raast_id: manualRaastId,
+                branch_code: manualBranchCode,
               }
               : m
           )
@@ -347,6 +377,13 @@ export function PaymentSettingsView({
           </span>
         </div>
 
+        <div className="rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/60 p-3 text-xs text-[#1f1c24] flex items-start gap-2.5">
+          <Clock className="w-4 h-4 text-[#1e3f20] shrink-0 mt-0.5" strokeWidth={1.5} />
+          <div>
+            <span className="font-semibold text-[#000000]">Storefront Policy:</span> Card gateways are active on the backend infrastructure. On customer checkout, external online card gateways are badged as <strong className="font-mono text-[#1e3f20]">Coming Soon</strong> so buyers settle directly via Bank Transfer / Raast or Cash on Delivery.
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {gateways.map((gw) => {
             const isConfigured = Boolean(gw.credentials && Object.keys(gw.credentials).length > 0);
@@ -454,6 +491,13 @@ export function PaymentSettingsView({
             <p className="text-xs text-[#1f1c24] mt-0.5">
             Select when payment authorization turns into a captured charge on your customer&apos;s statement.
           </p>
+        </div>
+
+        <div className="rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/60 p-3 text-xs text-[#1f1c24] flex items-start gap-2.5">
+          <Clock className="w-4 h-4 text-[#1e3f20] shrink-0 mt-0.5" strokeWidth={1.5} />
+          <div>
+            <span className="font-semibold text-[#000000]">Storefront Policy:</span> Card gateways are active on the backend infrastructure. On customer checkout, external online card gateways are badged as <strong className="font-mono text-[#1e3f20]">Coming Soon</strong> so buyers settle directly via Bank Transfer / Raast or Cash on Delivery.
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -934,6 +978,61 @@ export function PaymentSettingsView({
                   className="w-full px-3 py-2 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] text-xs focus:outline-none focus:border-[#000000]"
                 />
               </div>
+
+              {(manualFormType === "bank_deposit" || manualFormType === "custom") && (
+                <div className="p-3.5 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 space-y-3">
+                  <div className="text-xs font-semibold text-[#000000] flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
+                    <span>Store Bank Account Details (Displayed at Checkout)</span>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[11px] font-medium text-[#1f1c24] block mb-1">Bank Name</label>
+                      <input
+                        type="text"
+                        value={manualBankName}
+                        onChange={(e) => setManualBankName(e.target.value)}
+                        placeholder="e.g. Meezan Bank, HBL, Bank Alfalah"
+                        className="w-full h-8 px-2.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-[#1f1c24] block mb-1">Account Title</label>
+                      <input
+                        type="text"
+                        value={manualAccountTitle}
+                        onChange={(e) => setManualAccountTitle(e.target.value)}
+                        placeholder="e.g. Axes Hub Official Store"
+                        className="w-full h-8 px-2.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[11px] font-medium text-[#1f1c24] block mb-1">Account Number / IBAN</label>
+                      <input
+                        type="text"
+                        value={manualIban}
+                        onChange={(e) => setManualIban(e.target.value)}
+                        placeholder="e.g. PK82MEZN000123456789"
+                        className="w-full h-8 px-2.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs font-mono focus:outline-none focus:border-[#000000]"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-[#1f1c24] block mb-1">Raast ID / Mobile (Optional)</label>
+                      <input
+                        type="text"
+                        value={manualRaastId}
+                        onChange={(e) => setManualRaastId(e.target.value)}
+                        placeholder="e.g. 03001234567"
+                        className="w-full h-8 px-2.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs font-mono focus:outline-none focus:border-[#000000]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label className="text-xs font-medium text-[#000000] block mb-1.5">

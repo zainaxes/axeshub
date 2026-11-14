@@ -7,6 +7,7 @@ import { dispatchDomainEvent } from "@/lib/events/domain-events";
 import { adjustProductStockAtomic, adjustVariantStockAtomic } from "@/lib/inventory";
 import { CheckoutEngine } from "@/lib/commerce/checkout-engine";
 import { CurrencyEngine } from "@/lib/commerce/currency";
+import { pushAxesNotification } from "@/lib/axes-agent/store-sync";
 
 export const dynamic = "force-dynamic";
 
@@ -86,6 +87,8 @@ export async function POST(
     sessionToken,
     customerProfileId: rawProfileId,
     tipAmount: rawTipAmount,
+    paymentReceiptUrl,
+    bankAccountSnapshot,
   } = body;
 
   let customerProfileId: string | null = rawProfileId || null;
@@ -463,6 +466,17 @@ export async function POST(
       order_number: commitResult.orderNumber,
       order_code: commitResult.orderCode,
     };
+    // If a payment receipt or bank snapshot was provided, attach it to the order
+    if (paymentReceiptUrl || bankAccountSnapshot) {
+      await supabase
+        .from("orders")
+        .update({
+          payment_receipt_url: paymentReceiptUrl ? String(paymentReceiptUrl).trim() : null,
+          payment_receipt_uploaded_at: paymentReceiptUrl ? new Date().toISOString() : null,
+          bank_account_snapshot: bankAccountSnapshot && typeof bankAccountSnapshot === "object" ? bankAccountSnapshot : {},
+        })
+        .eq("id", newOrder.id);
+    }
   } else {
     // Fallback: Direct database insert with granular variant stock management
     const { data: insertedOrder, error: orderInsertErr } = await supabase
@@ -491,6 +505,9 @@ export async function POST(
         customer_profile_id: customerProfileId || null,
         requires_approval_before_fulfillment: requiresApproval,
         manual_payment_approved: false,
+        payment_receipt_url: paymentReceiptUrl ? String(paymentReceiptUrl).trim() : null,
+        payment_receipt_uploaded_at: paymentReceiptUrl ? new Date().toISOString() : null,
+        bank_account_snapshot: bankAccountSnapshot && typeof bankAccountSnapshot === "object" ? bankAccountSnapshot : {},
       })
       .select()
       .single();
@@ -641,6 +658,16 @@ ${itemsSummaryText}`;
     paymentMethod: String(paymentMethod),
     storeName: String(store.name),
   };
+
+  // 0. If payment receipt was uploaded, send immediate Axes Agent notification to Store Dashboard
+  if (paymentReceiptUrl) {
+    pushAxesNotification(supabase, store.id, {
+      title: `Payment Slip Uploaded: Order ${newOrder.order_code || newOrder.order_number}`,
+      message: `Customer ${customerName.trim()} submitted a payment receipt for ${formatStoreAmount(totalPrice)}. Review and verify on the Accounts/Orders screen.`,
+      status: "needs_approval",
+      actionLink: `/dashboard/orders/${newOrder.id}`,
+    }).catch((err) => console.warn("[OrdersAPI] Push payment notification error:", err));
+  }
 
   // 1. Dispatch Telegram push alert to merchant (background, non-blocking)
   OrderNotificationService.sendTelegramAlert(notificationPayload).catch(() => { });

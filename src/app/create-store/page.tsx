@@ -4,30 +4,66 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { ArrowLeft, ArrowRight, Check, X, Loader2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  X,
+  Loader2,
+  Building2,
+  ShieldCheck,
+  Store,
+  Sparkles,
+} from "lucide-react";
 import { PasswordRulesChecklist } from "@/components/ui/password-rules-checklist";
 import { isPasswordValid, sanitizeDigitsOnly } from "@/lib/validation/auth-inputs";
 
 export default function CreateStorePage() {
   const router = useRouter();
 
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
 
+  // Step 1: Store Identity
   const [storeName, setStoreName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugModified, setSlugModified] = useState(false);
   const [slugStatus, setSlugStatus] = useState<"idle" | "checking" | "available" | "unavailable">("idle");
   const [slugMessage, setSlugMessage] = useState("");
-
   const [category, setCategory] = useState("Fashion & Apparel");
   const [currency, setCurrency] = useState("PKR Rs.");
+
+  // Step 2: Contact
   const [whatsappNumber, setWhatsappNumber] = useState("");
+
+  // Step 3: Bank Details & Checkout Payments
+  const [bankName, setBankName] = useState("");
+  const [accountTitle, setAccountTitle] = useState("");
+  const [accountNumber, setAccountNumber] = useState("");
+  const [iban, setIban] = useState("");
+  const [raastId, setRaastId] = useState("");
+
+  // Step 4: Owner Credentials (if not already logged in)
+  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [authChecked, setAuthChecked] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [creationStepMsg, setCreationStepMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    async function checkAuth() {
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setCurrentUser(user);
+        setEmail(user.email || "");
+      }
+      setAuthChecked(true);
+    }
+    checkAuth();
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -76,11 +112,11 @@ export default function CreateStorePage() {
     return () => clearTimeout(timer);
   }, [slug]);
 
-  async function handleLaunch(e: React.FormEvent) {
-    e.preventDefault();
+  async function handleLaunch(e?: React.FormEvent) {
+    if (e) e.preventDefault();
     setErrorMsg("");
     setIsSubmitting(true);
-    setCreationStepMsg("Creating your store workspace");
+    setCreationStepMsg("Creating your store and isolated database space");
 
     try {
       const res = await fetch("/api/stores/register", {
@@ -90,10 +126,15 @@ export default function CreateStorePage() {
           storeName,
           slug,
           email,
-          password,
+          password: currentUser ? "LoggedInUserSessionPass!23" : password,
           currency,
           whatsappNumber,
           category,
+          bankName,
+          accountTitle,
+          accountNumber,
+          iban,
+          raastId,
         }),
       });
 
@@ -102,18 +143,22 @@ export default function CreateStorePage() {
         throw new Error(data.error || "Store creation failed");
       }
 
-      setCreationStepMsg("Signing in to dashboard");
-      const supabase = createClient();
-      const { error: signInError } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      setCreationStepMsg("Setting up Appify theme and connecting pages");
 
-      if (signInError) {
-        console.warn("Auto-signin notice:", signInError.message);
+      if (!currentUser) {
+        setCreationStepMsg("Signing in to dashboard");
+        const supabase = createClient();
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+
+        if (signInError) {
+          console.warn("Auto-signin notice:", signInError.message);
+        }
       }
 
-      setCreationStepMsg("Store created. Opening dashboard");
+      setCreationStepMsg("Store ready. Opening dashboard");
       setTimeout(() => {
         router.push("/dashboard?new=true");
         router.refresh();
@@ -125,7 +170,7 @@ export default function CreateStorePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#c8c2cf] text-[#000000] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#c8c2cf] text-[#000000] flex flex-col justify-between font-sans">
       {/* Top Bar */}
       <header className="border-b border-black/15 bg-[#bbb4c4] text-[#000000] sticky top-0 z-40 px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
@@ -138,63 +183,85 @@ export default function CreateStorePage() {
         </Link>
 
         <div className="flex items-center gap-3 text-xs">
-          <span className="text-[#1f1c24] hidden sm:inline">Already registered?</span>
-          <Link
-            href="/login"
-            className="inline-flex items-center h-8 px-3 rounded-lg border border-black/15 bg-[#d6d1dc] hover:bg-[#c8c2cf] text-[#000000] font-medium transition-colors"
-          >
-            Sign in
-          </Link>
+          {currentUser ? (
+            <div className="flex items-center gap-2">
+              <span className="text-[#3d3745]">Logged in as</span>
+              <span className="font-medium text-[#1e3f20] bg-[#c1d3c1]/50 px-2 py-0.5 rounded">
+                {currentUser.email}
+              </span>
+            </div>
+          ) : (
+            <>
+              <span className="text-[#1f1c24] hidden sm:inline">Already registered?</span>
+              <Link
+                href="/login"
+                className="inline-flex items-center h-8 px-3 rounded-lg border border-black/15 bg-[#d6d1dc] hover:bg-[#c8c2cf] text-[#000000] font-medium transition-colors"
+              >
+                Sign in
+              </Link>
+            </>
+          )}
         </div>
       </header>
 
       {/* Main Wizard */}
-      <main className="flex-1 max-w-xl w-full mx-auto px-4 py-12 flex flex-col justify-center">
-        {/* Progress Steps */}
+      <main className="flex-1 max-w-xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+        {/* Progress Steps Header */}
         <div className="mb-6">
-          <div className="flex items-center justify-between text-xs font-medium mb-2 tabular-nums">
-            <span className={step >= 1 ? "text-[#000000]" : "text-[#3d3745]"}>1. Store identity</span>
-            <span className={step >= 2 ? "text-[#000000]" : "text-[#3d3745]"}>2. Order contact</span>
-            <span className={step >= 3 ? "text-[#000000]" : "text-[#3d3745]"}>3. Owner credentials</span>
+          <div className="flex items-center justify-between text-[11px] sm:text-xs font-medium mb-2 tabular-nums">
+            <span className={step >= 1 ? "text-[#1e3f20] font-bold" : "text-[#3d3745]"}>
+              1. Identity
+            </span>
+            <span className={step >= 2 ? "text-[#1e3f20] font-bold" : "text-[#3d3745]"}>
+              2. Contact
+            </span>
+            <span className={step >= 3 ? "text-[#1e3f20] font-bold" : "text-[#3d3745]"}>
+              3. Bank Details
+            </span>
+            <span className={step >= 4 ? "text-[#1e3f20] font-bold" : "text-[#3d3745]"}>
+              4. {currentUser ? "Review & Launch" : "Owner Account"}
+            </span>
           </div>
           <div className="h-1.5 w-full bg-[#bbb4c4] rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#1e3f20] transition-[width] duration-300"
-              style={{ width: `${(step / 3) * 100}%` }}
+              className="h-full bg-[#1e3f20] transition-all duration-300"
+              style={{ width: `${(step / 4) * 100}%` }}
             />
           </div>
         </div>
 
-        <div className="rounded-2xl border border-black/12 bg-[#d6d1dc] p-6 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        {/* Card Container */}
+        <div className="rounded-2xl border border-black/15 bg-[#d6d1dc] p-6 sm:p-8 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
           {errorMsg && (
-            <div className="mb-6 rounded-lg border border-[#b98390] bg-[#dfc5cc] p-3.5 text-xs text-[#7f1d1d]">
-              {errorMsg}
+            <div className="mb-5 p-3.5 rounded-lg bg-[#dfc5cc] border border-[#b98390] text-xs text-[#7f1d1d] flex items-start gap-2">
+              <X className="w-4 h-4 shrink-0 mt-0.5" />
+              <div className="leading-relaxed">{errorMsg}</div>
             </div>
           )}
 
-          {/* Step 1 */}
+          {/* STEP 1: Store Identity */}
           {step === 1 && (
             <div className="space-y-5">
               <div>
                 <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
-                  Name your store
+                  Name your brand
                 </h1>
                 <p className="text-sm text-[#1f1c24] mt-1">
-                  Set your store display name, web address, and base currency.
+                  Choose a memorable name and your storefront address.
                 </p>
               </div>
 
               <div className="space-y-1.5">
                 <label className="block text-[13px] font-medium text-[#000000]">
-                  Store display name
+                  Store name
                 </label>
                 <input
                   type="text"
-                  placeholder="Khaadi Pulse"
+                  placeholder="e.g. Apex Apparel, Craft Studio"
                   value={storeName}
                   onChange={(e) => setStoreName(e.target.value)}
                   className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
-                  required
+                  autoFocus
                 />
               </div>
 
@@ -202,47 +269,55 @@ export default function CreateStorePage() {
                 <label className="block text-[13px] font-medium text-[#000000]">
                   Store web address
                 </label>
-                <div className="flex h-10 rounded-lg border border-black/15 bg-[#d6d1dc] overflow-hidden focus-within:border-[#000000]">
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#3d3745] font-mono pointer-events-none">
+                    /s/
+                  </span>
                   <input
                     type="text"
+                    placeholder="store-address"
                     value={slug}
                     onChange={(e) => {
                       setSlugModified(true);
-                      setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-"));
+                      setSlug(
+                        e.target.value
+                          .toLowerCase()
+                          .replace(/[^a-z0-9-]+/g, "-")
+                          .replace(/^-+|-+$/g, "")
+                      );
                     }}
-                    placeholder="my-store"
-                    className="w-full bg-transparent px-3 text-sm text-[#000000] font-mono placeholder:text-[#3d3745] focus:outline-none"
-                    required
+                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] pl-9 pr-8 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
                   />
-                  <span className="bg-[#bbb4c4] px-3 text-xs text-[#1f1c24] font-mono flex items-center border-l border-black/12 shrink-0">
-                    .{process.env.NEXT_PUBLIC_STORE_BASE_DOMAIN || "zainaxes.com"}
-                  </span>
-                </div>
-
-                {slug.length >= 2 && (
-                  <div className="mt-1.5 text-xs flex items-center gap-1.5">
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center">
                     {slugStatus === "checking" && (
-                      <span className="text-[#3d3745]">Checking availability</span>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#3d3745]" />
                     )}
                     {slugStatus === "available" && (
-                      <span className="text-[#1e3f20] font-medium inline-flex items-center gap-1">
-                        <Check className="w-3.5 h-3.5 stroke-[1.5]" />
-                        <span>{slugMessage}</span>
-                      </span>
+                      <Check className="w-3.5 h-3.5 text-[#1e3f20]" />
                     )}
                     {slugStatus === "unavailable" && (
-                      <span className="text-[#7f1d1d] font-medium inline-flex items-center gap-1">
-                        <X className="w-3.5 h-3.5 stroke-[1.5]" />
-                        <span>{slugMessage}</span>
-                      </span>
+                      <X className="w-3.5 h-3.5 text-[#b91c1c]" />
                     )}
-                  </div>
+                  </span>
+                </div>
+                {slugMessage && (
+                  <p
+                    className={`text-xs ${
+                      slugStatus === "available"
+                        ? "text-[#1e3f20]"
+                        : slugStatus === "unavailable"
+                        ? "text-[#b91c1c]"
+                        : "text-[#3d3745]"
+                    }`}
+                  >
+                    {slugMessage}
+                  </p>
                 )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-[#000000]">
+                  <label className="block text-[13px] font-medium text-[#000000]">
                     Industry category
                   </label>
                   <select
@@ -261,7 +336,7 @@ export default function CreateStorePage() {
                 </div>
 
                 <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-[#000000]">
+                  <label className="block text-[13px] font-medium text-[#000000]">
                     Primary currency
                   </label>
                   <select
@@ -287,28 +362,28 @@ export default function CreateStorePage() {
                   onClick={() => setStep(2)}
                   className="h-10 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-medium text-sm transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer"
                 >
-                  <span>Continue</span>
+                  <span>Continue to Contact</span>
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                 </button>
               </div>
             </div>
           )}
 
-          {/* Step 2 */}
+          {/* STEP 2: Contact */}
           {step === 2 && (
             <div className="space-y-5">
               <div>
                 <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
-                  Contact and store phone
+                  Contact & order alerts
                 </h1>
                 <p className="text-sm text-[#1f1c24] mt-1">
-                  Connect your business phone number for order confirmations and customer support.
+                  Connect your business phone number for order confirmations and courier notifications.
                 </p>
               </div>
 
               <div className="space-y-1.5">
                 <label className="block text-[13px] font-medium text-[#000000]">
-                  Official phone number
+                  Official phone number (digits only)
                 </label>
                 <input
                   type="tel"
@@ -320,7 +395,14 @@ export default function CreateStorePage() {
                   className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none tabular-nums"
                 />
                 <p className="text-xs text-[#3d3745]">
-                  Used for order confirmations and courier dispatch alerts.
+                  Used for instant customer WhatsApp order receipts and dispatch tracking links.
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-xl border border-[#a59cb0] bg-[#c8c2cf] text-xs text-[#1f1c24] space-y-1">
+                <div className="font-semibold text-[#000000]">Built-in Shipping Engine</div>
+                <p className="text-[#3d3745]">
+                  AxesHub will automatically configure your domestic shipping zone: Standard delivery (Rs. 250) and Free Express Shipping on orders over Rs. 3,000.
                 </p>
               </div>
 
@@ -338,6 +420,117 @@ export default function CreateStorePage() {
                   onClick={() => setStep(3)}
                   className="h-10 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
                 >
+                  <span>Continue to Bank Details</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* STEP 3: Store Bank Account Details */}
+          {step === 3 && (
+            <div className="space-y-5">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold text-[#1e3f20] uppercase tracking-wider mb-1">
+                  <Building2 className="w-4 h-4" />
+                  Direct Bank & Raast Transfer Setup
+                </div>
+                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
+                  Your store bank account
+                </h1>
+                <p className="text-sm text-[#1f1c24] mt-1">
+                  Customers will see these exact bank details at checkout with an instant 1-click copy button and slip upload option.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <label className="block text-[13px] font-medium text-[#000000]">
+                    Bank Name
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Meezan Bank, HBL, Nayapay"
+                    value={bankName}
+                    onChange={(e) => setBankName(e.target.value)}
+                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[13px] font-medium text-[#000000]">
+                    Account Title
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Zain Ul Abidin / Apex Store"
+                    value={accountTitle}
+                    onChange={(e) => setAccountTitle(e.target.value)}
+                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[13px] font-medium text-[#000000]">
+                    Account Number
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 02010101234567"
+                    value={accountNumber}
+                    onChange={(e) => setAccountNumber(e.target.value)}
+                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[13px] font-medium text-[#000000]">
+                    IBAN (24 Characters)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="PK36MEZN0002010101234567"
+                    value={iban}
+                    onChange={(e) => setIban(e.target.value.toUpperCase())}
+                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono uppercase text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5 sm:col-span-2">
+                  <label className="block text-[13px] font-medium text-[#000000]">
+                    Raast ID (Instant Mobile Transfer)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 03001234567"
+                    value={raastId}
+                    onChange={(e) => setRaastId(e.target.value)}
+                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="rounded-lg bg-[#c8c2cf] p-3 text-[11px] text-[#3d3745] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#1e3f20] shrink-0" />
+                <span>
+                  You can leave this blank if you only offer Cash on Delivery (COD). You can update it anytime in Settings.
+                </span>
+              </div>
+
+              <div className="pt-2 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1f1c24] hover:text-[#000000] cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
+                  <span>Back</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep(4)}
+                  className="h-10 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
+                >
                   <span>Continue</span>
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                 </button>
@@ -345,54 +538,73 @@ export default function CreateStorePage() {
             </div>
           )}
 
-          {/* Step 3 */}
-          {step === 3 && (
-            <form onSubmit={handleLaunch} className="space-y-5">
+          {/* STEP 4: Review / Credentials & Launch */}
+          {step === 4 && (
+            <div className="space-y-5">
               <div>
                 <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
-                  Owner credentials
+                  {currentUser ? "Launch your store" : "Owner credentials"}
                 </h1>
                 <p className="text-sm text-[#1f1c24] mt-1">
-                  Use this account to sign in to your store dashboard.
+                  {currentUser
+                    ? `Your account (${currentUser.email}) will be assigned full owner privileges for this new store.`
+                    : "Create your merchant master account to sign in to your store dashboard."}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-black/10 bg-[#bbb4c4] px-3.5 py-2.5 flex items-center justify-between text-xs">
-                <div>
-                  <span className="text-[#3d3745]">Store:</span>{" "}
-                  <span className="font-medium text-[#000000]">{storeName}</span>
+              <div className="rounded-xl border border-black/10 bg-[#bbb4c4] p-4 text-xs space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[#3d3745]">Store Name:</span>
+                  <span className="font-bold text-[#000000]">{storeName}</span>
                 </div>
-                <div className="font-mono text-[#1f1c24]">/s/{slug}</div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[#3d3745]">Public Address:</span>
+                  <span className="font-mono text-[#1e3f20] font-semibold">/s/{slug}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[#3d3745]">Theme:</span>
+                  <span className="font-semibold text-[#000000]">Appify (13 Connected Pages)</span>
+                </div>
+                {bankName && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#3d3745]">Bank Transfer:</span>
+                    <span className="font-semibold text-[#000000]">{bankName} ({accountTitle})</span>
+                  </div>
+                )}
               </div>
 
-              <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-[#000000]">
-                  Owner email
-                </label>
-                <input
-                  type="email"
-                  placeholder="name@company.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
-                />
-              </div>
+              {!currentUser ? (
+                <div className="space-y-4 pt-1">
+                  <div className="space-y-1.5">
+                    <label className="block text-[13px] font-medium text-[#000000]">
+                      Owner email
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="name@company.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                    />
+                  </div>
 
-              <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-[#000000]">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
-                />
-                <PasswordRulesChecklist password={password} />
-              </div>
+                  <div className="space-y-1.5">
+                    <label className="block text-[13px] font-medium text-[#000000]">
+                      Password
+                    </label>
+                    <input
+                      type="password"
+                      placeholder="Password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                      className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                    />
+                    <PasswordRulesChecklist password={password} />
+                  </div>
+                </div>
+              ) : null}
 
               {isSubmitting && (
                 <div className="rounded-lg border border-black/10 bg-[#bbb4c4] p-3.5 flex items-center justify-center gap-2 text-xs text-[#000000]">
@@ -405,21 +617,26 @@ export default function CreateStorePage() {
                 <button
                   type="button"
                   disabled={isSubmitting}
-                  onClick={() => setStep(2)}
+                  onClick={() => setStep(3)}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1f1c24] hover:text-[#000000] cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
                   <span>Back</span>
                 </button>
                 <button
-                  type="submit"
-                  disabled={isSubmitting || !email.trim() || !isPasswordValid(password)}
-                  className="h-10 px-6 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-medium text-sm cursor-pointer transition-colors duration-150"
+                  type="button"
+                  onClick={() => handleLaunch()}
+                  disabled={
+                    isSubmitting ||
+                    (!currentUser && (!email.trim() || !isPasswordValid(password)))
+                  }
+                  className="h-10 px-6 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-bold text-sm cursor-pointer transition-colors duration-150 flex items-center gap-2"
                 >
-                  {isSubmitting ? "Creating store" : "Launch store"}
+                  <Sparkles className="w-4 h-4" />
+                  <span>{isSubmitting ? "Creating store..." : "Launch Store Now"}</span>
                 </button>
               </div>
-            </form>
+            </div>
           )}
         </div>
       </main>
@@ -428,10 +645,7 @@ export default function CreateStorePage() {
       <footer className="w-full px-6 py-5 border-t border-black/15 bg-[#bbb4c4] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#1f1c24]">
         <div>Axes Hub · Created by Zain ul Abidin</div>
         <div className="flex items-center gap-5">
-          <Link
-            href="/contact"
-            className="hover:text-[#000000] transition-colors"
-          >
+          <Link href="/contact" className="hover:text-[#000000] transition-colors">
             Support
           </Link>
           <a

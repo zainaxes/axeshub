@@ -76,7 +76,7 @@ export default async function OrdersPage(props: {
   let query = supabase
     .from("orders")
     .select(
-      "id, order_number, order_code, created_at, customer_name, customer_phone, city, total_price, discount_amount, fulfillment_status, payment_status, courier_name, order_items(id, product_name, quantity, price, image_url)",
+      "id, order_number, order_code, created_at, customer_name, customer_phone, city, total_price, discount_amount, fulfillment_status, payment_status, payment_method, payment_receipt_url, courier_name, order_items(id, product_name, quantity, price, image_url)",
       { count: "exact" }
     )
     .eq("store_id", storeId)
@@ -347,9 +347,17 @@ export default async function OrdersPage(props: {
                           <span className="inline-flex items-center rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
                             Paid
                           </span>
+                        ) : order.payment_receipt_url ? (
+                          <div className="flex flex-col items-start gap-1">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 border border-amber-300 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+                              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                              Slip Uploaded
+                            </span>
+                            <span className="text-[10px] text-[#3d3745]">Awaiting verification</span>
+                          </div>
                         ) : (
-                          <span className="inline-flex items-center rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
-                            COD unpaid
+                          <span className="inline-flex items-center rounded-md bg-[#d6d1dc] border border-[#bbb4c4] px-2 py-0.5 text-[11px] font-medium text-[#3d3745]">
+                            {order.payment_method === "bank_deposit" ? "Bank unpaid" : "COD unpaid"}
                           </span>
                         )}
                       </td>

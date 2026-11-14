@@ -183,7 +183,7 @@ export interface DashboardStats {
 
 export type PaymentStatus = "unpaid" | "paid" | "refunded";
 export type FulfillmentStatus = "unfulfilled" | "shipped" | "delivered" | "cancelled" | "fulfilled";
-export type PaymentMethod = "cod" | "bank_transfer" | "card" | "custom";
+export type PaymentMethod = "cod" | "bank_transfer" | "bank_deposit" | "card" | "custom";
 
 export interface Order {
   id: string;
@@ -205,6 +205,9 @@ export interface Order {
   payment_method: PaymentMethod;
   payment_status: PaymentStatus;
   fulfillment_status: FulfillmentStatus;
+  payment_receipt_url?: string | null;
+  payment_receipt_uploaded_at?: string | null;
+  bank_account_snapshot?: Record<string, any> | null;
   courier_name: string | null;
   tracking_number: string | null;
   tracking_url: string | null;

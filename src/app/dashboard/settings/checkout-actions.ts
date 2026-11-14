@@ -504,6 +504,12 @@ export async function saveManualPaymentMethod(data: {
   additionalDetails: string;
   paymentInstructions: string;
   isEnabled: boolean;
+  bankName?: string;
+  accountTitle?: string;
+  accountNumber?: string;
+  iban?: string;
+  raastId?: string;
+  branchCode?: string;
 }): Promise<ActionResult> {
   try {
     const { storeId, client: supabase, userId, userEmail } = await getStoreAndClient();
@@ -535,6 +541,12 @@ export async function saveManualPaymentMethod(data: {
           additional_details: data.additionalDetails?.trim() || "",
           payment_instructions: data.paymentInstructions?.trim() || "",
           is_enabled: Boolean(data.isEnabled),
+          bank_name: data.bankName?.trim() || undefined,
+          account_title: data.accountTitle?.trim() || undefined,
+          account_number: data.accountNumber?.trim() || undefined,
+          iban: data.iban?.trim() || undefined,
+          raast_id: data.raastId?.trim() || undefined,
+          branch_code: data.branchCode?.trim() || undefined,
           updated_at: new Date().toISOString(),
         };
       }
@@ -549,6 +561,12 @@ export async function saveManualPaymentMethod(data: {
         is_enabled: Boolean(data.isEnabled),
         requires_approval_before_fulfillment: true,
         sort_order: manualMethods.length + 1,
+        bank_name: data.bankName?.trim() || undefined,
+        account_title: data.accountTitle?.trim() || undefined,
+        account_number: data.accountNumber?.trim() || undefined,
+        iban: data.iban?.trim() || undefined,
+        raast_id: data.raastId?.trim() || undefined,
+        branch_code: data.branchCode?.trim() || undefined,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       });
