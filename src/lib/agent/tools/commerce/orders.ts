@@ -2,6 +2,7 @@ import { z } from "zod";
 import { CheckoutEngine } from "@/lib/commerce/checkout-engine";
 import { dispatchDomainEvent } from "@/lib/events/domain-events";
 import { adjustProductStockAtomic } from "@/lib/inventory";
+import { formatRecordsForModel } from "./helpers";
 import type { AgentToolDefinition } from "../../types";
 
 export function createOrdersTools(): AgentToolDefinition<any>[] {
@@ -43,7 +44,7 @@ export function createOrdersTools(): AgentToolDefinition<any>[] {
       return {
         success: true,
         message: `Found ${(data || []).length} orders.`,
-        data: { orders: data || [] },
+        data: formatRecordsForModel(data || [], "orders"),
       };
     },
   };

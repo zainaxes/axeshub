@@ -12,8 +12,10 @@ import { createAdvancedCommerceTools } from "./advanced";
 import { createMcpExternalTool } from "./mcp";
 
 import { createPuckStorefrontTools } from "./puck-storefront";
+import { createDynamicToolsetTools } from "./dynamic-toolset";
 
 export * from "./helpers";
+export * from "./dynamic-toolset";
 export * from "./store";
 export * from "./catalog";
 export * from "./inventory";
@@ -44,4 +46,5 @@ export function buildAllCommerceTools(): AgentToolDefinition<any>[] {
 
 export function registerAllCommerceTools(registry: AgentToolRegistry): void {
   registry.registerMany(buildAllCommerceTools());
+  registry.registerMany(createDynamicToolsetTools(registry));
 }

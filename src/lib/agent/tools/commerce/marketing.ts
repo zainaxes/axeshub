@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { formatRecordsForModel } from "./helpers";
 import type { AgentToolDefinition } from "../../types";
 
 export function createMarketingTools(): AgentToolDefinition<any>[] {
@@ -45,7 +46,7 @@ export function createMarketingTools(): AgentToolDefinition<any>[] {
           .order("created_at", { ascending: false })
           .limit(40);
         if (error) return { success: false, errorCode: "INTERNAL_ERROR", message: error.message };
-        return { success: true, message: `Loaded ${(data || []).length} discounts/promotions.`, data: { discounts: data || [] } };
+        return { success: true, message: `Loaded ${(data || []).length} discounts/promotions.`, data: formatRecordsForModel(data || [], "discounts") };
       }
 
       if (args.action === "toggle") {

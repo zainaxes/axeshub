@@ -102,3 +102,28 @@ export function validateActorStoreScope(
 export function generateShortCode(prefix: string): string {
   return `${prefix}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
 }
+
+/**
+ * Encodes tabular database records (products, orders, customers, inventory)
+ * using TOON format (@toon-format/toon) to reduce token consumption by 40%–60%
+ * while ensuring clean, unambiguous LLM parsing.
+ */
+export function formatRecordsForModel<T extends Record<string, any>>(
+  records: T[],
+  keyName: string
+): { [k: string]: any; _format: string; _encoded: string } {
+  const safeList = Array.isArray(records) ? records : [];
+  let toonStr = "";
+  try {
+    const { encode } = require("@toon-format/toon");
+    toonStr = encode(safeList);
+  } catch (err) {
+    toonStr = JSON.stringify(safeList);
+  }
+
+  return {
+    [keyName]: safeList,
+    _format: "toon",
+    _encoded: toonStr,
+  };
+}

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { AgentToolDefinition } from "../../types";
-import { ensureUniqueStoreSlug, slugifyValue } from "./helpers";
+import { ensureUniqueStoreSlug, formatRecordsForModel, slugifyValue } from "./helpers";
 
 export function createCatalogTools(): AgentToolDefinition<any>[] {
   const listProductsSchema = z.object({
@@ -41,7 +41,7 @@ export function createCatalogTools(): AgentToolDefinition<any>[] {
       return {
         success: true,
         message: `Found ${(data || []).length} products matching filter.`,
-        data: { products: data || [] },
+        data: formatRecordsForModel(data || [], "products"),
       };
     },
   };

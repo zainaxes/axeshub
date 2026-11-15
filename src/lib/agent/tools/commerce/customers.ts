@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { z } from "zod";
 import { dispatchDomainEvent } from "@/lib/events/domain-events";
+import { formatRecordsForModel } from "./helpers";
 import type { AgentToolDefinition } from "../../types";
 
 export function createCustomerTools(): AgentToolDefinition<any>[] {
@@ -33,7 +34,7 @@ export function createCustomerTools(): AgentToolDefinition<any>[] {
       }
       const { data, error } = await query;
       if (error) return { success: false, errorCode: "INTERNAL_ERROR", message: error.message };
-      return { success: true, message: `Found ${(data || []).length} customer profiles.`, data: { customers: data || [] } };
+      return { success: true, message: `Found ${(data || []).length} customer profiles.`, data: formatRecordsForModel(data || [], "customers") };
     },
   };
 
