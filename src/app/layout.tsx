@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { FeedbackHost } from "@/components/ui/feedback";
+import { buildJsonLdGraph } from "@/lib/seo_schema_head";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,26 +22,27 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Axes Hub — Commerce, Built In.",
+    default: "Axes Hub (AxesHub) — AI-Powered E-Commerce SaaS Platform",
     template: "%s | Axes Hub",
   },
   description:
-    "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps. Axes Hub is the unified commerce operating system for modern brands, multi-channel retailers, and direct-to-consumer enterprises.",
+    "Build, launch, and scale your online store with Axes Hub (AxesHub). The AI-powered Shopify alternative with instant store generation and 60fps product previews.",
   keywords: [
     "Axes Hub",
+    "AxesHub",
+    "axeshub",
+    "Axes Hub by Zainaxes",
     "Commerce Built In",
-    "Why Buy What Should Be Built In",
-    "Built Around Your Business Not Around Apps",
     "e-commerce engine",
-    "commerce operating system",
-    "headless commerce",
     "Shopify alternative",
+    "AI store builder",
     "zero commission ecommerce",
     "point of sale",
   ],
-  authors: [{ name: "Axes Hub" }],
-  creator: "Axes Hub",
-  publisher: "Axes Hub",
+  manifest: "/site.webmanifest",
+  authors: [{ name: "Zain Ul Abidin (Zainaxes)" }],
+  creator: "Zain Ul Abidin",
+  publisher: "Axes Hub by Zainaxes",
   alternates: {
     canonical: SITE_URL,
   },
@@ -48,10 +50,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Axes Hub — Commerce, Built In.",
-    title: "Axes Hub — Commerce, Built In.",
+    siteName: "Axes Hub (AxesHub)",
+    title: "Axes Hub (AxesHub) — AI-Powered E-Commerce SaaS Platform",
     description:
-      "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps.",
+      "Build, launch, and scale your online store with Axes Hub (AxesHub). The AI-powered Shopify alternative with instant store generation and 60fps product previews.",
     images: [
       {
         url: "/axes-hub-logo.png",
@@ -63,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Axes Hub — Commerce, Built In.",
+    title: "Axes Hub (AxesHub) — AI-Powered E-Commerce SaaS Platform",
     description:
-      "Why Buy What Should Be Built In? Built Around Your Business. Not Around Apps.",
+      "Build, launch, and scale your online store with Axes Hub (AxesHub). The AI-powered Shopify alternative with instant store generation and 60fps product previews.",
     images: ["/axes-hub-logo.png"],
   },
   robots: {
@@ -156,7 +158,7 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: buildJsonLdGraph("/") }}
         />
       </head>
       <body className="min-h-full flex flex-col antialiased bg-[#c8c2cf] text-[#000000]" suppressHydrationWarning>

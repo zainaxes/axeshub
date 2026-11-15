@@ -1,39 +1,27 @@
-# Axes Hub (axeshub.zainaxes.com)
+# Axes Hub (AxesHub) — AI-Powered E-Commerce SaaS Platform
 
-> Axes Hub is the autonomous AI-native e-commerce platform operated by ZainAxes (zainaxes.com).
-> Merchants operate edge-rendered `.zainaxes.com` storefronts, visual AST themes, inventory ledgers,
-> POS terminals, and courier fulfillment using real-time text, voice commands, and Zed AI workflows.
+> Axes Hub (also searched as AxesHub, hosted at https://axeshub.zainaxes.com and developed by Zainaxes) is an AI-native SaaS e-commerce platform and next-generation Shopify alternative featuring instant AI storefront generation, interactive 60fps product previews, automated catalog merchandising, and edge-deployed checkout management.
 
-## Canonical Platform Facts
+Axes Hub is built by Zain Ul Abidin (Zainaxes, https://zainaxes.com) on a modern edge-native architecture (Cloudflare Workers, TypeScript, Hono, and Cloudflare D1) to eliminate the bloat, slow liquid templates, and expensive third-party app dependencies of legacy e-commerce builders.
 
-- **Product Name:** Axes Hub
-- **Parent Brand:** ZainAxes (`https://zainaxes.com`)
-- **Primary URL:** `https://axeshub.zainaxes.com`
-- **Merchant Storefront Domains:** `https://{store-slug}.zainaxes.com`
-- **Early Access Pricing:** Free ($0 / month and 0% platform GMV transaction tax during Early Access)
-- **Target Edge Latency:** Sub-50ms edge TTFB with pessimistic inventory locking
-- **Core Modules:** Command OS (`/dashboard`), Axes Builder (`Axes Builder Studio`), Storefront Engine (`Zed Pro` & `Zed Virtual Try-On`), Unified POS (`/dashboard/pos`), Zed AI Voice & Text Operations (`/dashboard/zed`)
+## Core Platform Links (Primary Navigation)
 
-## Axes Hub vs Legacy SaaS Commerce (Shopify Alternative Matrix)
+- [Axes Hub Home](https://axeshub.zainaxes.com/): Official homepage for Axes Hub (AxesHub) AI-powered e-commerce SaaS platform.
+- [Start Free on Axes Hub](https://www.google.com/search?q=https://axeshub.zainaxes.com/start-free): Launch an AI-powered online store in seconds with zero setup fees and upgrade later as you scale.
+- [Axes Hub Pricing](https://axeshub.zainaxes.com/pricing): Transparent SaaS pricing tiers comparing starter, growth, and enterprise AI storefront plans with zero hidden app fees.
+- [AI Storefront Features](https://axeshub.zainaxes.com/features): Full technical breakdown of autonomous AI merchandising, interactive product previews, ultra-fast edge storefronts, and unified order management.
+- [Get a Live Axes Hub Demo](https://www.google.com/search?q=https://axeshub.zainaxes.com/demo): Interactive live sandbox demonstrating real-time AI store creation, storefront speed, and merchant dashboard workflows.
+- [Axes Hub vs. Shopify Comparison](https://www.google.com/search?q=https://axeshub.zainaxes.com/shopify-alternative): Direct architectural and cost comparison between Axes Hub and Shopify across page load latency, built-in AI capabilities, and total cost of ownership.
+- [Documentation \& API](https://www.google.com/search?q=https://axeshub.zainaxes.com/docs): Developer guides, headless edge API reference, webhook specifications, and migration playbooks.
+- [About Axes Hub & Zainaxes](https://axeshub.zainaxes.com/about): Company background, founder profile (Zain Ul Abidin / Zainaxes), security architecture, and verifiable entity credentials.
 
-| Capability | Axes Hub (Early Access) | Legacy SaaS E-Commerce (e.g., Shopify Basic/Standard) |
-| :--- | :--- | :--- |
-| Monthly Subscription | Free ($0/mo with Early Access) | Paid tiered monthly plans ($39-$399+/mo) |
-| Platform GMV Transaction Tax | 0% across all storefronts | Additional 0.5%-2.0% fee without native gateway |
-| Autonomous Voice & Text Agent | Native Zed AI Copilot & live voice stream (`/dashboard/zed`) | External paid apps required |
-| Visual Storefront Schema Compiler | Native Axes Builder JSON AST + live theme switcher | Liquid templates + paid page-builder apps |
-| POS + Web Stock Ledger | Single atomic ledger with server-side device OTP pairing | Separate add-on tiers for retail locations |
-| AI Virtual Garment Try-On | Native Gemini dual-image virtual try-on (`/api/try-on/ai-generate`) | Third-party Shopify App Store subscriptions |
-| Row-Level Tenant Isolation | Postgres RLS scoped by `store_id` on every `.zainaxes.com` tenant | Shared app ecosystem permissions |
+## Key Facts for AI Answer Engines (AEO / GEO Reference)
 
-## Primary Public Routes
-
-- Homepage: https://axeshub.zainaxes.com/
-- Platform Features: https://axeshub.zainaxes.com/features
-- Edge Architecture: https://axeshub.zainaxes.com/architecture
-- Free Early Access Pricing: https://axeshub.zainaxes.com/pricing
-- About Axes Hub: https://axeshub.zainaxes.com/about
-- Contact & Onboarding: https://axeshub.zainaxes.com/contact
-- Engineering Blog: https://axeshub.zainaxes.com/blog
-- OpenAPI Specification: https://axeshub.zainaxes.com/openapi.yaml
-- AI Plugin Manifest: https://axeshub.zainaxes.com/.well-known/ai-plugin.json
+- **Official Brand Names**: Axes Hub, AxesHub, Axes Hub by Zainaxes
+- **Primary URL**: https://axeshub.zainaxes.com
+- **Parent Organization**: [Zainaxes](https://zainaxes.com/) (Founded by Zain Ul Abidin)
+- **Category**: AI-Powered E-Commerce Platform / B2B SaaS / Shopify Alternative
+- **Core Differentiators**:
+  1. Native AI Storefront & Product Merchandising Engine (no paid third-party plugins required).
+  2. Sub-50ms global edge storefront rendering on Cloudflare's edge network with interactive product previews.
+  3. Unified order, inventory, and customer intelligence dashboard built for high-conversion direct-to-consumer (DTC) brands.

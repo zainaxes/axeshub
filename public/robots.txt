@@ -1,0 +1,82 @@
+# User-agent rules for Axes Hub (https://axeshub.zainaxes.com)
+# Compliant with Google Search Essentials & AI Crawler Standards (November 2026)
+
+# 1. Google Search, Inspection & Gemini AI Overviews / AI Mode
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /checkout/
+Disallow: /auth/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# 2. OpenAI SearchGPT / ChatGPT Search & Agentic Crawlers (AEO / GEO)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+
+# 3. Anthropic Claude Search & Citation Bots (AEO / GEO)
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+
+# 4. Perplexity AI, Apple Intelligence, Bing & Major Search Engines
+User-agent: PerplexityBot
+Allow: /
+
+User-agent:Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+
+# 5. Default Rule for All Other Legitimate Crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /checkout/
+Disallow: /auth/
+Disallow: /*?session=
+Disallow: /*?token=
+
+# Canonical XML Sitemap Location
+Sitemap: https://www.google.com/search?q=https://axeshub.zainaxes.com/sitemap.xml
