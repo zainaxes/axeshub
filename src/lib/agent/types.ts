@@ -5,10 +5,24 @@ export type AgentProviderId =
   | "openai"
   | "anthropic"
   | "openrouter"
+  | "groq"
+  | "nvidia"
+  | "ollama"
+  | "openhands"
+  | "cerebras"
+  | "sambanova"
+  | "together"
+  | "mistral"
+  | "deepseek"
+  | "cohere"
+  | "perplexity"
+  | "litellm"
   | "custom"
   | "local";
 
 export type AgentExecutionMode = "turbo" | "auto" | "review" | "default";
+
+export type AgentRole = "dashboard" | "builder";
 
 export type AgentReasoningLevel = "low" | "medium" | "high";
 
@@ -16,6 +30,8 @@ export type AgentRunStatus =
   | "queued"
   | "running"
   | "waiting_approval"
+  | "pausing"
+  | "paused"
   | "completed"
   | "failed"
   | "cancelled";
@@ -258,6 +274,7 @@ export interface AgentRunRecord {
   finalReply: string;
   thinkingSummary?: string;
   cancelRequested: boolean;
+  pauseRequested?: boolean;
   limits: RunSpendLimits;
   iterationsUsed: number;
   usage: {
@@ -287,6 +304,8 @@ export type AgentStreamEventType =
   | "approval.required"
   | "usage.updated"
   | "context.condensed"
+  | "run.paused"
+  | "run.resumed"
   | "run.completed"
   | "run.cancelled"
   | "run.error";

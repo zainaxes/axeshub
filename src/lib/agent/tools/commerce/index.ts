@@ -11,6 +11,8 @@ import { createFinanceTools } from "./finance";
 import { createAdvancedCommerceTools } from "./advanced";
 import { createMcpExternalTool } from "./mcp";
 
+import { createPuckStorefrontTools } from "./puck-storefront";
+
 export * from "./helpers";
 export * from "./store";
 export * from "./catalog";
@@ -19,6 +21,7 @@ export * from "./orders";
 export * from "./customers";
 export * from "./marketing";
 export * from "./storefront";
+export * from "./puck-storefront";
 export * from "./finance";
 export * from "./advanced";
 export * from "./mcp";
@@ -32,6 +35,7 @@ export function buildAllCommerceTools(): AgentToolDefinition<any>[] {
     ...createCustomerTools(),
     ...createMarketingTools(),
     ...createStorefrontTools(),
+    ...createPuckStorefrontTools(),
     ...createFinanceTools(),
     ...createAdvancedCommerceTools(),
     createMcpExternalTool(),

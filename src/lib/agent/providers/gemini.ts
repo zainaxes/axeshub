@@ -11,6 +11,7 @@ import {
 } from "./http-helpers";
 import {
   NormalizedProviderError,
+  sanitizeGeminiSchema,
   type ModelProviderAdapter,
   type ProviderGenerateRequest,
   type ProviderGenerateResponse,
@@ -195,7 +196,7 @@ export class GeminiProviderAdapter implements ModelProviderAdapter {
           functionDeclarations: request.tools.map((t) => ({
             name: t.name,
             description: t.description,
-            parameters: t.jsonSchema,
+            parameters: sanitizeGeminiSchema(t.jsonSchema),
           })),
         },
       ];

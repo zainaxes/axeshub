@@ -1,9 +1,11 @@
 import type {
   AgentExecutionMode,
+  AgentRole,
   PlanStep,
   TaskComplexity,
   ToolNamespace,
 } from "./types";
+import { isNamespaceAllowedForRole } from "./tools/registry";
 
 export interface PlanningAssessment {
   complexity: TaskComplexity;
@@ -66,6 +68,7 @@ const NAMESPACE_KEYWORDS: Array<{ namespace: ToolNamespace; pattern: RegExp }> =
 export function assessTaskAndPlan(params: {
   prompt: string;
   mode: AgentExecutionMode;
+  agentRole?: AgentRole;
   inBuilder?: boolean;
   hasMcpTools?: boolean;
   defaultMaxIterations?: number;
@@ -75,22 +78,31 @@ export function assessTaskAndPlan(params: {
 
   for (const rule of NAMESPACE_KEYWORDS) {
     if (rule.pattern.test(prompt)) {
-      matched.add(rule.namespace);
+      if (isNamespaceAllowedForRole(rule.namespace, params.agentRole)) {
+        matched.add(rule.namespace);
+      }
     }
   }
 
-  if (params.inBuilder) {
+  if (params.inBuilder && isNamespaceAllowedForRole("commerce.storefront", params.agentRole)) {
     matched.add("commerce.storefront");
   }
   if (params.hasMcpTools && /\b(mcp|connector|external|sync)\b/i.test(prompt)) {
-    matched.add("mcp.external");
+    if (isNamespaceAllowedForRole("mcp.external", params.agentRole)) {
+      matched.add("mcp.external");
+    }
   }
 
-  // Fallback: if nothing matched, open catalog + orders + store overview as lightweight starter
+  // Fallback: if nothing matched, open starter tools allowed for this role
   if (matched.size === 1) {
-    matched.add("commerce.store");
-    matched.add("commerce.catalog");
-    matched.add("commerce.orders");
+    if (params.agentRole === "builder") {
+      matched.add("commerce.storefront");
+      matched.add("commerce.catalog");
+    } else {
+      matched.add("commerce.store");
+      matched.add("commerce.catalog");
+      matched.add("commerce.orders");
+    }
   }
 
   const isCritical =

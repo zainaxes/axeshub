@@ -98,7 +98,7 @@ export function createCustomerTools(): AgentToolDefinition<any>[] {
     email: z.string().email().optional(),
     phone: z.string().optional(),
     shippingAddress: z.string().optional(),
-    creditAmount: z.number().positive().optional(),
+    creditAmount: z.number().min(0.01).optional(),
     reason: z.string().max(300).optional(),
   });
   const manageCustomer: AgentToolDefinition<typeof manageCustomerSchema> = {

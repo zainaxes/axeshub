@@ -25,12 +25,25 @@ interface AxesAgentSettingsPanelProps {
   onHistoryCleared?: () => void;
 }
 
-const PROVIDER_LABELS: Record<Exclude<AxesAgentProviderId, "local">, string> = {
-  gemini: "Google Gemini",
-  anthropic: "Anthropic Claude",
-  openai: "OpenAI",
-  openrouter: "OpenRouter",
-  custom: "Custom Endpoint",
+const PROVIDER_LABELS: Record<AxesAgentProviderId, string> = {
+  gemini: "Google Gemini (Free Tier & Pro)",
+  groq: "Groq Cloud (Llama 3.3 70B @ 300 t/s Free)",
+  nvidia: "NVIDIA NIM (Nemotron & Llama Free/Credits)",
+  openrouter: "OpenRouter (250+ Models Unified)",
+  ollama: "Ollama (Localhost Inference)",
+  openhands: "OpenHands (Local Agent Runtime)",
+  cerebras: "Cerebras (Llama 70B Ultra-Fast)",
+  sambanova: "SambaNova Cloud",
+  together: "Together AI",
+  mistral: "Mistral AI",
+  deepseek: "DeepSeek API",
+  cohere: "Cohere Command R+",
+  perplexity: "Perplexity Sonar",
+  openai: "OpenAI (GPT-4o, o3-mini)",
+  anthropic: "Anthropic Claude (3.7 Sonnet)",
+  litellm: "LiteLLM Open-Source Proxy (Free Tiers & Load Balancing)",
+  local: "Localhost AI Server",
+  custom: "Custom OpenAI-Compatible API",
 };
 
 export function AxesAgentSettingsPanel({

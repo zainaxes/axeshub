@@ -1,8 +1,9 @@
 import { zedRegistry } from "@/lib/zed/registry";
 import type { ZedCommand } from "@/lib/zed/types";
 import { EXTENDED_AXES_COMMANDS } from "./tools-extended";
+import type { AxesAgentRole } from "./types";
 
-export function getAllAxesAgentCommands(): ZedCommand[] {
+export function getAllAxesAgentCommands(role?: AxesAgentRole): ZedCommand[] {
   const existing = zedRegistry.getAllCommands();
   const byId = new Map<string, ZedCommand>();
   for (const cmd of existing) {
@@ -11,11 +12,28 @@ export function getAllAxesAgentCommands(): ZedCommand[] {
   for (const ext of EXTENDED_AXES_COMMANDS) {
     byId.set(ext.id, ext);
   }
-  return Array.from(byId.values());
+  const all = Array.from(byId.values());
+
+  if (role === "dashboard") {
+    // Strictly forbid builder & storefront commands on the Dashboard Agent
+    return all.filter((c) => !c.id.startsWith("builder.") && !c.id.startsWith("storefront."));
+  }
+  if (role === "builder") {
+    // Builder agent focuses on builder, storefront, product/catalog lookups and overview
+    return all.filter(
+      (c) =>
+        c.id.startsWith("builder.") ||
+        c.id.startsWith("storefront.") ||
+        c.id.startsWith("products.") ||
+        c.id.startsWith("categories.") ||
+        c.id === "store.overview_snapshot"
+    );
+  }
+  return all;
 }
 
-export function getAxesAgentCommandByToolName(toolName: string): ZedCommand | undefined {
-  const all = getAllAxesAgentCommands();
+export function getAxesAgentCommandByToolName(toolName: string, role?: AxesAgentRole): ZedCommand | undefined {
+  const all = getAllAxesAgentCommands(role);
   return all.find(
     (c) => c.id === toolName || c.id.replace(/\./g, "_") === toolName
   );

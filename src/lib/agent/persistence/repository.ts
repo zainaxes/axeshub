@@ -216,6 +216,7 @@ export class SupabaseAgentRepository implements AgentPersistenceRepository {
     if (patch.toolHistory !== undefined) dbPatch.tool_history_json = patch.toolHistory;
     if (patch.finalReply !== undefined) dbPatch.final_reply = patch.finalReply;
     if (patch.cancelRequested !== undefined) dbPatch.cancel_requested = patch.cancelRequested;
+    if (patch.pauseRequested !== undefined) dbPatch.pause_requested = patch.pauseRequested;
     if (patch.iterationsUsed !== undefined) dbPatch.iterations_used = patch.iterationsUsed;
     if (patch.errorMessage !== undefined) dbPatch.error_message = patch.errorMessage;
     if (patch.completedAt !== undefined) dbPatch.completed_at = patch.completedAt;
@@ -382,6 +383,7 @@ export class SupabaseAgentRepository implements AgentPersistenceRepository {
       finalReply: row.final_reply || "",
       thinkingSummary: fallback?.thinkingSummary,
       cancelRequested: Boolean(row.cancel_requested),
+      pauseRequested: Boolean(row.pause_requested),
       limits: {
         maxIterations: Number(row.max_iterations ?? 10),
         maxTokensPerRun: Number(row.max_tokens_budget ?? 250000),

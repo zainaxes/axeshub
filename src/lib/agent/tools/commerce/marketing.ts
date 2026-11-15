@@ -14,11 +14,11 @@ export function createMarketingTools(): AgentToolDefinition<any>[] {
     value: z.number().min(0).optional(),
     method: z.enum(["code", "automatic"]).optional(),
     minimumAmount: z.number().min(0).optional(),
-    usageLimitTotal: z.number().int().positive().optional(),
+    usageLimitTotal: z.number().int().min(1).optional(),
     buyXGetYConfig: z
       .object({
-        buyQuantity: z.number().int().positive(),
-        getQuantity: z.number().int().positive(),
+        buyQuantity: z.number().int().min(1),
+        getQuantity: z.number().int().min(1),
         getDiscountPct: z.number().min(0).max(100),
       })
       .optional(),

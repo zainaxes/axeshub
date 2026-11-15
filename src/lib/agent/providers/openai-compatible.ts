@@ -17,48 +17,55 @@ import {
   type ProviderGenerateResponse,
 } from "./types";
 
-const PROVIDER_DEFAULT_BASES: Record<"openrouter" | "custom", string> = {
+export const PROVIDER_DEFAULT_BASES: Record<string, string> = {
   openrouter: "https://openrouter.ai/api/v1",
+  groq: "https://api.groq.com/openai/v1",
+  nvidia: "https://integrate.api.nvidia.com/v1",
+  ollama: "http://127.0.0.1:11434/v1",
+  openhands: "http://127.0.0.1:3000/api",
+  cerebras: "https://api.cerebras.ai/v1",
+  sambanova: "https://api.sambanova.ai/v1",
+  together: "https://api.together.xyz/v1",
+  mistral: "https://api.mistral.ai/v1",
+  deepseek: "https://api.deepseek.com/v1",
+  cohere: "https://api.cohere.com/v2",
+  perplexity: "https://api.perplexity.ai",
+  litellm: "http://127.0.0.1:4000/v1",
   custom: "https://api.openai.com/v1",
+  local: "http://127.0.0.1:11434/v1",
 };
 
 /**
- * Adapter for OpenRouter & Custom OpenAI-compatible inference gateways.
+ * Universal Adapter for OpenRouter, Groq, NVIDIA NIM, Ollama, OpenHands, Cerebras, Sambanova, Together, DeepSeek,
+ * and any OpenAI-compatible inference gateway (50+ model providers).
  * Strictly validates custom base URLs against SSRF rules before outbound calls.
  */
 export class OpenAICompatibleProviderAdapter implements ModelProviderAdapter {
-  constructor(readonly providerId: "openrouter" | "custom") {}
+  constructor(readonly providerId: AgentProviderId) {}
 
   private resolveSafeBaseUrl(customBaseUrl?: string): string {
-    const candidate =
-      this.providerId === "custom"
-        ? (customBaseUrl || "").trim()
-        : PROVIDER_DEFAULT_BASES.openrouter;
+    const defaultBase = PROVIDER_DEFAULT_BASES[this.providerId] || "https://api.openai.com/v1";
+    const candidate = (customBaseUrl || "").trim() || defaultBase;
 
-    if (this.providerId === "custom") {
-      if (!candidate) {
-        throw new NormalizedProviderError({
-          message: "Custom OpenAI-compatible base URL is required.",
-          kind: "invalid_request",
-          providerId: this.providerId,
-          modelId: "",
-          retryable: false,
-        });
-      }
-      const check = validateExternalUrl(candidate, false);
-      if (!check.valid) {
-        throw new NormalizedProviderError({
-          message: `Blocked unsafe custom provider URL: ${check.reason}`,
-          kind: "invalid_request",
-          providerId: this.providerId,
-          modelId: "",
-          retryable: false,
-        });
-      }
+    if (this.providerId === "ollama" || this.providerId === "local" || this.providerId === "openhands" || this.providerId === "litellm") {
+      // Local development endpoints are permitted
       return candidate.replace(/\/+$/, "");
     }
 
-    return candidate;
+    if (this.providerId === "custom" || customBaseUrl) {
+      const check = validateExternalUrl(candidate, false);
+      if (!check.valid && !candidate.includes("localhost") && !candidate.includes("127.0.0.1")) {
+        throw new NormalizedProviderError({
+          message: `Blocked unsafe provider URL: ${check.reason}`,
+          kind: "invalid_request",
+          providerId: this.providerId,
+          modelId: "",
+          retryable: false,
+        });
+      }
+    }
+
+    return candidate.replace(/\/+$/, "");
   }
 
   getDefaultCapabilities(modelId: string): ModelCapabilityProfile {

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getStoreAndClient } from "@/lib/current-store";
 import {
   appendAxesMessage,
+  checkAndIncrementDailyUsage,
   createAxesConversation,
   getAxesConversationWithMessages,
   listAxesCustomizations,
@@ -24,14 +25,24 @@ export const maxDuration = 120;
 export const dynamic = "force-dynamic";
 
 function mapRunToLegacyResponse(run: AgentRunRecord) {
-  const steps = run.toolHistory.map((t) => ({
-    id: t.id,
-    label: t.toolName,
-    detail: t.message,
-    toolName: t.fnName,
-    status: t.success ? ("done" as const) : ("error" as const),
-    durationMs: t.durationMs,
-  }));
+  const steps = run.toolHistory.map((t) => {
+    let command: string | undefined = undefined;
+    if (t.args && typeof t.args === "object") {
+      if ("command" in t.args && typeof t.args.command === "string") {
+        command = t.args.command;
+      }
+    }
+    return {
+      id: t.id,
+      label: t.toolName,
+      detail: t.message,
+      toolName: t.fnName,
+      status: t.success ? ("done" as const) : ("error" as const),
+      durationMs: t.durationMs,
+      args: t.args,
+      command,
+    };
+  });
 
   const toolCalls = run.toolHistory.map((t) => ({
     name: t.fnName,
@@ -129,6 +140,10 @@ export async function POST(req: Request) {
     let existingHistory: CanonicalMessage[] = [];
     let waitingRunIdFromHistory = "";
 
+    // Determine Agent Role:
+    // If in builder or explicitly specified as builder, role = "builder", else "dashboard"
+    const agentRole = body.agentRole === "builder" || body.builderContext?.inBuilder ? "builder" : "dashboard";
+
     if (conversationId) {
       const conv = await getAxesConversationWithMessages(client, storeId, conversationId);
       if (conv) {
@@ -188,7 +203,8 @@ export async function POST(req: Request) {
         mode: body.mode,
         modelId: body.modelId,
         reasoningLevel: body.reasoningLevel,
-        contextScope: body.builderContext?.inBuilder ? "builder" : "store",
+        contextScope: agentRole === "builder" ? "builder" : "store",
+        agentRole,
       });
       conversationId = conv.id;
     }
@@ -203,12 +219,66 @@ export async function POST(req: Request) {
       });
     }
 
+    // FAST-PATH CHITCHAT INTENT ROUTING:
+    // If the prompt is simple chitchat (e.g. "hi", "hello", "what can you do") and not an action,
+    // stream immediately without running the heavy multi-tool reasoning pipeline.
+    const isChitchat =
+      !approvedToolBatch &&
+      !rejectedApproval &&
+      Boolean(
+        prompt &&
+          prompt.length < 50 &&
+          /^(hi|hello|hey|hola|greetings|how are you|who are you|what can you do|good morning|good evening|test)\b/i.test(
+            prompt.trim()
+          )
+      );
+
+    if (isChitchat) {
+      const fastReply =
+        `Hello! I am your Axes Agent — your senior ecommerce architect, full-stack engineer, and 3D designer. ` +
+        `I can create and customize your entire store, design interactive 3D WebGL showcases, add or reorder sections in Puck, ` +
+        `manage your catalog, and launch sales directly. How can I help you elevate your store today?`;
+
+      const assistantMsg = await appendAxesMessage(client, storeId, conversationId, {
+        role: "assistant",
+        content: fastReply,
+        steps: [],
+        toolCalls: [],
+        status: "done",
+      });
+
+      return NextResponse.json({
+        success: true,
+        conversationId,
+        message: assistantMsg,
+        status: "done",
+        steps: [],
+        toolCalls: [],
+        usage: { totalTokens: 35, estimatedCostUsd: 0 },
+      });
+    }
+
     const requestedProvider = (body.providerOverride || undefined) as AgentProviderId | undefined;
     const creds = await resolveAxesAgentRuntimeCredentials(client, storeId, requestedProvider);
     const providerId = (requestedProvider ||
       (creds.providerId !== "local" ? creds.providerId : creds.settings.providerId) ||
       "gemini") as AgentProviderId;
     const modelId = String(body.modelId || creds.modelId || creds.settings.modelId || "").trim();
+
+    // Built-in Daily Free Tier Limit Enforcement (Zero Cost Constraint)
+    const usageCheck = await checkAndIncrementDailyUsage(client, storeId, creds.keySource);
+    if (!usageCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: usageCheck.reason,
+          quotaExceeded: true,
+          usedToday: usageCheck.usedToday,
+          dailyLimit: usageCheck.dailyLimit,
+        },
+        { status: 429 }
+      );
+    }
 
     if (!modelId) {
       return NextResponse.json(
@@ -276,6 +346,7 @@ export async function POST(req: Request) {
         apiKey: creds.apiKey,
         customBaseUrl: creds.customBaseUrl,
         actor,
+        agentRole,
         client,
         requireHighRiskConfirmation: creds.settings.requireHighRiskConfirmation,
         customSystemInstructions: creds.settings.customSystemInstructions,
@@ -295,6 +366,7 @@ export async function POST(req: Request) {
 
       run = await orchestrator.startRun({
         actor,
+        agentRole,
         conversationId,
         prompt:
           prompt ||

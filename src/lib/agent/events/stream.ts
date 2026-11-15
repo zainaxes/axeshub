@@ -93,7 +93,8 @@ export function createSseResponseStream(params: {
             evt.type === "run.completed" ||
             evt.type === "run.cancelled" ||
             evt.type === "run.error" ||
-            evt.type === "approval.required"
+            evt.type === "approval.required" ||
+            evt.type === "run.paused"
           ) {
             cleanup();
             controller.close();

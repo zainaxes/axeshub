@@ -24,6 +24,7 @@ export default async function AxesAgentPage() {
         storeSlug={ctx.storeSlug}
         userName={ctx.userEmail}
         variant="overlay"
+        agentRole="dashboard"
       />
     </div>
   );

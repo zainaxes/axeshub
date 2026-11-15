@@ -19,6 +19,7 @@ import type {
   AgentExecutionMode,
   AgentProviderId,
   AgentReasoningLevel,
+  AgentRole,
   AgentRunRecord,
   AgentRuntimeActor,
   AgentToolExecutionContext,
@@ -36,6 +37,7 @@ import { UsageAndCostManager } from "./usage/ledger";
 export interface StartRunInput {
   runId?: string;
   actor: AgentRuntimeActor;
+  agentRole?: AgentRole;
   conversationId?: string | null;
   prompt: string;
   history?: CanonicalMessage[];
@@ -65,7 +67,9 @@ export interface ResumeRunInput {
   apiKey: string;
   customBaseUrl?: string;
   actor: AgentRuntimeActor;
+  agentRole?: AgentRole;
   client: any;
+  feedback?: string;
   requireHighRiskConfirmation?: boolean;
   customSystemInstructions?: string;
   activeSkillsSummary?: string;
@@ -80,7 +84,7 @@ export interface OrchestratorDeps {
   eventManager?: AgentEventManager;
   memoryRepository?: MemoryRepository;
   runControllers?: Map<string, AbortController>;
-  accessBuilder: (actor: AgentRuntimeActor, profile?: StoreBusinessProfile | null) => ToolAccessCheckInput;
+  accessBuilder: (actor: AgentRuntimeActor, profile?: StoreBusinessProfile | null, role?: AgentRole) => ToolAccessCheckInput;
 }
 
 const DEFAULT_LIMITS: RunSpendLimits = {
@@ -119,9 +123,12 @@ export class AgentOrchestrator {
     const mode: AgentExecutionMode = input.mode || "auto";
     const reasoningLevel: AgentReasoningLevel = input.reasoningLevel || "medium";
 
+    const role: AgentRole = input.agentRole || (input.inBuilder ? "builder" : "dashboard");
+
     const assessment = assessTaskAndPlan({
       prompt: input.prompt,
       mode,
+      agentRole: role,
       inBuilder: input.inBuilder,
       hasMcpTools: input.hasMcpTools,
       defaultMaxIterations: input.limits?.maxIterations,
@@ -215,6 +222,7 @@ export class AgentOrchestrator {
 
     return this.executeLoop(run, {
       actor: input.actor,
+      agentRole: role,
       apiKey: input.apiKey,
       customBaseUrl: input.customBaseUrl,
       requireHighRiskConfirmation: input.requireHighRiskConfirmation ?? true,
@@ -226,16 +234,47 @@ export class AgentOrchestrator {
     });
   }
 
+  async pauseRun(storeId: string, runId: string): Promise<{ success: boolean; run: AgentRunRecord | null }> {
+    const run = await this.taskManager.requestPause(storeId, runId);
+    if (run) {
+      await this.traceManager.emitTraceEvent(runId, storeId, "status.phase", {
+        phase: "pausing",
+        message: "Pause requested by user. Pausing safely at next checkpoint.",
+      });
+    }
+    return { success: Boolean(run), run };
+  }
+
   /**
-   * Resumes a paused run after user approval/rejection AND re-enters the model verification loop!
+   * Resumes a paused run (or run waiting after user approval/rejection) AND re-enters the model verification loop!
    */
   async resumeRun(input: ResumeRunInput): Promise<AgentRunRecord> {
     const existing = await this.taskManager.getRun(input.storeId, input.runId);
     if (!existing) {
       throw new Error(`Run ${input.runId} not found.`);
     }
+
+    // Handle paused run resumption
+    if (existing.status === "paused" && existing.checkpoint) {
+      await this.taskManager.resumeRunExecution(existing.storeId, existing.id);
+      const resumedRecord = { ...existing, status: "running" as const, pauseRequested: false };
+      await this.traceManager.emitTraceEvent(existing.id, existing.storeId, "run.resumed", {
+        message: input.feedback || "Resuming paused task from checkpoint.",
+      });
+      return this.executeLoop(resumedRecord, {
+        actor: input.actor,
+        apiKey: input.apiKey,
+        customBaseUrl: input.customBaseUrl,
+        requireHighRiskConfirmation: input.requireHighRiskConfirmation ?? true,
+        customSystemInstructions: input.customSystemInstructions,
+        activeSkillsSummary: input.activeSkillsSummary,
+        storeProfile: input.storeProfile,
+        client: input.client,
+      });
+    }
+
     if (existing.status !== "waiting_approval" || !existing.pendingApproval || !existing.checkpoint) {
-      throw new Error(`Run ${input.runId} is not waiting for approval.`);
+      throw new Error(`Run ${input.runId} is not paused or waiting for approval.`);
     }
 
     if (this.approvalManager.isCheckpointExpired(existing.pendingApproval)) {
@@ -318,6 +357,7 @@ export class AgentOrchestrator {
     // Re-enter the model loop so the agent inspects the executed results, handles follow-ups, and verifies completion!
     return this.executeLoop(run, {
       actor: input.actor,
+      agentRole: input.agentRole,
       apiKey: input.apiKey,
       customBaseUrl: input.customBaseUrl,
       requireHighRiskConfirmation: input.requireHighRiskConfirmation ?? true,
@@ -332,6 +372,7 @@ export class AgentOrchestrator {
     run: AgentRunRecord,
     cfg: {
       actor: AgentRuntimeActor;
+      agentRole?: AgentRole;
       apiKey: string;
       customBaseUrl?: string;
       requireHighRiskConfirmation: boolean;
@@ -402,6 +443,22 @@ export class AgentOrchestrator {
           return this.failRun(run, budgetCheck.reason);
         }
 
+        // Check if pause was requested before starting the next turn/tool
+        if (await this.taskManager.isPauseRequested(run.storeId, run.id)) {
+          run.status = "paused";
+          run.pauseRequested = false;
+          run.checkpoint = checkpoint;
+          run.thinkingSummary = thinkingLog.join("\n\n").trim() || undefined;
+          run.finalReply = "Task paused at checkpoint by user request.";
+          run.plan = advancePlanProgress(run.plan, { phase: "paused" as any });
+          await this.taskManager.markRunPaused(run.storeId, run.id, checkpoint as any);
+          await this.traceManager.emitTraceEvent(run.id, run.storeId, "run.paused", {
+            checkpoint,
+            iterationsUsed: run.iterationsUsed,
+          });
+          return run;
+        }
+
         checkpoint.iteration += 1;
         run.iterationsUsed = checkpoint.iteration;
 
@@ -411,7 +468,7 @@ export class AgentOrchestrator {
           maxIterations: run.limits.maxIterations,
         });
 
-        const access = this.deps.accessBuilder(cfg.actor, cfg.storeProfile);
+        const access = this.deps.accessBuilder(cfg.actor, cfg.storeProfile, cfg.agentRole);
         const { schemas } = await this.deps.toolRegistry.getActiveSchemasForModel({
           activeNamespaces: checkpoint.activeNamespaces,
           access,
@@ -429,6 +486,7 @@ export class AgentOrchestrator {
 
         let assembled = buildPromptContext({
           actor: cfg.actor,
+          agentRole: cfg.agentRole,
           mode: run.mode,
           reasoningLevel: run.reasoningLevel,
           storeProfile: cfg.storeProfile,

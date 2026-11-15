@@ -17,6 +17,19 @@ export function createDefaultProviderRegistry(): ProviderAdapterRegistry {
   registry.register(new OpenAIProviderAdapter());
   registry.register(new AnthropicProviderAdapter());
   registry.register(new OpenAICompatibleProviderAdapter("openrouter"));
+  registry.register(new OpenAICompatibleProviderAdapter("groq"));
+  registry.register(new OpenAICompatibleProviderAdapter("nvidia"));
+  registry.register(new OpenAICompatibleProviderAdapter("ollama"));
+  registry.register(new OpenAICompatibleProviderAdapter("openhands"));
+  registry.register(new OpenAICompatibleProviderAdapter("cerebras"));
+  registry.register(new OpenAICompatibleProviderAdapter("sambanova"));
+  registry.register(new OpenAICompatibleProviderAdapter("together"));
+  registry.register(new OpenAICompatibleProviderAdapter("mistral"));
+  registry.register(new OpenAICompatibleProviderAdapter("deepseek"));
+  registry.register(new OpenAICompatibleProviderAdapter("cohere"));
+  registry.register(new OpenAICompatibleProviderAdapter("perplexity"));
+  registry.register(new OpenAICompatibleProviderAdapter("local"));
+  registry.register(new OpenAICompatibleProviderAdapter("litellm"));
   registry.register(new OpenAICompatibleProviderAdapter("custom"));
   return registry;
 }

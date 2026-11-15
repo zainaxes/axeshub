@@ -1,14 +1,57 @@
 import { z } from "zod";
 import { toProviderJsonSchema, type ProviderToolSchema } from "../providers/types";
 import type {
+  AgentRole,
   AgentRuntimeActor,
   AgentToolDefinition,
   StoreBusinessProfile,
   ToolNamespace,
 } from "../types";
 
+/**
+ * STRICT AGENT PARTITIONING CONTRACT:
+ * - Dashboard Agent: Owns operations, inventory, orders, customers, marketing promos, finance, research.
+ *   STRICTLY FORBIDDEN from editing or creating storefront pages, HTML, CSS, themes, or Puck canvases.
+ * - Builder Agent: Owns storefront layout, pages, Puck 3D canvas, themes, and visual design.
+ */
+export const DASHBOARD_AGENT_NAMESPACES: readonly ToolNamespace[] = [
+  "core",
+  "commerce.store",
+  "commerce.catalog",
+  "commerce.inventory",
+  "commerce.orders",
+  "commerce.customers",
+  "commerce.marketing",
+  "commerce.finance",
+  "commerce.advanced",
+  "research.web",
+  "coding.repo",
+  "mcp.external",
+] as const;
+
+export const BUILDER_AGENT_NAMESPACES: readonly ToolNamespace[] = [
+  "core",
+  "commerce.storefront",
+  "commerce.catalog",
+  "commerce.store",
+  "mcp.external",
+] as const;
+
+export function isNamespaceAllowedForRole(namespace: ToolNamespace, role?: AgentRole): boolean {
+  if (!role) return true;
+  if (role === "dashboard") {
+    // Explicit exclusion: never allow commerce.storefront on Dashboard Agent
+    return namespace !== "commerce.storefront";
+  }
+  if (role === "builder") {
+    return BUILDER_AGENT_NAMESPACES.includes(namespace);
+  }
+  return true;
+}
+
 export interface ToolAccessCheckInput {
   actor: AgentRuntimeActor;
+  role?: AgentRole;
   profile?: StoreBusinessProfile | null;
   hasPermission: (permissionKey: string) => Promise<boolean>;
 }
@@ -38,6 +81,9 @@ export class AgentToolRegistry {
   }
 
   getByName(nameOrFnName: string): AgentToolDefinition | undefined {
+    if (!nameOrFnName || typeof nameOrFnName !== "string") {
+      return undefined;
+    }
     return (
       this.byName.get(nameOrFnName) ||
       this.byFnName.get(nameOrFnName) ||
@@ -80,6 +126,11 @@ export class AgentToolRegistry {
 
     const allowed: AgentToolDefinition[] = [];
     for (const tool of tools) {
+      // Partitioning Guard: verify tool namespace is permitted for this agent role
+      if (!isNamespaceAllowedForRole(tool.namespace, access.role)) {
+        continue;
+      }
+
       if (tool.requiredFeatures && tool.requiredFeatures.length > 0 && access.profile) {
         const missingFeature = tool.requiredFeatures.some((f) => !enabledFeatures.has(f));
         if (missingFeature) continue;
@@ -106,7 +157,10 @@ export class AgentToolRegistry {
     activeNamespaces: ToolNamespace[];
     access: ToolAccessCheckInput;
   }): Promise<{ tools: AgentToolDefinition[]; schemas: ProviderToolSchema[] }> {
-    const namespaceSet = new Set<ToolNamespace>(["core", ...params.activeNamespaces]);
+    const roleFiltered = params.activeNamespaces.filter((ns) =>
+      isNamespaceAllowedForRole(ns, params.access.role)
+    );
+    const namespaceSet = new Set<ToolNamespace>(["core", ...roleFiltered]);
     const candidates = this.listAll().filter((t) => namespaceSet.has(t.namespace));
     const tools = await this.filterAccessibleTools(candidates, params.access);
 
@@ -165,7 +219,7 @@ export class AgentToolRegistry {
  */
 export function createToolsDiscoverTool(
   registry: AgentToolRegistry,
-  accessProvider: (storeId: string, userId: string, isSuperAdmin: boolean, isOwner?: boolean) => ToolAccessCheckInput
+  accessProvider: (storeId: string, userId: string, isSuperAdmin: boolean, isOwner?: boolean, role?: AgentRole) => ToolAccessCheckInput
 ): AgentToolDefinition<any> {
   const inputSchema = z.object({
     query: z
@@ -208,21 +262,30 @@ export function createToolsDiscoverTool(
     auditPolicy: "none",
     keywords: ["tools", "discover", "search", "capabilities", "namespace"],
     handler: async (args, ctx) => {
+      const role = (ctx.workingMemory?.agentRole as AgentRole | undefined) || undefined;
       const access = accessProvider(
         ctx.actor.storeId,
         ctx.actor.userId,
         ctx.actor.isSuperAdmin,
-        ctx.actor.isOwner
+        ctx.actor.isOwner,
+        role
       );
       const matches = await registry.searchCatalog({
         query: args.query,
         access,
       });
 
+      const requested = (args.activateNamespaces || []).filter((ns) =>
+        isNamespaceAllowedForRole(ns, role)
+      );
+      const discovered = matches.slice(0, 6).map((m) => m.namespace).filter((ns) =>
+        isNamespaceAllowedForRole(ns, role)
+      );
+
       const activated = Array.from(
         new Set<ToolNamespace>([
-          ...(args.activateNamespaces || []),
-          ...matches.slice(0, 6).map((m) => m.namespace),
+          ...requested,
+          ...discovered,
         ])
       );
 

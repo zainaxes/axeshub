@@ -2,6 +2,7 @@ import type { ProviderToolSchema } from "../providers/types";
 import type {
   AgentExecutionMode,
   AgentReasoningLevel,
+  AgentRole,
   AgentRuntimeActor,
   CanonicalMessage,
   StoreBusinessProfile,
@@ -28,6 +29,7 @@ OPERATING RULES:
 
 export interface BuildContextInput {
   actor: AgentRuntimeActor;
+  agentRole?: AgentRole;
   mode: AgentExecutionMode;
   reasoningLevel: AgentReasoningLevel;
   storeProfile?: StoreBusinessProfile | null;
@@ -54,8 +56,16 @@ export interface AssembledPromptContext {
  * Zone 3 (Condensed Conversation History) -> Zone 4 (Volatile Turn Context at Tail).
  */
 export function buildPromptContext(input: BuildContextInput): AssembledPromptContext {
+  const roleLabel = input.agentRole === "builder" ? "BUILDER AGENT" : "DASHBOARD AGENT";
+  const roleMandate =
+    input.agentRole === "builder"
+      ? "ROLE MANDATE: You are the Builder Agent. You specialize in storefront visual architecture, page layouts, Puck 3D canvas, and interactive design."
+      : "ROLE MANDATE: You are the Dashboard Agent. You specialize in ecommerce store operations (orders, catalog, inventory, customers, marketing promotions, finance, and analytics). You are strictly prohibited from editing or creating storefront pages, HTML, CSS, themes, or Puck canvases.";
+
   const stableDomainParts = [
     `STORE: ${input.actor.storeName} (slug: ${input.actor.storeSlug})`,
+    `AGENT ROLE: ${roleLabel}`,
+    roleMandate,
     `MODE: ${input.mode.toUpperCase()} | REASONING: ${input.reasoningLevel.toUpperCase()}`,
   ];
 

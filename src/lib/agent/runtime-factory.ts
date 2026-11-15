@@ -43,9 +43,10 @@ export function createServerAgentRuntime(params: {
     eventManager: globalEventManager,
     memoryRepository: new SupabaseMemoryRepository(params.client),
     runControllers: globalRunControllers,
-    accessBuilder: (actor: AgentRuntimeActor, profile?: StoreBusinessProfile | null) => ({
+    accessBuilder: (actor: AgentRuntimeActor, profile?: StoreBusinessProfile | null, role?: any) => ({
       actor,
       profile,
+      role,
       hasPermission: async (key: string) => {
         const res = await authorizePermission(
           actor.storeId,
@@ -74,7 +75,8 @@ export function buildCoreToolRegistry(permissionEngine: AgentPermissionEngine): 
     storeId: string,
     userId: string,
     isSuperAdmin: boolean,
-    isOwner?: boolean
+    isOwner?: boolean,
+    role?: any
   ) => ({
     actor: {
       storeId,
@@ -85,6 +87,7 @@ export function buildCoreToolRegistry(permissionEngine: AgentPermissionEngine): 
       isSuperAdmin,
       isOwner,
     },
+    role,
     hasPermission: async (key: string) => {
       const check = await permissionEngine.checkToolPermission(
         { name: "tools.discover", requiredPermissions: [key] },

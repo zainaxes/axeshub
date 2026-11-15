@@ -114,7 +114,29 @@ function cleanJsonSchemaNode(node: unknown): Record<string, unknown> {
   const out: Record<string, unknown> = {};
 
   for (const [k, v] of Object.entries(src)) {
-    if (k === "$schema" || k === "additionalProperties") continue;
+    if (
+      k === "$schema" ||
+      k === "$id" ||
+      k === "$ref" ||
+      k === "definitions" ||
+      k === "$defs" ||
+      k === "additionalProperties" ||
+      k === "title"
+    ) {
+      continue;
+    }
+    if (k === "exclusiveMinimum") {
+      if (typeof v === "number" && out.minimum === undefined) {
+        out.minimum = v;
+      }
+      continue;
+    }
+    if (k === "exclusiveMaximum") {
+      if (typeof v === "number" && out.maximum === undefined) {
+        out.maximum = v;
+      }
+      continue;
+    }
     if (k === "properties" && v && typeof v === "object" && !Array.isArray(v)) {
       const cleanProps: Record<string, unknown> = {};
       for (const [pk, pv] of Object.entries(v as Record<string, unknown>)) {
@@ -124,9 +146,65 @@ function cleanJsonSchemaNode(node: unknown): Record<string, unknown> {
     } else if (k === "items" && v && typeof v === "object") {
       out.items = cleanJsonSchemaNode(v);
     } else if ((k === "anyOf" || k === "oneOf") && Array.isArray(v)) {
-      out[k] = v.map((item) => cleanJsonSchemaNode(item));
+      const nonNull = v.filter((x) => x && typeof x === "object" && (x as any).type !== "null");
+      if (nonNull.length === 1) {
+        const merged = cleanJsonSchemaNode(nonNull[0]);
+        Object.assign(out, merged);
+        out.nullable = true;
+      } else {
+        out[k] = v.map((item) => cleanJsonSchemaNode(item));
+      }
     } else {
       out[k] = v;
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Strict sanitizer for Google Gemini API Schema objects.
+ * Gemini's protobuf Schema rejects draft-2020 keywords like exclusiveMinimum, minLength, etc.
+ */
+export function sanitizeGeminiSchema(node: unknown): Record<string, unknown> {
+  if (!node || typeof node !== "object" || Array.isArray(node)) {
+    return { type: "object", properties: {} };
+  }
+  const src = node as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+
+  if (src.type) out.type = String(src.type).toLowerCase();
+  if (src.description) out.description = String(src.description);
+  if (src.format) out.format = String(src.format);
+  if (src.nullable !== undefined) out.nullable = Boolean(src.nullable);
+  if (Array.isArray(src.enum)) out.enum = src.enum.map(String);
+
+  if (src.properties && typeof src.properties === "object" && !Array.isArray(src.properties)) {
+    const cleanProps: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(src.properties as Record<string, unknown>)) {
+      cleanProps[k] = sanitizeGeminiSchema(v);
+    }
+    out.properties = cleanProps;
+  }
+
+  if (Array.isArray(src.required)) {
+    const validKeys = out.properties ? Object.keys(out.properties) : [];
+    out.required = src.required.filter(
+      (r) => typeof r === "string" && (validKeys.length === 0 || validKeys.includes(r))
+    );
+  }
+
+  if (src.items && typeof src.items === "object") {
+    out.items = sanitizeGeminiSchema(src.items);
+  }
+
+  if (Array.isArray(src.anyOf) || Array.isArray(src.oneOf)) {
+    const arr = (src.anyOf || src.oneOf) as any[];
+    const nonNull = arr.filter((x) => x && typeof x === "object" && (x as any).type !== "null");
+    if (nonNull.length === 1) {
+      const merged = sanitizeGeminiSchema(nonNull[0]);
+      Object.assign(out, merged);
+      out.nullable = true;
     }
   }
 

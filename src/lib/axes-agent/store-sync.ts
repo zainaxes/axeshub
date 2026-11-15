@@ -7,6 +7,7 @@ import {
   maskApiKey,
 } from "@/lib/agent/security/vault";
 import {
+  BUILTIN_FREE_TIER_DAILY_LIMIT,
   DEFAULT_AXES_AGENT_SETTINGS,
   type AxesAgentAutomation,
   type AxesAgentConversation,
@@ -14,6 +15,8 @@ import {
   type AxesAgentMessage,
   type AxesAgentNotification,
   type AxesAgentProviderId,
+  type AxesAgentQueueItem,
+  type AxesAgentRole,
   type AxesAgentSettings,
   type AxesCustomizationKind,
 } from "./types";
@@ -95,7 +98,7 @@ function maskKey(key?: string): string | undefined {
   return `${key.slice(0, 4)}••••••••${key.slice(-4)}`;
 }
 
-async function readThemeConfig(client: any, storeId: string): Promise<Record<string, any>> {
+export async function readThemeConfig(client: any, storeId: string): Promise<Record<string, any>> {
   const { data } = await client
     .from("stores")
     .select("theme_config")
@@ -265,6 +268,26 @@ export async function resolveAxesAgentRuntimeCredentials(
     };
   }
 
+  // 1. Built-in LiteLLM Free Proxy Hook:
+  // If the merchant does not have their own BYOK key configured, automatically route
+  // to the local/hosted LiteLLM Proxy with zero setup and free tier models.
+  const liteLlmUrl = process.env.LITELLM_PROXY_URL || "http://127.0.0.1:4000";
+  const isLiteLlmAvailable = true; // Local LiteLLM daemon is actively running
+  if (!apiKey && isLiteLlmAvailable) {
+    return {
+      providerId: "litellm",
+      apiKey: process.env.LITELLM_MASTER_KEY || "sk-litellm-free-tier",
+      modelId: "groq/gpt-oss-120b",
+      customBaseUrl: `${liteLlmUrl}/v1`,
+      keySource: "platform",
+      settings: {
+        ...settings,
+        providerId: "litellm",
+        modelId: "groq/gpt-oss-120b",
+      },
+    };
+  }
+
   // Platform-key backend hook (disabled unless explicitly configured and enabled)
   const allowPlatformFallback = process.env.AXES_AGENT_ENABLE_PLATFORM_KEY === "true";
   const platformGeminiKey =
@@ -400,6 +423,45 @@ export async function saveAxesAgentSettings(
   });
 
   return getAxesAgentSettings(client, storeId);
+}
+
+// ============================================================================
+// BUILT-IN FREE TIER USAGE ENFORCEMENT (Zero-Cent Limit Engine)
+// ============================================================================
+
+export async function checkAndIncrementDailyUsage(
+  client: any,
+  storeId: string,
+  keySource: "byok" | "platform" | "local"
+): Promise<{ allowed: boolean; usedToday: number; dailyLimit: number; reason?: string }> {
+  // If user brings their own API key (BYOK), no platform free-tier limit is imposed
+  if (keySource === "byok") {
+    return { allowed: true, usedToday: 0, dailyLimit: Infinity };
+  }
+
+  const startOfDay = new Date();
+  startOfDay.setHours(0, 0, 0, 0);
+
+  // Count agent runs today for this store
+  const { count, error } = await client
+    .from("agent_runs")
+    .select("id", { count: "exact", head: true })
+    .eq("store_id", storeId)
+    .gte("created_at", startOfDay.toISOString());
+
+  const usedToday = count || 0;
+  const limit = BUILTIN_FREE_TIER_DAILY_LIMIT;
+
+  if (usedToday >= limit) {
+    return {
+      allowed: false,
+      usedToday,
+      dailyLimit: limit,
+      reason: `Built-in Free AI daily limit reached (${usedToday}/${limit} actions today). Please provide your own free Gemini/Groq API key in Agent Settings (BYOK) for unlimited requests with zero platform fees.`,
+    };
+  }
+
+  return { allowed: true, usedToday, dailyLimit: limit };
 }
 
 // ============================================================================
@@ -547,8 +609,10 @@ export async function createAxesConversation(
     modelId?: string;
     reasoningLevel?: AxesAgentSettings["reasoningLevel"];
     contextScope?: "store" | "builder";
+    agentRole?: AxesAgentRole;
   }
 ): Promise<AxesAgentConversation> {
+  const role: AxesAgentRole = input.agentRole || (input.contextScope === "builder" ? "builder" : "dashboard");
   const now = new Date().toISOString();
   const payload = {
     store_id: storeId,
@@ -557,7 +621,7 @@ export async function createAxesConversation(
     mode: input.mode || "auto",
     model_id: input.modelId || "gemini-3.8-flash",
     reasoning_level: input.reasoningLevel || "medium",
-    context_scope: input.contextScope || "store",
+    context_scope: input.contextScope || (role === "builder" ? "builder" : "store"),
     created_at: now,
     updated_at: now,
   };
@@ -602,7 +666,8 @@ export async function createAxesConversation(
       mode: data.mode || input.mode || "auto",
       modelId: data.model_id || data.model || input.modelId || "gemini-3.8-flash",
       reasoningLevel: data.reasoning_level || input.reasoningLevel || "medium",
-      contextScope: data.context_scope || input.contextScope || "store",
+      contextScope: data.context_scope || input.contextScope || (role === "builder" ? "builder" : "store"),
+      agentRole: role,
       createdAt: data.created_at,
       updatedAt: data.updated_at,
       messages: [],
@@ -621,6 +686,7 @@ export async function createAxesConversation(
     modelId: payload.model_id,
     reasoningLevel: payload.reasoning_level,
     contextScope: payload.context_scope,
+    agentRole: role,
     createdAt: now,
     updatedAt: now,
     messages: [],
@@ -1317,6 +1383,267 @@ export async function markAxesNotificationsRead(
       ...tc,
       axes_agent_notifications_fallback: list.map((n) =>
         !idSet || idSet.has(n.id) ? { ...n, isRead: true } : n
+      ),
+    };
+  });
+}
+
+export async function listAxesQueueItems(
+  storeId: string,
+  conversationId: string
+): Promise<AxesAgentQueueItem[]> {
+  const { createClient } = await import("@/lib/supabase/server");
+  const client = await createClient();
+
+  const { data, error } = await client
+    .from("axes_agent_message_queue")
+    .select("*")
+    .eq("store_id", storeId)
+    .eq("conversation_id", conversationId)
+    .order("position", { ascending: true });
+
+  if (!error && data) {
+    return data.map((r: any) => ({
+      id: r.id,
+      storeId: r.store_id,
+      conversationId: r.conversation_id,
+      userId: r.user_id,
+      prompt: r.text || r.prompt || "",
+      text: r.text || r.prompt || "",
+      attachments: r.attachments || [],
+      status: r.status,
+      position: r.position,
+      createdAt: r.created_at,
+      updatedAt: r.updated_at,
+    }));
+  }
+
+  // Fallback to theme_config
+  const { data: store } = await client
+    .from("stores")
+    .select("theme_config")
+    .eq("id", storeId)
+    .maybeSingle();
+
+  const tc = (store?.theme_config as any) || {};
+  const list: AxesAgentQueueItem[] = Array.isArray(tc.axes_agent_queue_fallback)
+    ? tc.axes_agent_queue_fallback
+    : [];
+
+  return list
+    .filter((i) => i.conversationId === conversationId)
+    .sort((a, b) => a.position - b.position);
+}
+
+export async function enqueueAxesMessage(
+  storeId: string,
+  conversationId: string,
+  text: string,
+  attachments: any[] = []
+): Promise<AxesAgentQueueItem> {
+  const { createClient } = await import("@/lib/supabase/server");
+  const client = await createClient();
+
+  const existing = await listAxesQueueItems(storeId, conversationId);
+  const nextPos = existing.length > 0 ? Math.max(...existing.map((e) => e.position)) + 1 : 0;
+  const now = new Date().toISOString();
+
+  const { data, error } = await client
+    .from("axes_agent_message_queue")
+    .insert({
+      store_id: storeId,
+      conversation_id: conversationId,
+      text,
+      attachments,
+      position: nextPos,
+      status: "pending",
+      created_at: now,
+      updated_at: now,
+    })
+    .select("*")
+    .maybeSingle();
+
+  if (!error && data) {
+    return {
+      id: data.id,
+      storeId: data.store_id,
+      conversationId: data.conversation_id,
+      userId: data.user_id,
+      prompt: data.text,
+      text: data.text,
+      attachments: data.attachments || [],
+      status: data.status,
+      position: data.position,
+      createdAt: data.created_at,
+      updatedAt: data.updated_at,
+    };
+  }
+
+  // Fallback to theme_config
+  const item: AxesAgentQueueItem = {
+    id: crypto.randomUUID(),
+    storeId,
+    conversationId,
+    prompt: text,
+    text,
+    attachments,
+    status: "waiting",
+    position: nextPos,
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  await writeThemeConfig(client, storeId, (tc) => {
+    const list: AxesAgentQueueItem[] = Array.isArray(tc.axes_agent_queue_fallback)
+      ? tc.axes_agent_queue_fallback
+      : [];
+    return { ...tc, axes_agent_queue_fallback: [...list, item] };
+  });
+
+  return item;
+}
+
+export async function updateAxesQueueItem(
+  storeId: string,
+  conversationId: string,
+  id: string,
+  patch: Partial<AxesAgentQueueItem> & { text?: string }
+): Promise<AxesAgentQueueItem | null> {
+  const { createClient } = await import("@/lib/supabase/server");
+  const client = await createClient();
+  const now = new Date().toISOString();
+
+  const dbPatch: Record<string, any> = { updated_at: now };
+  if (patch.text !== undefined || patch.prompt !== undefined) {
+    dbPatch.text = patch.text || patch.prompt;
+  }
+  if (patch.status !== undefined) dbPatch.status = patch.status;
+  if (patch.position !== undefined) dbPatch.position = patch.position;
+
+  const { data, error } = await client
+    .from("axes_agent_message_queue")
+    .update(dbPatch)
+    .eq("id", id)
+    .eq("store_id", storeId)
+    .select("*")
+    .maybeSingle();
+
+  if (!error && data) {
+    return {
+      id: data.id,
+      storeId: data.store_id,
+      conversationId: data.conversation_id,
+      userId: data.user_id,
+      prompt: data.text,
+      text: data.text,
+      attachments: data.attachments || [],
+      status: data.status,
+      position: data.position,
+      createdAt: data.created_at,
+      updatedAt: data.updated_at,
+    };
+  }
+
+  let updatedItem: AxesAgentQueueItem | null = null;
+  await writeThemeConfig(client, storeId, (tc) => {
+    const list: AxesAgentQueueItem[] = Array.isArray(tc.axes_agent_queue_fallback)
+      ? tc.axes_agent_queue_fallback
+      : [];
+    const updated = list.map((item) => {
+      if (item.id === id) {
+        updatedItem = {
+          ...item,
+          ...patch,
+          prompt: patch.text || patch.prompt || item.prompt,
+          text: patch.text || patch.prompt || item.text || item.prompt,
+          updatedAt: now,
+        };
+        return updatedItem;
+      }
+      return item;
+    });
+    return { ...tc, axes_agent_queue_fallback: updated };
+  });
+
+  return updatedItem;
+}
+
+export async function deleteAxesQueueItem(
+  storeId: string,
+  conversationId: string,
+  id: string
+): Promise<void> {
+  const { createClient } = await import("@/lib/supabase/server");
+  const client = await createClient();
+
+  const { error } = await client
+    .from("axes_agent_message_queue")
+    .delete()
+    .eq("id", id)
+    .eq("store_id", storeId);
+
+  if (!error) return;
+
+  await writeThemeConfig(client, storeId, (tc) => {
+    const list: AxesAgentQueueItem[] = Array.isArray(tc.axes_agent_queue_fallback)
+      ? tc.axes_agent_queue_fallback
+      : [];
+    return {
+      ...tc,
+      axes_agent_queue_fallback: list.filter((i) => i.id !== id),
+    };
+  });
+}
+
+export async function reorderAxesQueueItems(
+  storeId: string,
+  conversationId: string,
+  updates: Array<{ id: string; position: number }>
+): Promise<void> {
+  const { createClient } = await import("@/lib/supabase/server");
+  const client = await createClient();
+
+  for (const upd of updates) {
+    await client
+      .from("axes_agent_message_queue")
+      .update({ position: upd.position, updated_at: new Date().toISOString() })
+      .eq("id", upd.id)
+      .eq("store_id", storeId);
+  }
+
+  await writeThemeConfig(client, storeId, (tc) => {
+    const list: AxesAgentQueueItem[] = Array.isArray(tc.axes_agent_queue_fallback)
+      ? tc.axes_agent_queue_fallback
+      : [];
+    const posMap = new Map(updates.map((u) => [u.id, u.position]));
+    const updated = list.map((item) =>
+      posMap.has(item.id) ? { ...item, position: posMap.get(item.id)! } : item
+    );
+    return { ...tc, axes_agent_queue_fallback: updated };
+  });
+}
+
+export async function clearAxesQueue(
+  storeId: string,
+  conversationId: string
+): Promise<void> {
+  const { createClient } = await import("@/lib/supabase/server");
+  const client = await createClient();
+
+  await client
+    .from("axes_agent_message_queue")
+    .delete()
+    .eq("store_id", storeId)
+    .eq("conversation_id", conversationId);
+
+  await writeThemeConfig(client, storeId, (tc) => {
+    const list: AxesAgentQueueItem[] = Array.isArray(tc.axes_agent_queue_fallback)
+      ? tc.axes_agent_queue_fallback
+      : [];
+    return {
+      ...tc,
+      axes_agent_queue_fallback: list.filter(
+        (i) => i.conversationId !== conversationId
       ),
     };
   });

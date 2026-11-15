@@ -77,4 +77,42 @@ export class PersistentTaskManager {
     const row = await this.repo.getRun(storeId, runId);
     return Boolean(row?.cancelRequested || row?.status === "cancelled");
   }
+
+  async requestPause(storeId: string, runId: string): Promise<AgentRunRecord | null> {
+    const run = await this.repo.getRun(storeId, runId);
+    if (!run) return null;
+
+    if (run.status === "completed" || run.status === "failed" || run.status === "cancelled") {
+      return run;
+    }
+
+    return this.repo.updateRun(storeId, runId, {
+      pauseRequested: true,
+      status: "pausing",
+    });
+  }
+
+  async isPauseRequested(storeId: string, runId: string): Promise<boolean> {
+    const row = await this.repo.getRun(storeId, runId);
+    return Boolean(row?.pauseRequested || row?.status === "pausing" || row?.status === "paused");
+  }
+
+  async markRunPaused(
+    storeId: string,
+    runId: string,
+    checkpoint?: Record<string, unknown>
+  ): Promise<AgentRunRecord | null> {
+    return this.repo.updateRun(storeId, runId, {
+      status: "paused",
+      pauseRequested: false,
+      ...(checkpoint ? { checkpoint: checkpoint as any } : {}),
+    });
+  }
+
+  async resumeRunExecution(storeId: string, runId: string): Promise<AgentRunRecord | null> {
+    return this.repo.updateRun(storeId, runId, {
+      status: "running",
+      pauseRequested: false,
+    });
+  }
 }

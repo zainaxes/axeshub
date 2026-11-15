@@ -1,6 +1,7 @@
 import { zedParser } from "@/lib/zed/parser";
 import { checkCommandPermissions } from "@/lib/zed/permissions";
 import { logZedMutation } from "@/lib/zed/audit";
+import { sanitizeGeminiSchema } from "@/lib/agent/providers/types";
 import {
   buildGeminiGenerationConfig,
   fetchGeminiWithResilience,
@@ -22,6 +23,7 @@ import type {
   AxesAgentMode,
   AxesAgentPendingApproval,
   AxesAgentProviderId,
+  AxesAgentRole,
   AxesAgentStep,
   AxesReasoningLevel,
 } from "./types";
@@ -52,6 +54,7 @@ export interface RunAxesAgentInput {
   ctx: ZedExecutionContext;
   prompt: string;
   history: Array<{ role: "user" | "assistant"; content: string }>;
+  agentRole?: AxesAgentRole;
   mode?: AxesAgentMode;
   modelId?: string;
   reasoningLevel?: AxesReasoningLevel;
@@ -83,6 +86,7 @@ export interface RunAxesAgentResult {
 function buildAgentSystemPrompt(params: {
   ctx: ZedExecutionContext;
   mode: AxesAgentMode;
+  agentRole: AxesAgentRole;
   reasoningLevel: AxesReasoningLevel;
   customizations: AxesAgentCustomization[];
   customSystemInstructions: string;
@@ -92,6 +96,7 @@ function buildAgentSystemPrompt(params: {
   const {
     ctx,
     mode,
+    agentRole,
     reasoningLevel,
     customizations,
     customSystemInstructions,
@@ -130,14 +135,24 @@ function buildAgentSystemPrompt(params: {
 - IMPORTANT BUILDER RULE: When the user asks to edit the selected element (button, icon, emoji, heading, color, font, text), insert a section, or redesign the page/store in the Page Builder, call \`builder_apply_canvas_edit\` (or \`builder_save_or_publish_page\` for additional pages) so the live visual canvas updates immediately!`
     : `\nCROSS-SCREEN BUILDER CAPABILITY: Even though the user is currently outside the Page Builder, you can still inspect, create, redesign, and publish single or multi-page storefronts (including 3D WebGL/Three.js stores) at any time using \`builder_save_or_publish_page\`, \`builder_list_pages\`, and \`builder_get_page\`.`;
 
-  return `You are **Axes Agent**, the flagship autonomous AI commerce architect and store operator for **${ctx.storeName}** (slug: \`${ctx.storeSlug}\`, storefront: \`/s/${ctx.storeSlug}\`).
+  const roleMandate =
+    agentRole === "builder"
+      ? `AGENT ROLE: **Builder Agent** (Storefront Architect & 3D Designer)
+MANDATE: You own visual storefront layout, 3D WebGL sections, pages, and theme components. Build high-converting, immersive pages.`
+      : `AGENT ROLE: **Dashboard Agent** (Operations & Store Operator)
+MANDATE: You own store management: products, inventory, orders, customer loyalty, marketing promotions, discounts, and analytics.
+STRICT RESTRICTION: You are strictly forbidden from creating or modifying storefront pages, HTML, CSS, themes, or page canvases.`;
+
+  return `You are **Axes Agent**, the flagship autonomous AI for **${ctx.storeName}** (slug: \`${ctx.storeSlug}\`, storefront: \`/s/${ctx.storeSlug}\`).
+
+${roleMandate}
 
 ${modeDirective}
 REASONING POWER: ${reasoningLevel.toUpperCase()}
 
 LIVE STORE SNAPSHOT:
 ${snapshotText}
-${builderSection}
+${agentRole === "builder" ? builderSection : ""}
 
 UNCONSTRAINED STOREFRONT & ENGINEERING MANDATES:
 1. **Zero Artificial Limits**: Never tell the user a design, 3D scene, animation, BOGO campaign, loyalty flow, or store capability isn't supported. Fulfill every requirement using live store tools and modern web capabilities.
@@ -424,7 +439,7 @@ async function callModelTurn(params: {
             functionDeclarations: tools.map((t) => ({
               name: t.fnName,
               description: t.description,
-              parameters: t.parameters,
+              parameters: sanitizeGeminiSchema(t.parameters),
             })),
           },
         ],
@@ -683,6 +698,9 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
     };
   }
 
+  const agentRole: AxesAgentRole =
+    input.agentRole || (builderContext?.inBuilder ? "builder" : "dashboard");
+
   // Gather quick live snapshot for instant accuracy
   const snapshotCmd = getAxesAgentCommandByToolName("store.overview_snapshot");
   let snapshotText = "Store connected.";
@@ -695,6 +713,28 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
   if (!creds.apiKey || creds.providerId === "local") {
     const parsed = zedParser.parse(prompt);
     if (parsed.status === "matched" && parsed.command) {
+      // Partitioning Guard for deterministic command matching
+      const isAllowed =
+        agentRole === "builder"
+          ? parsed.command.id.startsWith("builder.") ||
+            parsed.command.id.startsWith("storefront.") ||
+            parsed.command.id.startsWith("products.") ||
+            parsed.command.id.startsWith("categories.") ||
+            parsed.command.id === "store.overview_snapshot"
+          : !parsed.command.id.startsWith("builder.") && !parsed.command.id.startsWith("storefront.");
+
+      if (!isAllowed) {
+        return {
+          status: "error",
+          reply:
+            agentRole === "dashboard"
+              ? "The Dashboard Agent is strictly partitioned to store operations and cannot modify storefront pages or visual themes. Please switch to the Page Builder to modify storefront layouts."
+              : "The Builder Agent is partitioned to storefront design and cannot execute non-catalog backend commands.",
+          steps: [],
+          toolCalls: [],
+        };
+      }
+
       const needsConfirm =
         mode === "review" ||
         (parsed.command.riskLevel === "high" && creds.settings.requireHighRiskConfirmation);
@@ -784,8 +824,8 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
     };
   }
 
-  // Full BYOK Multimodal + Multi-Step Tool Loop
-  const allCommands = getAllAxesAgentCommands();
+  // Full BYOK Multimodal + Multi-Step Tool Loop (Partitioned by Agent Role)
+  const allCommands = getAllAxesAgentCommands(agentRole);
   const commandToolSchemas = toFunctionToolSchemas(allCommands);
 
   const mcpTools = customizations
@@ -806,12 +846,13 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
   const toolsForModel = [
     ...commandToolSchemas,
     ...mcpTools,
-    ...(builderContext?.inBuilder ? [BUILDER_CANVAS_EDIT_TOOL] : []),
+    ...(agentRole === "builder" && builderContext?.inBuilder ? [BUILDER_CANVAS_EDIT_TOOL] : []),
   ];
 
   const systemPrompt = buildAgentSystemPrompt({
     ctx,
     mode,
+    agentRole,
     reasoningLevel,
     customizations,
     customSystemInstructions: creds.settings.customSystemInstructions,
@@ -861,7 +902,7 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
 
       // Check mode permission gates before executing mutating tool calls
       const mutatingCalls = turn.toolCalls.filter((tc) => {
-        const cmd = getAxesAgentCommandByToolName(tc.name);
+        const cmd = getAxesAgentCommandByToolName(tc.name, agentRole);
         return isMutatingTool(tc.name, cmd);
       });
 
@@ -903,7 +944,7 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
                 : `Run ${mutatingCalls.length} planned actions`,
             summary: mutatingCalls.map((m) => m.name).join(", "),
             riskLevel: mutatingCalls.some(
-              (tc) => getAxesAgentCommandByToolName(tc.name)?.riskLevel === "high"
+              (tc) => getAxesAgentCommandByToolName(tc.name, agentRole)?.riskLevel === "high"
             )
               ? "high"
               : "medium",
@@ -950,7 +991,7 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
         if (exec.builderPatch) {
           mergedBuilderPatch = mergeBuilderPatch(mergedBuilderPatch, exec.builderPatch);
         }
-        if (exec.result.success && isMutatingTool(tc.name, getAxesAgentCommandByToolName(tc.name))) {
+        if (exec.result.success && isMutatingTool(tc.name, getAxesAgentCommandByToolName(tc.name, agentRole))) {
           catalogMutated = true;
         }
       }

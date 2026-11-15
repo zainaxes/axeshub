@@ -164,10 +164,10 @@ export function AxesAgentFloatingWidget({
           >
             <div className="flex items-center gap-2 text-xs font-semibold">
               <span className="w-2 h-2 rounded-full bg-[#87a987] animate-pulse" />
-              <span>Axes Agent</span>
+              <span>Dashboard Agent</span>
             </div>
             <p className="text-[11px] text-[#c1d3c1] mt-0.5">
-              {isRunning ? "Running in background..." : "Store & Builder Agent"}
+              {isRunning ? "Running in background..." : "Store Operations & Management"}
             </p>
           </div>
 
@@ -199,6 +199,7 @@ export function AxesAgentFloatingWidget({
           storeSlug={storeSlug}
           userName={userName}
           variant="overlay"
+          agentRole="dashboard"
           isMinimized={!isOpen}
           onMinimize={() => setIsOpen(false)}
           onRunningStateChange={setIsRunning}

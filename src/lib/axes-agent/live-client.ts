@@ -1,5 +1,7 @@
 "use client";
 
+import { sanitizeGeminiSchema } from "@/lib/agent/providers/types";
+
 export interface LiveToolDeclaration {
   name: string;
   description: string;
@@ -7,7 +9,8 @@ export interface LiveToolDeclaration {
 }
 
 export interface LiveSessionConfig {
-  ephemeralToken: string;
+  ephemeralToken?: string;
+  connectionKey?: string;
   model: string;
   voiceName: string;
   systemInstruction: string;
@@ -58,9 +61,13 @@ export class GeminiLiveVoiceClient {
       return;
     }
 
-    const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=${encodeURIComponent(
-      config.ephemeralToken
-    )}`;
+    const wsUrl = config.ephemeralToken
+      ? `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=${encodeURIComponent(
+          config.ephemeralToken
+        )}`
+      : `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(
+          config.connectionKey || ""
+        )}`;
 
     this.ws = new WebSocket(wsUrl);
 
@@ -69,7 +76,7 @@ export class GeminiLiveVoiceClient {
 
       const setupPayload = {
         setup: {
-          model: config.model || "models/gemini-2.5-flash-native-audio-preview-12-2025",
+          model: config.model || "models/gemini-2.0-flash-exp",
           generationConfig: {
             responseModalities: ["AUDIO"],
             speechConfig: {
@@ -85,7 +92,11 @@ export class GeminiLiveVoiceClient {
           },
           tools: [
             {
-              functionDeclarations: config.tools.slice(0, 40),
+              functionDeclarations: (config.tools || []).slice(0, 40).map((t) => ({
+                name: t.name,
+                description: t.description,
+                parameters: sanitizeGeminiSchema(t.parameters),
+              })),
             },
           ],
         },

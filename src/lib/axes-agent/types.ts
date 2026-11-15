@@ -3,18 +3,77 @@ export type AxesAgentProviderId =
   | "openai"
   | "anthropic"
   | "openrouter"
+  | "groq"
+  | "nvidia"
+  | "ollama"
+  | "openhands"
+  | "cerebras"
+  | "sambanova"
+  | "together"
+  | "mistral"
+  | "deepseek"
+  | "cohere"
+  | "perplexity"
+  | "litellm"
   | "custom"
   | "local";
 
 export type AxesAgentMode = "turbo" | "auto" | "review" | "default";
 
+export type AxesAgentRole = "dashboard" | "builder";
+
 export type AxesReasoningLevel = "low" | "medium" | "high";
+
+export type AxesAgentTaskState =
+  | "idle"
+  | "queued"
+  | "planning"
+  | "running"
+  | "streaming"
+  | "waiting_approval"
+  | "pausing"
+  | "paused"
+  | "resuming"
+  | "stopping"
+  | "completed"
+  | "failed"
+  | "cancelled";
 
 export type AxesNotificationDisplay =
   | "popup_and_badge"
   | "badge_only"
   | "popup_only"
   | "off";
+
+/** Built-in Free Tier limits per store (Zero cost via LiteLLM / Free provider pools) */
+export const BUILTIN_FREE_TIER_DAILY_LIMIT = 50; // 50 actions/day per store free
+
+export interface AxesAgentUsageSummary {
+  usedToday: number;
+  dailyLimit: number;
+  remainingToday: number;
+  hasBYOK: boolean;
+}
+
+export interface AxesAgentQueueReorderItem {
+  id: string;
+  position: number;
+}
+
+export interface AxesAgentQueueItem {
+  id: string;
+  storeId: string;
+  conversationId: string;
+  userId?: string;
+  prompt: string;
+  text?: string;
+  attachments?: AxesAgentAttachment[];
+  status: "waiting" | "executing" | "completed" | "failed" | "cancelled";
+  position: number;
+  errorMessage?: string;
+  createdAt: string;
+  updatedAt: string;
+}
 
 export interface AxesAgentSettings {
   /** Primary execution engine: BYOK active by default; platform key hook supported on backend */
@@ -43,6 +102,7 @@ export interface AxesAgentAttachment {
   mimeType: string;
   size: number;
   dataUrl?: string;
+  url?: string;
   textPreview?: string;
 }
 
@@ -53,6 +113,8 @@ export interface AxesAgentStep {
   status: "pending" | "running" | "done" | "waiting_approval" | "error";
   toolName?: string;
   durationMs?: number;
+  args?: Record<string, unknown>;
+  command?: string;
 }
 
 export interface AxesAgentPendingApproval {
@@ -79,7 +141,7 @@ export interface AxesAgentMessage {
     ok: boolean;
   }>;
   pendingApproval?: AxesAgentPendingApproval | null;
-  status: "pending" | "running" | "waiting_approval" | "done" | "error";
+  status: "pending" | "running" | "waiting_approval" | "done" | "error" | "paused" | "cancelled" | AxesAgentTaskState;
   createdAt: string;
 }
 
@@ -91,6 +153,11 @@ export interface AxesAgentConversation {
   modelId: string;
   reasoningLevel: AxesReasoningLevel;
   contextScope: "store" | "builder";
+  agentRole?: AxesAgentRole;
+  isArchived?: boolean;
+  hasActiveTask?: boolean;
+  activeRunId?: string;
+  activeRunStatus?: AxesAgentTaskState;
   createdAt: string;
   updatedAt: string;
   messages?: AxesAgentMessage[];
