@@ -19,6 +19,7 @@ import {
   Zap,
   ChevronDown,
   Laptop,
+  Globe,
 } from "lucide-react";
 
 interface SettingsNavHeaderProps {
@@ -41,6 +42,11 @@ export function SettingsNavHeader({
       href: "/dashboard/settings",
       icon: <Sliders className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
       exact: true,
+    },
+    {
+      label: "Domains & Live",
+      href: "/dashboard/settings/domains",
+      icon: <Globe className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
       label: "Checkout",

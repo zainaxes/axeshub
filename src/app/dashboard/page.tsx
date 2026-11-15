@@ -3,6 +3,7 @@ import { LOW_STOCK_THRESHOLD, CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import { StockBadge } from "@/components/stock-badge";
 import { redirect } from "next/navigation";
+import { DashboardLiveButton } from "@/components/dashboard/DashboardLiveButton";
 import {
   Terminal,
   ArrowRight,
@@ -158,12 +159,12 @@ export default async function DashboardPage() {
       icon: CreditCard,
     },
     {
-      title: "Launch and verify live storefront",
-      desc: "Place a test order to verify checkout and dispatch.",
-      href: ctx.storeSlug ? `/s/${ctx.storeSlug}` : "/dashboard",
-      completed: totalOrders > 0,
+      title: "Launch and verify live storefront worldwide",
+      desc: "Connect your custom domain or publish on free .zainaxes.com to go live worldwide.",
+      href: "/dashboard/settings/domains",
+      completed: Boolean(tc.is_published),
       icon: Globe,
-      external: true,
+      external: false,
     },
   ];
 
@@ -191,15 +192,17 @@ export default async function DashboardPage() {
         </div>
         <div className="flex items-center gap-2">
           {ctx.storeSlug && (
-            <a
-              href={`/s/${ctx.storeSlug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#d6d1dc] border border-black/15 hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] transition-colors"
-            >
-              <span>View live store</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#3d3745] stroke-[1.5]" />
-            </a>
+            <DashboardLiveButton
+              storeSlug={ctx.storeSlug}
+              isPublished={Boolean(tc.is_published)}
+              liveUrl={
+                tc.custom_domain
+                  ? `https://${tc.custom_domain}`
+                  : tc.subdomain
+                  ? `https://${tc.subdomain}`
+                  : `https://${ctx.storeSlug}.zainaxes.com`
+              }
+            />
           )}
           <Link
             href="/dashboard/products/new"

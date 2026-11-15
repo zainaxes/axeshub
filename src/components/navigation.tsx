@@ -8,6 +8,7 @@ import { OrderSoundAlert } from "@/components/order-sound-alert";
 import { LogoutButton } from "@/components/logout-button";
 import { GlobalCommandPalette } from "@/components/global-command-palette";
 import { AxesAgentTopNotifications } from "@/components/axes-agent/AxesAgentTopNotifications";
+import { PublishStoreModal } from "@/components/storefront/PublishStoreModal";
 import {
   Home,
   ShoppingBag,
@@ -67,6 +68,38 @@ export function DashboardTopBar({
   isManagingStore = false,
 }: NavigationProps) {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
+  const [liveDomainInfo, setLiveDomainInfo] = useState<{
+    isPublished: boolean;
+    liveUrl: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!storeSlug) return;
+    let isMounted = true;
+    fetch("/api/admin/domains")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.store && isMounted) {
+          setLiveDomainInfo({
+            isPublished: Boolean(data.store.isPublished),
+            liveUrl: data.store.liveUrl || `https://${data.store.slug}.zainaxes.com`,
+          });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, [storeSlug]);
+
+  const handleLiveStoreClick = (e: React.MouseEvent) => {
+    // If not yet published or domain unverified, open the Publish Setup Modal first!
+    if (!liveDomainInfo?.isPublished) {
+      e.preventDefault();
+      setIsPublishModalOpen(true);
+    }
+  };
 
   useEffect(() => {
     function handleShortcut(e: KeyboardEvent) {
@@ -118,14 +151,17 @@ export function DashboardTopBar({
         <div className="justify-self-end flex items-center gap-2">
           {storeSlug && (
             <a
-              href={`/s/${storeSlug}`}
+              href={liveDomainInfo?.liveUrl || `/s/${storeSlug}`}
+              onClick={handleLiveStoreClick}
               target="_blank"
               rel="noopener noreferrer"
-              title="Visit live store"
+              title={liveDomainInfo?.isPublished ? "Visit live store" : "Setup & publish live store"}
               className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#d6d1dc] hover:bg-[#c1d3c1] border border-black/15 hover:border-[#87a987] text-[#000000] text-xs font-medium transition-colors"
             >
               <Eye className="w-3.5 h-3.5 text-[#1e3f20] stroke-[1.5]" />
-              <span className="hidden sm:inline">Visit live store</span>
+              <span className="hidden sm:inline">
+                {liveDomainInfo?.isPublished ? "Visit live store" : "Publish store live"}
+              </span>
               <ExternalLink className="w-3 h-3 text-[#3d3745] stroke-[1.5]" />
             </a>
           )}
@@ -133,6 +169,16 @@ export function DashboardTopBar({
           <AxesAgentTopNotifications />
         </div>
       </header>
+
+      <PublishStoreModal
+        isOpen={isPublishModalOpen}
+        onClose={() => setIsPublishModalOpen(false)}
+        storeSlug={storeSlug}
+        onPublished={(newUrl) => {
+          setLiveDomainInfo({ isPublished: true, liveUrl: newUrl });
+          window.open(newUrl, "_blank");
+        }}
+      />
 
       <GlobalCommandPalette
         isOpen={isCommandPaletteOpen}
