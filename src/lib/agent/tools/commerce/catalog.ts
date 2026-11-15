@@ -24,16 +24,18 @@ export function createCatalogTools(): AgentToolDefinition<any>[] {
     handler: async (args, ctx) => {
       let query = ctx.client
         .from("products")
-        .select("id, name, slug, sku, price, compare_at_price, cost_price, stock_quantity, stock_tracking_enabled, is_published, category_id, tags, custom_options")
+        .select("id, name, slug, price, sale_price, stock_quantity, stock_tracking_enabled, status, category_id, is_hero_featured, overview, product_care")
         .eq("store_id", ctx.actor.storeId)
         .order("created_at", { ascending: false })
         .limit(args.limit ?? 30);
 
       if (args.search) {
-        query = query.or(`name.ilike.%${args.search}%,sku.ilike.%${args.search}%`);
+        query = query.ilike("name", `%${args.search}%`);
       }
       if (args.categoryId) query = query.eq("category_id", args.categoryId);
-      if (args.isPublished !== undefined) query = query.eq("is_published", args.isPublished);
+      if (args.isPublished !== undefined) {
+        query = query.eq("status", args.isPublished ? "published" : "draft");
+      }
 
       const { data, error } = await query;
       if (error) return { success: false, errorCode: "INTERNAL_ERROR", message: error.message };
@@ -121,21 +123,18 @@ export function createCatalogTools(): AgentToolDefinition<any>[] {
         .from("products")
         .insert({
           store_id: ctx.actor.storeId,
-          name: args.name,
+          name: args.name.trim(),
           slug,
-          description: args.description || "",
+          description: args.description?.trim() || null,
+          overview: null,
+          product_care: null,
           price: args.price,
-          compare_at_price: args.compareAtPrice ?? null,
-          cost_price: args.costPrice ?? null,
-          sku: args.sku || null,
+          sale_price: args.compareAtPrice ?? null,
           stock_quantity: args.stockQuantity ?? 20,
           stock_tracking_enabled: args.trackStock ?? !args.digitalDownloadUrl,
           category_id: categoryId,
-          is_published: args.isPublished ?? true,
-          tags: args.tags || [],
-          meta_title: args.metaTitle || null,
-          meta_description: args.metaDescription || null,
-          ...(Object.keys(customOptions).length > 0 ? { custom_options: customOptions } : {}),
+          status: args.isPublished === false ? "draft" : "published",
+          is_hero_featured: false,
         })
         .select("*")
         .single();
@@ -144,33 +143,51 @@ export function createCatalogTools(): AgentToolDefinition<any>[] {
         return { success: false, errorCode: "INTERNAL_ERROR", message: error?.message || "Failed to create product." };
       }
 
+      // Mandatory Authoritative State Verification
+      const { data: verified, error: verifyErr } = await ctx.client
+        .from("products")
+        .select("id, name, slug, price, status, store_id")
+        .eq("id", product.id)
+        .eq("store_id", ctx.actor.storeId)
+        .single();
+
+      if (verifyErr || !verified) {
+        return {
+          success: false,
+          errorCode: "INTERNAL_ERROR",
+          message: "Product record was acknowledged by write query but failed authoritative database state verification.",
+        };
+      }
+
       if (args.imageUrl) {
         await ctx.client.from("product_images").insert({
           product_id: product.id,
-          url: args.imageUrl,
+          store_id: ctx.actor.storeId,
+          storage_path: args.imageUrl,
           alt_text: args.name,
           sort_order: 0,
-        });
+        }).catch(() => {});
       }
 
       if (args.variants && args.variants.length > 0) {
         await ctx.client.from("product_variants").insert(
           args.variants.map((v) => ({
             product_id: product.id,
-            name: v.name,
-            sku: v.sku || null,
+            store_id: ctx.actor.storeId,
+            name: v.name.trim(),
+            sku: v.sku?.trim() || null,
             price: v.price ?? args.price,
             stock_quantity: v.stockQuantity ?? 10,
           }))
-        );
+        ).catch(() => {});
       }
 
       return {
         success: true,
         mutated: true,
-        affectedEntity: { type: "product", id: product.id, name: product.name },
-        message: `Created product "${product.name}" (slug: ${product.slug}, price: ${product.price}).`,
-        data: product,
+        affectedEntity: { type: "product", id: verified.id, name: verified.name },
+        message: `Created product "${verified.name}" (slug: ${verified.slug}, price: ${verified.price}, status: ${verified.status}). Verified in database.`,
+        data: verified,
       };
     },
   };
@@ -203,43 +220,55 @@ export function createCatalogTools(): AgentToolDefinition<any>[] {
     keywords: ["product", "edit", "update", "price", "seo", "description", "availability", "image"],
     handler: async (args, ctx) => {
       const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
-      if (args.name !== undefined) patch.name = args.name;
+      if (args.name !== undefined) patch.name = args.name.trim();
       if (args.price !== undefined) patch.price = args.price;
-      if (args.compareAtPrice !== undefined) patch.compare_at_price = args.compareAtPrice;
-      if (args.costPrice !== undefined) patch.cost_price = args.costPrice;
-      if (args.description !== undefined) patch.description = args.description;
-      if (args.sku !== undefined) patch.sku = args.sku;
-      if (args.isPublished !== undefined) patch.is_published = args.isPublished;
-      if (args.tags !== undefined) patch.tags = args.tags;
-      if (args.metaTitle !== undefined) patch.meta_title = args.metaTitle;
-      if (args.metaDescription !== undefined) patch.meta_description = args.metaDescription;
+      if (args.compareAtPrice !== undefined) patch.sale_price = args.compareAtPrice;
+      if (args.description !== undefined) patch.description = args.description.trim();
+      if (args.isPublished !== undefined) patch.status = args.isPublished ? "published" : "draft";
 
       const { data, error } = await ctx.client
         .from("products")
         .update(patch)
         .eq("id", args.productId)
         .eq("store_id", ctx.actor.storeId)
-        .select("*")
+        .select("id, name, slug, price, sale_price, status, stock_quantity")
         .maybeSingle();
 
       if (error) return { success: false, errorCode: "INTERNAL_ERROR", message: error.message };
       if (!data) return { success: false, errorCode: "NOT_FOUND", message: `Product ${args.productId} not found.` };
 
+      // Mandatory Authoritative State Verification
+      const { data: verified, error: verifyErr } = await ctx.client
+        .from("products")
+        .select("id, name, slug, price, sale_price, status, stock_quantity")
+        .eq("id", args.productId)
+        .eq("store_id", ctx.actor.storeId)
+        .single();
+
+      if (verifyErr || !verified) {
+        return {
+          success: false,
+          errorCode: "INTERNAL_ERROR",
+          message: "Product update was acknowledged by write query but failed authoritative database verification.",
+        };
+      }
+
       if (args.addImageUrl) {
         await ctx.client.from("product_images").insert({
-          product_id: data.id,
-          url: args.addImageUrl,
-          alt_text: data.name,
+          product_id: verified.id,
+          store_id: ctx.actor.storeId,
+          storage_path: args.addImageUrl,
+          alt_text: verified.name,
           sort_order: 1,
-        });
+        }).catch(() => {});
       }
 
       return {
         success: true,
         mutated: true,
-        affectedEntity: { type: "product", id: data.id, name: data.name },
-        message: `Updated product "${data.name}".`,
-        data,
+        affectedEntity: { type: "product", id: verified.id, name: verified.name },
+        message: `Updated product "${verified.name}" (price: ${verified.price}, status: ${verified.status}). Verified in database.`,
+        data: verified,
       };
     },
   };

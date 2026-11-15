@@ -641,6 +641,7 @@ export class AgentOrchestrator {
             toolCallId: tc.id,
             toolName: tc.fnName,
             toolArgs: tc.args,
+            thoughtSignature: tc.thoughtSignature,
           });
         }
         checkpoint.messages.push({
@@ -884,13 +885,23 @@ export class AgentOrchestrator {
         executedAt: new Date().toISOString(),
       });
 
+      // Cline/Roo-Code style Self-Healing Error Reflection:
+      // When a tool fails, synthesize an actionable diagnostic reflection hint
+      // so the LLM immediately fixes its arguments or tries the right tool on the next turn.
+      let messageContent = item.result.message;
+      if (!item.result.success) {
+        const failureReason = item.result.errorCode || "EXECUTION_FAILURE";
+        messageContent = `[TOOL ERROR - ${failureReason} in "${item.call.toolName}"]: ${item.result.message}\n` +
+          `DIAGNOSTIC ADVICE: Please review the tool parameters, verify that IDs exist, check permissions/active screen context, and self-correct on this next turn.`;
+      }
+
       resultParts.push({
         type: "tool_result",
         toolCallId: item.call.id,
         toolName: item.call.fnName,
         toolResult: {
           success: item.result.success,
-          message: item.result.message,
+          message: messageContent,
           data: item.result.data,
           errorCode: item.result.errorCode,
         },
