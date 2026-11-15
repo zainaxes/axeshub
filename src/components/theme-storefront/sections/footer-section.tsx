@@ -64,8 +64,8 @@ export function FooterSection({
                 </Link>
               </li>
               <li>
-                <Link href={`/s/${storeSlug}#catalog`} className="hover:text-[#efe9de] transition-colors">
-                  All products
+                <Link href={`/s/${storeSlug}/shop`} className="hover:text-[#efe9de] transition-colors">
+                  Shop all products
                 </Link>
               </li>
               <li>

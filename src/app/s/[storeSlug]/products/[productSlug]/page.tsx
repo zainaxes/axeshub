@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
 import { loadStoreCommerceContext } from "@/lib/theme-engine/bindings";
-import { VfsEngine } from "@/lib/theme-engine/vfs-engine";
+import { APPIFY_TEMPLATES } from "@/lib/theme-engine/themes";
 import { StorefrontTemplate } from "@/components/theme-storefront/storefront-template";
 import { resolvePublicImageUrl } from "@/lib/storage";
 
@@ -70,9 +70,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  // 2. Load theme from VFS first, with fallback to legacy storage & targeted commerce
-  const [vfsAST, { doc: themeDoc }, commerce] = await Promise.all([
-    VfsEngine.getTemplateAST(supabase, store.id, store.id, "product"),
+  // 2. Load theme document and targeted commerce context
+  const [{ doc: themeDoc }, commerce] = await Promise.all([
     getStoreThemeDocument(store.id, supabase),
     loadStoreCommerceContext(store.id, supabase, { activeProductSlug: productSlug }),
   ]);
@@ -86,46 +85,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  // 4. Resolve product template from VFS AST or theme document
-  let productTemplate: any = null;
-
-  if (vfsAST && vfsAST.sections && vfsAST.order && vfsAST.order.length > 0) {
-    const rawSections = vfsAST.sections;
-    const sections = vfsAST.order.map((secId) => {
-      const sec = rawSections[secId];
-      if (!sec) return null;
-      const rawBlocks = sec.blocks || {};
-      const blockOrder = Array.isArray(sec.block_order) ? sec.block_order : Object.keys(rawBlocks);
-      const blocks = blockOrder.map((bId) => {
-        const blk = Array.isArray(rawBlocks) ? rawBlocks.find((b: any) => b.id === bId) : (rawBlocks as any)[bId];
-        return {
-          id: bId,
-          type: blk?.type || "block",
-          settings: blk?.settings || {},
-          disabled: Boolean(blk?.disabled),
-        };
-      }).filter(Boolean);
-
-      return {
-        id: secId,
-        type: sec.type,
-        settings: sec.settings || {},
-        blocks,
-        disabled: Boolean(sec.disabled),
-      };
-    }).filter(Boolean);
-
-    productTemplate = {
-      id: "product",
-      name: vfsAST.name || "Product",
-      type: "product",
-      sections,
-    };
-  } else {
-    productTemplate = 
-      themeDoc.published.templates["product"] ||
-      themeDoc.published.templates["home"];
-  }
+  // 4. Resolve product template with resilient Appify fallback
+  const productTemplate =
+    themeDoc?.published?.templates?.["product"] ||
+    APPIFY_TEMPLATES.product;
 
   return (
     <StorefrontTemplate
@@ -137,4 +100,3 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     />
   );
 }
-

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getStoreThemeDocument } from "@/lib/theme-engine/storage";
 import { loadStoreCommerceContext } from "@/lib/theme-engine/bindings";
+import { APPIFY_TEMPLATES } from "@/lib/theme-engine/themes";
 import { StorefrontTemplate } from "@/components/theme-storefront/storefront-template";
 
 export const dynamic = "force-dynamic";
@@ -24,8 +25,8 @@ export async function generateMetadata({ params }: ShopPageProps): Promise<Metad
   if (!store) return { title: "Shop Not Found | Axes Hub" };
 
   return {
-    title: `Shop Departments & Collections — ${store.name || "Store"}`,
-    description: `Browse curated departments and capsule collections at ${store.name || "Store"}.`,
+    title: `Shop Catalog — ${store.name || "Store"}`,
+    description: `Browse curated departments and products at ${store.name || "Store"}.`,
   };
 }
 
@@ -46,21 +47,9 @@ export default async function LiveShopPage({ params }: ShopPageProps) {
     loadStoreCommerceContext(store.id, supabase),
   ]);
 
-  // Resolve shop template or fallback to default shop composition
   const template =
-    themeDoc.published.templates["shop"] || {
-      id: "shop-default",
-      name: "Shop Hub",
-      type: "shop" as const,
-      sections: [
-        { id: "sec-announce", type: "announcement-bar", settings: {}, blocks: [] },
-        { id: "sec-header", type: "main-header", settings: {}, blocks: [] },
-        { id: "sec-shop-hdr", type: "shop-hub-header", settings: {}, blocks: [] },
-        { id: "sec-departments", type: "shop-departments", settings: {}, blocks: [] },
-        { id: "sec-features", type: "trust-features-strip", settings: {}, blocks: [] },
-        { id: "sec-footer", type: "site-footer", settings: {}, blocks: [] },
-      ],
-    };
+    themeDoc?.published?.templates?.["shop"] ||
+    APPIFY_TEMPLATES.shop;
 
   return (
     <StorefrontTemplate

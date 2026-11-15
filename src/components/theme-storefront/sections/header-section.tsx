@@ -115,10 +115,10 @@ export function HeaderSection({
                 Home
               </Link>
               <Link
-                href={`/s/${storeSlug}#catalog`}
+                href={`/s/${storeSlug}/shop`}
                 className="text-xs font-medium text-[#5c5952] hover:text-[#1a1917] transition-colors"
               >
-                Catalogue
+                Shop
               </Link>
               <Link
                 href={`/s/${storeSlug}/new-drops`}
@@ -128,7 +128,7 @@ export function HeaderSection({
                   className="w-1.5 h-1.5 rounded-full"
                   style={{ backgroundColor: globalSettings.colors.accent }}
                 />
-                New drops
+                New Drops
               </Link>
               {commerce.categories.slice(0, 4).map((cat) => (
                 <Link
@@ -267,11 +267,11 @@ export function HeaderSection({
                 Home
               </Link>
               <Link
-                href={`/s/${storeSlug}#catalog`}
+                href={`/s/${storeSlug}/shop`}
                 onClick={() => setMobileMenuOpen(false)}
                 className="block text-sm font-semibold text-[#1a1917]"
               >
-                All products
+                Shop All
               </Link>
               <Link
                 href={`/s/${storeSlug}/new-drops`}

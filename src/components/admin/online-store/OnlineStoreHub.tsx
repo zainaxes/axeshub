@@ -441,7 +441,7 @@ export function OnlineStoreHub({
             <span>Appify Global Design Tokens</span>
           </h2>
           <p className="text-xs text-[#3d3745] leading-relaxed max-w-2xl">
-            Appify enforces unified typography, primary/accent colors, button radius, and container sizing across every page of your store. Editing any setting in GrapesJS or Theme Settings applies immediately across Home, Shop, Product, Cart, and all custom pages.
+            Appify enforces unified typography, primary/accent colors, button radius, and container sizing across every page of your store. Editing any setting in Theme Settings applies immediately across Home, Shop, Product, Cart, and all custom pages.
           </p>
 
           <div className="grid sm:grid-cols-3 gap-4 pt-2">
