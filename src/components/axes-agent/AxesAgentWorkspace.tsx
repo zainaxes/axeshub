@@ -74,6 +74,7 @@ import {
 } from "./AxesAgentSubViews";
 import { AxesAgentMarkdown } from "./AxesAgentMarkdown";
 import { ControlledLottie } from "@/components/common/ControlledLottie";
+import { HoverLottieIcon } from "@/components/common/HoverLottieIcon";
 import type { AxesAgentRole } from "@/lib/axes-agent/types";
 
 interface AxesAgentWorkspaceProps {
@@ -1875,10 +1876,13 @@ export function AxesAgentWorkspace({
         {/* Top Utility Header */}
         <header className="h-12 px-4 border-b border-black/10 flex items-center justify-between shrink-0 bg-[#d6d1dc]/80 backdrop-blur-xs">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-5.5 h-5.5 rounded-lg bg-[#1e3f20] text-[#e1dde7] inline-flex items-center justify-center shrink-0">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 3L4 21h3.5l1.8-4.3h5.4L16.5 21H20L12 3zm-1.4 10.5L12 9.8l1.4 3.7h-2.8z" fill="currentColor" />
-              </svg>
+            <span className="w-6 h-6 rounded-lg bg-[#1e3f20] text-[#e1dde7] inline-flex items-center justify-center shrink-0 p-0.5">
+              <HoverLottieIcon
+                animationPath="/animations/agent-bot.json"
+                size={20}
+                active={isWorking}
+                loopOnHover={true}
+              />
             </span>
             <div className="min-w-0">
               <span className="text-xs font-semibold tracking-tight text-[#000000] truncate block flex items-center gap-1.5">

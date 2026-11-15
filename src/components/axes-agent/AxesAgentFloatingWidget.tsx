@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AxesAgentWorkspace } from "./AxesAgentWorkspace";
-import { AxesAgentLottieIcon } from "./AxesAgentLottieIcon";
+import { HoverLottieIcon } from "@/components/common/HoverLottieIcon";
 
 interface AxesAgentFloatingWidgetProps {
   storeName: string;
@@ -177,9 +177,14 @@ export function AxesAgentFloatingWidget({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             aria-label="Open Axes Agent"
-            className="relative w-14 h-14 rounded-full bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] border border-[#87a987]/75 shadow-[0_10px_28px_rgba(30,63,32,0.28)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none"
+            className="relative w-14 h-14 rounded-full bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] border border-[#87a987]/75 shadow-[0_10px_28px_rgba(30,63,32,0.28)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none p-2"
           >
-            <AxesAgentLottieIcon hovered={isHovered} running={isRunning} size={38} />
+            <HoverLottieIcon
+              animationPath="/animations/agent-bot.json"
+              size={36}
+              active={isRunning || isHovered}
+              loopOnHover={true}
+            />
             {isRunning && (
               <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#87a987] border-2 border-[#1e3f20] animate-ping" />
             )}
