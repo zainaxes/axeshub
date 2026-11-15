@@ -73,6 +73,7 @@ import {
   AxesAgentCustomizationsView,
 } from "./AxesAgentSubViews";
 import { AxesAgentMarkdown } from "./AxesAgentMarkdown";
+import { ControlledLottie } from "@/components/common/ControlledLottie";
 import type { AxesAgentRole } from "@/lib/axes-agent/types";
 
 interface AxesAgentWorkspaceProps {
@@ -1070,6 +1071,20 @@ export function AxesAgentWorkspace({
           const data = await res.json();
           if (data.conversationId) setActiveConversationId(data.conversationId);
           if (data.runId) setActiveRunId(data.runId);
+
+          if (!res.ok || data.success === false) {
+            const errText = data.error || (typeof data.message === "string" ? data.message : data.message?.content) || `Request failed (${res.status})`;
+            setTaskState("failed");
+            setLiveError(errText);
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMsgId
+                  ? { ...m, content: errText, status: "error" }
+                  : m
+              )
+            );
+            return;
+          }
 
           if (data.message) {
             setMessages((prev) =>
@@ -2289,11 +2304,18 @@ export function AxesAgentWorkspace({
                     );
                   })}
 
-                  {/* Live Streaming Indicator */}
+                  {/* Live Streaming / Thinking Indicator */}
                   {isWorking && (
-                    <div className="flex items-center gap-2 text-xs text-neutral-500 px-1 py-1 font-sans">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-neutral-700" />
-                      <span>Axes Agent is thinking and executing...</span>
+                    <div className="flex items-center gap-3 text-xs text-neutral-600 px-2 py-2 font-sans bg-black/[0.03] rounded-xl border border-black/5 max-w-fit">
+                      <div className="h-6 w-12 flex items-center justify-center shrink-0 overflow-hidden">
+                        <ControlledLottie
+                          animationPath="/animations/loading-dots.json"
+                          isPlaying={true}
+                          loop={true}
+                          className="w-full h-full"
+                        />
+                      </div>
+                      <span className="font-medium text-[#1f1c24]">Axes Agent is executing task...</span>
                     </div>
                   )}
 
@@ -2560,17 +2582,29 @@ export function AxesAgentWorkspace({
 
                     {/* Live Voice Card Body */}
                     {!liveVoiceMinimized && (
-                      <div className="px-5 py-6 min-h-[140px] flex flex-col justify-start text-sm text-neutral-600 select-text">
+                      <div className="px-5 py-5 min-h-[140px] flex flex-col justify-start text-sm text-neutral-600 select-text">
+                        {/* Voice Wave Animation - strictly animates only when live chat is listening properly */}
+                        <div className="w-full flex items-center justify-center py-2 mb-2">
+                          <div className="w-full max-w-[280px] h-12 flex items-center justify-center">
+                            <ControlledLottie
+                              animationPath="/animations/voice-wave.json"
+                              isPlaying={liveVoiceStatus === "listening" && !isLiveMuted}
+                              loop={true}
+                              className="w-full h-full"
+                            />
+                          </div>
+                        </div>
+
                         {liveVoiceDetail ? (
-                          <p className="whitespace-pre-wrap leading-relaxed">{liveVoiceDetail}</p>
+                          <p className="whitespace-pre-wrap leading-relaxed text-center">{liveVoiceDetail}</p>
                         ) : liveVoiceStatus === "connecting" ? (
-                          <p className="text-neutral-400">Connecting to real-time voice channel...</p>
+                          <p className="text-neutral-400 text-center">Connecting to real-time voice channel...</p>
                         ) : liveVoiceStatus === "speaking" ? (
-                          <p className="text-neutral-800 font-medium">Axes Agent is speaking...</p>
+                          <p className="text-neutral-800 font-medium text-center">Axes Agent is speaking...</p>
                         ) : liveVoiceStatus === "executing" ? (
-                          <p className="text-neutral-800">Executing store action...</p>
+                          <p className="text-neutral-800 text-center">Executing store action...</p>
                         ) : (
-                          <p className="text-neutral-600">Listening. Ask anything.</p>
+                          <p className="text-neutral-600 text-center">Listening. Ask anything.</p>
                         )}
                       </div>
                     )}

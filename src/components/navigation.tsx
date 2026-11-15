@@ -9,6 +9,7 @@ import { LogoutButton } from "@/components/logout-button";
 import { GlobalCommandPalette } from "@/components/global-command-palette";
 import { AxesAgentTopNotifications } from "@/components/axes-agent/AxesAgentTopNotifications";
 import { PublishStoreModal } from "@/components/storefront/PublishStoreModal";
+import { HoverLottieIcon } from "@/components/common/HoverLottieIcon";
 import {
   Home,
   ShoppingBag,
@@ -47,7 +48,7 @@ interface NavigationProps {
 
 const mainNavItems = [
   { label: "Home", href: "/dashboard", icon: Home },
-  { label: "Axes Agent", href: "/dashboard/axes-agent", icon: Bot },
+  { label: "Axes Agent", href: "/dashboard/axes-agent", lottiePath: "/animations/agent-bot.json", icon: Bot },
   { label: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
   { label: "Products", href: "/dashboard/products", icon: Tag },
   { label: "Categories", href: "/dashboard/categories", icon: FolderTree },
@@ -58,7 +59,7 @@ const mainNavItems = [
   { label: "Marketing", href: "/dashboard/marketing", icon: Megaphone },
   { label: "Loyalty", href: "/dashboard/loyalty", icon: Award },
   { label: "Bundles", href: "/dashboard/bundles", icon: Boxes },
-  { label: "Support", href: "/dashboard/support", icon: Headphones },
+  { label: "Support", href: "/dashboard/support", lottiePath: "/animations/support-chat.json", icon: Headphones },
   { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
 ];
 
@@ -260,18 +261,26 @@ export function Sidebar({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
+                  className={`group flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-sm transition-colors ${
                     isActive
                       ? "bg-[#d6d1dc] text-[#000000] font-medium border border-black/15"
                       : "text-[#000000]/85 hover:bg-[#bbb4c4] hover:text-[#000000] font-normal border border-transparent"
                   }`}
                 >
                   <span
-                    className={`w-4 h-4 flex items-center justify-center shrink-0 ${
+                    className={`w-5 h-5 flex items-center justify-center shrink-0 ${
                       isActive ? "text-[#000000]" : "text-[#1f1c24]"
                     }`}
                   >
-                    <Icon className="w-4 h-4 stroke-[1.5]" />
+                    {item.lottiePath ? (
+                      <HoverLottieIcon
+                        animationPath={item.lottiePath}
+                        size={20}
+                        active={isActive}
+                      />
+                    ) : (
+                      <Icon className="w-4 h-4 stroke-[1.5]" />
+                    )}
                   </span>
                   <span className="truncate">{item.label}</span>
                 </Link>
@@ -423,7 +432,15 @@ export function MobileNav({ storeSlug = "" }: NavigationProps) {
               isActive ? "text-[#000000] bg-[#d6d1dc]" : "text-[#3d3745] hover:text-[#000000]"
             }`}
           >
-            <Icon className="w-4 h-4 stroke-[1.5]" />
+            {item.lottiePath ? (
+              <HoverLottieIcon
+                animationPath={item.lottiePath}
+                size={20}
+                active={isActive}
+              />
+            ) : (
+              <Icon className="w-4 h-4 stroke-[1.5]" />
+            )}
             <span className="truncate max-w-[60px]">{item.label}</span>
           </Link>
         );

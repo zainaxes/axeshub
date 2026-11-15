@@ -4,6 +4,7 @@ import Link from "next/link";
 import { StockBadge } from "@/components/stock-badge";
 import { redirect } from "next/navigation";
 import { DashboardLiveButton } from "@/components/dashboard/DashboardLiveButton";
+import { HoverLottieIcon } from "@/components/common/HoverLottieIcon";
 import {
   Terminal,
   ArrowRight,
@@ -237,8 +238,12 @@ export default async function DashboardPage() {
       <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-5 text-[#000000]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#1e3f20] border border-[#1e3f20] flex items-center justify-center text-[#e1dde7] shrink-0">
-              <Terminal className="w-4 h-4 stroke-[1.5]" />
+            <div className="w-10 h-10 rounded-lg bg-[#1e3f20] border border-[#1e3f20] flex items-center justify-center text-[#e1dde7] shrink-0 p-1">
+              <HoverLottieIcon
+                animationPath="/animations/agent-bot.json"
+                size={32}
+                loopOnHover
+              />
             </div>
             <div>
               <div className="flex items-center gap-2">

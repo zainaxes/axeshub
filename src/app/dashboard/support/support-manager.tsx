@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { MessageSquare, Trash2, X } from "lucide-react";
+import { MessageSquare, Trash2, X, HelpCircle, ExternalLink } from "lucide-react";
+import { HoverLottieIcon } from "@/components/common/HoverLottieIcon";
 import { updateTicketStatus, deleteSupportTicket } from "./actions";
 import type { SupportTicket, TicketStatus } from "@/lib/types";
 import { confirmDialog } from "@/components/ui/feedback";
@@ -77,6 +78,26 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
             Unified inbox for order questions, shipping inquiries, and direct WhatsApp customer support.
           </p>
         </div>
+
+        {/* Merchant Help / Support Action */}
+        <a
+          href="https://wa.me/923000000000?text=Hello%20Zainaxes%20Support%2C%20I%20need%20assistance%20with%20my%20store"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-black/15 bg-[#d6d1dc] hover:bg-[#c8c2cf] text-[#000000] text-xs font-medium transition-colors shadow-2xs"
+          title="Contact Zainaxes Platform Support"
+        >
+          <HoverLottieIcon
+            animationPath="/animations/support-chat.json"
+            size={22}
+            loopOnHover
+          />
+          <div className="text-left">
+            <div className="font-medium text-[#000000]">Need platform support?</div>
+            <div className="text-[10px] text-[#3d3745]">Chat with Zainaxes team</div>
+          </div>
+          <ExternalLink className="w-3.5 h-3.5 text-[#3d3745] group-hover:text-[#000000] ml-1" />
+        </a>
       </div>
 
       {/* Metrics strip */}
