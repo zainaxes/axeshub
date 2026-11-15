@@ -20,6 +20,7 @@ import {
   ChevronDown,
   Laptop,
   Globe,
+  HardDrive,
 } from "lucide-react";
 
 interface SettingsNavHeaderProps {
@@ -47,6 +48,11 @@ export function SettingsNavHeader({
       label: "Domains & Live",
       href: "/dashboard/settings/domains",
       icon: <Globe className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
+    },
+    {
+      label: "Connectors & Backups",
+      href: "/dashboard/settings/connectors",
+      icon: <HardDrive className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
     },
     {
       label: "Checkout",
