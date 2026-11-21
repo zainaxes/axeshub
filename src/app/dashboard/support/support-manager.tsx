@@ -74,7 +74,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Customer support &amp; inquiries</h1>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Unified inbox for order questions, shipping inquiries, and direct WhatsApp customer support.
           </p>
         </div>
@@ -84,7 +84,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
           href="https://wa.me/923000000000?text=Hello%20Zainaxes%20Support%2C%20I%20need%20assistance%20with%20my%20store"
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-black/15 bg-[#d6d1dc] hover:bg-[#c8c2cf] text-[#000000] text-xs font-medium transition-colors shadow-2xs"
+          className="group inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-black/15 bg-white hover:bg-[#FAFAFA] text-[#000000] text-xs font-medium transition-colors shadow-2xs"
           title="Contact Zainaxes Platform Support"
         >
           <HoverLottieIcon
@@ -94,38 +94,38 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
           />
           <div className="text-left">
             <div className="font-medium text-[#000000]">Need platform support?</div>
-            <div className="text-[10px] text-[#3d3745]">Chat with Zainaxes team</div>
+            <div className="text-[10px] text-[#737373]">Chat with Zainaxes team</div>
           </div>
-          <ExternalLink className="w-3.5 h-3.5 text-[#3d3745] group-hover:text-[#000000] ml-1" />
+          <ExternalLink className="w-3.5 h-3.5 text-[#737373] group-hover:text-[#000000] ml-1" />
         </a>
       </div>
 
       {/* Metrics strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
-          <div className="text-xs font-medium text-[#1f1c24]">Open inquiries</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+          <div className="text-xs font-medium text-black">Open inquiries</div>
           <div className="text-xl font-semibold font-mono text-[#b45309] mt-1 tabular-nums">{openCount} pending</div>
         </div>
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
-          <div className="text-xs font-medium text-[#1f1c24]">Total received</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+          <div className="text-xs font-medium text-black">Total received</div>
           <div className="text-xl font-semibold font-mono text-[#000000] mt-1 tabular-nums">{tickets.length} tickets</div>
         </div>
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
-          <div className="text-xs font-medium text-[#1f1c24]">Resolution channel</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+          <div className="text-xs font-medium text-black">Resolution channel</div>
           <div className="text-base font-medium text-[#000000] mt-1.5">Direct WhatsApp dispatch</div>
         </div>
       </div>
 
       {/* Filter tabs */}
-      <div className="flex items-center gap-1.5 border-b border-[#a59cb0] pb-3 flex-wrap">
+      <div className="flex items-center gap-1.5 border-b border-[#E5E5E5] pb-3 flex-wrap">
         {["all", "open", "in_progress", "resolved", "closed"].map((st) => (
           <button
             key={st}
             onClick={() => handleFilter(st)}
             className={`h-8 px-3 text-xs font-medium rounded-lg capitalize transition-colors ${
               currentStatus === st
-                ? "bg-[#1e3f20] text-[#e1dde7]"
-                : "bg-[#d6d1dc] text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] border border-[#968da3]"
+                ? "bg-black text-white"
+                : "bg-white text-black hover:text-[#000000] hover:bg-white border border-[#E5E5E5]"
             }`}
           >
             {st.replace("_", " ")}
@@ -134,11 +134,11 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
       </div>
 
       {/* Tickets table */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
         {tickets.length === 0 ? (
           <div className="p-10 text-center">
             <h2 className="text-sm font-semibold text-[#000000]">No support tickets found</h2>
-            <p className="text-xs text-[#1f1c24] mt-1.5 max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs text-black mt-1.5 max-w-sm mx-auto leading-relaxed">
               Customer inquiries submitted via your website contact form or order tracking portal appear here.
             </p>
           </div>
@@ -146,7 +146,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#a59cb0] bg-[#c8c2cf] text-[#1f1c24] font-medium">
+                <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-black font-medium">
                   <th className="py-3 px-4">Ticket</th>
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Subject &amp; message</th>
@@ -155,26 +155,26 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#a59cb0]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 {tickets.map((t) => (
-                  <tr key={t.id} className="hover:bg-[#c8c2cf]/70 transition-colors">
+                  <tr key={t.id} className="hover:bg-[#FAFAFA]/70 transition-colors">
                     <td className="py-3.5 px-4 font-mono font-medium text-[#000000] tabular-nums">
                       #{t.ticket_number}
                       {t.order_code && (
-                        <div className="text-[11px] text-[#3d3745] font-normal mt-0.5">
+                        <div className="text-[11px] text-[#737373] font-normal mt-0.5">
                           Order {t.order_code}
                         </div>
                       )}
                     </td>
                     <td className="py-3.5 px-4">
                       <div className="font-medium text-[#000000]">{t.customer_name}</div>
-                      <div className="text-[11px] text-[#3d3745] font-mono tabular-nums mt-0.5">{t.customer_phone}</div>
+                      <div className="text-[11px] text-[#737373] font-mono tabular-nums mt-0.5">{t.customer_phone}</div>
                     </td>
                     <td className="py-3.5 px-4 max-w-sm">
                       <div className="font-medium text-[#000000]">{t.subject}</div>
-                      <div className="text-[11px] text-[#1f1c24] line-clamp-2 mt-0.5">{t.message}</div>
+                      <div className="text-[11px] text-black line-clamp-2 mt-0.5">{t.message}</div>
                       {t.merchant_notes && (
-                        <div className="mt-1.5 text-[11px] bg-[#c8c2cf] border border-[#a59cb0] p-1.5 rounded-md text-[#000000]">
+                        <div className="mt-1.5 text-[11px] bg-[#FAFAFA] border border-[#E5E5E5] p-1.5 rounded-md text-[#000000]">
                           Note: {t.merchant_notes}
                         </div>
                       )}
@@ -183,10 +183,10 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium capitalize border ${
                           t.priority === "urgent"
-                            ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
+                            ? "bg-[#F5F5F5] text-[#7f1d1d] border-[#E5E5E5]"
                             : t.priority === "low"
-                            ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
-                            : "bg-[#c8c2cf] text-[#000000] border-[#968da3]"
+                            ? "bg-[#F5F5F5] text-[#7f1d1d] border-[#E5E5E5]"
+                            : "bg-[#FAFAFA] text-[#000000] border-[#E5E5E5]"
                         }`}
                       >
                         {t.priority}
@@ -196,7 +196,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                       <select
                         value={t.status}
                         onChange={(e) => handleStatusChange(t.id, e.target.value as TicketStatus)}
-                        className="h-7 rounded-md border border-[#968da3] bg-[#d6d1dc] px-2 text-xs text-[#000000] font-medium outline-none capitalize focus:border-[#000000]"
+                        className="h-7 rounded-md border border-[#E5E5E5] bg-white px-2 text-xs text-[#000000] font-medium outline-none capitalize focus:border-black"
                       >
                         <option value="open">Open</option>
                         <option value="in_progress">In progress</option>
@@ -210,7 +210,7 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                           href={getWhatsAppSupportUrl(t)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-md bg-[#1e3f20] px-2.5 py-1 text-[11px] font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
+                          className="inline-flex items-center gap-1 rounded-md bg-black text-white px-2.5 py-1 text-[11px] font-medium text-white hover:bg-neutral-800 transition-colors"
                         >
                           <MessageSquare className="w-3 h-3" strokeWidth={1.5} />
                           WhatsApp
@@ -220,13 +220,13 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                             setSelectedTicket(t);
                             setMerchantNotes(t.merchant_notes || "");
                           }}
-                          className="rounded-md border border-[#968da3] bg-[#d6d1dc] px-2 py-1 text-[11px] font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                          className="rounded-md border border-[#E5E5E5] bg-white px-2 py-1 text-[11px] font-medium text-[#000000] hover:bg-white transition-colors"
                         >
                           Notes
                         </button>
                         <button
                           onClick={() => handleDelete(t.id)}
-                          className="text-[#3d3745] hover:text-[#7f1d1d] hover:bg-[#dfc5cc] p-1.5 rounded-md transition-colors"
+                          className="text-[#737373] hover:text-[#7f1d1d] hover:bg-[#F5F5F5] p-1.5 rounded-md transition-colors"
                           title="Delete ticket"
                           aria-label="Delete ticket"
                         >
@@ -249,16 +249,16 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
           onClick={() => setSelectedTicket(null)}
         >
           <div
-            className="w-full max-w-sm rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
+            className="w-full max-w-sm rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <h3 className="text-sm font-semibold text-[#000000]">Internal staff notes</h3>
               <button
                 type="button"
                 onClick={() => setSelectedTicket(null)}
                 aria-label="Close modal"
-                className="text-[#1f1c24] hover:text-[#000000] p-1 rounded-md hover:bg-[#bbb4c4] transition-colors"
+                className="text-black hover:text-[#000000] p-1 rounded-md hover:bg-white transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -274,22 +274,22 @@ export function SupportManager({ tickets, currentStatus, currentPriority, storeN
                   value={merchantNotes}
                   onChange={(e) => setMerchantNotes(e.target.value)}
                   placeholder="Record internal customer history or return authorization details..."
-                  className="w-full rounded-lg border border-[#968da3] bg-[#d6d1dc] p-3 text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] outline-none"
+                  className="w-full rounded-lg border border-[#E5E5E5] bg-white p-3 text-xs text-[#000000] placeholder:text-[#A3A3A3] focus:border-black outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#a59cb0] pt-3">
+              <div className="flex items-center justify-end gap-2 border-t border-[#E5E5E5] pt-3">
                 <button
                   type="button"
                   onClick={() => setSelectedTicket(null)}
-                  className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                  className="h-8 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-black text-white px-4 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Save notes"}
                 </button>

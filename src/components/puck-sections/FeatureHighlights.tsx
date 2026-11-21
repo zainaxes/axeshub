@@ -46,21 +46,21 @@ export function FeatureHighlights({
   function renderIcon(icon?: string) {
     switch (icon) {
       case "shipping":
-        return <Truck className="w-5 h-5 text-[#1e3f20]" />;
+        return <Truck className="w-5 h-5 text-black" />;
       case "shield":
-        return <ShieldCheck className="w-5 h-5 text-[#1e3f20]" />;
+        return <ShieldCheck className="w-5 h-5 text-black" />;
       case "returns":
-        return <RefreshCw className="w-5 h-5 text-[#1e3f20]" />;
+        return <RefreshCw className="w-5 h-5 text-black" />;
       default:
-        return <Headphones className="w-5 h-5 text-[#1e3f20]" />;
+        return <Headphones className="w-5 h-5 text-black" />;
     }
   }
 
   return (
-    <section className="w-full bg-[#d6d1dc] py-14 px-4 sm:px-8 border-b border-[#a59cb0]/40">
+    <section className="w-full bg-white py-14 px-4 sm:px-8 border-b border-[#E5E5E5]/40">
       <div className="max-w-6xl mx-auto space-y-8">
         {heading && (
-          <h3 className="text-center text-xs uppercase tracking-widest font-mono text-[#3d3745] font-semibold">
+          <h3 className="text-center text-xs uppercase tracking-widest font-mono text-[#737373] font-semibold">
             {heading}
           </h3>
         )}
@@ -69,14 +69,14 @@ export function FeatureHighlights({
           {displayFeatures.map((f, i) => (
             <div
               key={i}
-              className="bg-[#eae6ef] p-5 rounded-xl border border-[#a59cb0]/50 space-y-2.5 flex flex-col justify-between"
+              className="bg-[#eae6ef] p-5 rounded-xl border border-[#E5E5E5]/50 space-y-2.5 flex flex-col justify-between"
             >
-              <div className="h-9 w-9 rounded-lg bg-[#c1d3c1] flex items-center justify-center">
+              <div className="h-9 w-9 rounded-lg bg-[#F5F5F5] flex items-center justify-center">
                 {renderIcon(f.icon)}
               </div>
               <div>
                 <h4 className="text-xs font-bold text-[#000000]">{f.title}</h4>
-                <p className="text-[11px] text-[#3d3745] mt-1 leading-relaxed">
+                <p className="text-[11px] text-[#737373] mt-1 leading-relaxed">
                   {f.description}
                 </p>
               </div>

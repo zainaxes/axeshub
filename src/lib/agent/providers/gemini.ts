@@ -42,12 +42,16 @@ function mapGeminiMessages(messages: CanonicalMessage[]) {
         if (p.type === "text" && p.text) {
           parts.push({ text: p.text });
         } else if (p.type === "tool_call" && p.toolName) {
-          parts.push({
+          const fcPart: any = {
             functionCall: {
               name: p.toolName,
               args: p.toolArgs || {},
             },
-          });
+          };
+          if (p.thoughtSignature) {
+            fcPart.thoughtSignature = p.thoughtSignature;
+          }
+          parts.push(fcPart);
         }
       }
       if (parts.length > 0) contents.push({ role: "model", parts });
@@ -176,11 +180,13 @@ export class GeminiProviderAdapter implements ModelProviderAdapter {
     if (capabilities.supportsReasoningConfig) {
       generationConfig.thinkingConfig = {
         thinkingBudget:
-          request.reasoningLevel === "high"
-            ? 4096
-            : request.reasoningLevel === "medium"
-              ? 512
-              : 0,
+          request.tools.length > 0
+            ? 0
+            : request.reasoningLevel === "high"
+              ? 4096
+              : request.reasoningLevel === "medium"
+                ? 512
+                : 0,
       };
     }
 
@@ -255,10 +261,16 @@ export class GeminiProviderAdapter implements ModelProviderAdapter {
             fullText += part.text;
             request.onDelta?.({ text: part.text });
           } else if (part.functionCall?.name) {
+            const sig =
+              part.thoughtSignature ||
+              part.functionCall.thoughtSignature ||
+              part.thought_signature ||
+              part.functionCall.thought_signature;
             toolCalls.push({
               id: `gem_${crypto.randomUUID().slice(0, 12)}`,
               fnName: part.functionCall.name,
               args: part.functionCall.args || {},
+              thoughtSignature: typeof sig === "string" ? sig : undefined,
             });
           }
         }

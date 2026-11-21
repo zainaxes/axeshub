@@ -161,7 +161,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: buildJsonLdGraph("/") }}
         />
       </head>
-      <body className="min-h-full flex flex-col antialiased bg-[#c8c2cf] text-[#000000]" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col antialiased bg-[#FAFAFA] text-[#000000]" suppressHydrationWarning>
         {children}
         <FeedbackHost />
       </body>

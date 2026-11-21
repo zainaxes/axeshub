@@ -37,7 +37,7 @@ export class AxesBuilderErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div
-          className="rounded-xl border border-[#b98390] bg-[#dfc5cc] p-6 text-red-900 space-y-3"
+          className="rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] p-6 text-red-900 space-y-3"
           role="alert"
         >
           <h2 className="text-base font-bold">Axes Builder encountered a runtime error</h2>
@@ -45,7 +45,7 @@ export class AxesBuilderErrorBoundary extends React.Component<
           <button
             type="button"
             onClick={this.handleReset}
-            className="px-3 py-1.5 rounded-lg bg-[#1e3f20] text-[#e1dde7] text-xs font-semibold hover:bg-neutral-800"
+            className="px-3 py-1.5 rounded-lg bg-black text-white text-xs font-semibold hover:bg-neutral-800"
           >
             Reload Editor
           </button>

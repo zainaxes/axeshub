@@ -27,6 +27,17 @@
     "NEXT_PUBLIC_STORE_BASE_DOMAIN": "zainaxes.com",
     "NEXT_PUBLIC_SUPABASE_URL": "https://qdfresnjlausbeqsjyez.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_X4wMZ-S1Tq8Z4A9tM6FZTQ_-eXGXoJD",
-    "SUPABASE_SERVICE_ROLE_KEY": "sb_secret_gIwGLqDV7cbeELQjKGacGQ_l1VfBrLB"
+    "SUPABASE_SERVICE_ROLE_KEY": "sb_secret_gIwGLqDV7cbeELQjKGacGQ_l1VfBrLB",
+    "BREVO_API_KEY": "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",
+    "BREVO_SMTP_KEY": "xsmtpsib-e26a563eaeacbc4fdba25f2135cb853fb0d687412f30c3598e9c660be77dc5c3-O8qGx0IIi0mqhTMc",
+    "BREVO_SMTP_LOGIN": "c3413f001@smtp-brevo.com",
+    "BREVO_SMTP_HOST": "smtp-relay.brevo.com",
+    "BREVO_SMTP_PORT": "587",
+    "BREVO_SENDER_EMAIL": "verify@zainaxes.com",
+    "SMTP_HOST": "smtp-relay.brevo.com",
+    "SMTP_PORT": "587",
+    "SMTP_USER": "c3413f001@smtp-brevo.com",
+    "SMTP_PASS": "xsmtpsib-e26a563eaeacbc4fdba25f2135cb853fb0d687412f30c3598e9c660be77dc5c3-O8qGx0IIi0mqhTMc",
+    "RESEND_API_KEY": "re_d3PnQA9U_9ZAPfrZU3C4vxyndatsrZs4M"
   }
 }

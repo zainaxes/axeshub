@@ -95,33 +95,33 @@ export default async function CustomersDashboardPage() {
 
   return (
     <div className="space-y-6 text-[#000000]">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#a59cb0]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5E5E5]">
         <div>
           <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#000000] tabular-nums">
             Customers ({customers.length})
           </h1>
-          <p className="text-xs text-[#3d3745] mt-1">
+          <p className="text-xs text-[#737373] mt-1">
             Registered buyers on {ctx.storeName} with order totals and active carts
           </p>
         </div>
       </div>
 
       {customers.length === 0 ? (
-        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-12 text-center space-y-2">
-          <div className="mx-auto w-10 h-10 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center text-[#3d3745]">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-12 text-center space-y-2">
+          <div className="mx-auto w-10 h-10 rounded-lg bg-white border border-[#E5E5E5] flex items-center justify-center text-[#737373]">
             <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
           </div>
           <h2 className="text-sm font-medium text-[#000000]">No registered customers</h2>
-          <p className="text-xs text-[#3d3745] max-w-sm mx-auto">
+          <p className="text-xs text-[#737373] max-w-sm mx-auto">
             Shoppers who create an account on your storefront will appear here with order history and saved carts.
           </p>
         </div>
       ) : (
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#a59cb0] bg-[#c8c2cf] font-medium text-[#3d3745]">
+                <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] font-medium text-[#737373]">
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Contact</th>
                   <th className="py-3 px-4">Orders and spend</th>
@@ -131,7 +131,7 @@ export default async function CustomersDashboardPage() {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#a59cb0]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 {customers.map((c) => {
                   const cartCount = (c.cart_items || []).reduce(
                     (s: number, it: any) => s + (it.quantity || 1),
@@ -146,10 +146,10 @@ export default async function CustomersDashboardPage() {
                   const orderMetric = customerOrdersMap[emailKey] || { count: 0, totalSpent: 0 };
 
                   return (
-                    <tr key={c.id} className="hover:bg-[#c8c2cf] transition-colors">
+                    <tr key={c.id} className="hover:bg-[#FAFAFA] transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] text-[#000000] flex items-center justify-center font-mono font-medium text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-white border border-[#E5E5E5] text-[#000000] flex items-center justify-center font-mono font-medium text-xs shrink-0">
                             {c.name.slice(0, 2).toUpperCase()}
                           </div>
                           <div>
@@ -159,41 +159,41 @@ export default async function CustomersDashboardPage() {
                             >
                               {c.name}
                             </Link>
-                            <div className="text-[11px] text-[#3d3745]">{c.email}</div>
+                            <div className="text-[11px] text-[#737373]">{c.email}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 font-mono tabular-nums text-[#1f1c24]">
-                        {c.phone || <span className="text-[#3d3745]">Not provided</span>}
+                      <td className="py-3.5 px-4 font-mono tabular-nums text-black">
+                        {c.phone || <span className="text-[#737373]">Not provided</span>}
                       </td>
-                      <td className="py-3.5 px-4 font-mono tabular-nums text-[#1f1c24]">
+                      <td className="py-3.5 px-4 font-mono tabular-nums text-black">
                         {orderMetric.count > 0
                           ? `${orderMetric.count} ${
                               orderMetric.count === 1 ? "order" : "orders"
                             } · ${CURRENCY_SYMBOL} ${orderMetric.totalSpent.toLocaleString()}`
                           : "0 orders"}
                       </td>
-                      <td className="py-3.5 px-4 max-w-[200px] truncate text-[#1f1c24]">
+                      <td className="py-3.5 px-4 max-w-[200px] truncate text-black">
                         {c.shipping_address || "Not specified"}
                       </td>
                       <td className="py-3.5 px-4">
                         {cartCount > 0 ? (
                           <div className="space-y-0.5">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-[#bbb4c4] text-[#000000] border border-[#a59cb0] tabular-nums">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-white text-[#000000] border border-[#E5E5E5] tabular-nums">
                               {cartCount} {cartCount === 1 ? "item" : "items"} · {CURRENCY_SYMBOL}{" "}
                               {cartSubtotal.toLocaleString()}
                             </span>
-                            <div className="text-[11px] text-[#3d3745] max-w-[220px] truncate">
+                            <div className="text-[11px] text-[#737373] max-w-[220px] truncate">
                               {(c.cart_items || [])
                                 .map((it: any) => `${it.name} (x${it.quantity})`)
                                 .join(", ")}
                             </div>
                           </div>
                         ) : (
-                          <span className="text-[#3d3745]">Empty</span>
+                          <span className="text-[#737373]">Empty</span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-[#3d3745] whitespace-nowrap font-mono tabular-nums">
+                      <td className="py-3.5 px-4 text-[#737373] whitespace-nowrap font-mono tabular-nums">
                         {formatDate(c.created_at)}
                       </td>
                       <td className="py-3.5 px-4 text-right">
@@ -202,9 +202,9 @@ export default async function CustomersDashboardPage() {
                             href={waReminderUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 h-8 rounded-lg bg-[#bbb4c4] hover:bg-[#bbb4c4] text-[#000000] px-3 text-xs font-medium border border-[#968da3] transition-colors"
+                            className="inline-flex items-center gap-1.5 h-8 rounded-lg bg-white hover:bg-white text-[#000000] px-3 text-xs font-medium border border-[#E5E5E5] transition-colors"
                           >
-                            <MessageSquare className="w-3.5 h-3.5 text-[#1f1c24] stroke-[1.5]" />
+                            <MessageSquare className="w-3.5 h-3.5 text-black stroke-[1.5]" />
                             <span>WhatsApp reminder</span>
                           </a>
                         ) : c.phone ? (
@@ -212,12 +212,12 @@ export default async function CustomersDashboardPage() {
                             href={`https://wa.me/${cleanPhone(c.phone)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#1f1c24] hover:text-[#000000] text-xs"
+                            className="inline-flex items-center gap-1 text-black hover:text-[#000000] text-xs"
                           >
                             <span>WhatsApp</span>
                           </a>
                         ) : (
-                          <span className="text-[#3d3745]">—</span>
+                          <span className="text-[#737373]">—</span>
                         )}
                       </td>
                     </tr>

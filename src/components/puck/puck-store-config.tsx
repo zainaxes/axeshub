@@ -4,9 +4,23 @@ import {
   PuckSpatialProductShowcase, 
   type PuckSpatialProductShowcaseProps 
 } from "./PuckSpatialProductShowcase";
+import { HeroFloatingStage } from "@/components/storefront-3d/HeroFloatingStage";
+import { PBRProductTurntable } from "@/components/storefront-3d/PBRProductTurntable";
+import { InteractiveClothTryOn } from "@/components/storefront-3d/InteractiveClothTryOn";
+import { ShaderBackdrop } from "@/components/storefront-3d/ShaderBackdrop";
+import type {
+  HeroFloatingStageProps,
+  PBRProductTurntableProps,
+  InteractiveClothTryOnProps,
+  ShaderBackdropProps,
+} from "@/components/storefront-3d/registry";
 
 export type PuckComponents = {
   Hero3D: PuckSpatialProductShowcaseProps;
+  HeroFloatingStage: HeroFloatingStageProps;
+  PBRProductTurntable: PBRProductTurntableProps;
+  InteractiveClothTryOn: InteractiveClothTryOnProps;
+  ShaderBackdrop: ShaderBackdropProps;
   ProductGrid: {
     title: string;
     columns: number;
@@ -24,7 +38,7 @@ export type PuckComponents = {
     tiers: Array<{
       name: string;
       price: string;
-      features: string[];
+      features?: string[];
       highlighted?: boolean;
     }>;
   };
@@ -41,7 +55,7 @@ export type PuckComponents = {
 export const puckStoreConfig: Config<PuckComponents> = {
   components: {
     Hero3D: {
-      label: "3D Spatial Showcase",
+      label: "3D Spatial Showcase (Legacy)",
       fields: {
         headline: { type: "text" },
         subheadline: { type: "textarea" },
@@ -92,6 +106,162 @@ export const puckStoreConfig: Config<PuckComponents> = {
       render: (props) => <PuckSpatialProductShowcase {...props} />,
     },
 
+    HeroFloatingStage: {
+      label: "60 FPS 3D Floating Stage",
+      fields: {
+        headline: { type: "text" },
+        subheadline: { type: "textarea" },
+        badge: { type: "text" },
+        price: { type: "text" },
+        ctaText: { type: "text" },
+        ctaLink: { type: "text" },
+        accentHex: { type: "text" },
+        modelUrl: { type: "text" },
+        pedestalType: {
+          type: "select",
+          options: [
+            { label: "Glass Pedestal", value: "glass" },
+            { label: "Matte Carbon", value: "matte_carbon" },
+            { label: "Brushed Gold", value: "brushed_gold" },
+            { label: "Obsidian", value: "obsidian" },
+          ],
+        },
+        showcaseGeometry: {
+          type: "select",
+          options: [
+            { label: "Watch", value: "watch" },
+            { label: "Sneaker", value: "sneaker" },
+            { label: "Crystal", value: "crystal" },
+            { label: "Cube", value: "cube" },
+            { label: "Torus", value: "torus" },
+          ],
+        },
+        hdrEnv: {
+          type: "select",
+          options: [
+            { label: "Studio", value: "studio" },
+            { label: "City", value: "city" },
+            { label: "Sunset", value: "sunset" },
+            { label: "Night", value: "night" },
+            { label: "Warehouse", value: "warehouse" },
+          ],
+        },
+        cameraOrbitSpeed: { type: "number" },
+        floatIntensity: { type: "number" },
+      },
+      render: (props) => <HeroFloatingStage {...props} />,
+    },
+
+    PBRProductTurntable: {
+      label: "360° PBR Product Turntable",
+      fields: {
+        title: { type: "text" },
+        subtitle: { type: "text" },
+        accentHex: { type: "text" },
+        modelUrl: { type: "text" },
+        fallbackGeometry: {
+          type: "select",
+          options: [
+            { label: "Watch", value: "watch" },
+            { label: "Sneaker", value: "sneaker" },
+            { label: "Luxury Ring", value: "ring" },
+            { label: "Perfume Bottle", value: "perfume" },
+          ],
+        },
+        lightingPreset: {
+          type: "select",
+          options: [
+            { label: "Cyber Studio", value: "cyber-studio" },
+            { label: "Warm Editorial", value: "warm-editorial" },
+            { label: "High Contrast", value: "high-contrast" },
+            { label: "Neon Glow", value: "neon-glow" },
+          ],
+        },
+        materialRoughness: { type: "number" },
+        materialMetalness: { type: "number" },
+        autoRotate: {
+          type: "radio",
+          options: [
+            { label: "Enabled", value: true },
+            { label: "Disabled", value: false },
+          ],
+        },
+        autoRotateSpeed: { type: "number" },
+        enableZoom: {
+          type: "radio",
+          options: [
+            { label: "Yes", value: true },
+            { label: "No", value: false },
+          ],
+        },
+        showPedestal: {
+          type: "radio",
+          options: [
+            { label: "Yes", value: true },
+            { label: "No", value: false },
+          ],
+        },
+      },
+      render: (props) => <PBRProductTurntable {...props} />,
+    },
+
+    InteractiveClothTryOn: {
+      label: "Interactive Fabric & Cloth Try-On",
+      fields: {
+        heading: { type: "text" },
+        subheading: { type: "text" },
+        colorHex: { type: "text" },
+        fabricType: {
+          type: "select",
+          options: [
+            { label: "Pure Silk", value: "silk" },
+            { label: "Cashmere", value: "cashmere" },
+            { label: "Luxury Leather", value: "leather" },
+            { label: "Raw Denim", value: "denim" },
+            { label: "Technical Nylon", value: "technical-nylon" },
+          ],
+        },
+        windVelocity: { type: "number" },
+        roughness: { type: "number" },
+        sheenIntensity: { type: "number" },
+        allowInteractiveStretch: {
+          type: "radio",
+          options: [
+            { label: "Yes", value: true },
+            { label: "No", value: false },
+          ],
+        },
+      },
+      render: (props) => <InteractiveClothTryOn {...props} />,
+    },
+
+    ShaderBackdrop: {
+      label: "Dynamic GPU Shader Backdrop",
+      fields: {
+        primaryColor: { type: "text" },
+        secondaryColor: { type: "text" },
+        variant: {
+          type: "select",
+          options: [
+            { label: "Aurora Flow", value: "aurora-flow" },
+            { label: "Particle Wave", value: "particle-wave" },
+            { label: "Cyber Grid", value: "cyber-grid" },
+            { label: "Dark Nebula", value: "dark-nebula" },
+          ],
+        },
+        particleDensity: { type: "number" },
+        animationSpeed: { type: "number" },
+        interactiveMouseDrift: {
+          type: "radio",
+          options: [
+            { label: "Yes", value: true },
+            { label: "No", value: false },
+          ],
+        },
+      },
+      render: (props) => <ShaderBackdrop {...props} />,
+    },
+
     ProductGrid: {
       label: "Product Catalog Grid",
       fields: {
@@ -108,24 +278,26 @@ export const puckStoreConfig: Config<PuckComponents> = {
       },
       render: ({ title, columns = 3 }) => (
         <section className="py-12 px-4 max-w-7xl mx-auto">
-          <h2 className="text-2xl font-bold text-zinc-100 mb-8">{title || "Featured Catalog"}</h2>
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-100">{title || "Catalog"}</h2>
+            <span className="text-xs text-zinc-400 uppercase tracking-widest font-mono">Curated Selection</span>
+          </div>
           <div
             className="grid gap-6"
-            style={{
-              gridTemplateColumns: `repeat(${Math.min(Math.max(columns, 1), 4)}, minmax(0, 1fr))`,
-            }}
+            style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
           >
-            {[1, 2, 3, 4, 5, 6].slice(0, columns * 2).map((idx) => (
-              <div
-                key={idx}
-                className="bg-[#181820] border border-zinc-800 rounded-xl p-4 flex flex-col justify-between hover:border-zinc-700 transition-colors"
-              >
-                <div className="aspect-square bg-zinc-900 rounded-lg mb-3 flex items-center justify-center text-zinc-600 font-mono text-xs">
-                  Product Image #{idx}
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="group relative rounded-2xl bg-[#14141c] border border-zinc-800 p-4 transition-all hover:border-zinc-700">
+                <div className="aspect-square w-full rounded-xl bg-zinc-900 mb-4 flex items-center justify-center text-zinc-600 text-xs font-mono">
+                  [Product Item #{i}]
                 </div>
-                <div className="space-y-1">
-                  <div className="text-sm font-semibold text-zinc-200">Catalog Item {idx}</div>
-                  <div className="text-xs text-zinc-400 font-mono">$199.00</div>
+                <h3 className="text-sm font-semibold text-zinc-200">Signature Piece #{i}</h3>
+                <p className="text-xs text-zinc-500 mt-1">Physically-based spatial luxury item.</p>
+                <div className="mt-3 flex items-center justify-between">
+                  <span className="text-sm font-bold text-emerald-400">$890.00</span>
+                  <button className="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 hover:bg-zinc-700">
+                    Inspect
+                  </button>
                 </div>
               </div>
             ))}
@@ -135,7 +307,7 @@ export const puckStoreConfig: Config<PuckComponents> = {
     },
 
     FeatureCallout: {
-      label: "Feature Callout",
+      label: "Feature Highlight Callout",
       fields: {
         headline: { type: "text" },
         description: { type: "textarea" },
@@ -144,18 +316,22 @@ export const puckStoreConfig: Config<PuckComponents> = {
       render: ({ headline, description, badge }) => (
         <section className="py-16 px-4 max-w-5xl mx-auto text-center space-y-4">
           {badge && (
-            <span className="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               {badge}
             </span>
           )}
-          <h2 className="text-3xl font-bold text-zinc-100">{headline || "Engineered for Excellence"}</h2>
-          <p className="text-zinc-400 text-sm max-w-2xl mx-auto">{description || "Discover seamless shopping."}</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-100 tracking-tight">
+            {headline || "Elevate Your Reality"}
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+            {description || "Designed with immaculate detail to transform modern e-commerce into a spatial experience."}
+          </p>
         </section>
       ),
     },
 
     PricingTable: {
-      label: "Pricing Table",
+      label: "Pricing Tier Cards",
       fields: {
         title: { type: "text" },
         tiers: {
@@ -163,38 +339,37 @@ export const puckStoreConfig: Config<PuckComponents> = {
           arrayFields: {
             name: { type: "text" },
             price: { type: "text" },
-            features: { type: "array", arrayFields: { feature: { type: "text" } } } as any,
           },
         },
       },
       render: ({ title, tiers = [] }) => (
-        <section className="py-16 px-4 max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-zinc-100 mb-10">{title || "Transparent Pricing"}</h2>
+        <section className="py-16 px-4 max-w-6xl mx-auto space-y-8">
+          <h2 className="text-2xl font-bold text-zinc-100 text-center">{title || "Membership & Tiers"}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {(tiers.length > 0
               ? tiers
               : [
-                  { name: "Starter", price: "$29" },
-                  { name: "Pro", price: "$79", highlighted: true },
-                  { name: "Enterprise", price: "$199" },
+                  { name: "Silver Tier", price: "$490" },
+                  { name: "Gold Tier", price: "$1,290" },
+                  { name: "Obsidian VIP", price: "$3,500" },
                 ]
-            ).map((t: any, idx: number) => (
+            ).map((t, idx) => (
               <div
                 key={idx}
-                className={`p-6 rounded-2xl border ${
-                  t.highlighted
-                    ? "bg-[#1f1d2b] border-emerald-500/50 shadow-xl"
-                    : "bg-[#181820] border-zinc-800"
-                } flex flex-col justify-between`}
+                className="bg-[#14141c] border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between"
               >
                 <div>
-                  <h3 className="text-lg font-semibold text-zinc-100">{t.name}</h3>
-                  <div className="text-3xl font-bold font-mono text-white mt-2 mb-4">{t.price}</div>
+                  <h3 className="text-lg font-bold text-zinc-200">{t.name}</h3>
+                  <div className="text-3xl font-extrabold text-white my-4">{t.price}</div>
+                  <ul className="text-xs text-zinc-400 space-y-2 mb-6">
+                    <li>• Authenticated Certificate</li>
+                    <li>• Dedicated Concierge</li>
+                    <li>• Global Insured Transit</li>
+                  </ul>
                 </div>
                 <button
-                  type="button"
-                  className={`w-full py-2.5 rounded-lg text-xs font-semibold ${
-                    t.highlighted
+                  className={`w-full py-2 rounded-xl text-xs font-semibold transition-all ${
+                    idx === 1
                       ? "bg-emerald-500 text-black hover:bg-emerald-400"
                       : "bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
                   }`}

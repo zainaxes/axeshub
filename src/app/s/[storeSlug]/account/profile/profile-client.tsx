@@ -55,7 +55,7 @@ export function ProfileClient({
   return (
     <div className="space-y-6">
       {/* Profile Details Form Card */}
-      <div className="bg-[#d6d1dc] rounded-xl border border-neutral-200 p-6 sm:p-8 shadow-xs">
+      <div className="bg-[#FFFFFF] rounded-xl border border-neutral-200 p-6 sm:p-8 shadow-xs">
         <div className="pb-6 border-b border-neutral-200 mb-6">
           <h2
             className="text-lg font-bold text-neutral-900"
@@ -104,7 +104,7 @@ export function ProfileClient({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+92 300 1234567"
-                  className="w-full pl-10 pr-3 py-2.5 text-sm bg-[#bbb4c4] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
+                  className="w-full pl-10 pr-3 py-2.5 text-sm bg-[#F5F5F5] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
                 />
               </div>
             </div>
@@ -120,7 +120,7 @@ export function ProfileClient({
                 type="email"
                 disabled
                 value={customer.email}
-                className="w-full pl-10 pr-3 py-2.5 text-sm bg-[#bbb4c4] border border-[#a59cb0] rounded-lg text-[#1f1c24] cursor-not-allowed"
+                className="w-full pl-10 pr-3 py-2.5 text-sm bg-[#F5F5F5] border border-[#a59cb0] rounded-lg text-[#1f1c24] cursor-not-allowed"
               />
             </div>
             <p className="text-[11px] text-[#3d3745] mt-1">
@@ -168,7 +168,7 @@ export function ProfileClient({
       </div>
 
       {/* Security & Account Information Card */}
-      <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-6">
+      <div className="bg-[#FFFFFF] rounded-xl border border-[#a59cb0] p-6">
         <div className="flex items-center gap-2 mb-3 text-[#000000]">
           <ShieldCheck className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
           <h3 className="text-[13px] font-semibold">
@@ -180,7 +180,7 @@ export function ProfileClient({
             Authenticated via <strong className="font-medium text-[#000000]">single-use email OTP</strong> (OWASP session standard)
           </li>
           <li>
-            Customer account ID: <code className="bg-[#bbb4c4] border border-[#a59cb0] px-1.5 py-0.5 rounded font-mono text-[11px] text-[#000000]">{customer.id}</code>
+            Customer account ID: <code className="bg-[#F5F5F5] border border-[#a59cb0] px-1.5 py-0.5 rounded font-mono text-[11px] text-[#000000]">{customer.id}</code>
           </li>
           <li>
             Account created: <strong className="font-medium text-[#000000]">{new Date(customer.created_at).toLocaleDateString()}</strong>

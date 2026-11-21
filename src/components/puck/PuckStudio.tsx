@@ -194,9 +194,9 @@ export function PuckStudio({
 
         {/* Builder Agent Sidebar Drawer */}
         {isAgentOpen && (
-          <aside className="w-[420px] max-w-[85vw] border-l border-zinc-800 bg-[#d6d1dc] text-[#000000] flex flex-col z-30 shrink-0 shadow-2xl transition-all">
-            <div className="h-10 px-3 bg-[#bbb4c4] border-b border-black/10 flex items-center justify-between text-xs font-semibold">
-              <div className="flex items-center gap-1.5 text-[#1e3f20]">
+          <aside className="w-[420px] max-w-[85vw] border-l border-zinc-800 bg-white text-[#000000] flex flex-col z-30 shrink-0 shadow-2xl transition-all">
+            <div className="h-10 px-3 bg-white border-b border-black/10 flex items-center justify-between text-xs font-semibold">
+              <div className="flex items-center gap-1.5 text-black">
                 <Bot className="w-4 h-4" />
                 <span>Builder Agent</span>
               </div>

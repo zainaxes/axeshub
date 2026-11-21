@@ -106,7 +106,7 @@ export function AxesBuilderMount({
 
       {status === "error" && (
         <div
-          className="rounded-xl border border-[#b98390] bg-[#dfc5cc] p-6 text-red-900 space-y-3"
+          className="rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] p-6 text-red-900 space-y-3"
           role="alert"
         >
           <h3 className="text-sm font-bold">Unable to load Axes Builder</h3>
@@ -114,7 +114,7 @@ export function AxesBuilderMount({
           <button
             type="button"
             onClick={() => setMountAttempt((n) => n + 1)}
-            className="px-3 py-1.5 rounded-lg bg-[#1e3f20] text-[#e1dde7] text-xs font-semibold hover:bg-neutral-800"
+            className="px-3 py-1.5 rounded-lg bg-black text-white text-xs font-semibold hover:bg-neutral-800"
           >
             Retry Initialization
           </button>

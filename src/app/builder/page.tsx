@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getCurrentStoreContext } from "@/lib/current-store";
-import { GrapesStudio } from "@/components/admin/page-builder/GrapesStudio";
+import { AxesBuilder } from "@/components/admin/axes-builder/AxesBuilder";
 
 export const dynamic = "force-dynamic";
 
@@ -18,11 +18,10 @@ export default async function FullscreenBuilderRoutePage({
   const initialSlug = (params?.slug || "home").toLowerCase().trim();
 
   return (
-    <GrapesStudio
+    <AxesBuilder
       storeName={ctx.storeName}
       storeSlug={ctx.storeSlug}
       initialSlug={initialSlug}
-      backHref="/dashboard"
     />
   );
 }

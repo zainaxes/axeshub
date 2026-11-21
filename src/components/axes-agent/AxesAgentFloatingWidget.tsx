@@ -156,17 +156,17 @@ export function AxesAgentFloatingWidget({
         >
           {/* Animated Hover Pill */}
           <div
-            className={`pointer-events-none absolute right-16 whitespace-nowrap rounded-xl border border-[#87a987]/50 bg-[#1e3f20] px-3.5 py-2 text-[#e1dde7] shadow-xl transition-all duration-200 ${
+            className={`pointer-events-none absolute right-16 whitespace-nowrap rounded-xl border border-[#E5E5E5]/50 bg-black text-white px-3.5 py-2 text-white shadow-xl transition-all duration-200 ${
               isHovered
                 ? "opacity-100 translate-x-0 scale-100"
                 : "opacity-0 translate-x-2 scale-95"
             }`}
           >
             <div className="flex items-center gap-2 text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#87a987] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#E5E5E5] animate-pulse" />
               <span>Dashboard Agent</span>
             </div>
-            <p className="text-[11px] text-[#c1d3c1] mt-0.5">
+            <p className="text-[11px] text-[#F5F5F5] mt-0.5">
               {isRunning ? "Running in background..." : "Store Operations & Management"}
             </p>
           </div>
@@ -177,7 +177,7 @@ export function AxesAgentFloatingWidget({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             aria-label="Open Axes Agent"
-            className="relative w-14 h-14 rounded-full bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] border border-[#87a987]/75 shadow-[0_10px_28px_rgba(30,63,32,0.28)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none p-2"
+            className="relative w-14 h-14 rounded-full bg-black text-white hover:bg-neutral-800 text-white border border-[#E5E5E5]/75 shadow-[0_10px_28px_rgba(30,63,32,0.28)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 select-none touch-none p-2"
           >
             <HoverLottieIcon
               animationPath="/animations/agent-bot.json"
@@ -186,14 +186,14 @@ export function AxesAgentFloatingWidget({
               loopOnHover={true}
             />
             {isRunning && (
-              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#87a987] border-2 border-[#1e3f20] animate-ping" />
+              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#E5E5E5] border-2 border-[#000000] animate-ping" />
             )}
           </button>
         </div>
       )}
 
       <div
-        className={`fixed inset-4 sm:inset-6 lg:inset-10 z-50 rounded-2xl border border-black/15 bg-[#d6d1dc] shadow-[0_24px_80px_rgba(0,0,0,0.28)] overflow-hidden transition-all duration-200 ${
+        className={`fixed inset-4 sm:inset-6 lg:inset-10 z-50 rounded-2xl border border-black/15 bg-white shadow-[0_24px_80px_rgba(0,0,0,0.28)] overflow-hidden transition-all duration-200 ${
           isOpen
             ? "opacity-100 pointer-events-auto scale-100"
             : "opacity-0 pointer-events-none scale-95 invisible"

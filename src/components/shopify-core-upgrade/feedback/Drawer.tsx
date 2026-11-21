@@ -51,14 +51,14 @@ export const Drawer: React.FC<DrawerProps> = ({
         className="fixed inset-y-0 right-0 flex max-w-full pl-10"
         style={{ width }}
       >
-        <div className="w-full bg-[#d6d1dc] shadow-2xl flex flex-col border-l border-[#a59cb0]">
+        <div className="w-full bg-white shadow-2xl flex flex-col border-l border-[#E5E5E5]">
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[#a59cb0]">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5E5]">
             <h2 className="text-base font-semibold text-[#000000]">{title}</h2>
             <button
               onClick={onClose}
               aria-label="Close drawer"
-              className="p-1.5 text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] rounded-lg transition-colors"
+              className="p-1.5 text-black hover:text-[#000000] hover:bg-white rounded-lg transition-colors"
             >
               <CloseIcon size={18} />
             </button>
@@ -71,7 +71,7 @@ export const Drawer: React.FC<DrawerProps> = ({
 
           {/* Optional Footer */}
           {footer && (
-            <div className="px-6 py-4 border-t border-[#a59cb0] bg-[#c8c2cf] flex justify-end gap-3">
+            <div className="px-6 py-4 border-t border-[#E5E5E5] bg-[#FAFAFA] flex justify-end gap-3">
               {footer}
             </div>
           )}

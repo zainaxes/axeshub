@@ -144,12 +144,12 @@ export function SecurityOverviewView({
         <div
           className={`flex items-center gap-2.5 p-3.5 rounded-lg text-xs font-medium border ${
             feedback.type === "success"
-              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
-              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
+              ? "bg-[#F5F5F5] border-[#E5E5E5] text-black"
+              : "bg-[#F5F5F5] border-[#E5E5E5] text-[#7f1d1d]"
           }`}
         >
           {feedback.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-black" strokeWidth={1.5} />
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           )}
@@ -158,30 +158,30 @@ export function SecurityOverviewView({
       )}
 
       {/* SECTION 1: USER ACTIVITY LOGS */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-4 sm:p-5 space-y-3">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-sm font-semibold text-[#000000]">User activity logs</h2>
-            <p className="text-xs text-[#1f1c24]">Monitor and review user activities</p>
+            <p className="text-xs text-black">Monitor and review user activities</p>
           </div>
 
           <Link
             href="/dashboard/settings/security/activity"
-            className="px-3.5 py-2 text-xs font-medium rounded-md bg-[#d6d1dc] border border-[#968da3] text-[#000000] hover:bg-[#bbb4c4] transition-colors inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 text-xs font-medium rounded-md bg-white border border-[#E5E5E5] text-[#000000] hover:bg-white transition-colors inline-flex items-center gap-1.5"
           >
             <span>View</span>
-            <ChevronRight className="w-3.5 h-3.5 text-[#3d3745]" strokeWidth={1.5} />
+            <ChevronRight className="w-3.5 h-3.5 text-[#737373]" strokeWidth={1.5} />
           </Link>
         </div>
       </div>
 
       {/* SECTION 2: COLLABORATORS & ACCESS CODE */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-4 sm:p-5 space-y-4">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-4 sm:p-5 space-y-4">
         <div className="space-y-1">
           <h2 className="text-sm font-semibold text-[#000000]">Collaborators</h2>
-          <p className="text-xs text-[#1f1c24] leading-relaxed">
+          <p className="text-xs text-black leading-relaxed">
             Give designers, developers, and marketers access to this store. Collaborators don&apos;t count toward your staff limit.{" "}
-            <Link href="/dashboard/settings/users" className="underline text-[#000000] hover:text-[#1f1c24]">
+            <Link href="/dashboard/settings/users" className="underline text-[#000000] hover:text-black">
               Learn more about collaborators
             </Link>
             .
@@ -199,30 +199,30 @@ export function SecurityOverviewView({
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="px-3.5 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-mono font-semibold tabular-nums text-[#000000] flex items-center gap-2 transition-colors"
+                className="px-3.5 py-1.5 rounded-md border border-[#E5E5E5] bg-white hover:bg-white text-xs font-mono font-semibold tabular-nums text-[#000000] flex items-center gap-2 transition-colors"
                 title="Click to copy code"
               >
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
+                  <Check className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
                 ) : (
-                  <Copy className="w-3.5 h-3.5 text-[#3d3745]" strokeWidth={1.5} />
+                  <Copy className="w-3.5 h-3.5 text-[#737373]" strokeWidth={1.5} />
                 )}
                 <span>{settings.collaborator_request_code}</span>
               </button>
             ) : (
-              <span className="text-xs text-[#3d3745] px-2">No code active</span>
+              <span className="text-xs text-[#737373] px-2">No code active</span>
             )}
 
             <button
               type="button"
               onClick={handleGenerateCode}
               disabled={isGenerating}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-md bg-[#d6d1dc] border border-[#968da3] text-[#000000] hover:bg-[#bbb4c4] transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-md bg-white border border-[#E5E5E5] text-[#000000] hover:bg-white transition-colors flex items-center gap-1.5"
             >
               {isGenerating ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
               ) : (
-                <RefreshCw className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+                <RefreshCw className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
               )}
               <span>Generate new code</span>
             </button>
@@ -232,7 +232,7 @@ export function SecurityOverviewView({
                 type="button"
                 onClick={handleDeleteCode}
                 disabled={isDeleting}
-                className="p-2 text-xs font-medium rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#3d3745] hover:text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors"
+                className="p-2 text-xs font-medium rounded-md border border-[#E5E5E5] bg-white text-[#737373] hover:text-[#7f1d1d] hover:bg-[#F5F5F5] transition-colors"
                 title="Invalidate code"
               >
                 {isDeleting ? (
@@ -246,9 +246,9 @@ export function SecurityOverviewView({
         </div>
 
         {/* Footnote */}
-        <p className="text-xs text-[#1f1c24] pt-2 border-t border-[#a59cb0] leading-relaxed">
+        <p className="text-xs text-black pt-2 border-t border-[#E5E5E5] leading-relaxed">
           Share this code to allow someone to send you a collaborator request for this store. You&apos;ll still need to review and approve this request from{" "}
-          <Link href="/dashboard/settings/users" className="underline text-[#000000] hover:text-[#1f1c24] font-medium">
+          <Link href="/dashboard/settings/users" className="underline text-[#000000] hover:text-black font-medium">
             Users
           </Link>
           .
@@ -262,15 +262,15 @@ export function SecurityOverviewView({
         </h2>
 
         {requests.length === 0 ? (
-          <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-8 text-center space-y-2">
-            <Users className="w-8 h-8 text-[#3d3745] mx-auto" strokeWidth={1.5} />
+          <div className="rounded-lg border border-[#E5E5E5] bg-white p-8 text-center space-y-2">
+            <Users className="w-8 h-8 text-[#737373] mx-auto" strokeWidth={1.5} />
             <p className="text-xs font-medium text-[#000000]">No collaborator requests received</p>
-            <p className="text-[11px] text-[#1f1c24] max-w-sm mx-auto">
+            <p className="text-[11px] text-black max-w-sm mx-auto">
               When external designers or agency partners submit an access request using your 4-digit code, they will appear here for review.
             </p>
           </div>
         ) : (
-          <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] divide-y divide-[#a59cb0] overflow-hidden">
+          <div className="rounded-lg border border-[#E5E5E5] bg-white divide-y divide-[#E5E5E5] overflow-hidden">
             {requests.map((req) => (
               <div key={req.id} className="p-4 space-y-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -278,32 +278,32 @@ export function SecurityOverviewView({
                     <h3 className="text-xs font-semibold text-[#000000]">
                       {req.applicant_name}{" "}
                       {req.organization && (
-                        <span className="font-normal text-[#1f1c24]">({req.organization})</span>
+                        <span className="font-normal text-black">({req.organization})</span>
                       )}
                     </h3>
-                    <p className="text-[11px] text-[#1f1c24]">{req.applicant_email}</p>
+                    <p className="text-[11px] text-black">{req.applicant_email}</p>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <span
                       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium capitalize ${
                         req.status === "approved"
-                          ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
+                          ? "bg-[#F5F5F5] text-black border border-[#E5E5E5]"
                           : req.status === "pending"
-                          ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
+                          ? "bg-[#F5F5F5] text-black border border-[#E5E5E5]"
                           : req.status === "revoked"
-                          ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
-                          : "bg-[#dfc5cc] text-[#7f1d1d] border border-[#b98390]"
+                          ? "bg-[#F5F5F5] text-black border border-[#E5E5E5]"
+                          : "bg-[#F5F5F5] text-[#7f1d1d] border border-[#E5E5E5]"
                       }`}
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full ${
                           req.status === "approved"
-                            ? "bg-[#1e3f20]"
+                            ? "bg-black text-white"
                             : req.status === "pending"
-                            ? "bg-[#87a987]"
+                            ? "bg-[#E5E5E5]"
                             : req.status === "revoked"
-                            ? "bg-[#3d3745]"
+                            ? "bg-[#737373]"
                             : "bg-[#7f1d1d]"
                         }`}
                       />
@@ -312,12 +312,12 @@ export function SecurityOverviewView({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#1f1c24]">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-black">
                   <span>Roles requested: {req.requested_roles.join(", ")}</span>
                   <span>•</span>
                   <span className="font-mono tabular-nums">Code used: {req.code_used}</span>
                   {req.message && (
-                    <p className="w-full text-xs text-[#1f1c24] bg-[#c8c2cf] border border-[#a59cb0] p-2.5 rounded-md mt-1">
+                    <p className="w-full text-xs text-black bg-[#FAFAFA] border border-[#E5E5E5] p-2.5 rounded-md mt-1">
                       &quot;{req.message}&quot;
                     </p>
                   )}
@@ -331,7 +331,7 @@ export function SecurityOverviewView({
                         type="button"
                         onClick={() => handleReviewRequest(req.id, "approved")}
                         disabled={reviewingId === req.id}
-                        className="px-3 py-1.5 text-xs font-medium rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] transition-colors flex items-center gap-1.5"
+                        className="px-3 py-1.5 text-xs font-medium rounded-md bg-black text-white hover:bg-neutral-800 transition-colors flex items-center gap-1.5"
                       >
                         {reviewingId === req.id ? (
                           <Loader2 className="w-3 h-3 animate-spin" strokeWidth={1.5} />
@@ -345,7 +345,7 @@ export function SecurityOverviewView({
                         type="button"
                         onClick={() => handleReviewRequest(req.id, "rejected")}
                         disabled={reviewingId === req.id}
-                        className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                        className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#E5E5E5] bg-white text-black hover:text-[#000000] hover:bg-white transition-colors"
                       >
                         Decline
                       </button>
@@ -357,7 +357,7 @@ export function SecurityOverviewView({
                       type="button"
                       onClick={() => handleReviewRequest(req.id, "revoked")}
                       disabled={reviewingId === req.id}
-                      className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#b98390] bg-[#d6d1dc] text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors flex items-center gap-1.5"
+                      className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#E5E5E5] bg-white text-[#7f1d1d] hover:bg-[#F5F5F5] transition-colors flex items-center gap-1.5"
                     >
                       {reviewingId === req.id ? (
                         <Loader2 className="w-3 h-3 animate-spin" strokeWidth={1.5} />

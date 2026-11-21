@@ -110,14 +110,14 @@ export function PolicyEditorModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#000000]/50">
-      <div className="bg-[#d6d1dc] border border-[#968da3] rounded-lg w-full max-w-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white border border-[#E5E5E5] rounded-lg w-full max-w-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#a59cb0] bg-[#d6d1dc]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5E5] bg-white">
           <div className="flex items-center gap-2.5">
-            <FileText className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />
+            <FileText className="w-5 h-5 text-black" strokeWidth={1.5} />
             <div>
               <h2 className="text-base font-semibold text-[#000000]">{policy.title}</h2>
-              <p className="text-xs text-[#1f1c24]">
+              <p className="text-xs text-black">
                 Configure content and publication status for customer storefront display.
               </p>
             </div>
@@ -126,7 +126,7 @@ export function PolicyEditorModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-md text-[#3d3745] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+            className="p-1.5 rounded-md text-[#737373] hover:text-[#000000] hover:bg-white transition-colors"
           >
             <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
@@ -137,12 +137,12 @@ export function PolicyEditorModal({
           <div
             className={`mx-6 mt-4 p-3 rounded-md text-xs flex items-center gap-2 border ${
               feedback.type === "success"
-                ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
-                : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
+                ? "bg-[#F5F5F5] border-[#E5E5E5] text-black"
+                : "bg-[#F5F5F5] border-[#E5E5E5] text-[#7f1d1d]"
             }`}
           >
             {feedback.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-black" strokeWidth={1.5} />
             ) : (
               <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
             )}
@@ -153,13 +153,13 @@ export function PolicyEditorModal({
         {/* Form Body */}
         <div className="p-6 space-y-4 overflow-y-auto flex-1">
           {/* Status & Actions Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-lg bg-[#bbb4c4]/60 border border-[#a59cb0]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-lg bg-white/60 border border-[#E5E5E5]">
             <div className="space-y-1">
               <label className="text-xs font-medium text-[#000000]">Publication status</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as PolicyStatus)}
-                className="w-full px-3 py-1.5 text-xs rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000] font-medium"
+                className="w-full px-3 py-1.5 text-xs rounded-md border border-[#E5E5E5] bg-white text-[#000000] focus:outline-none focus:border-black font-medium"
               >
                 <option value="no_policy_set">No policy set (Draft / Hidden)</option>
                 <option value="automated">Automated (System default)</option>
@@ -172,13 +172,13 @@ export function PolicyEditorModal({
                 type="button"
                 onClick={handleGenerateTemplate}
                 disabled={isGenerating}
-                className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#E5E5E5] bg-white text-[#000000] hover:bg-white flex items-center gap-1.5 transition-colors"
                 title="Populate standard legal language"
               >
                 {isGenerating ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
                 ) : (
-                  <FileText className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+                  <FileText className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
                 )}
                 Insert standard template
               </button>
@@ -188,8 +188,8 @@ export function PolicyEditorModal({
                 onClick={() => setPreviewMode(!previewMode)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors flex items-center gap-1.5 ${
                   previewMode
-                ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
-                    : "border-[#968da3] bg-[#d6d1dc] text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
+                ? "bg-[#F5F5F5] border-[#E5E5E5] text-black"
+                    : "border-[#E5E5E5] bg-white text-black hover:text-[#000000] hover:bg-white"
                 }`}
               >
                 <Eye className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -205,7 +205,7 @@ export function PolicyEditorModal({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000] font-medium"
+              className="w-full px-3 py-2 text-xs rounded-md border border-[#E5E5E5] bg-white text-[#000000] focus:outline-none focus:border-black font-medium"
               placeholder="e.g. Return and refund policy"
             />
           </div>
@@ -216,15 +216,15 @@ export function PolicyEditorModal({
               {previewMode ? "Formatted preview" : "Policy content (Markdown supported)"}
             </label>
             {previewMode ? (
-              <div className="w-full min-h-[220px] max-h-[300px] overflow-y-auto p-4 rounded-md border border-[#a59cb0] bg-[#c8c2cf] text-xs text-[#000000] max-w-none whitespace-pre-wrap leading-relaxed">
-                {content || <span className="text-[#3d3745]">No content provided yet.</span>}
+              <div className="w-full min-h-[220px] max-h-[300px] overflow-y-auto p-4 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] text-xs text-[#000000] max-w-none whitespace-pre-wrap leading-relaxed">
+                {content || <span className="text-[#737373]">No content provided yet.</span>}
               </div>
             ) : (
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 rows={10}
-                className="w-full p-3.5 text-xs font-mono rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000] leading-relaxed resize-y"
+                className="w-full p-3.5 text-xs font-mono rounded-md border border-[#E5E5E5] bg-white text-[#000000] focus:outline-none focus:border-black leading-relaxed resize-y"
                 placeholder="Enter statutory policy terms, return periods, refund steps..."
               />
             )}
@@ -232,22 +232,22 @@ export function PolicyEditorModal({
 
           {/* Exposure Placement Controls */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <label className="flex items-center gap-2.5 p-3 rounded-md border border-[#a59cb0] bg-[#d6d1dc] hover:bg-[#c8c2cf] cursor-pointer text-xs">
+            <label className="flex items-center gap-2.5 p-3 rounded-md border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] cursor-pointer text-xs">
               <input
                 type="checkbox"
                 checked={showInFooter}
                 onChange={(e) => setShowInFooter(e.target.checked)}
-                className="rounded border-[#968da3] accent-[#000000]"
+                className="rounded border-[#E5E5E5] accent-black"
               />
               <span className="font-medium text-[#000000]">Show in online store footer</span>
             </label>
 
-            <label className="flex items-center gap-2.5 p-3 rounded-md border border-[#a59cb0] bg-[#d6d1dc] hover:bg-[#c8c2cf] cursor-pointer text-xs">
+            <label className="flex items-center gap-2.5 p-3 rounded-md border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] cursor-pointer text-xs">
               <input
                 type="checkbox"
                 checked={showAtCheckout}
                 onChange={(e) => setShowAtCheckout(e.target.checked)}
-                className="rounded border-[#968da3] accent-[#000000]"
+                className="rounded border-[#E5E5E5] accent-black"
               />
               <span className="font-medium text-[#000000]">Show link at checkout</span>
             </label>
@@ -255,11 +255,11 @@ export function PolicyEditorModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-[#a59cb0] bg-[#bbb4c4]/50">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-[#E5E5E5] bg-white/50">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+            className="px-4 py-2 text-xs font-medium rounded-md border border-[#E5E5E5] bg-white text-[#000000] hover:bg-white transition-colors"
           >
             Cancel
           </button>
@@ -268,7 +268,7 @@ export function PolicyEditorModal({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="px-5 py-2 text-xs font-medium rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors flex items-center gap-1.5"
+            className="px-5 py-2 text-xs font-medium rounded-md bg-black text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors flex items-center gap-1.5"
           >
             {isSaving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />

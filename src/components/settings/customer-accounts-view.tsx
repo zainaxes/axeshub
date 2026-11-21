@@ -96,12 +96,12 @@ export function CustomerAccountsView({
         <div
           className={`p-3.5 rounded-xl flex items-center gap-2.5 border text-xs font-medium ${
             statusMessage.type === "success"
-              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
-              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
+              ? "bg-[#F5F5F5] border-[#E5E5E5] text-black"
+              : "bg-[#F5F5F5] border-[#E5E5E5] text-[#7f1d1d]"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-black" strokeWidth={1.5} />
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           )}
@@ -110,18 +110,18 @@ export function CustomerAccountsView({
       )}
 
       {/* F1. SIGN-IN LINKS & STOREFRONT VISIBILITY */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
-        <div className="border-b border-[#a59cb0] pb-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
-            <Users className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
+            <Users className="w-4 h-4 text-black" strokeWidth={1.5} />
             Customer account access
           </h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Configure how customers access accounts from your online storefront and checkout.
           </p>
         </div>
 
-        <div className="flex items-start justify-between p-4 rounded-xl border border-[#a59cb0] bg-[#c8c2cf]/60 gap-4">
+        <div className="flex items-start justify-between p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 gap-4">
           <div className="space-y-1">
             <label
               htmlFor="signin_links_toggle"
@@ -129,7 +129,7 @@ export function CustomerAccountsView({
             >
               Show sign-in links in online store header and checkout
             </label>
-            <p className="text-xs text-[#1f1c24] leading-relaxed">
+            <p className="text-xs text-black leading-relaxed">
               When enabled, an account icon or Sign in link appears in the navigation bar, mobile drawer, and checkout header.
             </p>
           </div>
@@ -138,19 +138,19 @@ export function CustomerAccountsView({
             id="signin_links_toggle"
             checked={signInLinksEnabled}
             onChange={(e) => setSignInLinksEnabled(e.target.checked)}
-            className="mt-1 h-4 w-4 rounded accent-[#000000]"
+            className="mt-1 h-4 w-4 rounded accent-black"
           />
         </div>
       </div>
 
       {/* F2 & F3. CUSTOMER ACCOUNTS VERSION & AUTHENTICATION */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
-        <div className="border-b border-[#a59cb0] pb-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
+            <KeyRound className="w-4 h-4 text-black" strokeWidth={1.5} />
             Customer accounts experience
           </h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Choose between passwordless one-time verification codes or password logins.
           </p>
         </div>
@@ -160,8 +160,8 @@ export function CustomerAccountsView({
             onClick={() => setAccountsVersion("new")}
             className={`p-4 rounded-xl border cursor-pointer transition-colors ${
               accountsVersion === "new"
-                ? "border-[#15803d] bg-[#c1d3c1] ring-1 ring-[#15803d]"
-                : "border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70"
+                ? "border-[#15803d] bg-[#F5F5F5] ring-1 ring-[#15803d]"
+                : "border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-white/70"
             }`}
           >
             <div className="flex items-start gap-3">
@@ -177,11 +177,11 @@ export function CustomerAccountsView({
                   <span className="font-semibold text-[#000000] text-xs">
                     New customer accounts
                   </span>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F5F5F5] text-black border border-[#E5E5E5]">
                     Recommended
                   </span>
                 </div>
-            <p className="text-xs text-[#1f1c24] leading-relaxed">
+            <p className="text-xs text-black leading-relaxed">
                   Customers sign in with a 6-digit one-time code sent by email or phone, avoiding forgotten passwords.
                 </p>
               </div>
@@ -192,8 +192,8 @@ export function CustomerAccountsView({
             onClick={() => setAccountsVersion("classic")}
             className={`p-4 rounded-xl border cursor-pointer transition-colors ${
               accountsVersion === "classic"
-                ? "border-[#000000] bg-[#bbb4c4]/60 ring-1 ring-[#000000]"
-                : "border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70"
+                ? "border-[#000000] bg-white/60 ring-1 ring-[#000000]"
+                : "border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-white/70"
             }`}
           >
             <div className="flex items-start gap-3">
@@ -202,13 +202,13 @@ export function CustomerAccountsView({
                 name="accounts_version"
                 checked={accountsVersion === "classic"}
                 onChange={() => setAccountsVersion("classic")}
-                className="mt-1 h-4 w-4 accent-[#000000]"
+                className="mt-1 h-4 w-4 accent-black"
               />
               <div className="space-y-1.5">
                 <span className="font-semibold text-[#000000] text-xs block">
                   Classic customer accounts
                 </span>
-            <p className="text-xs text-[#1f1c24] leading-relaxed">
+            <p className="text-xs text-black leading-relaxed">
                   Customers create and manage a traditional email and password login across standard theme forms.
                 </p>
               </div>
@@ -218,22 +218,22 @@ export function CustomerAccountsView({
       </div>
 
       {/* F4 & F5. SELF-SERVICE RETURNS & STORE CREDIT */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
-        <div className="border-b border-[#a59cb0] pb-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
-            <UserCheck className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
+            <UserCheck className="w-4 h-4 text-black" strokeWidth={1.5} />
             Customer self-service capabilities
           </h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Allow buyers to manage order returns, exchanges, and store credit directly.
           </p>
         </div>
 
         <div className="space-y-3">
-        <div className="flex items-start justify-between p-4 rounded-xl border border-[#a59cb0] bg-[#c8c2cf]/60 gap-4">
+        <div className="flex items-start justify-between p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <RotateCcw className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
+                <RotateCcw className="w-4 h-4 text-black" strokeWidth={1.5} />
                 <label
                   htmlFor="self_serve_returns"
                   className="text-xs font-medium text-[#000000] cursor-pointer"
@@ -241,7 +241,7 @@ export function CustomerAccountsView({
                   Self-service returns and cancellations
                 </label>
               </div>
-              <p className="text-xs text-[#1f1c24] leading-relaxed pl-6">
+              <p className="text-xs text-black leading-relaxed pl-6">
                 Allows signed-in customers to request returns or item cancellations from their order page within your return window.
               </p>
             </div>
@@ -250,14 +250,14 @@ export function CustomerAccountsView({
               id="self_serve_returns"
               checked={selfServeReturns}
               onChange={(e) => setSelfServeReturns(e.target.checked)}
-              className="mt-1 h-4 w-4 rounded accent-[#000000]"
+              className="mt-1 h-4 w-4 rounded accent-black"
             />
           </div>
 
-        <div className="flex items-start justify-between p-4 rounded-xl border border-[#a59cb0] bg-[#c8c2cf]/60 gap-4">
+        <div className="flex items-start justify-between p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Coins className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
+                <Coins className="w-4 h-4 text-black" strokeWidth={1.5} />
                 <label
                   htmlFor="store_credit_visible"
                   className="text-xs font-medium text-[#000000] cursor-pointer"
@@ -265,7 +265,7 @@ export function CustomerAccountsView({
                   Store credit balance &amp; checkout redemption
                 </label>
               </div>
-              <p className="text-xs text-[#1f1c24] leading-relaxed pl-6">
+              <p className="text-xs text-black leading-relaxed pl-6">
                 Displays store credit balances on the customer portal and lets buyers apply store credit at checkout.
               </p>
             </div>
@@ -274,28 +274,28 @@ export function CustomerAccountsView({
               id="store_credit_visible"
               checked={storeCreditVisible}
               onChange={(e) => setStoreCreditVisible(e.target.checked)}
-              className="mt-1 h-4 w-4 rounded accent-[#000000]"
+              className="mt-1 h-4 w-4 rounded accent-black"
             />
           </div>
         </div>
       </div>
 
       {/* F6. CUSTOMER ACCOUNT PUBLIC URL */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
-        <div className="border-b border-[#a59cb0] pb-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
+            <ShieldCheck className="w-4 h-4 text-black" strokeWidth={1.5} />
             Customer account URL
           </h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Canonical public URL where customers view order history and account details.
           </p>
         </div>
 
         <div className="space-y-2.5">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <div className="flex-1 flex items-center rounded-lg border border-[#968da3] bg-[#d6d1dc] overflow-hidden focus-within:ring-2 focus-within:ring-[#000000]/15 focus-within:border-[#000000]">
-              <span className="px-3.5 h-9 inline-flex items-center text-xs text-[#1f1c24] bg-[#c8c2cf] border-r border-[#a59cb0] select-none font-mono">
+            <div className="flex-1 flex items-center rounded-lg border border-[#E5E5E5] bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#000000]/15 focus-within:border-[#000000]">
+              <span className="px-3.5 h-9 inline-flex items-center text-xs text-black bg-[#FAFAFA] border-r border-[#E5E5E5] select-none font-mono">
                 https://axeshub.zainaxes.com/s/{storeSlug}
               </span>
               <input
@@ -310,34 +310,34 @@ export function CustomerAccountsView({
             <button
               type="button"
               onClick={handleCopyUrl}
-              className="h-9 inline-flex items-center justify-center gap-1.5 px-4 rounded-lg border border-[#968da3] bg-[#bbb4c4] text-[#000000] hover:bg-[#bbb4c4] text-xs font-medium transition-colors"
+              className="h-9 inline-flex items-center justify-center gap-1.5 px-4 rounded-lg border border-[#E5E5E5] bg-white text-[#000000] hover:bg-white text-xs font-medium transition-colors"
             >
               {copied ? (
                 <>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
                   Copied
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+                  <Copy className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
                   Copy URL
                 </>
               )}
             </button>
           </div>
 
-          <p className="text-[11px] text-[#3d3745]">
+          <p className="text-[11px] text-[#737373]">
             Used inside transactional emails, SMS notifications, and storefront footers.
           </p>
         </div>
       </div>
 
       {/* Save Button */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#a59cb0]">
+      <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E5E5E5]">
         <button
           type="submit"
           disabled={saving}
-          className="h-9 px-5 rounded-lg bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors disabled:opacity-50"
+          className="h-9 px-5 rounded-lg bg-black text-white hover:bg-neutral-800 text-xs font-medium transition-colors disabled:opacity-50"
         >
           {saving ? "Saving changes..." : "Save account settings"}
         </button>

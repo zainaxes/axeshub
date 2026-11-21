@@ -62,7 +62,7 @@ export default async function CustomerOrdersPage({ params }: OrdersPageProps) {
       customer={customer}
       globalSettings={globalSettings}
     >
-      <div className="bg-[#d6d1dc] rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+      <div className="bg-[#FFFFFF] rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
         <div className="p-6 border-b border-neutral-200 flex items-center justify-between">
           <div>
             <h2

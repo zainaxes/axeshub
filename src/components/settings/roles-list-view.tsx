@@ -49,11 +49,11 @@ export function RolesListView({ roles }: RolesListViewProps) {
   const getScopeIcon = (scope: RoleScope) => {
     switch (scope) {
       case "point_of_sale":
-        return <Smartphone className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />;
+        return <Smartphone className="w-4 h-4 text-black" strokeWidth={1.5} />;
       case "store":
-        return <Store className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />;
+        return <Store className="w-4 h-4 text-black" strokeWidth={1.5} />;
       case "organization":
-        return <Building className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />;
+        return <Building className="w-4 h-4 text-black" strokeWidth={1.5} />;
     }
   };
 
@@ -74,7 +74,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold text-[#000000]">Roles and scopes</h2>
-          <p className="text-xs text-[#1f1c24]">
+          <p className="text-xs text-black">
             Configure permission sets for physical register staff, online merchandisers, and organization admins.
           </p>
         </div>
@@ -82,7 +82,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/settings/roles/new"
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-black text-white hover:bg-neutral-800 text-white transition-colors"
           >
             <Plus className="w-4 h-4" strokeWidth={1.5} />
             <span>Add role</span>
@@ -91,7 +91,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 rounded-lg border border-[#a59cb0] bg-[#d6d1dc]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 rounded-lg border border-[#E5E5E5] bg-white">
         {/* Scope Tabs */}
         <div className="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0">
           {[
@@ -106,8 +106,8 @@ export function RolesListView({ roles }: RolesListViewProps) {
               onClick={() => setScopeFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 scopeFilter === tab.id
-                  ? "bg-[#1e3f20] text-[#e1dde7]"
-                  : "text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4]"
+                  ? "bg-black text-white"
+                  : "text-black hover:text-[#000000] hover:bg-white"
               }`}
             >
               {tab.label}
@@ -118,20 +118,20 @@ export function RolesListView({ roles }: RolesListViewProps) {
         {/* Search & Sort Controls */}
         <div className="flex items-center gap-2">
           <div className="relative flex-1 md:w-56">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#3d3745]" strokeWidth={1.5} />
+            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#737373]" strokeWidth={1.5} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search roles..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md border border-[#E5E5E5] bg-white text-[#000000] focus:outline-none focus:border-black"
             />
           </div>
 
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="text-xs px-2.5 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
+            className="text-xs px-2.5 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] focus:outline-none focus:border-black"
           >
             <option value="name">Sort: Name (A-Z)</option>
             <option value="staff">Sort: Staff count</option>
@@ -140,9 +140,9 @@ export function RolesListView({ roles }: RolesListViewProps) {
       </div>
 
       {/* Roles List */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] divide-y divide-[#a59cb0] overflow-hidden">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white divide-y divide-[#E5E5E5] overflow-hidden">
         {filteredRoles.length === 0 ? (
-          <div className="p-8 text-center text-xs text-[#1f1c24]">
+          <div className="p-8 text-center text-xs text-black">
             No roles match the selected filter.
           </div>
         ) : (
@@ -150,10 +150,10 @@ export function RolesListView({ roles }: RolesListViewProps) {
             <Link
               key={role.id}
               href={`/dashboard/settings/roles/${role.id}`}
-              className="p-4 flex items-center justify-between gap-4 hover:bg-[#c8c2cf] transition-colors"
+              className="p-4 flex items-center justify-between gap-4 hover:bg-[#FAFAFA] transition-colors"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-8 h-8 rounded-md bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-md bg-white border border-[#E5E5E5] flex items-center justify-center shrink-0 mt-0.5">
                   {getScopeIcon(role.scope)}
                 </div>
                 <div>
@@ -161,27 +161,27 @@ export function RolesListView({ roles }: RolesListViewProps) {
                     <h3 className="text-sm font-semibold text-[#000000]">
                       {role.name}
                     </h3>
-                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#bbb4c4] border border-[#968da3] text-[#1f1c24]">
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white border border-[#E5E5E5] text-black">
                       {getScopeLabel(role.scope)}
                     </span>
                     {role.is_system && (
-                      <span className="text-[11px] text-[#3d3745]">
+                      <span className="text-[11px] text-[#737373]">
                         System
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#1f1c24] mt-0.5 line-clamp-1">
+                  <p className="text-xs text-black mt-0.5 line-clamp-1">
                     {role.description || "Custom permission set"}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <div className="flex items-center gap-1.5 text-xs text-[#1f1c24] tabular-nums">
-                  <Users className="w-3.5 h-3.5 text-[#3d3745]" strokeWidth={1.5} />
+                <div className="flex items-center gap-1.5 text-xs text-black tabular-nums">
+                  <Users className="w-3.5 h-3.5 text-[#737373]" strokeWidth={1.5} />
                   <span>{role.staff_count || 0}</span>
                 </div>
-                <ChevronRight className="w-4 h-4 text-[#3d3745]" strokeWidth={1.5} />
+                <ChevronRight className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
               </div>
             </Link>
           ))
@@ -189,8 +189,8 @@ export function RolesListView({ roles }: RolesListViewProps) {
       </div>
 
       {/* Role Routing Footer Link */}
-      <div className="p-4 rounded-lg border border-[#a59cb0] bg-[#bbb4c4]/60 flex items-center justify-between gap-4">
-        <div className="text-xs text-[#1f1c24]">
+      <div className="p-4 rounded-lg border border-[#E5E5E5] bg-white/60 flex items-center justify-between gap-4">
+        <div className="text-xs text-black">
           Assign POS, Store, or Organization scopes before inviting team members.
         </div>
         <Link
@@ -198,7 +198,7 @@ export function RolesListView({ roles }: RolesListViewProps) {
           className="text-xs font-medium text-[#000000] hover:underline flex items-center gap-1 shrink-0"
         >
           <span>Manage user assignments</span>
-          <ChevronRight className="w-3.5 h-3.5 text-[#3d3745]" strokeWidth={1.5} />
+          <ChevronRight className="w-3.5 h-3.5 text-[#737373]" strokeWidth={1.5} />
         </Link>
       </div>
     </div>

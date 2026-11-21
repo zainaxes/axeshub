@@ -140,81 +140,81 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl pb-16">
       {/* Notifications */}
       {error && (
-        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#7f1d1d] bg-[#dfc5cc] border border-[#b98390] rounded-xl">
+        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#7f1d1d] bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl">
           <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-xs font-medium text-[#1e3f20] bg-[#c1d3c1] border border-[#87a987] rounded-xl">
-          <CheckCircle2 className="w-4 h-4 text-[#1e3f20] shrink-0" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-xs font-medium text-black bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl">
+          <CheckCircle2 className="w-4 h-4 text-black shrink-0" strokeWidth={1.5} />
           <span>{success}</span>
         </div>
       )}
 
       {/* TASK D1: CONFIGURATIONS HEADING & METADATA */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-2.5">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <h2 className="text-sm font-semibold text-[#000000]">Configurations</h2>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#F5F5F5] text-black border border-[#E5E5E5]">
+              <span className="w-1.5 h-1.5 rounded-full bg-black text-white" />
               Active
             </span>
           </div>
-          <span className="text-xs text-[#3d3745] font-mono tabular-nums">
+          <span className="text-xs text-[#737373] font-mono tabular-nums">
             Created {new Date(config.created_at).toLocaleDateString()}
           </span>
         </div>
-        <p className="text-xs text-[#1f1c24]">
+        <p className="text-xs text-black">
           Live customer checkout rules, form requirements, marketing consent checkboxes, and tipping defaults.
         </p>
       </div>
 
       {/* TASK D2: CUSTOMER CONTACT METHOD */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
         <div>
           <h2 className="text-sm font-semibold text-[#000000]">Customer contact method</h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Select what contact options customers can use to check out and receive notifications.
           </p>
         </div>
 
         <div className="space-y-2.5 pt-1">
-          <label className="flex items-start gap-3 p-3 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70 cursor-pointer transition-colors">
+          <label className="flex items-start gap-3 p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-white/70 cursor-pointer transition-colors">
             <input
               type="radio"
               name="contact_method"
               value="phone_or_email"
               checked={contactMethod === "phone_or_email"}
               onChange={() => setContactMethod("phone_or_email")}
-              className="mt-0.5 accent-[#000000]"
+              className="mt-0.5 accent-black"
             />
             <div>
               <span className="text-xs font-medium text-[#000000] block">
                 Phone number or email
               </span>
-              <span className="text-xs text-[#1f1c24]">
+              <span className="text-xs text-black">
                 Shoppers check out with a mobile number (optimal for Pakistan COD) or email address.
               </span>
             </div>
           </label>
 
-          <label className="flex items-start gap-3 p-3 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70 cursor-pointer transition-colors">
+          <label className="flex items-start gap-3 p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-white/70 cursor-pointer transition-colors">
             <input
               type="radio"
               name="contact_method"
               value="email_only"
               checked={contactMethod === "email_only"}
               onChange={() => setContactMethod("email_only")}
-              className="mt-0.5 accent-[#000000]"
+              className="mt-0.5 accent-black"
             />
             <div>
               <span className="text-xs font-medium text-[#000000] block">
                 Email only
               </span>
-              <span className="text-xs text-[#1f1c24]">
+              <span className="text-xs text-black">
                 Shoppers must enter a valid email address to complete checkout.
               </span>
             </div>
@@ -222,19 +222,19 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
         </div>
 
         {/* TASK D3: ORDER TRACKING LINK */}
-        <div className="pt-3 border-t border-[#a59cb0]">
+        <div className="pt-3 border-t border-[#E5E5E5]">
           <label className="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"
               checked={showShopTrackingLink}
               onChange={(e) => setShowShopTrackingLink(e.target.checked)}
-              className="mt-0.5 rounded accent-[#000000]"
+              className="mt-0.5 rounded accent-black"
             />
             <div>
               <span className="text-xs font-medium text-[#000000] block">
                 Show a link for customers to track their order
               </span>
-              <span className="text-xs text-[#1f1c24]">
+              <span className="text-xs text-black">
                 Exposes live courier tracking and order-status links on thank-you confirmation pages.
               </span>
             </div>
@@ -243,26 +243,26 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
       </div>
 
       {/* TASK D4: SIGN-IN REQUIREMENT */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-3">
         <div>
           <h2 className="text-sm font-semibold text-[#000000]">Customer account sign-in</h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Require customers to sign in to an authenticated account before proceeding to payment.
           </p>
         </div>
 
-          <label className="flex items-start gap-3 p-3 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 hover:bg-[#bbb4c4]/70 cursor-pointer transition-colors">
+          <label className="flex items-start gap-3 p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-white/70 cursor-pointer transition-colors">
           <input
             type="checkbox"
             checked={requireSignin}
             onChange={(e) => setRequireSignin(e.target.checked)}
-            className="mt-0.5 rounded accent-[#000000]"
+            className="mt-0.5 rounded accent-black"
           />
           <div>
               <span className="text-xs font-medium text-[#000000] block">
               Require customers to sign in before checkout
             </span>
-              <span className="text-xs text-[#1f1c24]">
+              <span className="text-xs text-black">
               When enabled, guest checkouts are disabled and shoppers must sign in before placing orders.
             </span>
           </div>
@@ -270,10 +270,10 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
       </div>
 
       {/* TASK D5: CUSTOMER INFORMATION CONTROLS */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
         <div>
           <h2 className="text-sm font-semibold text-[#000000]">Customer information</h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Control required and optional form fields presented to the customer during checkout.
           </p>
         </div>
@@ -286,7 +286,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
             <select
               value={nameRequirement}
               onChange={(e) => setNameRequirement(e.target.value as NameRequirement)}
-              className="w-full h-9 px-3 text-xs rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:border-[#000000] focus:outline-none"
+              className="w-full h-9 px-3 text-xs rounded-lg border border-[#E5E5E5] bg-white text-[#000000] focus:border-black focus:outline-none"
             >
               <option value="first_and_last_name">Require first and last name</option>
               <option value="only_last_name">Only require last name</option>
@@ -300,7 +300,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
             <select
               value={companyNameBehavior}
               onChange={(e) => setCompanyNameBehavior(e.target.value as FieldBehavior)}
-              className="w-full h-9 px-3 text-xs rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:border-[#000000] focus:outline-none"
+              className="w-full h-9 px-3 text-xs rounded-lg border border-[#E5E5E5] bg-white text-[#000000] focus:border-black focus:outline-none"
             >
               <option value="dont_include">Don&apos;t include</option>
               <option value="optional">Optional</option>
@@ -315,7 +315,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
             <select
               value={addressLine2Behavior}
               onChange={(e) => setAddressLine2Behavior(e.target.value as FieldBehavior)}
-              className="w-full h-9 px-3 text-xs rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:border-[#000000] focus:outline-none"
+              className="w-full h-9 px-3 text-xs rounded-lg border border-[#E5E5E5] bg-white text-[#000000] focus:border-black focus:outline-none"
             >
               <option value="optional">Optional</option>
               <option value="required">Required</option>
@@ -330,7 +330,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
             <select
               value={shippingPhoneBehavior}
               onChange={(e) => setShippingPhoneBehavior(e.target.value as FieldBehavior)}
-              className="w-full h-9 px-3 text-xs rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:border-[#000000] focus:outline-none"
+              className="w-full h-9 px-3 text-xs rounded-lg border border-[#E5E5E5] bg-white text-[#000000] focus:border-black focus:outline-none"
             >
               <option value="required">Required (recommended for delivery)</option>
               <option value="optional">Optional</option>
@@ -341,23 +341,23 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
       </div>
 
       {/* TASK D6: MARKETING OPT-IN */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
         <div>
           <h2 className="text-sm font-semibold text-[#000000]">Marketing options</h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Configure consent checkboxes for email, SMS, and WhatsApp marketing updates.
           </p>
         </div>
 
         <div className="space-y-3 pt-1">
           {/* Email Marketing */}
-          <div className="p-3.5 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 space-y-2">
+          <div className="p-3.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={emailMarketingEnabled}
                 onChange={(e) => setEmailMarketingEnabled(e.target.checked)}
-                className="mt-0.5 rounded accent-[#000000]"
+                className="mt-0.5 rounded accent-black"
               />
               <span className="text-xs font-medium text-[#000000]">
                 Email marketing collection at checkout
@@ -371,14 +371,14 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                   value={emailMarketingCopy}
                   onChange={(e) => setEmailMarketingCopy(e.target.value)}
                   placeholder="Consent label"
-                  className="w-full h-8 px-3 text-xs rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:border-[#000000] focus:outline-none"
+                  className="w-full h-8 px-3 text-xs rounded-lg border border-[#E5E5E5] bg-white text-[#000000] focus:border-black focus:outline-none"
                 />
-                <label className="flex items-center gap-2 text-xs text-[#1f1c24] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-black cursor-pointer">
                   <input
                     type="checkbox"
                     checked={emailMarketingPreselect}
                     onChange={(e) => setEmailMarketingPreselect(e.target.checked)}
-                    className="rounded accent-[#000000]"
+                    className="rounded accent-black"
                   />
                   <span>Preselect the sign-up checkbox</span>
                 </label>
@@ -387,13 +387,13 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
           </div>
 
           {/* SMS Marketing */}
-          <div className="p-3.5 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 space-y-2">
+          <div className="p-3.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={smsMarketingEnabled}
                 onChange={(e) => setSmsMarketingEnabled(e.target.checked)}
-                className="mt-0.5 rounded accent-[#000000]"
+                className="mt-0.5 rounded accent-black"
               />
               <span className="text-xs font-medium text-[#000000]">
                 SMS marketing collection at checkout
@@ -407,20 +407,20 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                   value={smsMarketingCopy}
                   onChange={(e) => setSmsMarketingCopy(e.target.value)}
                   placeholder="SMS consent label"
-                  className="w-full h-8 px-3 text-xs rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:border-[#000000] focus:outline-none"
+                  className="w-full h-8 px-3 text-xs rounded-lg border border-[#E5E5E5] bg-white text-[#000000] focus:border-black focus:outline-none"
                 />
               </div>
             )}
           </div>
 
           {/* WhatsApp Marketing */}
-          <div className="p-3.5 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 space-y-2">
+          <div className="p-3.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={whatsappMarketingEnabled}
                 onChange={(e) => setWhatsappMarketingEnabled(e.target.checked)}
-                className="mt-0.5 rounded accent-[#000000]"
+                className="mt-0.5 rounded accent-black"
               />
               <span className="text-xs font-medium text-[#000000]">
                 WhatsApp marketing &amp; dispatch updates
@@ -434,7 +434,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                   value={whatsappMarketingCopy}
                   onChange={(e) => setWhatsappMarketingCopy(e.target.value)}
                   placeholder="WhatsApp updates consent label"
-                  className="w-full h-8 px-3 text-xs rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:border-[#000000] focus:outline-none"
+                  className="w-full h-8 px-3 text-xs rounded-lg border border-[#E5E5E5] bg-white text-[#000000] focus:border-black focus:outline-none"
                 />
               </div>
             )}
@@ -443,26 +443,26 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
       </div>
 
       {/* TASK D7: TIPPING */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
         <div>
           <h2 className="text-sm font-semibold text-[#000000]">Tipping</h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Allow shoppers to add a tip for staff or packaging teams at checkout.
           </p>
         </div>
 
-        <label className="flex items-start gap-3 p-3 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 cursor-pointer">
+        <label className="flex items-start gap-3 p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 cursor-pointer">
           <input
             type="checkbox"
             checked={tippingEnabled}
             onChange={(e) => setTippingEnabled(e.target.checked)}
-            className="mt-0.5 rounded accent-[#000000]"
+            className="mt-0.5 rounded accent-black"
           />
           <div>
               <span className="text-xs font-medium text-[#000000] block">
               Show tipping options at checkout
             </span>
-              <span className="text-xs text-[#1f1c24]">
+              <span className="text-xs text-black">
               Displays tip percentage presets and custom tip entry at the final payment step.
             </span>
           </div>
@@ -478,18 +478,18 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
               value={tipPercentages}
               onChange={(e) => setTipPercentages(e.target.value)}
               placeholder="5, 10, 15"
-              className="w-full h-9 px-3 text-xs font-mono tabular-nums rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:border-[#000000] focus:outline-none"
+              className="w-full h-9 px-3 text-xs font-mono tabular-nums rounded-lg border border-[#E5E5E5] bg-white text-[#000000] focus:border-black focus:outline-none"
             />
           </div>
         )}
       </div>
 
       {/* TASK D8: CHECKOUT LANGUAGE */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-3">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-sm font-semibold text-[#000000]">Checkout language</h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
               Manage the language used across checkout labels and notices.
             </p>
           </div>
@@ -505,7 +505,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
         <select
           value={checkoutLanguage}
           onChange={(e) => setCheckoutLanguage(e.target.value)}
-              className="w-full h-9 px-3 text-xs rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:border-[#000000] focus:outline-none"
+              className="w-full h-9 px-3 text-xs rounded-lg border border-[#E5E5E5] bg-white text-[#000000] focus:border-black focus:outline-none"
         >
           <option value="en">English (Default)</option>
           <option value="ur">Urdu (اردو)</option>
@@ -514,43 +514,43 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
       </div>
 
       {/* TASK D9: ADVANCED PREFERENCES & ADD-TO-CART LIMITS */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
         <div>
           <h2 className="text-sm font-semibold text-[#000000]">Advanced preferences &amp; limits</h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Address collection behaviors and anti-hoarding inventory limits.
           </p>
         </div>
 
         <div className="space-y-3 pt-1">
-        <label className="flex items-start gap-3 p-3 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 cursor-pointer">
+        <label className="flex items-start gap-3 p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 cursor-pointer">
             <input
               type="checkbox"
               checked={useShippingAsBilling}
               onChange={(e) => setUseShippingAsBilling(e.target.checked)}
-              className="mt-0.5 rounded accent-[#000000]"
+              className="mt-0.5 rounded accent-black"
             />
             <div>
               <span className="text-xs font-medium text-[#000000] block">
                 Use shipping address as billing address by default
               </span>
-              <span className="text-xs text-[#1f1c24]">
+              <span className="text-xs text-black">
                 Reduces form friction during checkout by pre-matching billing and shipping locations.
               </span>
             </div>
           </label>
 
-          <div className="p-3.5 rounded-lg border border-[#a59cb0] bg-[#c8c2cf]/50 space-y-3">
+          <div className="p-3.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
               <span className="text-xs font-medium text-[#000000] block">
                   Add-to-cart inventory protection limit
                 </span>
-              <span className="text-xs text-[#1f1c24]">
+              <span className="text-xs text-black">
                   Restrict bulk cart hoarding per product line item.
                 </span>
               </div>
-              <span className="text-[11px] font-medium text-[#1e3f20] bg-[#c1d3c1] px-2 py-0.5 rounded-md border border-[#87a987]">
+              <span className="text-[11px] font-medium text-black bg-[#F5F5F5] px-2 py-0.5 rounded-md border border-[#E5E5E5]">
                 Recommended
               </span>
             </div>
@@ -560,7 +560,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                 type="checkbox"
                 checked={addToCartLimitEnabled}
                 onChange={(e) => setAddToCartLimitEnabled(e.target.checked)}
-                className="rounded accent-[#000000]"
+                className="rounded accent-black"
               />
               <span className="text-xs text-[#000000]">Maximum quantity per product</span>
               <input
@@ -570,7 +570,7 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
                 value={maxCartItemQuantity}
                 disabled={!addToCartLimitEnabled}
                 onChange={(e) => setMaxCartItemQuantity(parseInt(e.target.value, 10) || 10)}
-                className="w-20 h-8 px-2.5 text-xs font-mono tabular-nums rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] disabled:opacity-40 focus:border-[#000000] focus:outline-none"
+                className="w-20 h-8 px-2.5 text-xs font-mono tabular-nums rounded-lg border border-[#E5E5E5] bg-white text-[#000000] disabled:opacity-40 focus:border-black focus:outline-none"
               />
             </div>
           </div>
@@ -578,28 +578,28 @@ export function CheckoutSettingsForm({ config }: CheckoutSettingsFormProps) {
       </div>
 
       {/* TASK D10: CHECKOUT RULES FRAMEWORK */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-3">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-sm font-semibold text-[#000000]">Checkout rules</h2>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
               Conditional validations, purchase limits, and custom order constraints.
             </p>
           </div>
-          <span className="text-xs font-mono text-[#1f1c24] tabular-nums">0 rules active</span>
+          <span className="text-xs font-mono text-black tabular-nums">0 rules active</span>
         </div>
 
-        <div className="p-4 rounded-lg border border-dashed border-[#968da3] bg-[#c8c2cf] text-center text-xs text-[#1f1c24]">
+        <div className="p-4 rounded-lg border border-dashed border-[#E5E5E5] bg-[#FAFAFA] text-center text-xs text-black">
           Conditional quantity limits or custom cart validations appear here when configured.
         </div>
       </div>
 
       {/* Submit Button */}
-      <div className="flex items-center justify-end pt-4 border-t border-[#a59cb0]">
+      <div className="flex items-center justify-end pt-4 border-t border-[#E5E5E5]">
         <button
           type="submit"
           disabled={saving}
-          className="h-9 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium transition-colors disabled:opacity-50"
+          className="h-9 px-5 rounded-lg bg-black text-white hover:bg-neutral-800 text-white text-xs font-medium transition-colors disabled:opacity-50"
         >
           {saving ? "Saving settings..." : "Save checkout settings"}
         </button>

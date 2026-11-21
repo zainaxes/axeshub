@@ -104,7 +104,7 @@ export function PolarisProductIndexTable({
     startTransition(async () => {
       const res = await bulkDeleteProductsAction(ids);
       if (res.success) {
-        setFeedback({ msg: `Removed ${ids.length} product(s).`, type: 'success' });
+        setFeedback({ msg: `Deleted ${ids.length} product(s).`, type: 'success' });
         setSelectedIds(new Set());
         router.refresh();
       } else {
@@ -114,19 +114,25 @@ export function PolarisProductIndexTable({
     });
   };
 
-  const handleToggleStock = async (productId: string) => {
+  const handleToggleStock = (productId: string) => {
     startTransition(async () => {
       const res = await toggleProductStock(productId);
-      if (res.success) {
+      if (!res.success) {
+        setFeedback({ msg: res.error || 'Failed to toggle stock.', type: 'error' });
+        setTimeout(() => setFeedback(null), 3500);
+      } else {
         router.refresh();
       }
     });
   };
 
-  const updateFilter = (key: string, value: string) => {
+  const updateFilter = (key: string, val: string) => {
     const params = new URLSearchParams(searchParams.toString());
-    if (value) params.set(key, value);
-    else params.delete(key);
+    if (val) {
+      params.set(key, val);
+    } else {
+      params.delete(key);
+    }
     params.set('page', '1');
     router.push(`/dashboard/products?${params.toString()}`);
   };
@@ -135,41 +141,41 @@ export function PolarisProductIndexTable({
   const isPartiallySelected = selectedIds.size > 0 && selectedIds.size < products.length;
 
   return (
-    <div className="space-y-6 text-[#000000]">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#a59cb0]">
+    <div className="space-y-6 text-black">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5E5E5]">
         <div>
-          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#000000]">
+          <h1 className="text-xl font-bold tracking-tight text-black">
             Products
           </h1>
-          <p className="text-xs text-[#3d3745] mt-1 font-mono tabular-nums">
-            {totalCount} {totalCount === 1 ? 'product' : 'products'} in catalog
+          <p className="text-xs text-[#737373] mt-0.5">
+            Manage catalog products, variants, pricing, and inventory
           </p>
         </div>
-
         <Link
           href="/dashboard/products/new"
-          className="inline-flex items-center gap-1.5 h-9 px-3.5 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium rounded-lg transition-colors shrink-0"
+          className="inline-flex items-center gap-1.5 h-8.5 px-3.5 bg-black hover:bg-neutral-800 text-white text-xs font-medium transition-colors shrink-0"
         >
-          <Plus className="w-4 h-4 stroke-[1.5]" />
+          <Plus className="w-4 h-4 stroke-[1.75]" />
           <span>Add product</span>
         </Link>
       </div>
 
       {feedback && (
         <div
-          className={`p-3 text-xs font-medium rounded-lg border ${
+          className={`p-3 text-xs font-medium border ${
             feedback.type === 'success'
-              ? 'bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]'
-              : 'bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]'
+              ? 'bg-black text-white border-black'
+              : 'bg-[#F5F5F5] text-black border-[#E5E5E5]'
           }`}
         >
           {feedback.msg}
         </div>
       )}
 
-      <div className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl overflow-hidden">
-        {/* Segmented Filter Tabs */}
-        <div className="flex items-center border-b border-[#a59cb0] px-4 gap-2 overflow-x-auto">
+      {/* Segmented Filter Tabs & Search: Flat Monochrome Ledger */}
+      <div className="border border-[#E5E5E5] bg-white overflow-hidden">
+        <div className="flex items-center border-b border-[#E5E5E5] px-4 gap-2 overflow-x-auto">
           {[
             { label: 'All', value: '', stock: '' },
             { label: 'Active', value: 'published', stock: '' },
@@ -192,10 +198,10 @@ export function PolarisProductIndexTable({
                   params.set('page', '1');
                   router.push(`/dashboard/products?${params.toString()}`);
                 }}
-                className={`h-10 px-3 text-xs font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+                className={`h-9 px-3 text-xs font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                   isTabActive
-                    ? 'border-[#000000] text-[#000000]'
-                    : 'border-transparent text-[#3d3745] hover:text-[#000000]'
+                    ? 'border-black text-black font-semibold'
+                    : 'border-transparent text-[#737373] hover:text-black'
                 }`}
               >
                 {tab.label}
@@ -205,9 +211,9 @@ export function PolarisProductIndexTable({
         </div>
 
         {/* Search & Category Filter */}
-        <div className="p-3 border-b border-[#a59cb0] bg-[#c8c2cf] flex flex-wrap items-center gap-3">
+        <div className="p-3 border-b border-[#E5E5E5] bg-[#FAFAFA] flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-3.5 h-3.5 text-[#3d3745] stroke-[1.5] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[#737373] stroke-[1.75] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               defaultValue={searchQuery}
@@ -216,15 +222,15 @@ export function PolarisProductIndexTable({
                   updateFilter('q', (e.target as HTMLInputElement).value);
                 }
               }}
-              placeholder="Search"
-              className="w-full h-9 text-xs bg-[#d6d1dc] border border-[#968da3] rounded-lg pl-8 pr-3 text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] outline-none"
+              placeholder="Search products..."
+              className="w-full h-8.5 text-xs bg-white border border-[#E5E5E5] pl-8 pr-3 text-black placeholder:text-[#A3A3A3] focus:border-black outline-none"
             />
           </div>
 
           <select
             value={activeCategory}
             onChange={(e) => updateFilter('category', e.target.value)}
-            className="h-9 text-xs bg-[#d6d1dc] border border-[#968da3] rounded-lg px-3 text-[#000000] outline-none focus:border-[#000000]"
+            className="h-8.5 text-xs bg-white border border-[#E5E5E5] px-3 text-black outline-none focus:border-black"
           >
             <option value="">All categories</option>
             {categories.map((c) => (
@@ -239,7 +245,7 @@ export function PolarisProductIndexTable({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#a59cb0] bg-[#c8c2cf] text-[#3d3745] font-medium select-none">
+              <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-[#737373] text-[11px] uppercase tracking-wider font-semibold select-none">
                 <th className="py-3 px-4 w-10">
                   <input
                     type="checkbox"
@@ -248,7 +254,7 @@ export function PolarisProductIndexTable({
                       if (el) el.indeterminate = isPartiallySelected;
                     }}
                     onChange={(e) => handleSelectAll(e.target.checked)}
-                    className="h-4 w-4 rounded border-[#968da3] accent-[#000000] cursor-pointer"
+                    className="h-3.5 w-3.5 border-[#E5E5E5] accent-black cursor-pointer"
                   />
                 </th>
                 <th className="py-3 px-4">Product</th>
@@ -259,10 +265,10 @@ export function PolarisProductIndexTable({
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#a59cb0]">
+            <tbody className="divide-y divide-[#E5E5E5]">
               {products.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-xs text-[#3d3745]">
+                  <td colSpan={7} className="py-12 text-center text-xs text-[#737373]">
                     No products match the current filters.
                   </td>
                 </tr>
@@ -275,8 +281,8 @@ export function PolarisProductIndexTable({
                   return (
                     <tr
                       key={p.id}
-                      className={`hover:bg-[#c8c2cf] transition-colors ${
-                        isChecked ? 'bg-[#bbb4c4]' : ''
+                      className={`hover:bg-[#FAFAFA] transition-colors ${
+                        isChecked ? 'bg-[#F5F5F5]' : ''
                       }`}
                     >
                       <td className="py-3 px-4">
@@ -284,28 +290,28 @@ export function PolarisProductIndexTable({
                           type="checkbox"
                           checked={isChecked}
                           onChange={(e) => handleSelectRow(p.id, e.target.checked)}
-                    className="h-4 w-4 rounded border-[#968da3] accent-[#000000] cursor-pointer"
+                          className="h-3.5 w-3.5 border-[#E5E5E5] accent-black cursor-pointer"
                         />
                       </td>
 
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] overflow-hidden shrink-0 relative flex items-center justify-center">
+                          <div className="w-9 h-9 border border-[#E5E5E5] bg-[#F5F5F5] overflow-hidden shrink-0 relative flex items-center justify-center">
                             {p.image_url ? (
                               <Image
                                 src={p.image_url}
                                 alt={p.name}
                                 fill
-                                sizes="40px"
+                                sizes="36px"
                                 className="object-cover"
                               />
                             ) : (
-                              <ImageIcon className="w-4 h-4 text-[#3d3745] stroke-[1.5]" />
+                              <ImageIcon className="w-4 h-4 text-[#A3A3A3] stroke-[1.5]" />
                             )}
                           </div>
                           <Link
                             href={`/dashboard/products/${p.id}/edit`}
-                            className="font-medium text-[#000000] hover:underline max-w-[260px] truncate block"
+                            className="font-medium text-black hover:underline max-w-[260px] truncate block"
                           >
                             {p.name}
                           </Link>
@@ -314,39 +320,34 @@ export function PolarisProductIndexTable({
 
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium ${
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-mono ${
                             isPublished
-                              ? 'bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]'
-                              : 'bg-[#bbb4c4] text-[#1f1c24] border border-[#a59cb0]'
+                              ? 'border border-black bg-black text-white'
+                              : 'border border-[#E5E5E5] bg-[#F5F5F5] text-[#737373]'
                           }`}
                         >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              isPublished ? 'bg-[#1e3f20]' : 'bg-[#3d3745]'
-                            }`}
-                          />
                           {isPublished ? 'Active' : 'Draft'}
                         </span>
                       </td>
 
                       <td className="py-3 px-4 font-mono tabular-nums">
                         {p.stock_tracking_enabled ? (
-                          <span className={isOutOfStock ? 'text-[#b91c1c] font-medium' : 'text-[#000000]'}>
+                          <span className={isOutOfStock ? 'text-black font-semibold underline' : 'text-black'}>
                             {p.stock_quantity} in stock
                           </span>
                         ) : (
-                          <span className="text-[#3d3745]">Not tracked</span>
+                          <span className="text-[#737373]">Not tracked</span>
                         )}
                       </td>
 
-                      <td className="py-3 px-4 text-[#1f1c24]">
+                      <td className="py-3 px-4 text-black">
                         {p.category_name || 'Uncategorized'}
                       </td>
 
-                      <td className="py-3 px-4 text-right font-mono font-medium text-[#000000] tabular-nums">
+                      <td className="py-3 px-4 text-right font-mono font-medium text-black tabular-nums">
                         {CURRENCY_SYMBOL} {Number(p.sale_price ?? p.price).toLocaleString()}
                         {p.sale_price && (
-                          <span className="line-through ml-1.5 text-[#3d3745] text-[11px] font-normal">
+                          <span className="line-through ml-1.5 text-[#737373] text-[11px] font-normal">
                             {CURRENCY_SYMBOL} {Number(p.price).toLocaleString()}
                           </span>
                         )}
@@ -358,13 +359,13 @@ export function PolarisProductIndexTable({
                             type="button"
                             disabled={isPending}
                             onClick={() => handleToggleStock(p.id)}
-                            className="text-xs text-[#1f1c24] hover:text-[#000000] font-medium cursor-pointer"
+                            className="text-xs text-[#737373] hover:text-black font-medium cursor-pointer"
                           >
                             {isOutOfStock ? 'Set in stock' : 'Set out of stock'}
                           </button>
                           <Link
                             href={`/dashboard/products/${p.id}/edit`}
-                            className="text-xs text-[#1e3f20] font-medium hover:underline"
+                            className="text-xs text-black font-semibold hover:underline"
                           >
                             Edit
                           </Link>
@@ -379,7 +380,7 @@ export function PolarisProductIndexTable({
         </div>
 
         {/* Pagination Footer */}
-        <div className="p-3.5 border-t border-[#a59cb0] bg-[#c8c2cf] flex items-center justify-between text-xs text-[#3d3745] tabular-nums">
+        <div className="p-3.5 border-t border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-between text-xs text-[#737373] tabular-nums">
           <div>
             Showing {products.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} to{' '}
             {Math.min(currentPage * pageSize, totalCount)} of {totalCount} products
@@ -393,11 +394,11 @@ export function PolarisProductIndexTable({
                 params.set('page', String(currentPage - 1));
                 router.push(`/dashboard/products?${params.toString()}`);
               }}
-              className="h-8 px-3 border border-[#968da3] bg-[#d6d1dc] rounded-lg hover:bg-[#bbb4c4] text-[#000000] font-medium disabled:opacity-40 transition-colors cursor-pointer"
+              className="h-7.5 px-3 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-black font-medium disabled:opacity-40 transition-colors cursor-pointer"
             >
               Previous
             </button>
-            <span className="font-mono text-[#000000]">Page {currentPage}</span>
+            <span className="font-mono text-black">Page {currentPage}</span>
             <button
               disabled={currentPage * pageSize >= totalCount}
               onClick={() => {
@@ -405,7 +406,7 @@ export function PolarisProductIndexTable({
                 params.set('page', String(currentPage + 1));
                 router.push(`/dashboard/products?${params.toString()}`);
               }}
-              className="h-8 px-3 border border-[#968da3] bg-[#d6d1dc] rounded-lg hover:bg-[#bbb4c4] text-[#000000] font-medium disabled:opacity-40 transition-colors cursor-pointer"
+              className="h-7.5 px-3 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-black font-medium disabled:opacity-40 transition-colors cursor-pointer"
             >
               Next
             </button>

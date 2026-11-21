@@ -119,7 +119,7 @@ export function AxesAgentAutomationsView({
 
       <form
         onSubmit={handleCreate}
-        className="rounded-xl border border-black/12 bg-[#d6d1dc] p-4 space-y-3"
+        className="rounded-xl border border-black/12 bg-white p-4 space-y-3"
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input
@@ -127,13 +127,13 @@ export function AxesAgentAutomationsView({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Automation name"
-            className="sm:col-span-2 h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs"
+            className="sm:col-span-2 h-9 rounded-lg border border-black/15 bg-white px-3 text-xs"
             required
           />
           <select
             value={triggerType}
             onChange={(e) => setTriggerType(e.target.value as any)}
-            className="h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs"
+            className="h-9 rounded-lg border border-black/15 bg-white px-3 text-xs"
           >
             <option value="manual">Manual</option>
             <option value="schedule">Schedule</option>
@@ -145,14 +145,14 @@ export function AxesAgentAutomationsView({
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Prompt"
-          className="w-full rounded-lg border border-black/15 bg-[#d6d1dc] p-3 text-xs"
+          className="w-full rounded-lg border border-black/15 bg-white p-3 text-xs"
           required
         />
         <div className="flex items-center justify-between">
           <select
             value={mode}
             onChange={(e) => setMode(e.target.value as any)}
-            className="h-8 rounded-lg border border-black/15 bg-[#d6d1dc] px-2.5 text-xs"
+            className="h-8 rounded-lg border border-black/15 bg-white px-2.5 text-xs"
           >
             <option value="turbo">Turbo</option>
             <option value="auto">Auto</option>
@@ -161,7 +161,7 @@ export function AxesAgentAutomationsView({
           <button
             type="submit"
             disabled={creating}
-            className="h-8 px-3.5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-8 px-3.5 rounded-lg bg-black text-white hover:bg-neutral-800 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {creating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
             <span>Add</span>
@@ -170,15 +170,15 @@ export function AxesAgentAutomationsView({
       </form>
 
       {runFeedback && (
-        <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-3.5 text-xs text-[#000000]">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] p-3.5 text-xs text-[#000000]">
           {runFeedback}
         </div>
       )}
 
       {loading ? (
-        <div className="py-8 text-center text-xs text-[#3d3745]">Loading...</div>
+        <div className="py-8 text-center text-xs text-[#737373]">Loading...</div>
       ) : automations.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-black/15 p-8 text-center text-xs text-[#3d3745]">
+        <div className="rounded-xl border border-dashed border-black/15 p-8 text-center text-xs text-[#737373]">
           No automations.
         </div>
       ) : (
@@ -186,16 +186,16 @@ export function AxesAgentAutomationsView({
           {automations.map((auto) => (
             <div
               key={auto.id}
-              className="rounded-xl border border-black/12 bg-[#d6d1dc] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="rounded-xl border border-black/12 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium text-[#000000]">{auto.name}</span>
-                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#bbb4c4] text-[#1f1c24]">
+                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-black">
                     {auto.triggerType} · {auto.mode}
                   </span>
                 </div>
-                <p className="text-xs text-[#1f1c24] line-clamp-2">{auto.prompt}</p>
+                <p className="text-xs text-black line-clamp-2">{auto.prompt}</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button
@@ -203,8 +203,8 @@ export function AxesAgentAutomationsView({
                   onClick={() => handleToggle(auto)}
                   className={`h-7 px-2.5 rounded-md text-[11px] font-medium border cursor-pointer ${
                     auto.isEnabled
-                      ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
-                      : "bg-[#bbb4c4] text-[#3d3745] border-black/10"
+                      ? "bg-[#F5F5F5] text-black border-[#E5E5E5]"
+                      : "bg-white text-[#737373] border-black/10"
                   }`}
                 >
                   {auto.isEnabled ? "Active" : "Paused"}
@@ -215,7 +215,7 @@ export function AxesAgentAutomationsView({
                     onRunPromptInChat ? onRunPromptInChat(auto.prompt) : handleRunNow(auto)
                   }
                   disabled={runningId === auto.id}
-                  className="h-7 px-2.5 rounded-md bg-[#1e3f20] text-[#e1dde7] text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="h-7 px-2.5 rounded-md bg-black text-white text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   {runningId === auto.id ? (
                     <Loader2 className="w-3 h-3 animate-spin" />
@@ -227,7 +227,7 @@ export function AxesAgentAutomationsView({
                 <button
                   type="button"
                   onClick={() => handleDelete(auto.id)}
-                  className="h-7 w-7 rounded-md border border-black/10 text-[#3d3745] hover:text-[#7f1d1d] inline-flex items-center justify-center cursor-pointer"
+                  className="h-7 w-7 rounded-md border border-black/10 text-[#737373] hover:text-[#7f1d1d] inline-flex items-center justify-center cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -352,8 +352,8 @@ export function AxesAgentCustomizationsView() {
               onClick={() => setActiveTab(tab.id)}
               className={`h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 active
-                  ? "bg-[#1e3f20] text-[#e1dde7]"
-                  : "bg-[#bbb4c4] text-[#1f1c24] hover:text-[#000000]"
+                  ? "bg-black text-white"
+                  : "bg-white text-black hover:text-[#000000]"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -365,7 +365,7 @@ export function AxesAgentCustomizationsView() {
 
       <form
         onSubmit={handleAdd}
-        className="rounded-xl border border-black/12 bg-[#d6d1dc] p-4 space-y-3"
+        className="rounded-xl border border-black/12 bg-white p-4 space-y-3"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input
@@ -373,7 +373,7 @@ export function AxesAgentCustomizationsView() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Name"
-            className="h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs"
+            className="h-9 rounded-lg border border-black/15 bg-white px-3 text-xs"
             required
           />
           <input
@@ -381,7 +381,7 @@ export function AxesAgentCustomizationsView() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Description"
-            className="h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs"
+            className="h-9 rounded-lg border border-black/15 bg-white px-3 text-xs"
           />
         </div>
 
@@ -392,7 +392,7 @@ export function AxesAgentCustomizationsView() {
               value={mcpUrl}
               onChange={(e) => setMcpUrl(e.target.value)}
               placeholder="Endpoint URL"
-              className="h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs font-mono"
+              className="h-9 rounded-lg border border-black/15 bg-white px-3 text-xs font-mono"
               required
             />
             <input
@@ -400,7 +400,7 @@ export function AxesAgentCustomizationsView() {
               value={mcpAuth}
               onChange={(e) => setMcpAuth(e.target.value)}
               placeholder="Auth header (optional)"
-              className="h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs font-mono"
+              className="h-9 rounded-lg border border-black/15 bg-white px-3 text-xs font-mono"
             />
           </div>
         ) : (
@@ -409,7 +409,7 @@ export function AxesAgentCustomizationsView() {
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Directive"
-            className="w-full rounded-lg border border-black/15 bg-[#d6d1dc] p-3 text-xs"
+            className="w-full rounded-lg border border-black/15 bg-white p-3 text-xs"
             required
           />
         )}
@@ -418,7 +418,7 @@ export function AxesAgentCustomizationsView() {
           <button
             type="submit"
             disabled={saving}
-            className="h-8 px-3.5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-8 px-3.5 rounded-lg bg-black text-white hover:bg-neutral-800 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
             <span>Add</span>
@@ -427,9 +427,9 @@ export function AxesAgentCustomizationsView() {
       </form>
 
       {loading ? (
-        <div className="py-8 text-center text-xs text-[#3d3745]">Loading...</div>
+        <div className="py-8 text-center text-xs text-[#737373]">Loading...</div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-black/15 p-8 text-center text-xs text-[#3d3745]">
+        <div className="rounded-xl border border-dashed border-black/15 p-8 text-center text-xs text-[#737373]">
           None configured.
         </div>
       ) : (
@@ -437,17 +437,17 @@ export function AxesAgentCustomizationsView() {
           {filtered.map((item) => (
             <div
               key={item.id}
-              className="rounded-xl border border-black/12 bg-[#d6d1dc] p-4 flex items-start justify-between gap-4"
+              className="rounded-xl border border-black/12 bg-white p-4 flex items-start justify-between gap-4"
             >
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-sm font-medium text-[#000000]">{item.name}</span>
                   {item.isEnabled && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1e3f20]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-black" />
                   )}
                 </div>
                 {item.description && (
-                  <p className="text-xs text-[#1f1c24]">{item.description}</p>
+                  <p className="text-xs text-black">{item.description}</p>
                 )}
               </div>
 
@@ -457,8 +457,8 @@ export function AxesAgentCustomizationsView() {
                   onClick={() => handleToggle(item)}
                   className={`h-7 px-2.5 rounded-md text-[11px] font-medium border cursor-pointer ${
                     item.isEnabled
-                      ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
-                      : "bg-[#bbb4c4] text-[#3d3745] border-black/10"
+                      ? "bg-[#F5F5F5] text-black border-[#E5E5E5]"
+                      : "bg-white text-[#737373] border-black/10"
                   }`}
                 >
                   {item.isEnabled ? "On" : "Off"}
@@ -467,7 +467,7 @@ export function AxesAgentCustomizationsView() {
                   <button
                     type="button"
                     onClick={() => handleDelete(item.id)}
-                  className="h-7 w-7 rounded-md border border-black/10 text-[#3d3745] hover:text-[#7f1d1d] inline-flex items-center justify-center cursor-pointer"
+                  className="h-7 w-7 rounded-md border border-black/10 text-[#737373] hover:text-[#7f1d1d] inline-flex items-center justify-center cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

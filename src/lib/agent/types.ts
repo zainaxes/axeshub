@@ -106,6 +106,7 @@ export interface CanonicalMessagePart {
   toolCallId?: string;
   toolName?: string;
   toolArgs?: Record<string, unknown>;
+  thoughtSignature?: string;
   toolResult?: {
     success: boolean;
     message: string;

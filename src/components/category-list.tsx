@@ -112,7 +112,7 @@ export function CategoryList({ categories }: CategoryListProps) {
     <div className="max-w-xl">
       {error && (
         <div
-          className="rounded-lg border border-[#b98390] bg-[#dfc5cc] px-4 py-3 text-xs text-[#7f1d1d] mb-4"
+          className="rounded-lg border border-[#E5E5E5] bg-[#F5F5F5] px-4 py-3 text-xs text-[#7f1d1d] mb-4"
           role="alert"
         >
           {error}
@@ -120,13 +120,13 @@ export function CategoryList({ categories }: CategoryListProps) {
       )}
 
       {categories.length === 0 && !adding ? (
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-10 text-center">
-          <p className="text-xs text-[#1f1c24] mb-4">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-10 text-center">
+          <p className="text-xs text-black mb-4">
             No categories yet. Add your first category to organize your products.
           </p>
           <button
             onClick={() => setAdding(true)}
-            className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
+            className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-black text-white px-4 text-xs font-medium text-white hover:bg-neutral-800 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Add category
@@ -134,15 +134,15 @@ export function CategoryList({ categories }: CategoryListProps) {
         </div>
       ) : (
         <>
-          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] divide-y divide-[#a59cb0] mb-4 overflow-hidden">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white divide-y divide-[#E5E5E5] mb-4 overflow-hidden">
             {categories.map((category, index) => (
-              <div key={category.id} className="flex items-center gap-3 px-4 py-3 hover:bg-[#c8c2cf]/60 transition-colors">
+              <div key={category.id} className="flex items-center gap-3 px-4 py-3 hover:bg-[#FAFAFA]/60 transition-colors">
                 {/* Reorder buttons */}
                 <div className="flex flex-col gap-0.5">
                   <button
                     onClick={() => moveCategory(index, "up")}
                     disabled={index === 0}
-                    className="p-0.5 text-[#3d3745] hover:text-[#000000] disabled:opacity-25 transition-colors"
+                    className="p-0.5 text-[#737373] hover:text-[#000000] disabled:opacity-25 transition-colors"
                     aria-label="Move up"
                   >
                     <ChevronUp className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -150,7 +150,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                   <button
                     onClick={() => moveCategory(index, "down")}
                     disabled={index === categories.length - 1}
-                    className="p-0.5 text-[#3d3745] hover:text-[#000000] disabled:opacity-25 transition-colors"
+                    className="p-0.5 text-[#737373] hover:text-[#000000] disabled:opacity-25 transition-colors"
                     aria-label="Move down"
                   >
                     <ChevronDown className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -170,7 +170,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                           if (e.key === "Enter") handleRename(category.id);
                           if (e.key === "Escape") setEditingId(null);
                         }}
-                        className="flex-1 h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-2.5 text-xs text-[#000000] focus:border-[#000000] outline-none"
+                        className="flex-1 h-8 rounded-lg border border-[#E5E5E5] bg-white px-2.5 text-xs text-[#000000] focus:border-black outline-none"
                       />
                       <button
                         onClick={() => handleRename(category.id)}
@@ -186,7 +186,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                           setEditImagePreview(null);
                           setRemoveEditImage(false);
                         }}
-                        className="text-xs text-[#1f1c24] hover:text-[#000000] px-1"
+                        className="text-xs text-black hover:text-[#000000] px-1"
                       >
                         Cancel
                       </button>
@@ -195,7 +195,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                     {/* Category image options */}
                     <div className="flex items-center gap-3 pt-1">
                       {(editImagePreview || (category.image_url && !removeEditImage)) ? (
-                        <div className="relative w-10 h-10 rounded-md overflow-hidden border border-[#a59cb0] shrink-0">
+                        <div className="relative w-10 h-10 rounded-md overflow-hidden border border-[#E5E5E5] shrink-0">
                           <img
                             src={editImagePreview || category.image_url!}
                             alt="Category thumbnail"
@@ -208,7 +208,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                               setEditImagePreview(null);
                               setRemoveEditImage(true);
                             }}
-                            className="absolute inset-0 bg-[#000000]/65 text-[#e1dde7] flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"
+                            className="absolute inset-0 bg-[#000000]/65 text-white flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"
                             title="Remove image"
                             aria-label="Remove image"
                           >
@@ -216,7 +216,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                           </button>
                         </div>
                       ) : (
-                        <label className="cursor-pointer text-xs text-[#1f1c24] hover:text-[#000000] inline-flex items-center gap-1.5 border border-dashed border-[#968da3] rounded-md px-2.5 py-1 hover:border-[#000000] transition-colors">
+                        <label className="cursor-pointer text-xs text-black hover:text-[#000000] inline-flex items-center gap-1.5 border border-dashed border-[#E5E5E5] rounded-md px-2.5 py-1 hover:border-[#000000] transition-colors">
                           <ImagePlus className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>Add image (optional)</span>
                           <input
@@ -234,7 +234,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                           />
                         </label>
                       )}
-                      <span className="text-[11px] text-[#3d3745]">
+                      <span className="text-[11px] text-[#737373]">
                         Optional thumbnail for themes displaying category cards.
                       </span>
                     </div>
@@ -243,7 +243,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                   <div className="flex-1 flex items-center justify-between gap-3 min-w-0">
                     <div className="flex items-center gap-2.5 min-w-0">
                       {category.image_url && (
-                        <div className="w-8 h-8 rounded-md overflow-hidden border border-[#a59cb0] shrink-0">
+                        <div className="w-8 h-8 rounded-md overflow-hidden border border-[#E5E5E5] shrink-0">
                           <img
                             src={category.image_url}
                             alt={category.name}
@@ -254,13 +254,13 @@ export function CategoryList({ categories }: CategoryListProps) {
                       <span className="text-sm font-medium text-[#000000] truncate">
                         {category.name}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#bbb4c4] border border-[#a59cb0] text-[#1f1c24] tabular-nums shrink-0">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white border border-[#E5E5E5] text-black tabular-nums shrink-0">
                         {category.productCount ?? 0} {(category.productCount ?? 0) === 1 ? "product" : "products"}
                       </span>
                     </div>
                     <Link
                       href={`/dashboard/products?category=${category.id}`}
-                      className="text-xs text-[#1f1c24] hover:text-[#000000] font-medium shrink-0 hidden sm:inline-flex items-center gap-1 transition-colors"
+                      className="text-xs text-black hover:text-[#000000] font-medium shrink-0 hidden sm:inline-flex items-center gap-1 transition-colors"
                     >
                       <span>View products</span>
                       <ArrowRight className="w-3 h-3" strokeWidth={1.5} />
@@ -279,13 +279,13 @@ export function CategoryList({ categories }: CategoryListProps) {
                         setEditImagePreview(null);
                         setRemoveEditImage(false);
                       }}
-                      className="text-xs font-medium text-[#1f1c24] hover:text-[#000000] transition-colors"
+                      className="text-xs font-medium text-black hover:text-[#000000] transition-colors"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => setDeletingId(category.id)}
-                      className="text-xs font-medium text-[#1f1c24] hover:text-[#000000] transition-colors"
+                      className="text-xs font-medium text-black hover:text-[#000000] transition-colors"
                     >
                       Delete
                     </button>
@@ -297,7 +297,7 @@ export function CategoryList({ categories }: CategoryListProps) {
 
           {/* Add category */}
           {adding ? (
-            <form onSubmit={handleAdd} className="space-y-3 rounded-xl border border-[#a59cb0] p-4 bg-[#d6d1dc]">
+            <form onSubmit={handleAdd} className="space-y-3 rounded-xl border border-[#E5E5E5] p-4 bg-white">
               <div className="flex items-center gap-2">
                 <input
                   type="text"
@@ -305,12 +305,12 @@ export function CategoryList({ categories }: CategoryListProps) {
                   onChange={(e) => setNewName(e.target.value)}
                   autoFocus
                   placeholder="Category name (e.g. Summer Collection)"
-                  className="flex-1 h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] outline-none"
+                  className="flex-1 h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] placeholder:text-[#A3A3A3] focus:border-black outline-none"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-9 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors"
+                  className="h-9 rounded-lg bg-black text-white px-4 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Adding..." : "Add"}
                 </button>
@@ -321,7 +321,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                     setNewImageFile(null);
                     setNewImagePreview(null);
                   }}
-                  className="h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                  className="h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
@@ -330,7 +330,7 @@ export function CategoryList({ categories }: CategoryListProps) {
               {/* Optional category image */}
               <div className="flex items-center gap-3">
                 {newImagePreview ? (
-                  <div className="relative w-12 h-12 rounded-md overflow-hidden border border-[#a59cb0]">
+                  <div className="relative w-12 h-12 rounded-md overflow-hidden border border-[#E5E5E5]">
                     <img src={newImagePreview} alt="Preview" className="w-full h-full object-cover" />
                     <button
                       type="button"
@@ -339,13 +339,13 @@ export function CategoryList({ categories }: CategoryListProps) {
                         setNewImagePreview(null);
                       }}
                       aria-label="Remove image"
-                            className="absolute inset-0 bg-[#000000]/65 text-[#e1dde7] flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"
+                            className="absolute inset-0 bg-[#000000]/65 text-white flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"
                     >
                       <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </button>
                   </div>
                 ) : (
-                  <label className="cursor-pointer text-xs text-[#1f1c24] hover:text-[#000000] inline-flex items-center gap-1.5 border border-dashed border-[#968da3] rounded-lg px-3 py-1.5 hover:border-[#000000] transition-colors">
+                  <label className="cursor-pointer text-xs text-black hover:text-[#000000] inline-flex items-center gap-1.5 border border-dashed border-[#E5E5E5] rounded-lg px-3 py-1.5 hover:border-[#000000] transition-colors">
                     <ImagePlus className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>Upload category image (optional)</span>
                     <input
@@ -362,7 +362,7 @@ export function CategoryList({ categories }: CategoryListProps) {
                     />
                   </label>
                 )}
-                      <span className="text-[11px] text-[#3d3745]">
+                      <span className="text-[11px] text-[#737373]">
                   Displayed automatically if your website theme shows category banners.
                 </span>
               </div>
@@ -386,25 +386,25 @@ export function CategoryList({ categories }: CategoryListProps) {
           onClick={() => setDeletingId(null)}
         >
           <div
-            className="w-full max-w-sm rounded-xl bg-[#d6d1dc] border border-[#a59cb0] p-6 shadow-xl"
+            className="w-full max-w-sm rounded-xl bg-white border border-[#E5E5E5] p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-sm font-semibold text-[#000000] mb-1.5">Delete category?</h3>
-            <p className="text-xs text-[#1f1c24] mb-5 leading-relaxed">
+            <p className="text-xs text-black mb-5 leading-relaxed">
               This action cannot be undone. Products assigned to this category will not be deleted.
             </p>
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => setDeletingId(null)}
                 disabled={loading}
-                className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                className="h-8 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleDelete(deletingId)}
                 disabled={loading}
-                className="h-8 rounded-lg bg-[#7f1d1d] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#641515] disabled:opacity-50 transition-colors"
+                className="h-8 rounded-lg bg-[#7f1d1d] px-4 text-xs font-medium text-white hover:bg-[#641515] disabled:opacity-50 transition-colors"
               >
                 {loading ? "Deleting..." : "Delete"}
               </button>

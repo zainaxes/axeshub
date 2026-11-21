@@ -90,7 +90,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
         </div>
 
         {/* Order Header Summary Card */}
-        <div className="bg-[#d6d1dc] rounded-xl border border-neutral-200 p-6 shadow-xs">
+        <div className="bg-[#FFFFFF] rounded-xl border border-neutral-200 p-6 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-100">
             <div>
               <div className="flex items-center gap-3">
@@ -155,12 +155,12 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                 <span className="font-semibold block">Confirmed</span>
                 <span className="text-[11px] text-[#1e3f20]">Order received</span>
               </div>
-              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]" : "bg-[#bbb4c4] border-[#a59cb0] text-[#1f1c24]"}`}>
+              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]" : "bg-[#F5F5F5] border-[#a59cb0] text-[#1f1c24]"}`}>
                 <Package className={`w-4 h-4 mx-auto mb-1 ${isFulfilled ? "text-[#1e3f20]" : "text-[#1f1c24]"}`} strokeWidth={1.5} />
                 <span className="font-semibold block">Packed</span>
                 <span className="text-[11px]">Quality verified</span>
               </div>
-              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]" : "bg-[#bbb4c4] border-[#a59cb0] text-[#1f1c24]"}`}>
+              <div className={`p-3 rounded-lg border ${isFulfilled ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]" : "bg-[#F5F5F5] border-[#a59cb0] text-[#1f1c24]"}`}>
                 <Truck className={`w-4 h-4 mx-auto mb-1 ${isFulfilled ? "text-[#1e3f20]" : "text-[#1f1c24]"}`} strokeWidth={1.5} />
                 <span className="font-semibold block">{isFulfilled ? "Dispatched" : "In transit"}</span>
                 <span className="text-[11px]">{order.courier_name || "Courier assigned"}</span>
@@ -170,7 +170,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
         </div>
 
         {/* Order Items Breakdown & Commercial Snapshot */}
-        <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-6">
+        <div className="bg-[#FFFFFF] rounded-xl border border-[#a59cb0] p-6">
           <h2 className="text-[13px] font-semibold text-[#000000] mb-4">
             Items in this order ({items.length})
           </h2>
@@ -186,7 +186,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
                       className="w-14 h-14 object-cover rounded-lg border border-[#a59cb0]"
                     />
                   ) : (
-                    <div className="w-14 h-14 bg-[#bbb4c4] border border-[#a59cb0] rounded-lg flex items-center justify-center text-[#1f1c24]">
+                    <div className="w-14 h-14 bg-[#F5F5F5] border border-[#a59cb0] rounded-lg flex items-center justify-center text-[#1f1c24]">
                       <Package className="w-5 h-5" strokeWidth={1.5} />
                     </div>
                   )}
@@ -240,7 +240,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
         {/* Delivery & Payment Snapshots Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Shipping Address Snapshot */}
-        <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-6">
+        <div className="bg-[#FFFFFF] rounded-xl border border-[#a59cb0] p-6">
             <div className="flex items-center gap-2 mb-3 text-[#000000]">
               <MapPin className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
               <h3 className="text-[13px] font-semibold">
@@ -256,7 +256,7 @@ export default async function CustomerOrderDetailPage({ params }: OrderDetailPag
           </div>
 
           {/* Payment Snapshot */}
-        <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-6">
+        <div className="bg-[#FFFFFF] rounded-xl border border-[#a59cb0] p-6">
             <div className="flex items-center gap-2 mb-3 text-[#000000]">
               <CreditCard className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
               <h3 className="text-[13px] font-semibold">

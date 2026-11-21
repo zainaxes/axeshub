@@ -170,14 +170,14 @@ export default function CreateStorePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#c8c2cf] text-[#000000] flex flex-col justify-between font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#000000] flex flex-col justify-between font-sans">
       {/* Top Bar */}
-      <header className="border-b border-black/15 bg-[#bbb4c4] text-[#000000] sticky top-0 z-40 px-6 h-16 flex items-center justify-between">
+      <header className="border-b border-[#E5E5E5] bg-white text-[#000000] sticky top-0 z-40 px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="w-7 h-7 rounded-md overflow-hidden border border-black/15 bg-[#d6d1dc]">
+          <span className="w-7 h-7 rounded-md overflow-hidden border border-[#E5E5E5] bg-black">
             <img src="/axes-hub-logo.png" alt="Axes Hub" className="w-full h-full object-cover" />
           </span>
-          <span className="text-[16px] font-medium tracking-[-0.01em] text-[#000000]">
+          <span className="text-[16px] font-semibold tracking-[-0.01em] text-[#000000]">
             Axes Hub
           </span>
         </Link>
@@ -185,17 +185,17 @@ export default function CreateStorePage() {
         <div className="flex items-center gap-3 text-xs">
           {currentUser ? (
             <div className="flex items-center gap-2">
-              <span className="text-[#3d3745]">Logged in as</span>
-              <span className="font-medium text-[#1e3f20] bg-[#c1d3c1]/50 px-2 py-0.5 rounded">
+              <span className="text-[#737373]">Logged in as</span>
+              <span className="font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
                 {currentUser.email}
               </span>
             </div>
           ) : (
             <>
-              <span className="text-[#1f1c24] hidden sm:inline">Already registered?</span>
+              <span className="text-[#737373] hidden sm:inline">Already registered?</span>
               <Link
                 href="/login"
-                className="inline-flex items-center h-8 px-3 rounded-lg border border-black/15 bg-[#d6d1dc] hover:bg-[#c8c2cf] text-[#000000] font-medium transition-colors"
+                className="inline-flex items-center h-8 px-3 rounded-lg border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-[#000000] font-medium transition-colors"
               >
                 Sign in
               </Link>
@@ -209,31 +209,31 @@ export default function CreateStorePage() {
         {/* Progress Steps Header */}
         <div className="mb-6">
           <div className="flex items-center justify-between text-[11px] sm:text-xs font-medium mb-2 tabular-nums">
-            <span className={step >= 1 ? "text-[#1e3f20] font-bold" : "text-[#3d3745]"}>
+            <span className={step >= 1 ? "text-black font-bold" : "text-[#737373]"}>
               1. Identity
             </span>
-            <span className={step >= 2 ? "text-[#1e3f20] font-bold" : "text-[#3d3745]"}>
+            <span className={step >= 2 ? "text-black font-bold" : "text-[#737373]"}>
               2. Contact
             </span>
-            <span className={step >= 3 ? "text-[#1e3f20] font-bold" : "text-[#3d3745]"}>
+            <span className={step >= 3 ? "text-black font-bold" : "text-[#737373]"}>
               3. Bank Details
             </span>
-            <span className={step >= 4 ? "text-[#1e3f20] font-bold" : "text-[#3d3745]"}>
+            <span className={step >= 4 ? "text-black font-bold" : "text-[#737373]"}>
               4. {currentUser ? "Review & Launch" : "Owner Account"}
             </span>
           </div>
-          <div className="h-1.5 w-full bg-[#bbb4c4] rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-[#E5E5E5] rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#1e3f20] transition-all duration-300"
+              className="h-full bg-black transition-all duration-300"
               style={{ width: `${(step / 4) * 100}%` }}
             />
           </div>
         </div>
 
         {/* Card Container */}
-        <div className="rounded-2xl border border-black/15 bg-[#d6d1dc] p-6 sm:p-8 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+        <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
           {errorMsg && (
-            <div className="mb-5 p-3.5 rounded-lg bg-[#dfc5cc] border border-[#b98390] text-xs text-[#7f1d1d] flex items-start gap-2">
+            <div className="mb-5 p-3.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
               <X className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="leading-relaxed">{errorMsg}</div>
             </div>
@@ -243,10 +243,10 @@ export default function CreateStorePage() {
           {step === 1 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
+                <h1 className="text-2xl font-bold tracking-tight text-[#000000]">
                   Name your brand
                 </h1>
-                <p className="text-sm text-[#1f1c24] mt-1">
+                <p className="text-sm text-[#737373] mt-1">
                   Choose a memorable name and your storefront address.
                 </p>
               </div>
@@ -260,7 +260,7 @@ export default function CreateStorePage() {
                   placeholder="e.g. Apex Apparel, Craft Studio"
                   value={storeName}
                   onChange={(e) => setStoreName(e.target.value)}
-                  className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                  className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                   autoFocus
                 />
               </div>
@@ -270,7 +270,7 @@ export default function CreateStorePage() {
                   Store web address
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#3d3745] font-mono pointer-events-none">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#737373] font-mono pointer-events-none">
                     /s/
                   </span>
                   <input
@@ -286,17 +286,17 @@ export default function CreateStorePage() {
                           .replace(/^-+|-+$/g, "")
                       );
                     }}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] pl-9 pr-8 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white pl-9 pr-8 text-sm font-mono text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                   />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center">
                     {slugStatus === "checking" && (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#3d3745]" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#737373]" />
                     )}
                     {slugStatus === "available" && (
-                      <Check className="w-3.5 h-3.5 text-[#1e3f20]" />
+                      <Check className="w-3.5 h-3.5 text-emerald-600" />
                     )}
                     {slugStatus === "unavailable" && (
-                      <X className="w-3.5 h-3.5 text-[#b91c1c]" />
+                      <X className="w-3.5 h-3.5 text-rose-600" />
                     )}
                   </span>
                 </div>
@@ -304,10 +304,10 @@ export default function CreateStorePage() {
                   <p
                     className={`text-xs ${
                       slugStatus === "available"
-                        ? "text-[#1e3f20]"
+                        ? "text-emerald-700 font-medium"
                         : slugStatus === "unavailable"
-                        ? "text-[#b91c1c]"
-                        : "text-[#3d3745]"
+                        ? "text-rose-600"
+                        : "text-[#737373]"
                     }`}
                   >
                     {slugMessage}
@@ -323,7 +323,7 @@ export default function CreateStorePage() {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm text-[#000000] focus:border-black focus:outline-none"
                   >
                     <option value="Fashion & Apparel">Fashion &amp; Apparel</option>
                     <option value="Shoes & Footwear">Shoes &amp; Footwear</option>
@@ -342,7 +342,7 @@ export default function CreateStorePage() {
                   <select
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm text-[#000000] focus:border-black focus:outline-none"
                   >
                     <option value="PKR Rs.">PKR — Pakistan Rupee (Rs.)</option>
                     <option value="USD $">USD — US Dollar ($)</option>
@@ -360,7 +360,7 @@ export default function CreateStorePage() {
                   type="button"
                   disabled={!storeName.trim() || slugStatus !== "available"}
                   onClick={() => setStep(2)}
-                  className="h-10 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-medium text-sm transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-5 rounded-lg bg-black hover:bg-neutral-800 disabled:opacity-40 disabled:pointer-events-none text-white font-medium text-sm transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Continue to Contact</span>
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -373,10 +373,10 @@ export default function CreateStorePage() {
           {step === 2 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
+                <h1 className="text-2xl font-bold tracking-tight text-[#000000]">
                   Contact & order alerts
                 </h1>
-                <p className="text-sm text-[#1f1c24] mt-1">
+                <p className="text-sm text-[#737373] mt-1">
                   Connect your business phone number for order confirmations and courier notifications.
                 </p>
               </div>
@@ -392,16 +392,16 @@ export default function CreateStorePage() {
                   placeholder="03001234567"
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(sanitizeDigitsOnly(e.target.value))}
-                  className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none tabular-nums"
+                  className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm font-mono text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none tabular-nums"
                 />
-                <p className="text-xs text-[#3d3745]">
+                <p className="text-xs text-[#737373]">
                   Used for instant customer WhatsApp order receipts and dispatch tracking links.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-[#a59cb0] bg-[#c8c2cf] text-xs text-[#1f1c24] space-y-1">
+              <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs text-[#000000] space-y-1">
                 <div className="font-semibold text-[#000000]">Built-in Shipping Engine</div>
-                <p className="text-[#3d3745]">
+                <p className="text-[#737373]">
                   AxesHub will automatically configure your domestic shipping zone: Standard delivery (Rs. 250) and Free Express Shipping on orders over Rs. 3,000.
                 </p>
               </div>
@@ -410,7 +410,7 @@ export default function CreateStorePage() {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1f1c24] hover:text-[#000000] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#737373] hover:text-[#000000] cursor-pointer transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
                   <span>Back</span>
@@ -418,7 +418,7 @@ export default function CreateStorePage() {
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="h-10 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-5 rounded-lg bg-black hover:bg-neutral-800 text-white font-medium text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
                 >
                   <span>Continue to Bank Details</span>
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -431,14 +431,14 @@ export default function CreateStorePage() {
           {step === 3 && (
             <div className="space-y-5">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold text-[#1e3f20] uppercase tracking-wider mb-1">
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
                   <Building2 className="w-4 h-4" />
                   Direct Bank & Raast Transfer Setup
                 </div>
-                <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#000000]">
+                <h1 className="text-2xl font-bold tracking-tight text-[#000000]">
                   Your store bank account
                 </h1>
-                <p className="text-sm text-[#1f1c24] mt-1">
+                <p className="text-sm text-[#737373] mt-1">
                   Customers will see these exact bank details at checkout with an instant 1-click copy button and slip upload option.
                 </p>
               </div>
@@ -453,7 +453,7 @@ export default function CreateStorePage() {
                     placeholder="e.g. Meezan Bank, HBL, Nayapay"
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                   />
                 </div>
 
@@ -466,7 +466,7 @@ export default function CreateStorePage() {
                     placeholder="e.g. Zain Ul Abidin / Apex Store"
                     value={accountTitle}
                     onChange={(e) => setAccountTitle(e.target.value)}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                   />
                 </div>
 
@@ -479,7 +479,7 @@ export default function CreateStorePage() {
                     placeholder="e.g. 02010101234567"
                     value={accountNumber}
                     onChange={(e) => setAccountNumber(e.target.value)}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm font-mono text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                   />
                 </div>
 
@@ -492,7 +492,7 @@ export default function CreateStorePage() {
                     placeholder="PK36MEZN0002010101234567"
                     value={iban}
                     onChange={(e) => setIban(e.target.value.toUpperCase())}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono uppercase text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm font-mono uppercase text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                   />
                 </div>
 
@@ -505,13 +505,13 @@ export default function CreateStorePage() {
                     placeholder="e.g. 03001234567"
                     value={raastId}
                     onChange={(e) => setRaastId(e.target.value)}
-                    className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm font-mono text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm font-mono text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="rounded-lg bg-[#c8c2cf] p-3 text-[11px] text-[#3d3745] flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#1e3f20] shrink-0" />
+              <div className="rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] p-3 text-[11px] text-[#737373] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>
                   You can leave this blank if you only offer Cash on Delivery (COD). You can update it anytime in Settings.
                 </span>
@@ -521,7 +521,7 @@ export default function CreateStorePage() {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1f1c24] hover:text-[#000000] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#737373] hover:text-[#000000] cursor-pointer transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
                   <span>Back</span>
@@ -529,7 +529,7 @@ export default function CreateStorePage() {
                 <button
                   type="button"
                   onClick={() => setStep(4)}
-                  className="h-10 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-5 rounded-lg bg-black hover:bg-neutral-800 text-white font-medium text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -552,22 +552,22 @@ export default function CreateStorePage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-black/10 bg-[#bbb4c4] p-4 text-xs space-y-2">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[#3d3745]">Store Name:</span>
+                  <span className="text-[#737373]">Store Name:</span>
                   <span className="font-bold text-[#000000]">{storeName}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#3d3745]">Public Address:</span>
-                  <span className="font-mono text-[#1e3f20] font-semibold">/s/{slug}</span>
+                  <span className="text-[#737373]">Public Address:</span>
+                  <span className="font-mono text-emerald-700 font-semibold">/s/{slug}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#3d3745]">Theme:</span>
+                  <span className="text-[#737373]">Theme:</span>
                   <span className="font-semibold text-[#000000]">Appify (13 Connected Pages)</span>
                 </div>
                 {bankName && (
                   <div className="flex items-center justify-between">
-                    <span className="text-[#3d3745]">Bank Transfer:</span>
+                    <span className="text-[#737373]">Bank Transfer:</span>
                     <span className="font-semibold text-[#000000]">{bankName} ({accountTitle})</span>
                   </div>
                 )}
@@ -585,7 +585,7 @@ export default function CreateStorePage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                      className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                     />
                   </div>
 
@@ -599,7 +599,7 @@ export default function CreateStorePage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="w-full h-10 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-sm text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                      className="w-full h-10 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                     />
                     <PasswordRulesChecklist password={password} />
                   </div>
@@ -607,7 +607,7 @@ export default function CreateStorePage() {
               ) : null}
 
               {isSubmitting && (
-                <div className="rounded-lg border border-black/10 bg-[#bbb4c4] p-3.5 flex items-center justify-center gap-2 text-xs text-[#000000]">
+                <div className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-3.5 flex items-center justify-center gap-2 text-xs text-[#000000]">
                   <Loader2 className="w-4 h-4 animate-spin stroke-[1.5]" />
                   <span>{creationStepMsg}</span>
                 </div>
@@ -618,7 +618,7 @@ export default function CreateStorePage() {
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => setStep(3)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1f1c24] hover:text-[#000000] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#737373] hover:text-[#000000] cursor-pointer transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
                   <span>Back</span>
@@ -630,9 +630,9 @@ export default function CreateStorePage() {
                     isSubmitting ||
                     (!currentUser && (!email.trim() || !isPasswordValid(password)))
                   }
-                  className="h-10 px-6 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] disabled:opacity-40 disabled:pointer-events-none text-[#e1dde7] font-bold text-sm cursor-pointer transition-colors duration-150 flex items-center gap-2"
+                  className="h-10 px-6 rounded-lg bg-black hover:bg-neutral-800 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm cursor-pointer transition-colors duration-150 flex items-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4" />
+                  <Sparkles className="w-4 h-4 text-emerald-400" />
                   <span>{isSubmitting ? "Creating store..." : "Launch Store Now"}</span>
                 </button>
               </div>
@@ -642,7 +642,7 @@ export default function CreateStorePage() {
       </main>
 
       {/* Footer */}
-      <footer className="w-full px-6 py-5 border-t border-black/15 bg-[#bbb4c4] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#1f1c24]">
+      <footer className="w-full px-6 py-5 border-t border-[#E5E5E5] bg-white flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#737373]">
         <div>Axes Hub · Created by Zain ul Abidin</div>
         <div className="flex items-center gap-5">
           <Link href="/contact" className="hover:text-[#000000] transition-colors">

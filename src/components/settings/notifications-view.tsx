@@ -374,12 +374,12 @@ export function NotificationsView({
       {statusMessage && (
         <div
           className={`p-4 rounded-lg flex items-center gap-3 border text-sm transition-colors ${statusMessage.type === "success"
-              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
-              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
+              ? "bg-[#F5F5F5] border-[#E5E5E5] text-black"
+              : "bg-[#F5F5F5] border-[#E5E5E5] text-[#7f1d1d]"
             }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-black" strokeWidth={1.5} />
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           )}
@@ -388,14 +388,14 @@ export function NotificationsView({
       )}
 
       {/* Mobile Push Notifications & Sounds Quick Link */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-lg border border-[#a59cb0] bg-[#bbb4c4]/70">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-lg border border-[#E5E5E5] bg-white/70">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-md bg-[#d6d1dc] border border-[#a59cb0] text-[#000000]">
-            <Smartphone className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />
+          <div className="p-2 rounded-md bg-white border border-[#E5E5E5] text-[#000000]">
+            <Smartphone className="w-5 h-5 text-black" strokeWidth={1.5} />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-[#000000]">Mobile push notifications and sounds</h3>
-            <p className="text-xs text-[#1f1c24]">
+            <p className="text-xs text-black">
               Configure device OS permissions, critical alerts, setup tips, and the Axes Hub Cha-ching tone.
             </p>
           </div>
@@ -403,23 +403,23 @@ export function NotificationsView({
 
         <Link
           href="/dashboard/settings/notifications/push"
-          className="px-4 py-2 text-xs font-medium rounded-md bg-[#d6d1dc] border border-[#968da3] text-[#000000] hover:bg-[#bbb4c4] transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+          className="px-4 py-2 text-xs font-medium rounded-md bg-white border border-[#E5E5E5] text-[#000000] hover:bg-white transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
         >
           <span>Configure push</span>
-          <ChevronRight className="w-3.5 h-3.5 text-[#3d3745]" strokeWidth={1.5} />
+          <ChevronRight className="w-3.5 h-3.5 text-[#737373]" strokeWidth={1.5} />
         </Link>
       </div>
 
       {/* ==================================================================== */}
       {/* G1. SENDER EMAIL CONFIGURATION                                       */}
       {/* ==================================================================== */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-6">
-        <div className="border-b border-[#a59cb0] pb-3">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-6 space-y-6">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <h2 className="text-lg font-semibold text-[#000000] flex items-center gap-2">
-            <Mail className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />
+            <Mail className="w-5 h-5 text-black" strokeWidth={1.5} />
             Sender email and identity
           </h2>
-          <p className="text-sm text-[#1f1c24] mt-0.5">
+          <p className="text-sm text-black mt-0.5">
             Configure the email address that appears in the &quot;From&quot; field for your transactional order notifications.
           </p>
         </div>
@@ -436,7 +436,7 @@ export function NotificationsView({
                 value={senderEmail}
                 onChange={(e) => setSenderEmail(e.target.value)}
                 placeholder="store@yourdomain.com"
-                className="w-full px-3.5 py-2 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
+                className="w-full px-3.5 py-2 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs focus:outline-none focus:border-black"
               />
             </div>
 
@@ -449,15 +449,15 @@ export function NotificationsView({
                 value={senderName}
                 onChange={(e) => setSenderName(e.target.value)}
                 placeholder="e.g. zainaxes Support"
-                className="w-full px-3.5 py-2 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
+                className="w-full px-3.5 py-2 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs focus:outline-none focus:border-black"
               />
             </div>
           </div>
 
           {/* Public Domain Warning & Fallback Identity */}
           {isPublicDomain && (
-            <div className="p-4 rounded-md border border-[#87a987] bg-[#c1d3c1] text-xs text-[#1e3f20] flex items-start gap-3">
-              <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#1e3f20]" strokeWidth={1.5} />
+            <div className="p-4 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] text-xs text-black flex items-start gap-3">
+              <Info className="w-4 h-4 shrink-0 mt-0.5 text-black" strokeWidth={1.5} />
               <div className="space-y-1">
                 <span className="font-semibold block">Deliverability notice: free webmail address detected</span>
                 <p className="leading-relaxed">
@@ -467,12 +467,12 @@ export function NotificationsView({
             </div>
           )}
 
-          <div className="flex items-center justify-between p-4 rounded-md border border-[#a59cb0] bg-[#c8c2cf] gap-4">
+          <div className="flex items-center justify-between p-4 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] gap-4">
             <div className="space-y-0.5">
               <span className="text-xs font-medium text-[#000000] block">
                 Marketing double opt-in
               </span>
-              <p className="text-[11px] text-[#1f1c24]">
+              <p className="text-[11px] text-black">
                 Require new email subscribers to confirm subscription via email link before adding them to promotional lists.
               </p>
             </div>
@@ -480,7 +480,7 @@ export function NotificationsView({
               type="checkbox"
               checked={doubleOptIn}
               onChange={(e) => setDoubleOptIn(e.target.checked)}
-              className="h-4 w-4 rounded border-[#968da3] accent-[#000000]"
+              className="h-4 w-4 rounded border-[#E5E5E5] accent-black"
             />
           </div>
 
@@ -488,7 +488,7 @@ export function NotificationsView({
             <button
               type="submit"
               disabled={savingSender}
-              className="px-4 py-2 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-md bg-black text-white hover:bg-neutral-800 disabled:opacity-50 text-xs font-medium transition-colors"
             >
               {savingSender ? "Saving..." : "Save sender settings"}
             </button>
@@ -499,59 +499,59 @@ export function NotificationsView({
       {/* ==================================================================== */}
       {/* H1 - H13. CUSTOMER NOTIFICATIONS CATALOG                             */}
       {/* ==================================================================== */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#a59cb0] pb-3">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#E5E5E5] pb-3">
           <div>
           <h2 className="text-lg font-semibold text-[#000000] flex items-center gap-2">
-              <Bell className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />
+              <Bell className="w-5 h-5 text-black" strokeWidth={1.5} />
               Customer notification catalog
             </h2>
-          <p className="text-sm text-[#1f1c24] mt-0.5">
+          <p className="text-sm text-black mt-0.5">
               Review and customize automated emails and SMS triggers sent throughout the customer journey.
             </p>
           </div>
-          <span className="text-xs text-[#3d3745] tabular-nums">
+          <span className="text-xs text-[#737373] tabular-nums">
             {templates.length} triggers across 14 categories
           </span>
         </div>
 
         {/* Categories Accordion */}
-        <div className="divide-y divide-[#a59cb0] border border-[#a59cb0] rounded-lg overflow-hidden">
+        <div className="divide-y divide-[#E5E5E5] border border-[#E5E5E5] rounded-lg overflow-hidden">
           {categoriesList.map((cat) => {
             const catTemplates = templates.filter((t) => t.category === cat.key);
             const isExpanded = Boolean(expandedCategories[cat.key]);
 
             return (
-              <div key={cat.key} className="bg-[#d6d1dc]">
+              <div key={cat.key} className="bg-white">
                 <button
                   type="button"
                   onClick={() => toggleCategory(cat.key)}
-                  className="w-full p-4 flex items-center justify-between text-left hover:bg-[#c8c2cf] transition-colors"
+                  className="w-full p-4 flex items-center justify-between text-left hover:bg-[#FAFAFA] transition-colors"
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-sm text-[#000000]">
                         {cat.title}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#bbb4c4] text-[#1f1c24] border border-[#a59cb0] tabular-nums">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-white text-black border border-[#E5E5E5] tabular-nums">
                         {catTemplates.length} templates
                       </span>
                     </div>
-                    <p className="text-xs text-[#1f1c24]">{cat.desc}</p>
+                    <p className="text-xs text-black">{cat.desc}</p>
                   </div>
                   {isExpanded ? (
-                    <ChevronDown className="w-4 h-4 text-[#3d3745]" strokeWidth={1.5} />
+                    <ChevronDown className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
                   ) : (
-                    <ChevronRight className="w-4 h-4 text-[#3d3745]" strokeWidth={1.5} />
+                    <ChevronRight className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
                   )}
                 </button>
 
                 {isExpanded && (
-                  <div className="p-4 pt-3 space-y-2.5 bg-[#bbb4c4]/50 border-t border-[#a59cb0]">
+                  <div className="p-4 pt-3 space-y-2.5 bg-white/50 border-t border-[#E5E5E5]">
                     {catTemplates.map((tpl) => (
                       <div
                         key={tpl.id}
-                        className="p-3.5 rounded-md border border-[#a59cb0] bg-[#d6d1dc] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[#968da3] transition-colors"
+                        className="p-3.5 rounded-md border border-[#E5E5E5] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[#E5E5E5] transition-colors"
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
@@ -559,15 +559,15 @@ export function NotificationsView({
                               {tpl.title}
                             </span>
                             {tpl.is_customized && (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#F5F5F5] text-black border border-[#E5E5E5]">
                                 Customized
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-[#1f1c24] line-clamp-1">
+                          <p className="text-[11px] text-black line-clamp-1">
                             {tpl.description}
                           </p>
-                          <p className="text-[11px] text-[#3d3745] font-mono">
+                          <p className="text-[11px] text-[#737373] font-mono">
                             Subject: {tpl.email_subject}
                           </p>
                         </div>
@@ -576,17 +576,17 @@ export function NotificationsView({
                           <button
                             type="button"
                             onClick={() => setEditingTemplate(tpl)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#E5E5E5] bg-white hover:bg-white text-xs font-medium text-[#000000] transition-colors"
                           >
-                            <Edit3 className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+                            <Edit3 className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
                             Edit code
                           </button>
                           <button
                             type="button"
                             onClick={() => handleToggleTemplate(tpl.id, tpl.is_enabled)}
                             className={`px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors ${tpl.is_enabled
-                                ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987] hover:bg-[#e5f2e9]"
-                                : "bg-[#bbb4c4] text-[#1f1c24] border-[#968da3] hover:bg-[#bbb4c4]"
+                                ? "bg-[#F5F5F5] text-black border-[#E5E5E5] hover:bg-[#e5f2e9]"
+                                : "bg-white text-black border-[#E5E5E5] hover:bg-white"
                               }`}
                           >
                             {tpl.is_enabled ? "Enabled" : "Disabled"}
@@ -605,21 +605,21 @@ export function NotificationsView({
       {/* ==================================================================== */}
       {/* I. STAFF NOTIFICATIONS                                               */}
       {/* ==================================================================== */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#a59cb0] pb-3">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#E5E5E5] pb-3">
           <div>
           <h2 className="text-lg font-semibold text-[#000000] flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />
+              <Clock className="w-5 h-5 text-black" strokeWidth={1.5} />
               Staff notifications and summary
             </h2>
-          <p className="text-sm text-[#1f1c24] mt-0.5">
+          <p className="text-sm text-black mt-0.5">
               Notify team members about new orders, customer change requests, and weekly sales metrics.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setRecipientModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-black text-white hover:bg-neutral-800 text-xs font-medium transition-colors"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Add recipient
@@ -627,13 +627,13 @@ export function NotificationsView({
         </div>
 
         {/* Weekly Order Summary Schedule */}
-        <div className="p-4 rounded-md border border-[#a59cb0] bg-[#c8c2cf] space-y-3">
+        <div className="p-4 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
               <span className="text-xs font-medium text-[#000000] block">
                 Store order summary (weekly digest)
               </span>
-              <p className="text-[11px] text-[#1f1c24]">
+              <p className="text-[11px] text-black">
                 Automated performance digest delivered to store managers.
               </p>
             </div>
@@ -641,17 +641,17 @@ export function NotificationsView({
               type="checkbox"
               checked={summaryEnabled}
               onChange={(e) => setSummaryEnabled(e.target.checked)}
-              className="h-4 w-4 rounded border-[#968da3] accent-[#000000]"
+              className="h-4 w-4 rounded border-[#E5E5E5] accent-black"
             />
           </div>
 
           {summaryEnabled && (
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <span className="text-xs text-[#1f1c24]">Delivery schedule:</span>
+              <span className="text-xs text-black">Delivery schedule:</span>
               <select
                 value={summarySchedule}
                 onChange={(e) => setSummarySchedule(e.target.value)}
-                className="px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
+                className="px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs focus:outline-none focus:border-black"
               >
                 <option value="mon_0900">Monday 9:00 AM (GMT+5 Pakistan Standard Time)</option>
                 <option value="fri_1700">Friday 5:00 PM (GMT+5 Weekend Wrap)</option>
@@ -661,7 +661,7 @@ export function NotificationsView({
                 type="button"
                 disabled={savingSchedule}
                 onClick={handleSaveSchedule}
-                className="px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] transition-colors"
+                className="px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white hover:bg-white text-xs font-medium text-[#000000] transition-colors"
               >
                 {savingSchedule ? "Saving..." : "Save schedule"}
               </button>
@@ -675,29 +675,29 @@ export function NotificationsView({
             Subscribed staff recipients
           </span>
           {staffRecipients.length === 0 ? (
-            <div className="p-6 text-center border border-dashed border-[#968da3] rounded-lg text-xs text-[#1f1c24] bg-[#c8c2cf]/60">
+            <div className="p-6 text-center border border-dashed border-[#E5E5E5] rounded-lg text-xs text-black bg-[#FAFAFA]/60">
               No staff recipients configured. Click &quot;Add recipient&quot; to route order alerts.
             </div>
           ) : (
-        <div className="divide-y divide-[#a59cb0] border border-[#a59cb0] rounded-lg overflow-hidden">
+        <div className="divide-y divide-[#E5E5E5] border border-[#E5E5E5] rounded-lg overflow-hidden">
               {staffRecipients.map((rec) => (
                 <div
                   key={rec.id}
-                  className="p-3.5 flex items-center justify-between gap-3 bg-[#d6d1dc] hover:bg-[#c8c2cf] transition-colors"
+                  className="p-3.5 flex items-center justify-between gap-3 bg-white hover:bg-[#FAFAFA] transition-colors"
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-xs text-[#000000]">
                         {rec.recipient_name || rec.recipient_target}
                       </span>
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-[#bbb4c4] text-[#1f1c24] border border-[#a59cb0]">
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-white text-black border border-[#E5E5E5]">
                         {rec.recipient_type}
                       </span>
-                      <span className="text-[11px] text-[#1f1c24]">
+                      <span className="text-[11px] text-black">
                         Scope: {rec.order_scope.replace("_", " ")}
                       </span>
                     </div>
-                          <p className="text-[11px] text-[#3d3745] font-mono">
+                          <p className="text-[11px] text-[#737373] font-mono">
                       Target: {rec.recipient_target} • Trigger: {rec.event_type}
                     </p>
                   </div>
@@ -705,7 +705,7 @@ export function NotificationsView({
                   <button
                     type="button"
                     onClick={() => handleDeleteRecipient(rec.id)}
-                    className="p-1.5 rounded-md hover:bg-[#dfc5cc] text-[#7f1d1d] text-xs transition-colors"
+                    className="p-1.5 rounded-md hover:bg-[#F5F5F5] text-[#7f1d1d] text-xs transition-colors"
                     title="Remove recipient"
                   >
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -720,14 +720,14 @@ export function NotificationsView({
       {/* ==================================================================== */}
       {/* J. FULFILLMENT REQUEST NOTIFICATION TEMPLATE                         */}
       {/* ==================================================================== */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-4">
-        <div className="border-b border-[#a59cb0] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-6 space-y-4">
+        <div className="border-b border-[#E5E5E5] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
           <h2 className="text-lg font-semibold text-[#000000] flex items-center gap-2">
-              <Package className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />
+              <Package className="w-5 h-5 text-black" strokeWidth={1.5} />
               Fulfillment request notification template
             </h2>
-          <p className="text-sm text-[#1f1c24] mt-0.5">
+          <p className="text-sm text-black mt-0.5">
               Template automatically formatted and dispatched to your 3PL, warehouse, or drop-shipper.
             </p>
           </div>
@@ -737,21 +737,21 @@ export function NotificationsView({
               onClick={() =>
                 setEditingTemplate(templates.find((t) => t.category === "fulfillment") || null)
               }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white hover:bg-white text-xs font-medium text-[#000000] transition-colors self-start sm:self-auto"
             >
-                            <Edit3 className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+                            <Edit3 className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
               Customize fulfillment code
             </button>
           )}
         </div>
 
-        <div className="p-4 rounded-md border border-[#a59cb0] bg-[#c8c2cf] space-y-2 text-xs text-[#1f1c24]">
+        <div className="p-4 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] space-y-2 text-xs text-black">
           <p className="font-medium text-[#000000]">Dynamic fields included at dispatch:</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono text-[#000000]">
-            <span className="p-1.5 rounded bg-[#d6d1dc] border border-[#a59cb0]">• Unique items count</span>
-            <span className="p-1.5 rounded bg-[#d6d1dc] border border-[#a59cb0]">• Total units to ship</span>
-            <span className="p-1.5 rounded bg-[#d6d1dc] border border-[#a59cb0]">• Customer full address</span>
-            <span className="p-1.5 rounded bg-[#d6d1dc] border border-[#a59cb0]">• Tracking &amp; Courier</span>
+            <span className="p-1.5 rounded bg-white border border-[#E5E5E5]">• Unique items count</span>
+            <span className="p-1.5 rounded bg-white border border-[#E5E5E5]">• Total units to ship</span>
+            <span className="p-1.5 rounded bg-white border border-[#E5E5E5]">• Customer full address</span>
+            <span className="p-1.5 rounded bg-white border border-[#E5E5E5]">• Tracking &amp; Courier</span>
           </div>
         </div>
       </div>
@@ -759,21 +759,21 @@ export function NotificationsView({
       {/* ==================================================================== */}
       {/* G3. WEBHOOKS & REAL EVENT DISPATCH                                   */}
       {/* ==================================================================== */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#a59cb0] pb-3">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#E5E5E5] pb-3">
           <div>
           <h2 className="text-lg font-semibold text-[#000000] flex items-center gap-2">
-              <Webhook className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />
+              <Webhook className="w-5 h-5 text-black" strokeWidth={1.5} />
               Webhooks and event streams
             </h2>
-          <p className="text-sm text-[#1f1c24] mt-0.5">
+          <p className="text-sm text-black mt-0.5">
               Send JSON/XML HTTPS notifications to external endpoints with HMAC SHA256 signatures.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setWebhookModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-black text-white hover:bg-neutral-800 text-xs font-medium transition-colors"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             Create webhook
@@ -781,33 +781,33 @@ export function NotificationsView({
         </div>
 
         {webhooks.length === 0 ? (
-            <div className="p-6 text-center border border-dashed border-[#968da3] rounded-lg text-xs text-[#1f1c24] bg-[#c8c2cf]/60">
+            <div className="p-6 text-center border border-dashed border-[#E5E5E5] rounded-lg text-xs text-black bg-[#FAFAFA]/60">
             No webhook endpoints registered yet. Click &quot;Create webhook&quot; to subscribe external ERPs or CRMs.
           </div>
         ) : (
-        <div className="divide-y divide-[#a59cb0] border border-[#a59cb0] rounded-lg overflow-hidden">
+        <div className="divide-y divide-[#E5E5E5] border border-[#E5E5E5] rounded-lg overflow-hidden">
             {webhooks.map((wh) => (
               <div
                 key={wh.id}
-                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#d6d1dc] hover:bg-[#c8c2cf] transition-colors"
+                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white hover:bg-[#FAFAFA] transition-colors"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-xs text-[#000000] font-mono">
                       {wh.topic}
                     </span>
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-[#bbb4c4] text-[#1f1c24] border border-[#a59cb0]">
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-white text-black border border-[#E5E5E5]">
                       {wh.format}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#F5F5F5] text-black border border-[#E5E5E5]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-black text-white" />
                       Active
                     </span>
                   </div>
-                  <p className="text-xs text-[#1f1c24] font-mono truncate max-w-md">
+                  <p className="text-xs text-black font-mono truncate max-w-md">
                     {wh.address}
                   </p>
-                  <div className="flex items-center gap-2 pt-1 text-[11px] text-[#3d3745]">
+                  <div className="flex items-center gap-2 pt-1 text-[11px] text-[#737373]">
                     <span>Secret key:</span>
                     <span className="font-mono text-[#000000]">
                       {wh.secret_key.slice(0, 10)}...
@@ -823,12 +823,12 @@ export function NotificationsView({
                     >
                       {copiedKey === wh.id ? (
                         <>
-                          <Check className="w-3 h-3 text-[#1e3f20]" strokeWidth={1.5} />
+                          <Check className="w-3 h-3 text-black" strokeWidth={1.5} />
                           Copied
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3 h-3 text-[#3d3745]" strokeWidth={1.5} />
+                          <Copy className="w-3 h-3 text-[#737373]" strokeWidth={1.5} />
                           Copy
                         </>
                       )}
@@ -841,15 +841,15 @@ export function NotificationsView({
                     type="button"
                     disabled={testingWebhookId === wh.id}
                     onClick={() => handleTestWebhook(wh.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#968da3] bg-[#bbb4c4] text-[#000000] hover:bg-[#bbb4c4] text-xs font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] hover:bg-white text-xs font-medium transition-colors"
                   >
-                    <Send className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+                    <Send className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
                     {testingWebhookId === wh.id ? "Sending ping..." : "Send test ping"}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDeleteWebhook(wh.id)}
-                    className="p-1.5 rounded-md hover:bg-[#dfc5cc] text-[#7f1d1d] text-xs transition-colors"
+                    className="p-1.5 rounded-md hover:bg-[#F5F5F5] text-[#7f1d1d] text-xs transition-colors"
                     title="Delete webhook"
                   >
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -866,21 +866,21 @@ export function NotificationsView({
               <span className="text-xs font-medium text-[#000000] block">
               Recent webhook deliveries
             </span>
-            <div className="divide-y divide-[#a59cb0] border border-[#a59cb0] rounded-lg overflow-hidden max-h-60 overflow-y-auto">
+            <div className="divide-y divide-[#E5E5E5] border border-[#E5E5E5] rounded-lg overflow-hidden max-h-60 overflow-y-auto">
               {deliveries.map((del) => (
                 <div
                   key={del.id}
-                  className="p-3 text-xs flex items-center justify-between gap-3 bg-[#c8c2cf] font-mono"
+                  className="p-3 text-xs flex items-center justify-between gap-3 bg-[#FAFAFA] font-mono"
                 >
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-block w-1.5 h-1.5 rounded-full ${del.success ? "bg-[#1e3f20]" : "bg-[#7f1d1d]"
+                      className={`inline-block w-1.5 h-1.5 rounded-full ${del.success ? "bg-black text-white" : "bg-[#7f1d1d]"
                         }`}
                     />
                     <span className="text-[#000000]">{del.event_type}</span>
-                    <span className="text-[#1f1c24] tabular-nums">HTTP {del.status_code || "ERR"}</span>
+                    <span className="text-black tabular-nums">HTTP {del.status_code || "ERR"}</span>
                   </div>
-                  <div className="flex items-center gap-3 text-[#3d3745] text-[11px] tabular-nums">
+                  <div className="flex items-center gap-3 text-[#737373] text-[11px] tabular-nums">
                     <span>{del.latency_ms}ms</span>
                     <span>{new Date(del.created_at).toLocaleTimeString()}</span>
                   </div>
@@ -910,17 +910,17 @@ export function NotificationsView({
       {/* ==================================================================== */}
       {recipientModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4">
-          <div className="bg-[#d6d1dc] border border-[#968da3] rounded-lg shadow-xl max-w-md w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+          <div className="bg-white border border-[#E5E5E5] rounded-lg shadow-xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <h3 className="font-semibold text-[#000000] text-sm flex items-center gap-2">
-                <Plus className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
+                <Plus className="w-4 h-4 text-black" strokeWidth={1.5} />
                 Add staff notification recipient
               </h3>
               <button
                 type="button"
                 onClick={() => setRecipientModalOpen(false)}
                 aria-label="Close modal"
-                className="p-1 rounded-md text-[#3d3745] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                className="p-1 rounded-md text-[#737373] hover:text-[#000000] hover:bg-white transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -934,7 +934,7 @@ export function NotificationsView({
                 <select
                   value={recipientEventType}
                   onChange={(e) => setRecipientEventType(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs focus:outline-none focus:border-black"
                 >
                   <option value="new_order">New order received</option>
                   <option value="new_change_request">Customer change request</option>
@@ -952,7 +952,7 @@ export function NotificationsView({
                 <select
                   value={recipientType}
                   onChange={(e) => setRecipientType(e.target.value as StaffRecipientType)}
-                  className="w-full px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs focus:outline-none focus:border-black"
                 >
                   <option value="email">Email</option>
                   <option value="sms">SMS phone number</option>
@@ -976,7 +976,7 @@ export function NotificationsView({
                         ? "+923001234567"
                         : "Device UUID token"
                   }
-                  className="w-full px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs font-mono focus:outline-none focus:border-[#000000]"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs font-mono focus:outline-none focus:border-black"
                 />
               </div>
 
@@ -989,7 +989,7 @@ export function NotificationsView({
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
                   placeholder="e.g. Warehouse team lead"
-                  className="w-full px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs focus:outline-none focus:border-black"
                 />
               </div>
 
@@ -1000,7 +1000,7 @@ export function NotificationsView({
                 <select
                   value={recipientScope}
                   onChange={(e) => setRecipientScope(e.target.value as StaffRecipientScope)}
-                  className="w-full px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs focus:outline-none focus:border-[#000000]"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs focus:outline-none focus:border-black"
                 >
                   <option value="all_orders">All orders (online &amp; in-store)</option>
                   <option value="online_only">Online storefront orders only</option>
@@ -1008,18 +1008,18 @@ export function NotificationsView({
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={() => setRecipientModalOpen(false)}
-                  className="px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] text-xs font-medium transition-colors"
+                  className="px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] hover:bg-white text-xs font-medium transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingRecipient}
-                  className="px-4 py-1.5 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 text-xs font-medium transition-colors"
+                  className="px-4 py-1.5 rounded-md bg-black text-white hover:bg-neutral-800 disabled:opacity-50 text-xs font-medium transition-colors"
                 >
                   {savingRecipient ? "Adding..." : "Add recipient"}
                 </button>
@@ -1034,17 +1034,17 @@ export function NotificationsView({
       {/* ==================================================================== */}
       {webhookModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4">
-          <div className="bg-[#d6d1dc] border border-[#968da3] rounded-lg shadow-xl max-w-md w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+          <div className="bg-white border border-[#E5E5E5] rounded-lg shadow-xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <h3 className="font-semibold text-[#000000] text-sm flex items-center gap-2">
-                <Webhook className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
+                <Webhook className="w-4 h-4 text-black" strokeWidth={1.5} />
                 Subscribe to store webhook
               </h3>
               <button
                 type="button"
                 onClick={() => setWebhookModalOpen(false)}
                 aria-label="Close modal"
-                className="p-1 rounded-md text-[#3d3745] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                className="p-1 rounded-md text-[#737373] hover:text-[#000000] hover:bg-white transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -1058,7 +1058,7 @@ export function NotificationsView({
                 <select
                   value={webhookTopic}
                   onChange={(e) => setWebhookTopic(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs font-mono focus:outline-none focus:border-[#000000]"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs font-mono focus:outline-none focus:border-black"
                 >
                   <option value="orders/create">orders/create (Order placed)</option>
                   <option value="orders/fulfilled">orders/fulfilled (Order shipped)</option>
@@ -1082,7 +1082,7 @@ export function NotificationsView({
                       name="wh_format"
                       checked={webhookFormat === "json"}
                       onChange={() => setWebhookFormat("json")}
-                      className="accent-[#000000]"
+                      className="accent-black"
                     />
                     JSON (Standard)
                   </label>
@@ -1092,7 +1092,7 @@ export function NotificationsView({
                       name="wh_format"
                       checked={webhookFormat === "xml"}
                       onChange={() => setWebhookFormat("xml")}
-                      className="accent-[#000000]"
+                      className="accent-black"
                     />
                     XML
                   </label>
@@ -1109,22 +1109,22 @@ export function NotificationsView({
                   value={webhookAddress}
                   onChange={(e) => setWebhookAddress(e.target.value)}
                   placeholder="https://api.yourbackend.com/webhooks/axeshub"
-                  className="w-full px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] text-xs font-mono focus:outline-none focus:border-[#000000]"
+                  className="w-full px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] text-xs font-mono focus:outline-none focus:border-black"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={() => setWebhookModalOpen(false)}
-                  className="px-3 py-1.5 rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] text-xs font-medium transition-colors"
+                  className="px-3 py-1.5 rounded-md border border-[#E5E5E5] bg-white text-[#000000] hover:bg-white text-xs font-medium transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingWebhook}
-                  className="px-4 py-1.5 rounded-md bg-[#1e3f20] text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 text-xs font-medium transition-colors"
+                  className="px-4 py-1.5 rounded-md bg-black text-white hover:bg-neutral-800 disabled:opacity-50 text-xs font-medium transition-colors"
                 >
                   {savingWebhook ? "Saving..." : "Save webhook"}
                 </button>

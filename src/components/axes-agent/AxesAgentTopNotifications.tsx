@@ -152,18 +152,18 @@ export function AxesAgentTopNotifications() {
         type="button"
         onClick={() => setDropdownOpen((o) => !o)}
         aria-label="Notifications"
-        className="relative w-8 h-8 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 flex items-center justify-center text-[#000000] transition-colors cursor-pointer"
+        className="relative w-8 h-8 rounded-lg bg-white hover:bg-[#FFFFFF] border border-black/15 flex items-center justify-center text-[#000000] transition-colors cursor-pointer"
       >
         <Bell className="w-4 h-4 stroke-[1.5]" />
         {showBadge && unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#1e3f20] text-[#e1dde7] text-[10px] font-bold flex items-center justify-center tabular-nums">
+          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-black text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
       </button>
 
       {dropdownOpen && (
-        <div className="absolute right-0 mt-2 w-80 rounded-xl border border-black/15 bg-[#d6d1dc] text-[#000000] shadow-2xl z-50 overflow-hidden">
+        <div className="absolute right-0 mt-2 w-80 rounded-xl border border-black/15 bg-white text-[#000000] shadow-2xl z-50 overflow-hidden">
           <div className="px-3.5 py-2.5 border-b border-black/10 flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-xs font-semibold">
               <Terminal className="w-3.5 h-3.5" />
@@ -174,7 +174,7 @@ export function AxesAgentTopNotifications() {
                 <button
                   type="button"
                   onClick={handleMarkAllRead}
-                  className="text-[11px] text-[#1f1c24] hover:text-[#000000] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] text-black hover:text-[#000000] inline-flex items-center gap-1 cursor-pointer"
                 >
                   <CheckCheck className="w-3 h-3" />
                   Mark read
@@ -183,7 +183,7 @@ export function AxesAgentTopNotifications() {
               <Link
                 href="/dashboard/settings/notifications"
                 onClick={() => setDropdownOpen(false)}
-                className="text-[11px] text-[#1e3f20] hover:underline"
+                className="text-[11px] text-black hover:underline"
               >
                 Store alerts
               </Link>
@@ -192,7 +192,7 @@ export function AxesAgentTopNotifications() {
 
           <div className="max-h-72 overflow-y-auto divide-y divide-black/10">
             {notifications.length === 0 ? (
-              <div className="py-8 text-center text-xs text-[#3d3745]">
+              <div className="py-8 text-center text-xs text-[#737373]">
                 No alerts.
               </div>
             ) : (
@@ -208,8 +208,8 @@ export function AxesAgentTopNotifications() {
                       })
                     );
                   }}
-                  className={`w-full text-left px-3.5 py-2.5 hover:bg-[#bbb4c4] transition-colors cursor-pointer ${
-                    !n.isRead ? "bg-[#c8c2cf]/25" : ""
+                  className={`w-full text-left px-3.5 py-2.5 hover:bg-white transition-colors cursor-pointer ${
+                    !n.isRead ? "bg-[#FAFAFA]/25" : ""
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -217,10 +217,10 @@ export function AxesAgentTopNotifications() {
                       {n.title}
                     </span>
                     {!n.isRead && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20] shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-black text-white shrink-0" />
                     )}
                   </div>
-                  <p className="text-[11px] text-[#1f1c24] line-clamp-2 mt-0.5">
+                  <p className="text-[11px] text-black line-clamp-2 mt-0.5">
                     {n.message}
                   </p>
                 </button>
@@ -231,7 +231,7 @@ export function AxesAgentTopNotifications() {
       )}
 
       {popupToast && (
-        <div className="fixed top-16 right-4 z-50 max-w-sm rounded-xl border border-[#87a987] bg-[#c1d3c1] text-[#000000] p-3.5 shadow-2xl">
+        <div className="fixed top-16 right-4 z-50 max-w-sm rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-[#000000] p-3.5 shadow-2xl">
           <div className="flex items-start justify-between gap-3">
             <button
               type="button"
@@ -244,7 +244,7 @@ export function AxesAgentTopNotifications() {
               }}
               className="text-left flex-1 cursor-pointer"
             >
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1e3f20]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-black">
                 <Terminal className="w-3.5 h-3.5" />
                 <span>{popupToast.title}</span>
               </div>
@@ -255,7 +255,7 @@ export function AxesAgentTopNotifications() {
             <button
               type="button"
               onClick={() => setPopupToast(null)}
-              className="text-[#1e3f20] hover:text-[#000000] cursor-pointer"
+              className="text-black hover:text-[#000000] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>

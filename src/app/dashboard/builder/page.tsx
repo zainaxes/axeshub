@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentStoreContext } from "@/lib/current-store";
-import { GrapesStudio } from "@/components/admin/page-builder/GrapesStudio";
+import { AxesBuilder } from "@/components/admin/axes-builder/AxesBuilder";
 
 export const metadata: Metadata = {
   title: "Page Builder & Axes Agent — Axes Hub",
@@ -25,11 +25,10 @@ export default async function DashboardBuilderPage({
 
   return (
     <div className="-m-4 lg:-m-8 h-[calc(100vh-3.5rem)] overflow-hidden">
-      <GrapesStudio
+      <AxesBuilder
         storeName={ctx.storeName}
         storeSlug={ctx.storeSlug}
         initialSlug={initialSlug}
-        backHref="/dashboard"
       />
     </div>
   );

@@ -26,7 +26,8 @@ export function getAllAxesAgentCommands(role?: AxesAgentRole): ZedCommand[] {
         c.id.startsWith("storefront.") ||
         c.id.startsWith("products.") ||
         c.id.startsWith("categories.") ||
-        c.id === "store.overview_snapshot"
+        c.id === "store.overview_snapshot" ||
+        c.id === "system.execute_batch_plan"
     );
   }
   return all;

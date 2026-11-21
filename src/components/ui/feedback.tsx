@@ -122,7 +122,7 @@ export function FeedbackHost() {
   }, [confirmState, promptState]);
 
   const iconFor = (variant: FeedbackVariant) => {
-    if (variant === "success") return <CheckCircle2 className="w-4 h-4 text-[#1e3f20] shrink-0" />;
+    if (variant === "success") return <CheckCircle2 className="w-4 h-4 text-black shrink-0" />;
     if (variant === "error") return <AlertCircle className="w-4 h-4 text-[#7f1d1d] shrink-0" />;
     if (variant === "warning") return <AlertTriangle className="w-4 h-4 text-[#000000] shrink-0" />;
     return <Info className="w-4 h-4 text-[#000000] shrink-0" />;
@@ -141,12 +141,12 @@ export function FeedbackHost() {
               role={t.variant === "error" ? "alert" : "status"}
               className={`pointer-events-auto rounded-xl border p-3.5 shadow-lg flex items-start gap-2.5 text-xs ${
                 t.variant === "error"
-                  ? "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
+                  ? "bg-[#F5F5F5] border-[#E5E5E5] text-[#7f1d1d]"
                   : t.variant === "success"
-                    ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
+                    ? "bg-[#F5F5F5] border-[#E5E5E5] text-black"
                     : t.variant === "warning"
-                      ? "bg-[#87a987] border-[#1e3f20] text-[#000000]"
-                      : "bg-[#d6d1dc] border-[#968da3] text-[#000000]"
+                      ? "bg-[#E5E5E5] border-[#000000] text-[#000000]"
+                      : "bg-white border-[#E5E5E5] text-[#000000]"
               }`}
             >
               {iconFor(t.variant)}
@@ -179,23 +179,23 @@ export function FeedbackHost() {
           }}
         >
           <div
-            className="bg-[#d6d1dc] border border-[#968da3] rounded-xl max-w-md w-full p-5 shadow-2xl space-y-4 text-[#000000]"
+            className="bg-white border border-[#E5E5E5] rounded-xl max-w-md w-full p-5 shadow-2xl space-y-4 text-[#000000]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="space-y-1.5">
               <h3 id="axeshub-confirm-title" className="text-sm font-semibold text-[#000000]">
                 {confirmState.title || "Confirm action"}
               </h3>
-              <p className="text-xs text-[#1f1c24] leading-relaxed">{confirmState.message}</p>
+              <p className="text-xs text-black leading-relaxed">{confirmState.message}</p>
             </div>
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#a59cb0]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
               <button
                 type="button"
                 onClick={() => {
                   confirmState.resolve(false);
                   setConfirmState(null);
                 }}
-                className="h-8 px-3 rounded-lg border border-[#968da3] bg-[#bbb4c4] text-[#000000] text-xs font-medium hover:bg-[#ada4b8] transition-colors"
+                className="h-8 px-3 rounded-lg border border-[#E5E5E5] bg-white text-[#000000] text-xs font-medium hover:bg-[#F5F5F5] transition-colors"
               >
                 {confirmState.cancelLabel || "Cancel"}
               </button>
@@ -206,10 +206,10 @@ export function FeedbackHost() {
                   confirmState.resolve(true);
                   setConfirmState(null);
                 }}
-                className={`h-8 px-4 rounded-lg text-xs font-medium text-[#e1dde7] transition-colors ${
+                className={`h-8 px-4 rounded-lg text-xs font-medium text-white transition-colors ${
                   confirmState.destructive
                     ? "bg-[#7f1d1d] hover:bg-[#641515]"
-                    : "bg-[#1e3f20] hover:bg-[#142c16]"
+                    : "bg-black text-white hover:bg-neutral-800"
                 }`}
               >
                 {confirmState.confirmLabel || "Confirm"}
@@ -231,7 +231,7 @@ export function FeedbackHost() {
           }}
         >
           <form
-            className="bg-[#d6d1dc] border border-[#968da3] rounded-xl max-w-md w-full p-5 shadow-2xl space-y-4 text-[#000000]"
+            className="bg-white border border-[#E5E5E5] rounded-xl max-w-md w-full p-5 shadow-2xl space-y-4 text-[#000000]"
             onClick={(e) => e.stopPropagation()}
             onSubmit={(e) => {
               e.preventDefault();
@@ -243,7 +243,7 @@ export function FeedbackHost() {
               <h3 id="axeshub-prompt-title" className="text-sm font-semibold text-[#000000]">
                 {promptState.title || "Enter details"}
               </h3>
-              <p className="text-xs text-[#1f1c24] leading-relaxed">{promptState.message}</p>
+              <p className="text-xs text-black leading-relaxed">{promptState.message}</p>
             </div>
             <input
               type="text"
@@ -251,22 +251,22 @@ export function FeedbackHost() {
               value={promptValue}
               onChange={(e) => setPromptValue(e.target.value)}
               placeholder={promptState.placeholder || ""}
-              className="w-full h-9 px-3 rounded-lg border border-[#968da3] bg-[#e1dde7] text-xs text-[#000000] placeholder:text-[#3d3745] focus:outline-none focus:border-[#000000]"
+              className="w-full h-9 px-3 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] text-xs text-[#000000] placeholder:text-[#A3A3A3] focus:outline-none focus:border-black"
             />
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#a59cb0]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
               <button
                 type="button"
                 onClick={() => {
                   promptState.resolve(null);
                   setPromptState(null);
                 }}
-                className="h-8 px-3 rounded-lg border border-[#968da3] bg-[#bbb4c4] text-[#000000] text-xs font-medium hover:bg-[#ada4b8] transition-colors"
+                className="h-8 px-3 rounded-lg border border-[#E5E5E5] bg-white text-[#000000] text-xs font-medium hover:bg-[#F5F5F5] transition-colors"
               >
                 {promptState.cancelLabel || "Cancel"}
               </button>
               <button
                 type="submit"
-                className="h-8 px-4 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium transition-colors"
+                className="h-8 px-4 rounded-lg bg-black text-white hover:bg-neutral-800 text-white text-xs font-medium transition-colors"
               >
                 {promptState.confirmLabel || "Submit"}
               </button>

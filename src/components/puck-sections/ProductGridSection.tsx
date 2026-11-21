@@ -78,7 +78,7 @@ export function ProductGridSection({
       : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
 
   return (
-    <section className="w-full bg-[#eae6ef] py-16 px-4 sm:px-8 border-b border-[#a59cb0]/40">
+    <section className="w-full bg-[#eae6ef] py-16 px-4 sm:px-8 border-b border-[#E5E5E5]/40">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
@@ -87,7 +87,7 @@ export function ProductGridSection({
               {heading}
             </h2>
             {subheading && (
-              <p className="text-xs sm:text-sm text-[#3d3745] mt-1">
+              <p className="text-xs sm:text-sm text-[#737373] mt-1">
                 {subheading}
               </p>
             )}
@@ -95,7 +95,7 @@ export function ProductGridSection({
           {viewAllHref && (
             <Link
               href={viewAllHref}
-              className="text-xs font-semibold text-[#1e3f20] hover:text-[#142c16] inline-flex items-center gap-1 group"
+              className="text-xs font-semibold text-black hover:text-[#142c16] inline-flex items-center gap-1 group"
             >
               <span>View All Collection</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -109,10 +109,10 @@ export function ProductGridSection({
             <Link
               key={product.id}
               href={`/products/${product.slug || product.id}`}
-              className="group flex flex-col bg-[#d6d1dc] rounded-xl overflow-hidden border border-[#a59cb0]/50 hover:border-black/30 transition-all hover:shadow-md"
+              className="group flex flex-col bg-white rounded-xl overflow-hidden border border-[#E5E5E5]/50 hover:border-black/30 transition-all hover:shadow-md"
             >
               {/* Product Image */}
-              <div className="relative aspect-3/4 w-full bg-[#c8c2cf] overflow-hidden">
+              <div className="relative aspect-3/4 w-full bg-[#FAFAFA] overflow-hidden">
                 {product.imageUrl ? (
                   <img
                     src={product.imageUrl}
@@ -125,7 +125,7 @@ export function ProductGridSection({
                   </div>
                 )}
                 {product.category && (
-                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-[#1f1c24]/80 text-[#e1dde7] backdrop-blur-xs">
+                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-[#000000]/80 text-white backdrop-blur-xs">
                     {product.category}
                   </span>
                 )}
@@ -134,14 +134,14 @@ export function ProductGridSection({
               {/* Product Info */}
               <div className="p-4 flex flex-col flex-1 justify-between gap-3">
                 <div>
-                  <h3 className="text-xs font-semibold text-[#000000] group-hover:text-[#1e3f20] line-clamp-1">
+                  <h3 className="text-xs font-semibold text-[#000000] group-hover:text-black line-clamp-1">
                     {product.title}
                   </h3>
-                  <p className="text-xs font-mono font-medium text-[#1f1c24] mt-1">
+                  <p className="text-xs font-mono font-medium text-black mt-1">
                     {product.currency || "PKR"} {product.price.toLocaleString()}
                   </p>
                 </div>
-                <div className="w-full h-8 rounded-lg bg-[#eae6ef] group-hover:bg-[#1e3f20] group-hover:text-white text-xs font-medium text-[#000000] flex items-center justify-center gap-1.5 transition-colors border border-black/10">
+                <div className="w-full h-8 rounded-lg bg-[#eae6ef] group-hover:bg-black text-white group-hover:text-white text-xs font-medium text-[#000000] flex items-center justify-center gap-1.5 transition-colors border border-black/10">
                   <ShoppingBag className="w-3.5 h-3.5" />
                   <span>Select Options</span>
                 </div>

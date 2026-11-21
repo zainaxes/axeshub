@@ -41,7 +41,7 @@ export async function requestEmailOtp(
   storeId: string,
   email: string,
   ip: string = "127.0.0.1"
-): Promise<{ success: boolean; message: string; devOtpCode?: string }> {
+): Promise<{ success: boolean; message: string }> {
   const cleanEmail = email.toLowerCase().trim();
   const rateKey = `${ip}:${cleanEmail}`;
   const now = Date.now();

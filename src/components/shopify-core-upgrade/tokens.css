@@ -1,45 +1,45 @@
-/* Unified Axes Hub Palette (#c8c2cf primary + shade scale + #000000 text) */
+/* Strict Black & White Polaris SaaS Palette */
 :root {
-  --polaris-bg-surface-primary: #d6d1dc;
-  --polaris-bg-surface-secondary: #c8c2cf;
-  --polaris-bg-surface-tertiary: #bbb4c4;
-  --polaris-bg-surface-hover: #bbb4c4;
-  --polaris-bg-surface-active: #ada4b8;
-  --polaris-bg-surface-selected: #bbb4c4;
+  --polaris-bg-surface-primary: #FFFFFF;
+  --polaris-bg-surface-secondary: #FAFAFA;
+  --polaris-bg-surface-tertiary: #F5F5F5;
+  --polaris-bg-surface-hover: #F5F5F5;
+  --polaris-bg-surface-active: #EEEEEE;
+  --polaris-bg-surface-selected: #F5F5F5;
 
-  --polaris-action-primary: #1e3f20;
-  --polaris-action-primary-hover: #142c16;
-  --polaris-action-primary-active: #1e3f20;
-  --polaris-action-critical: #7f1d1d;
-  --polaris-action-critical-hover: #641515;
-  --polaris-focus-ring: #1e3f20;
+  --polaris-action-primary: #000000;
+  --polaris-action-primary-hover: #171717;
+  --polaris-action-primary-active: #000000;
+  --polaris-action-critical: #000000;
+  --polaris-action-critical-hover: #171717;
+  --polaris-focus-ring: #000000;
 
   --polaris-text-primary: #000000;
-  --polaris-text-secondary: #1f1c24;
-  --polaris-text-disabled: #3d3745;
-  --polaris-text-critical: #7f1d1d;
-  --polaris-text-on-primary: #e1dde7;
+  --polaris-text-secondary: #737373;
+  --polaris-text-disabled: #A3A3A3;
+  --polaris-text-critical: #000000;
+  --polaris-text-on-primary: #FFFFFF;
 
-  --polaris-status-success-bg: #c1d3c1;
-  --polaris-status-success-text: #1e3f20;
-  --polaris-status-attention-bg: #87a987;
+  --polaris-status-success-bg: #F5F5F5;
+  --polaris-status-success-text: #000000;
+  --polaris-status-attention-bg: #F5F5F5;
   --polaris-status-attention-text: #000000;
-  --polaris-status-critical-bg: #dfc5cc;
-  --polaris-status-critical-text: #7f1d1d;
-  --polaris-status-info-bg: #bbb4c4;
+  --polaris-status-critical-bg: #000000;
+  --polaris-status-critical-text: #FFFFFF;
+  --polaris-status-info-bg: #F5F5F5;
   --polaris-status-info-text: #000000;
 
-  --polaris-border-subdued: rgba(0, 0, 0, 0.14);
-  --polaris-border-default: rgba(0, 0, 0, 0.2);
-  --polaris-border-hover: #1e3f20;
-  --polaris-border-radius-card: 12px;
-  --polaris-border-radius-btn: 8px;
-  --polaris-border-radius-badge: 6px;
+  --polaris-border-subdued: #F0F0F0;
+  --polaris-border-default: #E5E5E5;
+  --polaris-border-hover: #D4D4D4;
+  --polaris-border-radius-card: 0px;
+  --polaris-border-radius-btn: 6px;
+  --polaris-border-radius-badge: 4px;
 
-  --polaris-shadow-level-1: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --polaris-shadow-level-2: 0 4px 12px rgba(0, 0, 0, 0.1);
-  --polaris-shadow-level-3: 0 8px 24px rgba(0, 0, 0, 0.14);
-  --polaris-shadow-toast: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --polaris-shadow-level-1: none;
+  --polaris-shadow-level-2: none;
+  --polaris-shadow-level-3: none;
+  --polaris-shadow-toast: 0 4px 12px rgba(0, 0, 0, 0.15);
 
   --polaris-space-1: 4px;
   --polaris-space-2: 8px;
@@ -95,6 +95,6 @@
 }
 
 .polaris-skeleton-pulse {
-  background: #bbb4c4;
+  background: #E5E5E5;
   border-radius: 6px;
 }

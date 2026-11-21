@@ -95,27 +95,27 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
   };
 
   return (
-    <div className="min-h-screen bg-[#c8c2cf] text-[#000000]">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#000000]">
       {/* Header */}
-      <div className="bg-[#d6d1dc] border-b border-[#a59cb0] px-6 py-4">
+      <div className="bg-white border-b border-[#E5E5E5] px-6 py-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
               href="/dashboard/pos"
               aria-label="Back to Point of Sale"
-              className="p-1.5 text-[#1f1c24] hover:text-[#000000] rounded-lg hover:bg-[#bbb4c4] transition-colors"
+              className="p-1.5 text-black hover:text-[#000000] rounded-lg hover:bg-white transition-colors"
             >
               <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             </Link>
             <div>
               <h1 className="text-lg font-semibold tracking-tight text-[#000000]">Register sessions</h1>
-              <p className="text-xs text-[#1f1c24]">Track cash drawer activity, floats, and register balancing</p>
+              <p className="text-xs text-black">Track cash drawer activity, floats, and register balancing</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsOpenModalOpen(true)}
-              className="h-9 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors"
+              className="h-9 px-4 bg-black text-white hover:bg-neutral-800 text-white rounded-lg text-xs font-medium flex items-center gap-2 transition-colors"
             >
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               Open session
@@ -127,41 +127,41 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
       <div className="max-w-7xl mx-auto px-6 py-6 space-y-6">
         {/* Filters bar */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex h-8 items-center gap-2 px-3 bg-[#d6d1dc] border border-[#968da3] rounded-lg text-xs font-medium text-[#000000]">
-            <Calendar className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+          <div className="inline-flex h-8 items-center gap-2 px-3 bg-white border border-[#E5E5E5] rounded-lg text-xs font-medium text-[#000000]">
+            <Calendar className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
             <span>Date: {dateFilter}</span>
           </div>
 
-          <div className="inline-flex h-8 items-center gap-2 px-3 bg-[#d6d1dc] border border-[#968da3] rounded-lg text-xs font-medium text-[#000000]">
-            <MapPin className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+          <div className="inline-flex h-8 items-center gap-2 px-3 bg-white border border-[#E5E5E5] rounded-lg text-xs font-medium text-[#000000]">
+            <MapPin className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
             <span>{locationFilter}</span>
           </div>
         </div>
 
         {/* 6 Metric cards row */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div className="bg-[#d6d1dc] p-4 rounded-xl border border-[#a59cb0]">
-            <div className="text-xs text-[#1f1c24] font-medium">Sessions opened</div>
+          <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+            <div className="text-xs text-black font-medium">Sessions opened</div>
             <div className="text-lg font-semibold font-mono text-[#000000] mt-1 tabular-nums">{openedCount}</div>
           </div>
-          <div className="bg-[#d6d1dc] p-4 rounded-xl border border-[#a59cb0]">
-            <div className="text-xs text-[#1f1c24] font-medium">Sessions closed</div>
+          <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+            <div className="text-xs text-black font-medium">Sessions closed</div>
             <div className="text-lg font-semibold font-mono text-[#000000] mt-1 tabular-nums">{closedCount}</div>
           </div>
-          <div className="bg-[#d6d1dc] p-4 rounded-xl border border-[#a59cb0]">
-            <div className="text-xs text-[#1f1c24] font-medium">Cash at open</div>
+          <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+            <div className="text-xs text-black font-medium">Cash at open</div>
             <div className="text-lg font-semibold font-mono text-[#000000] mt-1 tabular-nums">{formatPkr(totalCashAtOpen)}</div>
           </div>
-          <div className="bg-[#d6d1dc] p-4 rounded-xl border border-[#a59cb0]">
-            <div className="text-xs text-[#1f1c24] font-medium">Cash activity</div>
+          <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+            <div className="text-xs text-black font-medium">Cash activity</div>
             <div className="text-lg font-semibold font-mono text-[#000000] mt-1 tabular-nums">{formatPkr(totalCashActivity)}</div>
           </div>
-          <div className="bg-[#d6d1dc] p-4 rounded-xl border border-[#a59cb0]">
-            <div className="text-xs text-[#1f1c24] font-medium">Cash at close</div>
+          <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+            <div className="text-xs text-black font-medium">Cash at close</div>
             <div className="text-lg font-semibold font-mono text-[#000000] mt-1 tabular-nums">{formatPkr(totalCashAtClose)}</div>
           </div>
-          <div className="bg-[#d6d1dc] p-4 rounded-xl border border-[#a59cb0]">
-            <div className="text-xs text-[#1f1c24] font-medium">Discrepancies</div>
+          <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+            <div className="text-xs text-black font-medium">Discrepancies</div>
             <div
               className={`text-lg font-semibold font-mono mt-1 tabular-nums ${
                 totalDiscrepancy < 0 ? "text-[#7f1d1d]" : "text-[#000000]"
@@ -173,15 +173,15 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
         </div>
 
         {/* Sessions Table Card */}
-        <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] overflow-hidden">
           {/* Tabs */}
-          <div className="border-b border-[#a59cb0] px-5 flex items-center gap-6">
+          <div className="border-b border-[#E5E5E5] px-5 flex items-center gap-6">
             <button
               onClick={() => setActiveTab("all")}
               className={`py-3 text-xs font-medium border-b-2 transition-colors tabular-nums ${
                 activeTab === "all"
                   ? "border-[#000000] text-[#000000]"
-                  : "border-transparent text-[#1f1c24] hover:text-[#000000]"
+                  : "border-transparent text-black hover:text-[#000000]"
               }`}
             >
               All ({sessions.length})
@@ -191,7 +191,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
               className={`py-3 text-xs font-medium border-b-2 transition-colors tabular-nums ${
                 activeTab === "open"
                   ? "border-[#000000] text-[#000000]"
-                  : "border-transparent text-[#1f1c24] hover:text-[#000000]"
+                  : "border-transparent text-black hover:text-[#000000]"
               }`}
             >
               Open ({openedCount})
@@ -201,7 +201,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
               className={`py-3 text-xs font-medium border-b-2 transition-colors tabular-nums ${
                 activeTab === "closed"
                   ? "border-[#000000] text-[#000000]"
-                  : "border-transparent text-[#1f1c24] hover:text-[#000000]"
+                  : "border-transparent text-black hover:text-[#000000]"
               }`}
             >
               Closed ({closedCount})
@@ -210,24 +210,24 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
 
           {filteredSessions.length === 0 ? (
             <div className="p-12 text-center max-w-md mx-auto">
-              <div className="w-11 h-11 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center mx-auto mb-3 text-[#1f1c24]">
+              <div className="w-11 h-11 rounded-lg bg-white border border-[#E5E5E5] flex items-center justify-center mx-auto mb-3 text-black">
                 <Search className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <h2 className="text-sm font-semibold text-[#000000] mb-1">No register sessions found</h2>
-              <p className="text-xs text-[#1f1c24] mb-5 leading-relaxed">
+              <p className="text-xs text-black mb-5 leading-relaxed">
                 Adjust filters or open a new register session to track cash drawer activity at your point of sale.
               </p>
               <button
                 onClick={() => setIsOpenModalOpen(true)}
-                className="h-9 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium transition-colors"
+                className="h-9 px-4 bg-black text-white hover:bg-neutral-800 text-white rounded-lg text-xs font-medium transition-colors"
               >
                 Open register session
               </button>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs text-[#1f1c24]">
-                <thead className="bg-[#c8c2cf] text-[#1f1c24] font-medium border-b border-[#a59cb0]">
+              <table className="w-full text-left text-xs text-black">
+                <thead className="bg-[#FAFAFA] text-black font-medium border-b border-[#E5E5E5]">
                   <tr>
                     <th className="py-3 px-4">Register</th>
                     <th className="py-3 px-4">Opened by</th>
@@ -240,14 +240,14 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                     <th className="py-3 px-4 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#a59cb0]">
+                <tbody className="divide-y divide-[#E5E5E5]">
                   {filteredSessions.map((s) => (
-                    <tr key={s.id} className="hover:bg-[#c8c2cf]/70 transition-colors">
+                    <tr key={s.id} className="hover:bg-[#FAFAFA]/70 transition-colors">
                       <td className="py-3.5 px-4 font-medium text-[#000000]">
                         {s.register_name}
                       </td>
                       <td className="py-3.5 px-4 text-[#000000]">{s.opened_by_name || "Staff"}</td>
-                      <td className="py-3.5 px-4 text-[#1f1c24] tabular-nums" suppressHydrationWarning>
+                      <td className="py-3.5 px-4 text-black tabular-nums" suppressHydrationWarning>
                         {new Date(s.opened_at).toLocaleDateString()} {new Date(s.opened_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </td>
                       <td className="py-3.5 px-4 text-right font-mono text-[#000000] tabular-nums">
@@ -270,13 +270,13 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                         <span
                           className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium capitalize border ${
                             s.status === "open"
-                              ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
-                              : "bg-[#bbb4c4] text-[#1f1c24] border-[#a59cb0]"
+                              ? "bg-[#F5F5F5] text-black border-[#E5E5E5]"
+                              : "bg-white text-black border-[#E5E5E5]"
                           }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
-                              s.status === "open" ? "bg-[#1e3f20]" : "bg-[#3d3745]"
+                              s.status === "open" ? "bg-black text-white" : "bg-[#737373]"
                             }`}
                           />
                           {s.status}
@@ -289,12 +289,12 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                               setClosingSession(s);
                               setClosingCash(String(Number(s.cash_at_open) + Number(s.cash_activity)));
                             }}
-                            className="px-2.5 py-1 text-xs font-medium text-[#7f1d1d] hover:bg-[#dfc5cc] rounded-md transition-colors"
+                            className="px-2.5 py-1 text-xs font-medium text-[#7f1d1d] hover:bg-[#F5F5F5] rounded-md transition-colors"
                           >
                             Close session
                           </button>
                         ) : (
-                          <span className="text-[#3d3745] text-[11px]">Reconciled</span>
+                          <span className="text-[#737373] text-[11px]">Reconciled</span>
                         )}
                       </td>
                     </tr>
@@ -309,14 +309,14 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
       {/* Open Session Modal */}
       {isOpenModalOpen && (
         <div className="fixed inset-0 z-50 bg-[#000000]/50 flex items-center justify-center p-4">
-          <div className="bg-[#d6d1dc] rounded-xl shadow-xl border border-[#a59cb0] max-w-md w-full p-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#a59cb0]">
+          <div className="bg-white rounded-xl shadow-xl border border-[#E5E5E5] max-w-md w-full p-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
               <h3 className="font-semibold text-[#000000] text-sm">Open register session</h3>
               <button
                 type="button"
                 onClick={() => setIsOpenModalOpen(false)}
                 aria-label="Close modal"
-                className="text-[#1f1c24] hover:text-[#000000] p-1 rounded-md hover:bg-[#bbb4c4] transition-colors"
+                className="text-black hover:text-[#000000] p-1 rounded-md hover:bg-white transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -324,7 +324,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
 
             <form onSubmit={handleOpenSession} className="space-y-4 pt-4">
               {errorMsg && (
-                <div className="p-3 bg-[#dfc5cc] border border-[#b98390] rounded-lg text-xs text-[#7f1d1d] flex items-center gap-2">
+                <div className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-xs text-[#7f1d1d] flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                   {errorMsg}
                 </div>
@@ -338,7 +338,7 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                   type="text"
                   value={registerName}
                   onChange={(e) => setRegisterName(e.target.value)}
-                  className="w-full h-9 px-3 bg-[#d6d1dc] border border-[#968da3] rounded-lg text-xs text-[#000000] focus:outline-none focus:ring-2 focus:ring-[#000000]/20 focus:border-[#000000]"
+                  className="w-full h-9 px-3 bg-white border border-[#E5E5E5] rounded-lg text-xs text-[#000000] focus:outline-none focus:ring-2 focus:ring-[#000000]/20 focus:border-black"
                   required
                 />
               </div>
@@ -353,24 +353,24 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                   value={openingFloat}
                   onChange={(e) => setOpeningFloat(e.target.value)}
                   placeholder="0.00"
-                  className="w-full h-9 px-3 bg-[#d6d1dc] border border-[#968da3] rounded-lg text-xs text-[#000000] font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-[#000000]/20 focus:border-[#000000]"
+                  className="w-full h-9 px-3 bg-white border border-[#E5E5E5] rounded-lg text-xs text-[#000000] font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-[#000000]/20 focus:border-black"
                   required
                 />
-                <p className="text-[11px] text-[#3d3745] mt-1">Starting cash present in drawer before sales</p>
+                <p className="text-[11px] text-[#737373] mt-1">Starting cash present in drawer before sales</p>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-[#a59cb0]">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={() => setIsOpenModalOpen(false)}
-                  className="h-8 px-3 border border-[#968da3] bg-[#d6d1dc] text-[#000000] rounded-lg text-xs font-medium hover:bg-[#bbb4c4] transition-colors"
+                  className="h-8 px-3 border border-[#E5E5E5] bg-white text-[#000000] rounded-lg text-xs font-medium hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="h-8 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
+                  className="h-8 px-4 bg-black text-white hover:bg-neutral-800 text-white rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
                 >
                   {isPending ? "Opening..." : "Confirm & open"}
                 </button>
@@ -383,14 +383,14 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
       {/* Close Session Modal */}
       {closingSession && (
         <div className="fixed inset-0 z-50 bg-[#000000]/50 flex items-center justify-center p-4">
-          <div className="bg-[#d6d1dc] rounded-xl shadow-xl border border-[#a59cb0] max-w-md w-full p-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#a59cb0]">
+          <div className="bg-white rounded-xl shadow-xl border border-[#E5E5E5] max-w-md w-full p-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
               <h3 className="font-semibold text-[#000000] text-sm">Close register: {closingSession.register_name}</h3>
               <button
                 type="button"
                 onClick={() => setClosingSession(null)}
                 aria-label="Close modal"
-                className="text-[#1f1c24] hover:text-[#000000] p-1 rounded-md hover:bg-[#bbb4c4] transition-colors"
+                className="text-black hover:text-[#000000] p-1 rounded-md hover:bg-white transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -398,22 +398,22 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
 
             <form onSubmit={handleCloseSession} className="space-y-4 pt-4">
               {errorMsg && (
-                <div className="p-3 bg-[#dfc5cc] border border-[#b98390] rounded-lg text-xs text-[#7f1d1d] flex items-center gap-2">
+                <div className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-xs text-[#7f1d1d] flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                   {errorMsg}
                 </div>
               )}
 
-              <div className="bg-[#c8c2cf] p-3.5 rounded-lg border border-[#a59cb0] space-y-1.5 text-xs">
-                <div className="flex justify-between text-[#1f1c24]">
+              <div className="bg-[#FAFAFA] p-3.5 rounded-lg border border-[#E5E5E5] space-y-1.5 text-xs">
+                <div className="flex justify-between text-black">
                   <span>Starting cash float</span>
                   <span className="font-mono tabular-nums text-[#000000]">{formatPkr(Number(closingSession.cash_at_open))}</span>
                 </div>
-                <div className="flex justify-between text-[#1f1c24]">
+                <div className="flex justify-between text-black">
                   <span>Cash sales activity</span>
                   <span className="font-mono tabular-nums text-[#000000]">{formatPkr(Number(closingSession.cash_activity))}</span>
                 </div>
-                <div className="flex justify-between font-medium text-[#000000] pt-1.5 border-t border-[#a59cb0]">
+                <div className="flex justify-between font-medium text-[#000000] pt-1.5 border-t border-[#E5E5E5]">
                   <span>Expected in drawer</span>
                   <span className="font-mono tabular-nums">
                     {formatPkr(Number(closingSession.cash_at_open) + Number(closingSession.cash_activity))}
@@ -431,14 +431,14 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                   value={closingCash}
                   onChange={(e) => setClosingCash(e.target.value)}
                   placeholder="0.00"
-                  className="w-full h-9 px-3 bg-[#d6d1dc] border border-[#968da3] rounded-lg text-xs text-[#000000] font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-[#000000]/20 focus:border-[#000000]"
+                  className="w-full h-9 px-3 bg-white border border-[#E5E5E5] rounded-lg text-xs text-[#000000] font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-[#000000]/20 focus:border-black"
                   required
                   autoFocus
                 />
                 {closingCash && (
                   <p className="text-[11px] mt-1.5 font-medium tabular-nums">
                     {parseFloat(closingCash) === Number(closingSession.cash_at_open) + Number(closingSession.cash_activity) ? (
-                      <span className="text-[#1e3f20] flex items-center gap-1.5">
+                      <span className="text-black flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} /> Drawer balanced
                       </span>
                     ) : (
@@ -451,18 +451,18 @@ export function RegisterSessionsClient({ initialSessions }: RegisterSessionsClie
                 )}
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-[#a59cb0]">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={() => setClosingSession(null)}
-                  className="h-8 px-3 border border-[#968da3] bg-[#d6d1dc] text-[#000000] rounded-lg text-xs font-medium hover:bg-[#bbb4c4] transition-colors"
+                  className="h-8 px-3 border border-[#E5E5E5] bg-white text-[#000000] rounded-lg text-xs font-medium hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="h-8 px-4 bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
+                  className="h-8 px-4 bg-black text-white hover:bg-neutral-800 text-white rounded-lg text-xs font-medium disabled:opacity-50 transition-colors"
                 >
                   {isPending ? "Closing..." : "Close register"}
                 </button>

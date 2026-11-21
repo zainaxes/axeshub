@@ -126,12 +126,12 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
         <div
           className={`flex items-center gap-2.5 p-3.5 rounded-xl text-xs font-medium border ${
             feedback.type === "success"
-              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
-              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
+              ? "bg-[#F5F5F5] border-[#E5E5E5] text-black"
+              : "bg-[#F5F5F5] border-[#E5E5E5] text-[#7f1d1d]"
           }`}
         >
           {feedback.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-black" strokeWidth={1.5} />
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           )}
@@ -140,16 +140,16 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
       )}
 
       {/* TOP PERMISSION NOTICE CARD */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-3.5">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-3.5">
         <div className="flex items-start gap-3">
-          <div className="w-8 h-8 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] text-[#000000] flex items-center justify-center shrink-0 mt-0.5">
+          <div className="w-8 h-8 rounded-lg bg-white border border-[#E5E5E5] text-[#000000] flex items-center justify-center shrink-0 mt-0.5">
             <Info className="w-4 h-4" strokeWidth={1.5} />
           </div>
           <div className="space-y-1">
             <p className="text-xs text-[#000000] font-medium leading-relaxed">
               To allow notifications from Axes Hub, configure your device or browser notification permissions.
             </p>
-            <p className="text-[11px] text-[#1f1c24]">
+            <p className="text-[11px] text-black">
               Current system state:{" "}
               <strong className="capitalize font-medium text-[#000000]">{permissionStatus}</strong>
             </p>
@@ -159,7 +159,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
         <button
           type="button"
           onClick={handleOpenSettingsOrRequestPermission}
-          className="w-full h-9 px-4 text-xs font-medium rounded-lg bg-[#bbb4c4] border border-[#968da3] text-[#000000] hover:bg-[#bbb4c4] transition-colors text-center"
+          className="w-full h-9 px-4 text-xs font-medium rounded-lg bg-white border border-[#E5E5E5] text-[#000000] hover:bg-white transition-colors text-center"
         >
           Open settings
         </button>
@@ -169,12 +169,12 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
       <div className="space-y-2.5">
         <h2 className="text-sm font-semibold text-[#000000] px-1">Mobile notifications</h2>
 
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] divide-y divide-[#a59cb0] overflow-hidden">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white divide-y divide-[#E5E5E5] overflow-hidden">
           {/* Critical alerts */}
           <div className="flex items-center justify-between p-4">
             <div className="space-y-0.5 pr-4">
               <h3 className="text-xs font-medium text-[#000000]">Critical alerts</h3>
-            <p className="text-[11px] text-[#1f1c24]">
+            <p className="text-[11px] text-black">
                 Issues like an expiring domain or a payment failure
               </p>
             </div>
@@ -185,7 +185,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
                 onChange={() => handleToggle("critical_alerts_enabled")}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-[#ada4b8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#d6d1dc] after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-[#1e3f20]" />
+              <div className="w-9 h-5 bg-[#E5E5E5] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-black text-white" />
             </label>
           </div>
 
@@ -199,7 +199,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
                 onChange={() => handleToggle("fulfillments_enabled")}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-[#ada4b8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#d6d1dc] after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-[#1e3f20]" />
+              <div className="w-9 h-5 bg-[#E5E5E5] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-black text-white" />
             </label>
           </div>
 
@@ -213,7 +213,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
                 onChange={() => handleToggle("new_orders_enabled")}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-[#ada4b8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#d6d1dc] after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-[#1e3f20]" />
+              <div className="w-9 h-5 bg-[#E5E5E5] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-black text-white" />
             </label>
           </div>
 
@@ -227,7 +227,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
                 onChange={() => handleToggle("setup_tips_enabled")}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-[#ada4b8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#d6d1dc] after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-[#1e3f20]" />
+              <div className="w-9 h-5 bg-[#E5E5E5] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-black text-white" />
             </label>
           </div>
 
@@ -241,20 +241,20 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
                 onChange={() => handleToggle("timeline_mentions_enabled")}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-[#ada4b8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#d6d1dc] after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-[#1e3f20]" />
+              <div className="w-9 h-5 bg-[#E5E5E5] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-black text-white" />
             </label>
           </div>
         </div>
       </div>
 
       {/* SECTION 2: NOTIFICATION SOUNDS */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-3">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <h3 className="text-xs font-semibold text-[#000000]">
               Axes Hub order notification tones
             </h3>
-            <p className="text-[11px] text-[#1f1c24]">
+            <p className="text-[11px] text-black">
               Enable notification chimes for order arrivals, register receipts, and return requests.
             </p>
           </div>
@@ -263,9 +263,9 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
             type="button"
             onClick={playChaChingSound}
             disabled={isPlayingAudio}
-            className="h-8 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] text-xs font-medium flex items-center gap-1.5 shrink-0 transition-colors"
+            className="h-8 px-3 rounded-lg border border-[#E5E5E5] bg-white text-[#000000] hover:bg-white text-xs font-medium flex items-center gap-1.5 shrink-0 transition-colors"
           >
-            <Play className={`w-3.5 h-3.5 ${isPlayingAudio ? "text-[#1e3f20]" : "text-[#1f1c24]"}`} strokeWidth={1.5} />
+            <Play className={`w-3.5 h-3.5 ${isPlayingAudio ? "text-black" : "text-black"}`} strokeWidth={1.5} />
             <span>{isPlayingAudio ? "Playing..." : "Test sound"}</span>
           </button>
         </div>
@@ -286,12 +286,12 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
       <div className="space-y-2.5">
         <h2 className="text-sm font-semibold text-[#000000] px-1">Account notifications</h2>
 
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] divide-y divide-[#a59cb0] overflow-hidden">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white divide-y divide-[#E5E5E5] overflow-hidden">
           {/* Security updates */}
           <div className="flex items-center justify-between p-4">
             <div className="space-y-0.5">
               <h3 className="text-xs font-medium text-[#000000]">Security updates</h3>
-            <p className="text-[11px] text-[#1f1c24]">
+            <p className="text-[11px] text-black">
                 Alerts on login from new devices and administrative changes
               </p>
             </div>
@@ -302,7 +302,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
                 onChange={() => handleToggle("security_updates_enabled")}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-[#ada4b8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#d6d1dc] after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-[#1e3f20]" />
+              <div className="w-9 h-5 bg-[#E5E5E5] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-black text-white" />
             </label>
           </div>
 
@@ -310,7 +310,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
           <div className="flex items-center justify-between p-4">
             <div className="space-y-0.5">
               <h3 className="text-xs font-medium text-[#000000]">Multi-factor authentication</h3>
-            <p className="text-[11px] text-[#1f1c24]">
+            <p className="text-[11px] text-black">
                 Verification requests and two-step authentication alerts
               </p>
             </div>
@@ -321,7 +321,7 @@ export function PushNotificationsView({ initialPrefs }: PushNotificationsViewPro
                 onChange={() => handleToggle("mfa_notifications_enabled")}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-[#ada4b8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#d6d1dc] after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-[#1e3f20]" />
+              <div className="w-9 h-5 bg-[#E5E5E5] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-black text-white" />
             </label>
           </div>
         </div>

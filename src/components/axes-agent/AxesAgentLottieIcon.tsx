@@ -11,7 +11,7 @@ interface AxesAgentLottieIconProps {
 
 /**
  * Custom minimal geometric kinetic Lottie animation for Axes Agent.
- * Zero generic sparkles or code bars: counter-rotating orbital prism rings in Sage (#87A987) & Tint (#E1DDE7).
+ * Zero generic sparkles or code bars: counter-rotating orbital prism rings in Sage (#E5E5E5) & Tint (#FFFFFF).
  */
 const AXES_KINETIC_LOTTIE = {
   v: "5.7.4",
@@ -60,7 +60,7 @@ const AXES_KINETIC_LOTTIE = {
         },
         {
           ty: "st",
-          c: { a: 0, k: [0.529, 0.663, 0.529, 1] }, // #87A987 Sage Green
+          c: { a: 0, k: [0.529, 0.663, 0.529, 1] }, // #E5E5E5 Sage Green
           o: { a: 0, k: 100 },
           w: { a: 0, k: 2.6 },
           lc: 2,
@@ -114,7 +114,7 @@ const AXES_KINETIC_LOTTIE = {
         },
         {
           ty: "st",
-          c: { a: 0, k: [0.882, 0.867, 0.906, 1] }, // #E1DDE7 Crisp Light Tint
+          c: { a: 0, k: [0.882, 0.867, 0.906, 1] }, // #FFFFFF Crisp Light Tint
           o: { a: 0, k: 100 },
           w: { a: 0, k: 2.2 },
           lc: 2,
@@ -163,7 +163,7 @@ const AXES_KINETIC_LOTTIE = {
         },
         {
           ty: "fl",
-          c: { a: 0, k: [0.529, 0.663, 0.529, 1] }, // #87A987 Sage Core
+          c: { a: 0, k: [0.529, 0.663, 0.529, 1] }, // #E5E5E5 Sage Core
           o: { a: 0, k: 100 },
           nm: "CoreFill",
         },

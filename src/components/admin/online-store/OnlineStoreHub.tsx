@@ -176,19 +176,19 @@ export function OnlineStoreHub({
   const footerNavPages = pages.filter((p) => p.isEnabled && p.showInNavigation && (p.navLocation === "footer" || p.navLocation === "both"));
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-12">
+    <div className="max-w-6xl mx-auto space-y-6 pb-12 text-black">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#a59cb0] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-[#000000]">
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-xl font-bold tracking-tight text-black">
               Online Storefront
             </h1>
-            <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#1e3f20] text-[#e1dde7]">
-              Appify Theme Active
+            <span className="text-[10px] font-mono border border-black px-2 py-0.5 text-black font-medium">
+              APPIFY THEME
             </span>
           </div>
-          <p className="text-xs text-[#3d3745] mt-1">
+          <p className="text-xs text-[#737373] mt-0.5 max-w-xl">
             Unified production ecommerce architecture. One coherent website sharing the same header, footer, product catalog, and responsive design system.
           </p>
         </div>
@@ -197,39 +197,39 @@ export function OnlineStoreHub({
           <button
             type="button"
             onClick={handleCopyUrl}
-            className="h-9 px-3 rounded-lg border border-[#a59cb0] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] inline-flex items-center gap-1.5 cursor-pointer"
+            className="h-8.5 px-3 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-[#1e3f20]" /> : <Copy className="w-3.5 h-3.5 text-[#1f1c24]" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-black" /> : <Copy className="w-3.5 h-3.5 text-[#737373]" />}
             <span>{copied ? "Copied" : "Copy Live Link"}</span>
           </button>
           <a
             href={livePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-9 px-3.5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-xs font-medium text-[#e1dde7] inline-flex items-center gap-1.5"
+            className="h-8.5 px-3.5 bg-black hover:bg-neutral-800 text-xs font-medium text-white inline-flex items-center gap-1.5 transition-colors"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>Open Storefront</span>
-            <ExternalLink className="w-3 h-3 opacity-70" />
+            <ExternalLink className="w-3 h-3 text-[#A3A3A3]" />
           </a>
         </div>
       </div>
 
       {statusMessage && (
-        <div className="rounded-lg border border-[#87a987] bg-[#c1d3c1] px-4 py-2.5 text-xs font-medium text-[#1e3f20]">
+        <div className="border border-black bg-[#F5F5F5] px-4 py-2 text-xs font-mono text-black">
           {statusMessage}
         </div>
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#a59cb0] pb-2">
+      <div className="flex items-center gap-1 border-b border-[#E5E5E5] pb-2">
         <button
           type="button"
           onClick={() => setActiveTab("pages")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          className={`px-3 py-1.5 text-xs font-medium transition-colors ${
             activeTab === "pages"
-              ? "bg-[#1e3f20] text-[#e1dde7]"
-              : "text-[#000000] hover:bg-[#bbb4c4]"
+              ? "bg-black text-white"
+              : "text-[#737373] hover:text-black hover:bg-[#F5F5F5]"
           }`}
         >
           Pages & Routes ({pages.length})
@@ -237,10 +237,10 @@ export function OnlineStoreHub({
         <button
           type="button"
           onClick={() => setActiveTab("navigation")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          className={`px-3 py-1.5 text-xs font-medium transition-colors ${
             activeTab === "navigation"
-              ? "bg-[#1e3f20] text-[#e1dde7]"
-              : "text-[#000000] hover:bg-[#bbb4c4]"
+              ? "bg-black text-white"
+              : "text-[#737373] hover:text-black hover:bg-[#F5F5F5]"
           }`}
         >
           Navigation Menus
@@ -248,27 +248,27 @@ export function OnlineStoreHub({
         <button
           type="button"
           onClick={() => setActiveTab("theme-settings")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          className={`px-3 py-1.5 text-xs font-medium transition-colors ${
             activeTab === "theme-settings"
-              ? "bg-[#1e3f20] text-[#e1dde7]"
-              : "text-[#000000] hover:bg-[#bbb4c4]"
+              ? "bg-black text-white"
+              : "text-[#737373] hover:text-black hover:bg-[#F5F5F5]"
           }`}
         >
-          Appify Theme Settings
+          Theme Settings
         </button>
       </div>
 
-      {/* TAB 1: PAGES MANAGEMENT */}
+      {/* TAB 1: PAGES MANAGEMENT (Flat Enterprise Ledger, NO CARDS) */}
       {activeTab === "pages" && (
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#a59cb0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="border border-[#E5E5E5] bg-white">
+          <div className="px-4 py-3.5 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
             <div>
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#1f1c24]" />
-                <h2 className="text-sm font-semibold text-[#000000]">Storefront Pages</h2>
+                <FileText className="w-4 h-4 text-black" />
+                <h2 className="text-sm font-semibold text-black">Storefront Pages</h2>
               </div>
-              <p className="text-xs text-[#3d3745] mt-0.5">
-                Every page inherits Appify's global layout, typography, and live commerce components.
+              <p className="text-xs text-[#737373] mt-0.5">
+                Every page inherits Appify&apos;s global layout, typography, and live commerce components.
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -276,16 +276,16 @@ export function OnlineStoreHub({
                 type="button"
                 onClick={handleRestoreDefaults}
                 disabled={isRestoring}
-                className="h-8 px-3 rounded-lg border border-[#a59cb0] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-8 px-3 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 title="Restore missing default pages (Home, Shop, Cart, Wishlist, Legal)"
               >
-                {isRestoring ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
+                {isRestoring ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5 text-[#737373]" />}
                 <span>Restore Defaults</span>
               </button>
               <button
                 type="button"
                 onClick={() => setShowCreateModal(true)}
-                className="h-8 px-3 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
+                className="h-8 px-3 bg-black hover:bg-neutral-800 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Page</span>
@@ -293,38 +293,38 @@ export function OnlineStoreHub({
             </div>
           </div>
 
-          <div className="divide-y divide-[#a59cb0]">
+          <div className="divide-y divide-[#E5E5E5]">
             {pages.map((p) => {
               const url = p.pageSlug === "home" ? `/s/${storeSlug}` : p.pageSlug === "shop" ? `/s/${storeSlug}/shop` : p.pageSlug === "cart" ? `/s/${storeSlug}/cart` : `/s/${storeSlug}/pages/${p.pageSlug}`;
               return (
                 <div
                   key={p.id}
-                  className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#c8c2cf] transition-colors"
+                  className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FAFAFA] transition-colors"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-medium text-[#000000] truncate">{p.pageName}</span>
+                      <span className="text-xs font-medium text-black truncate">{p.pageName}</span>
                       {p.isSystem && (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1e3f20]/15 text-[#1e3f20]">
-                          System Page
+                        <span className="text-[10px] font-mono border border-[#E5E5E5] px-1.5 py-0.2 text-[#737373]">
+                          SYSTEM
                         </span>
                       )}
                       <span
-                        className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                        className={`text-[10px] font-mono px-1.5 py-0.2 border ${
                           p.isEnabled
-                            ? "bg-[#c1d3c1] text-[#1e3f20]"
-                            : "bg-neutral-300 text-neutral-600"
+                            ? "border-black text-black bg-white"
+                            : "border-[#E5E5E5] text-[#A3A3A3] bg-[#FAFAFA]"
                         }`}
                       >
-                        {p.isEnabled ? "Enabled" : "Disabled"}
+                        {p.isEnabled ? "ENABLED" : "DISABLED"}
                       </span>
                       {p.showInNavigation && (
-                        <span className="text-[10px] font-mono text-[#3d3745] bg-[#bbb4c4] px-1.5 py-0.5 rounded">
-                          Nav: {p.navLocation}
+                        <span className="text-[10px] font-mono text-[#737373] border border-[#E5E5E5] px-1.5 py-0.2">
+                          NAV: {p.navLocation}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs font-mono text-[#3d3745] mt-0.5 truncate">{url}</p>
+                    <p className="text-[11px] font-mono text-[#737373] mt-0.5 truncate">{url}</p>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
@@ -332,8 +332,8 @@ export function OnlineStoreHub({
                       type="button"
                       onClick={() => handleToggleNav(p)}
                       title={p.showInNavigation ? "Hide from navigation" : "Show in navigation"}
-                      className={`h-8 px-2.5 rounded-md text-xs font-medium border border-[#968da3] inline-flex items-center gap-1 cursor-pointer ${
-                        p.showInNavigation ? "bg-[#c1d3c1] text-[#1e3f20]" : "bg-[#d6d1dc] text-[#3d3745]"
+                      className={`h-7.5 px-2.5 text-xs font-medium border inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                        p.showInNavigation ? "bg-[#F5F5F5] border-[#E5E5E5] text-black" : "bg-white border-[#E5E5E5] text-[#737373]"
                       }`}
                     >
                       <Menu className="w-3.5 h-3.5" />
@@ -344,16 +344,16 @@ export function OnlineStoreHub({
                       type="button"
                       onClick={() => handleToggleEnabled(p)}
                       title={p.isEnabled ? "Disable page" : "Enable page"}
-                      className="h-8 px-2.5 rounded-md text-xs font-medium border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] inline-flex items-center gap-1 text-[#000000] cursor-pointer"
+                      className="h-7.5 px-2.5 text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] inline-flex items-center gap-1 text-black cursor-pointer transition-colors"
                     >
-                      {p.isEnabled ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                      {p.isEnabled ? <Eye className="w-3.5 h-3.5 text-black" /> : <EyeOff className="w-3.5 h-3.5 text-[#A3A3A3]" />}
                     </button>
 
                     <a
                       href={`/builder?slug=${encodeURIComponent(p.pageSlug)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-8 px-3 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] inline-flex items-center"
+                      className="h-7.5 px-2.5 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black inline-flex items-center transition-colors"
                     >
                       Edit in Builder
                     </a>
@@ -363,10 +363,10 @@ export function OnlineStoreHub({
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="h-8 px-3 rounded-md bg-[#1e3f20] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1"
+                        className="h-7.5 px-2.5 bg-black hover:bg-neutral-800 text-white text-xs font-medium inline-flex items-center gap-1 transition-colors"
                       >
                         <span>View</span>
-                        <ExternalLink className="w-3 h-3" />
+                        <ExternalLink className="w-3 h-3 text-[#A3A3A3]" />
                       </a>
                     )}
 
@@ -374,7 +374,7 @@ export function OnlineStoreHub({
                       <button
                         type="button"
                         onClick={() => handleDelete(p)}
-                        className="h-8 w-8 rounded-md hover:bg-red-100 text-red-600 inline-flex items-center justify-center cursor-pointer"
+                        className="h-7.5 w-7.5 text-black hover:bg-[#F5F5F5] border border-transparent hover:border-[#E5E5E5] inline-flex items-center justify-center cursor-pointer transition-colors"
                         title="Delete page"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -388,22 +388,22 @@ export function OnlineStoreHub({
         </div>
       )}
 
-      {/* TAB 2: NAVIGATION MANAGEMENT */}
+      {/* TAB 2: NAVIGATION MANAGEMENT (Flat Ledger) */}
       {activeTab === "navigation" && (
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
-              <Menu className="w-4 h-4 text-[#1e3f20]" />
+        <div className="grid md:grid-cols-2 gap-4">
+          <div className="border border-[#E5E5E5] bg-white p-4 space-y-3">
+            <h2 className="text-sm font-semibold text-black flex items-center gap-2">
+              <Menu className="w-4 h-4 text-black" />
               <span>Main Header Menu</span>
             </h2>
-            <p className="text-xs text-[#3d3745]">
+            <p className="text-xs text-[#737373]">
               Links displayed in the top storefront navigation bar.
             </p>
-            <div className="divide-y divide-[#a59cb0]">
+            <div className="divide-y divide-[#E5E5E5]">
               {mainNavPages.map((p) => (
-                <div key={p.id} className="py-2.5 flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#000000]">{p.pageName}</span>
-                  <span className="font-mono text-[#3d3745]">
+                <div key={p.id} className="py-2 flex items-center justify-between text-xs">
+                  <span className="font-medium text-black">{p.pageName}</span>
+                  <span className="font-mono text-[#737373]">
                     {p.pageSlug === "home" ? "/" : `/${p.pageSlug}`}
                   </span>
                 </div>
@@ -411,19 +411,19 @@ export function OnlineStoreHub({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
-              <Menu className="w-4 h-4 text-[#1e3f20]" />
+          <div className="border border-[#E5E5E5] bg-white p-4 space-y-3">
+            <h2 className="text-sm font-semibold text-black flex items-center gap-2">
+              <Menu className="w-4 h-4 text-black" />
               <span>Footer Menu</span>
             </h2>
-            <p className="text-xs text-[#3d3745]">
+            <p className="text-xs text-[#737373]">
               Informational, contact, and legal links displayed in the website footer.
             </p>
-            <div className="divide-y divide-[#a59cb0]">
+            <div className="divide-y divide-[#E5E5E5]">
               {footerNavPages.map((p) => (
-                <div key={p.id} className="py-2.5 flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#000000]">{p.pageName}</span>
-                  <span className="font-mono text-[#3d3745]">
+                <div key={p.id} className="py-2 flex items-center justify-between text-xs">
+                  <span className="font-medium text-black">{p.pageName}</span>
+                  <span className="font-mono text-[#737373]">
                     {`/pages/${p.pageSlug}`}
                   </span>
                 </div>
@@ -435,47 +435,47 @@ export function OnlineStoreHub({
 
       {/* TAB 3: THEME SETTINGS OVERVIEW */}
       {activeTab === "theme-settings" && (
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-4">
-          <h2 className="text-base font-semibold text-[#000000] flex items-center gap-2">
-            <Palette className="w-5 h-5 text-[#1e3f20]" />
+        <div className="border border-[#E5E5E5] bg-white p-5 space-y-4">
+          <h2 className="text-base font-semibold text-black flex items-center gap-2">
+            <Palette className="w-4 h-4 text-black" />
             <span>Appify Global Design Tokens</span>
           </h2>
-          <p className="text-xs text-[#3d3745] leading-relaxed max-w-2xl">
-            Appify enforces unified typography, primary/accent colors, button radius, and container sizing across every page of your store. Editing any setting in Theme Settings applies immediately across Home, Shop, Product, Cart, and all custom pages.
+          <p className="text-xs text-[#737373] leading-relaxed max-w-2xl">
+            Appify enforces unified typography, primary/accent colors, button radius, and container sizing across every page of your store.
           </p>
 
-          <div className="grid sm:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 rounded-xl bg-[#c8c2cf] border border-[#a59cb0] space-y-1">
-              <div className="text-xs text-[#3d3745]">Typography</div>
-              <div className="text-sm font-semibold text-[#000000]">Plus Jakarta Sans + Inter</div>
+          <div className="grid sm:grid-cols-3 gap-3 pt-2">
+            <div className="p-3.5 bg-white border border-[#E5E5E5] space-y-1">
+              <div className="text-[11px] font-mono text-[#737373]">TYPOGRAPHY</div>
+              <div className="text-xs font-semibold text-black">Inter + Geist Mono</div>
             </div>
-            <div className="p-4 rounded-xl bg-[#c8c2cf] border border-[#a59cb0] space-y-1">
-              <div className="text-xs text-[#3d3745]">Brand Accent</div>
-              <div className="text-sm font-semibold text-[#000000] flex items-center gap-2">
-                <span className="w-3.5 h-3.5 rounded-full bg-[#1e3f20] border border-black/20" />
-                <span>#1e3f20 Deep Forest</span>
+            <div className="p-3.5 bg-white border border-[#E5E5E5] space-y-1">
+              <div className="text-[11px] font-mono text-[#737373]">PALETTE</div>
+              <div className="text-xs font-semibold text-black flex items-center gap-2">
+                <span className="w-3 h-3 bg-black border border-black" />
+                <span>Monochrome (Black & White)</span>
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-[#c8c2cf] border border-[#a59cb0] space-y-1">
-              <div className="text-xs text-[#3d3745]">Architecture</div>
-              <div className="text-sm font-semibold text-[#000000]">Single Source Header/Footer</div>
+            <div className="p-3.5 bg-white border border-[#E5E5E5] space-y-1">
+              <div className="text-[11px] font-mono text-[#737373]">ARCHITECTURE</div>
+              <div className="text-xs font-semibold text-black">Single Source Engine</div>
             </div>
           </div>
         </div>
       )}
 
-      {/* MODAL: CREATE PAGE */}
+      {/* MODAL: CREATE PAGE (Strict Black & White) */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-[#d6d1dc] rounded-2xl border border-black/15 shadow-2xl max-w-md w-full p-6 space-y-4 text-[#000000]">
-            <h2 className="text-base font-semibold">Create New Storefront Page</h2>
-            <p className="text-xs text-[#3d3745]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className="bg-white border border-black max-w-md w-full p-6 space-y-4 text-black">
+            <h2 className="text-base font-semibold text-black">Create New Storefront Page</h2>
+            <p className="text-xs text-[#737373]">
               This page will automatically inherit Appify&apos;s header, footer, typography, and responsive grid.
             </p>
 
             <form onSubmit={handleCreatePage} className="space-y-3">
               <div>
-                <label className="text-xs font-medium text-[#3d3745] block mb-1">Page Title</label>
+                <label className="text-xs font-medium text-black block mb-1">Page Title</label>
                 <input
                   type="text"
                   required
@@ -487,21 +487,21 @@ export function OnlineStoreHub({
                       setNewPageSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
                     }
                   }}
-                  className="w-full bg-[#c8c2cf] border border-[#a59cb0] rounded-lg px-3 py-2 text-xs text-[#000000] outline-none"
+                  className="w-full bg-white border border-[#E5E5E5] focus:border-black rounded-none px-3 py-2 text-xs text-black outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#3d3745] block mb-1">URL Slug</label>
-                <div className="flex items-center bg-[#c8c2cf] border border-[#a59cb0] rounded-lg px-3 py-2 text-xs">
-                  <span className="text-[#3d3745] select-none">/pages/</span>
+                <label className="text-xs font-medium text-black block mb-1">URL Slug</label>
+                <div className="flex items-center bg-white border border-[#E5E5E5] focus-within:border-black px-3 py-2 text-xs">
+                  <span className="text-[#737373] select-none">/pages/</span>
                   <input
                     type="text"
                     required
                     placeholder="lookbook-2026"
                     value={newPageSlug}
                     onChange={(e) => setNewPageSlug(e.target.value)}
-                    className="flex-1 bg-transparent border-0 outline-none text-[#000000] ml-1"
+                    className="flex-1 bg-transparent border-0 outline-none text-black ml-1"
                   />
                 </div>
               </div>
@@ -512,20 +512,20 @@ export function OnlineStoreHub({
                   id="showNavCheck"
                   checked={newShowNav}
                   onChange={(e) => setNewShowNav(e.target.checked)}
-                  className="rounded"
+                  className="accent-black"
                 />
-                <label htmlFor="showNavCheck" className="text-xs font-medium cursor-pointer">
+                <label htmlFor="showNavCheck" className="text-xs font-medium cursor-pointer text-black">
                   Include in storefront navigation menu
                 </label>
               </div>
 
               {newShowNav && (
                 <div>
-                  <label className="text-xs font-medium text-[#3d3745] block mb-1">Menu Location</label>
+                  <label className="text-xs font-medium text-black block mb-1">Menu Location</label>
                   <select
                     value={newNavLoc}
                     onChange={(e) => setNewNavLoc(e.target.value as any)}
-                    className="w-full bg-[#c8c2cf] border border-[#a59cb0] rounded-lg px-3 py-2 text-xs text-[#000000] outline-none"
+                    className="w-full bg-white border border-[#E5E5E5] px-3 py-2 text-xs text-black outline-none"
                   >
                     <option value="main">Main Header Navigation</option>
                     <option value="footer">Website Footer</option>
@@ -538,14 +538,14 @@ export function OnlineStoreHub({
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-3 py-1.5 rounded-lg border border-[#a59cb0] hover:bg-[#bbb4c4] text-xs font-medium cursor-pointer"
+                  className="px-3.5 py-1.5 border border-[#E5E5E5] hover:bg-[#F5F5F5] text-xs font-medium text-black cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="px-4 py-1.5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-1.5 bg-black hover:bg-neutral-800 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   {isCreating && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Create Page</span>

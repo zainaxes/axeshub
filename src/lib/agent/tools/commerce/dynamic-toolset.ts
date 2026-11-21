@@ -225,7 +225,7 @@ export function createDynamicToolsetTools(registry: AgentToolRegistry): AgentToo
         } catch (refErr: any) {
           return {
             success: false,
-            errorCode: "REFERENCE_ERROR",
+            errorCode: "VALIDATION_ERROR",
             message: `Plan aborted at step "${step.stepId}": Variable resolution failed: ${refErr.message}`,
             data: { executedTimeline, stepOutputs },
           };
@@ -255,7 +255,7 @@ export function createDynamicToolsetTools(registry: AgentToolRegistry): AgentToo
         if (!result.success) {
           return {
             success: false,
-            errorCode: result.errorCode || "EXECUTION_ERROR",
+            errorCode: result.errorCode || "INTERNAL_ERROR",
             message: `Plan halted at step "${step.stepId}" (${step.toolFn}): ${result.message}`,
             data: { executedTimeline, stepOutputs },
           };
@@ -289,7 +289,7 @@ export function createDynamicToolsetTools(registry: AgentToolRegistry): AgentToo
             if (!passed) {
               return {
                 success: false,
-                errorCode: "ASSERTION_FAILED",
+                errorCode: "VALIDATION_ERROR",
                 message: `Assertion failed at step "${step.stepId}": field "${assertion.field}" (${val}) did not satisfy ${assertion.operator} (${assertion.expected}).`,
                 data: { executedTimeline, stepOutputs },
               };
@@ -312,3 +312,4 @@ export function createDynamicToolsetTools(registry: AgentToolRegistry): AgentToo
 
   return [searchTools, describeTools, executeBatchPlan];
 }
+

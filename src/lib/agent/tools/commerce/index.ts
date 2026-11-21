@@ -13,9 +13,11 @@ import { createMcpExternalTool } from "./mcp";
 
 import { createPuckStorefrontTools } from "./puck-storefront";
 import { createDynamicToolsetTools } from "./dynamic-toolset";
+import { buildScreenControlTools } from "./screen-control";
 
 export * from "./helpers";
 export * from "./dynamic-toolset";
+export * from "./screen-control";
 export * from "./store";
 export * from "./catalog";
 export * from "./inventory";
@@ -40,6 +42,7 @@ export function buildAllCommerceTools(): AgentToolDefinition<any>[] {
     ...createPuckStorefrontTools(),
     ...createFinanceTools(),
     ...createAdvancedCommerceTools(),
+    ...buildScreenControlTools(),
     createMcpExternalTool(),
   ];
 }

@@ -31,8 +31,8 @@ export function Pagination({ currentPage, pageSize, totalItems }: PaginationProp
   const endItem = Math.min(currentPage * pageSize, totalItems);
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-[#a59cb0] mt-6">
-      <div className="text-xs text-[#3d3745] tabular-nums">
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-[#E5E5E5] mt-6">
+      <div className="text-xs text-[#737373] tabular-nums">
         Showing <span className="font-medium text-[#000000]">{startItem}</span> to{" "}
         <span className="font-medium text-[#000000]">{endItem}</span> of{" "}
         <span className="font-medium text-[#000000]">{totalItems}</span> items
@@ -42,13 +42,13 @@ export function Pagination({ currentPage, pageSize, totalItems }: PaginationProp
         {currentPage > 1 ? (
           <Link
             href={createPageUrl(currentPage - 1)}
-            className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+            className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
           >
             <ChevronLeft className="w-3.5 h-3.5 stroke-[1.5]" />
             <span>Previous</span>
           </Link>
         ) : (
-          <span className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#a59cb0] px-3 text-xs font-medium text-[#3d3745]/60 cursor-not-allowed">
+          <span className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#E5E5E5] px-3 text-xs font-medium text-[#737373]/60 cursor-not-allowed">
             <ChevronLeft className="w-3.5 h-3.5 stroke-[1.5]" />
             <span>Previous</span>
           </span>
@@ -62,14 +62,14 @@ export function Pagination({ currentPage, pageSize, totalItems }: PaginationProp
               return (
                 <div key={p} className="flex items-center">
                   {showEllipsis && (
-                    <span className="px-1 text-xs text-[#3d3745]">...</span>
+                    <span className="px-1 text-xs text-[#737373]">...</span>
                   )}
                   <Link
                     href={createPageUrl(p)}
                     className={`min-w-8 h-8 inline-flex items-center justify-center rounded-lg px-2 text-xs font-medium transition-colors ${
                       p === currentPage
-                        ? "bg-[#1e3f20] text-[#e1dde7]"
-                        : "border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4]"
+                        ? "bg-black text-white"
+                        : "border border-[#E5E5E5] bg-white text-[#000000] hover:bg-white"
                     }`}
                   >
                     {p}
@@ -82,13 +82,13 @@ export function Pagination({ currentPage, pageSize, totalItems }: PaginationProp
         {currentPage < totalPages ? (
           <Link
             href={createPageUrl(currentPage + 1)}
-            className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+            className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
           >
             <span>Next</span>
             <ChevronRight className="w-3.5 h-3.5 stroke-[1.5]" />
           </Link>
         ) : (
-          <span className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#a59cb0] px-3 text-xs font-medium text-[#3d3745]/60 cursor-not-allowed">
+          <span className="inline-flex items-center gap-1 h-8 rounded-lg border border-[#E5E5E5] px-3 text-xs font-medium text-[#737373]/60 cursor-not-allowed">
             <span>Next</span>
             <ChevronRight className="w-3.5 h-3.5 stroke-[1.5]" />
           </span>

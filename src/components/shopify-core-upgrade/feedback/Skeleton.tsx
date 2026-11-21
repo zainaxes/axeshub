@@ -18,7 +18,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
 
   return (
     <div
-      className={`bg-[#bbb4c4] ${roundedClass} ${className}`}
+      className={`bg-white ${roundedClass} ${className}`}
       style={{
         width: typeof width === 'number' ? `${width}px` : width,
         height: typeof height === 'number' ? `${height}px` : height,
@@ -32,9 +32,9 @@ export const TableSkeleton: React.FC<{ rows?: number; columns?: number }> = ({
   columns = 4,
 }) => {
   return (
-    <div className="w-full bg-[#d6d1dc] border border-[#a59cb0] rounded-xl overflow-hidden">
+    <div className="w-full bg-white border border-[#E5E5E5] rounded-xl overflow-hidden">
       {/* Header */}
-      <div className="flex border-b border-[#a59cb0] bg-[#c8c2cf] p-4 gap-4">
+      <div className="flex border-b border-[#E5E5E5] bg-[#FAFAFA] p-4 gap-4">
         {Array.from({ length: columns }).map((_, i) => (
           <div key={`th-${i}`} className="flex-1">
             <Skeleton height={14} width="60%" />
@@ -42,7 +42,7 @@ export const TableSkeleton: React.FC<{ rows?: number; columns?: number }> = ({
         ))}
       </div>
       {/* Rows */}
-      <div className="divide-y divide-[#a59cb0]">
+      <div className="divide-y divide-[#E5E5E5]">
         {Array.from({ length: rows }).map((_, r) => (
           <div key={`tr-${r}`} className="flex p-4 gap-4 items-center">
             {Array.from({ length: columns }).map((_, c) => (
@@ -59,7 +59,7 @@ export const TableSkeleton: React.FC<{ rows?: number; columns?: number }> = ({
 
 export const CardSkeleton: React.FC = () => {
   return (
-    <div className="p-5 bg-[#d6d1dc] border border-[#a59cb0] rounded-xl space-y-4">
+    <div className="p-5 bg-white border border-[#E5E5E5] rounded-xl space-y-4">
       <Skeleton height={20} width="40%" />
       <Skeleton height={14} width="100%" />
       <Skeleton height={14} width="85%" />

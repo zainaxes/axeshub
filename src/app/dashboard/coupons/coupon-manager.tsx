@@ -74,13 +74,13 @@ export function CouponManager({ coupons }: CouponManagerProps) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Discount codes &amp; coupons</h1>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Create promotional codes, flash sales, and customer percentage discounts.
           </p>
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
+          className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-black text-white px-4 text-xs font-medium text-white hover:bg-neutral-800 transition-colors"
         >
           <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>Create coupon</span>
@@ -94,16 +94,16 @@ export function CouponManager({ coupons }: CouponManagerProps) {
           onClick={() => setShowModal(false)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
+            className="w-full max-w-md rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <h3 className="text-sm font-semibold text-[#000000]">Create new discount code</h3>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
                 aria-label="Close modal"
-                className="p-1 rounded-md text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                className="p-1 rounded-md text-black hover:text-[#000000] hover:bg-white transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -111,7 +111,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               {error && (
-                <div className="rounded-lg bg-[#dfc5cc] border border-[#b98390] p-2.5 text-[#7f1d1d]">
+                <div className="rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] p-2.5 text-[#7f1d1d]">
                   {error}
                 </div>
               )}
@@ -124,7 +124,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                   placeholder="e.g. WELCOME10, FLAT500"
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
-                  className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-mono text-[#000000] placeholder:text-[#3d3745] focus:outline-none focus:border-[#000000] focus:ring-2 focus:ring-[#000000]/15"
+                  className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-mono text-[#000000] placeholder:text-[#A3A3A3] focus:outline-none focus:border-black focus:ring-2 focus:ring-[#000000]/15"
                 />
               </div>
 
@@ -134,7 +134,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                   <select
                     value={discountType}
                     onChange={(e) => setDiscountType(e.target.value as CouponDiscountType)}
-                    className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] focus:outline-none focus:border-[#000000]"
+                    className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:outline-none focus:border-black"
                   >
                     <option value="percentage">Percentage (% off)</option>
                     <option value="fixed">Fixed amount (PKR off)</option>
@@ -150,7 +150,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                     required
                     value={discountValue}
                     onChange={(e) => setDiscountValue(Number(e.target.value))}
-                    className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-mono tabular-nums text-[#000000] focus:outline-none focus:border-[#000000]"
+                    className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-mono tabular-nums text-[#000000] focus:outline-none focus:border-black"
                   />
                 </div>
               </div>
@@ -164,7 +164,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                     placeholder="0 = No minimum"
                     value={minOrderAmount}
                     onChange={(e) => setMinOrderAmount(Number(e.target.value))}
-                    className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-mono tabular-nums text-[#000000] focus:outline-none focus:border-[#000000]"
+                    className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-mono tabular-nums text-[#000000] focus:outline-none focus:border-black"
                   />
                 </div>
                 <div>
@@ -175,23 +175,23 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                     placeholder="Blank = Unlimited"
                     value={usageLimit}
                     onChange={(e) => setUsageLimit(e.target.value)}
-                    className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-mono tabular-nums text-[#000000] focus:outline-none focus:border-[#000000]"
+                    className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-mono tabular-nums text-[#000000] focus:outline-none focus:border-black"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="h-8 px-3 rounded-lg border border-[#968da3] bg-[#d6d1dc] text-[#000000] font-medium hover:bg-[#bbb4c4] transition-colors"
+                  className="h-8 px-3 rounded-lg border border-[#E5E5E5] bg-white text-[#000000] font-medium hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#1e3f20] px-4 font-medium text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-black text-white px-4 font-medium text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Save coupon"}
                 </button>
@@ -202,14 +202,14 @@ export function CouponManager({ coupons }: CouponManagerProps) {
       )}
 
       {/* Coupons table */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
         {coupons.length === 0 ? (
           <div className="p-12 text-center">
-            <div className="mx-auto w-11 h-11 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center text-[#1f1c24] mb-3">
+            <div className="mx-auto w-11 h-11 rounded-lg bg-white border border-[#E5E5E5] flex items-center justify-center text-black mb-3">
               <Tag className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <h2 className="text-sm font-semibold text-[#000000]">No coupons created yet</h2>
-            <p className="text-xs text-[#1f1c24] max-w-sm mx-auto mt-1.5 leading-relaxed">
+            <p className="text-xs text-black max-w-sm mx-auto mt-1.5 leading-relaxed">
               Create your first promotional code like WELCOME10 to offer discounts to your store customers.
             </p>
           </div>
@@ -217,7 +217,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#a59cb0] bg-[#c8c2cf] text-[#1f1c24] font-medium">
+                <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-black font-medium">
                   <th className="py-3 px-4">Code</th>
                   <th className="py-3 px-4">Discount</th>
                   <th className="py-3 px-4">Min order</th>
@@ -226,32 +226,32 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#a59cb0]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 {coupons.map((c) => (
-                  <tr key={c.id} className="hover:bg-[#c8c2cf]/70 transition-colors">
+                  <tr key={c.id} className="hover:bg-[#FAFAFA]/70 transition-colors">
                     <td className="py-3.5 px-4 font-mono font-medium text-[#000000]">
-                      <span className="rounded-md bg-[#bbb4c4] border border-[#a59cb0] px-2 py-0.5">{c.code}</span>
+                      <span className="rounded-md bg-white border border-[#E5E5E5] px-2 py-0.5">{c.code}</span>
                     </td>
                     <td className="py-3.5 px-4 font-medium text-[#000000] tabular-nums">
                       {c.discount_type === "percentage"
                         ? `${c.discount_value}% off`
                         : `${CURRENCY_SYMBOL} ${Number(c.discount_value).toLocaleString("en-US")} off`}
                     </td>
-                    <td className="py-3.5 px-4 text-[#1f1c24] tabular-nums">
+                    <td className="py-3.5 px-4 text-black tabular-nums">
                       {c.min_order_amount > 0 ? `${CURRENCY_SYMBOL} ${Number(c.min_order_amount).toLocaleString("en-US")}` : "No minimum"}
                     </td>
-                    <td className="py-3.5 px-4 text-[#1f1c24] font-mono tabular-nums">
+                    <td className="py-3.5 px-4 text-black font-mono tabular-nums">
                       {c.times_used} {c.usage_limit ? `/ ${c.usage_limit}` : "used"}
                     </td>
                     <td className="py-3.5 px-4">
                       {c.is_active ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2 py-0.5 text-[11px] font-medium text-black">
+                          <span className="w-1.5 h-1.5 rounded-full bg-black text-white" />
                           Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#3d3745]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2 py-0.5 text-[11px] font-medium text-black">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#737373]" />
                           Disabled
                         </span>
                       )}
@@ -259,7 +259,7 @@ export function CouponManager({ coupons }: CouponManagerProps) {
                     <td className="py-3.5 px-4 text-right space-x-3 whitespace-nowrap">
                       <button
                         onClick={() => handleToggle(c)}
-                        className="text-xs font-medium text-[#1f1c24] hover:text-[#000000] transition-colors"
+                        className="text-xs font-medium text-black hover:text-[#000000] transition-colors"
                       >
                         {c.is_active ? "Disable" : "Enable"}
                       </button>

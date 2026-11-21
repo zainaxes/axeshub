@@ -98,7 +98,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
         {/* Quick Summary Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Recent Order Card */}
-          <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-6">
+          <div className="bg-[#FFFFFF] rounded-xl border border-[#a59cb0] p-6">
             <div className="flex items-center justify-between pb-4 border-b border-[#a59cb0]">
               <div className="flex items-center gap-2">
                 <Package className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
@@ -129,7 +129,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
                     className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border capitalize ${
                       recentOrder.fulfillment_status === "fulfilled"
                         ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
-                        : "bg-[#bbb4c4] text-[#000000] border-[#968da3]"
+                        : "bg-[#F5F5F5] text-[#000000] border-[#968da3]"
                     }`}
                   >
                     {recentOrder.fulfillment_status || "Processing"}
@@ -145,7 +145,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
 
                 <Link
                   href={`/s/${storeSlug}/account/orders/${recentOrder.id}`}
-                  className="mt-2 block w-full text-center py-2 bg-[#bbb4c4] hover:bg-[#bbb4c4] border border-[#968da3] text-[#000000] text-xs font-medium rounded-lg transition-colors"
+                  className="mt-2 block w-full text-center py-2 bg-[#F5F5F5] hover:bg-[#F5F5F5] border border-[#968da3] text-[#000000] text-xs font-medium rounded-lg transition-colors"
                 >
                   Order details &amp; tracking
                 </Link>
@@ -159,7 +159,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
           </div>
 
           {/* Default Address Summary Card */}
-          <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-6">
+          <div className="bg-[#FFFFFF] rounded-xl border border-[#a59cb0] p-6">
             <div className="flex items-center justify-between pb-4 border-b border-[#a59cb0]">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#1f1c24]" strokeWidth={1.5} />
@@ -204,7 +204,7 @@ export default async function CustomerAccountOverviewPage({ params }: AccountOve
         </div>
 
         {/* Security & Multi-Tenant Isolation Guarantee Card */}
-        <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-4 flex items-center gap-3 text-xs text-[#1f1c24]">
+        <div className="bg-[#FFFFFF] rounded-xl border border-[#a59cb0] p-4 flex items-center gap-3 text-xs text-[#1f1c24]">
           <CheckCircle2 className="w-4 h-4 text-[#1e3f20] shrink-0" strokeWidth={1.5} />
           <span>
             Your customer profile and cart are secured and scoped exclusively to <strong className="font-medium text-[#000000]">{store.name}</strong>. Cross-device sync keeps your cart available when signed in.

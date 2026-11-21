@@ -162,34 +162,34 @@ export function UsersManager({
     <div className="space-y-8 max-w-5xl pb-16">
       {/* Notifications */}
       {error && (
-        <div className="flex items-center gap-2 p-3 text-sm text-[#7f1d1d] bg-[#dfc5cc] border border-[#b98390] rounded-lg">
+        <div className="flex items-center gap-2 p-3 text-sm text-[#7f1d1d] bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg">
           <AlertCircle className="w-4 h-4 shrink-0 text-[#7f1d1d]" strokeWidth={1.5} />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3 text-sm text-[#1e3f20] bg-[#c1d3c1] border border-[#87a987] rounded-lg">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 p-3 text-sm text-black bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-black" strokeWidth={1.5} />
           <span>{success}</span>
         </div>
       )}
 
       {/* USERS HEADER & LIMIT ENFORCEMENT */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-4">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-md bg-[#bbb4c4] border border-[#a59cb0] text-[#1f1c24] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-md bg-white border border-[#E5E5E5] text-black flex items-center justify-center shrink-0">
               <Users className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h2 className="text-base font-semibold text-[#000000]">Staff accounts</h2>
-                <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#bbb4c4] border border-[#968da3] text-[#000000] tabular-nums">
+                <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white border border-[#E5E5E5] text-[#000000] tabular-nums">
                   {adminUsersCount} of {plan.staffAccountsLimit >= 999 ? "unlimited" : plan.staffAccountsLimit} used
                 </span>
               </div>
-              <p className="text-xs text-[#1f1c24] mt-0.5">
+              <p className="text-xs text-black mt-0.5">
                 Staff members have individual accounts with specific permissions across admin and POS registers.
               </p>
             </div>
@@ -202,7 +202,7 @@ export function UsersManager({
                 handleUserTypeChange("admin");
                 setIsAddModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-black text-white hover:bg-neutral-800 text-white transition-colors"
             >
               <UserPlus className="w-4 h-4" strokeWidth={1.5} />
               <span>Add staff user</span>
@@ -212,9 +212,9 @@ export function UsersManager({
 
         {/* Limit Warning Banner */}
         {!staffLimitCheck.allowed && (
-          <div className="p-3 rounded-md border border-[#87a987] bg-[#c1d3c1] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs text-[#1e3f20]">
-              <ShieldAlert className="w-4 h-4 shrink-0 text-[#1e3f20]" strokeWidth={1.5} />
+          <div className="p-3 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs text-black">
+              <ShieldAlert className="w-4 h-4 shrink-0 text-black" strokeWidth={1.5} />
               <span>
                 <strong className="font-semibold">User limit reached.</strong> Your current {plan.name} plan allows up to {plan.staffAccountsLimit} admin account. Point of Sale only users do not count toward this limit.
               </span>
@@ -224,7 +224,7 @@ export function UsersManager({
               className="text-xs font-medium text-[#000000] hover:underline shrink-0 flex items-center gap-1"
             >
               <span>Upgrade plan</span>
-              <ChevronRight className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+              <ChevronRight className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
             </Link>
           </div>
         )}
@@ -232,18 +232,18 @@ export function UsersManager({
         {/* Staff Table */}
         <div className="pt-2">
           {staff.length === 0 ? (
-            <div className="text-center py-8 text-xs text-[#1f1c24] border border-dashed border-[#968da3] rounded-lg bg-[#c8c2cf]/60">
+            <div className="text-center py-8 text-xs text-black border border-dashed border-[#E5E5E5] rounded-lg bg-[#FAFAFA]/60">
               No additional staff members added. Store owner has full root administrative access.
             </div>
           ) : (
-            <div className="divide-y divide-[#a59cb0] border border-[#a59cb0] rounded-lg overflow-hidden">
+            <div className="divide-y divide-[#E5E5E5] border border-[#E5E5E5] rounded-lg overflow-hidden">
               {staff.map((member) => (
                 <div
                   key={member.id}
-                  className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#d6d1dc] hover:bg-[#c8c2cf] transition-colors"
+                  className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white hover:bg-[#FAFAFA] transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#bbb4c4] border border-[#968da3] flex items-center justify-center font-semibold text-xs text-[#000000]">
+                    <div className="w-8 h-8 rounded-full bg-white border border-[#E5E5E5] flex items-center justify-center font-semibold text-xs text-[#000000]">
                       {member.email.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
@@ -252,19 +252,19 @@ export function UsersManager({
                         <span
                           className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full capitalize ${
                             member.status === "active"
-                              ? "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
-                              : "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]"
+                              ? "bg-[#F5F5F5] text-black border border-[#E5E5E5]"
+                              : "bg-[#F5F5F5] text-black border border-[#E5E5E5]"
                           }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
-                              member.status === "active" ? "bg-[#1e3f20]" : "bg-[#87a987]"
+                              member.status === "active" ? "bg-black text-white" : "bg-[#E5E5E5]"
                             }`}
                           />
                           {member.status}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 text-xs text-[#1f1c24] mt-0.5 flex-wrap">
+                      <div className="flex items-center gap-2 text-xs text-black mt-0.5 flex-wrap">
                         <span className="capitalize">{member.user_type} user</span>
                         <span>•</span>
                         <span>
@@ -273,8 +273,8 @@ export function UsersManager({
                         {member.secure_signin_required && (
                           <>
                             <span>•</span>
-                            <span className="flex items-center gap-1 text-[#1e3f20] text-[11px] font-medium">
-                              <ShieldCheck className="w-3.5 h-3.5 text-[#1e3f20]" strokeWidth={1.5} />
+                            <span className="flex items-center gap-1 text-black text-[11px] font-medium">
+                              <ShieldCheck className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
                               2FA mandated
                             </span>
                           </>
@@ -287,7 +287,7 @@ export function UsersManager({
                     <button
                       type="button"
                       onClick={() => handleRemoveStaff(member.id, member.email)}
-                      className="p-1.5 rounded-md hover:bg-[#dfc5cc] text-[#3d3745] hover:text-[#7f1d1d] transition-colors"
+                      className="p-1.5 rounded-md hover:bg-[#F5F5F5] text-[#737373] hover:text-[#7f1d1d] transition-colors"
                       title="Remove staff member"
                     >
                       <Trash2 className="w-4 h-4" strokeWidth={1.5} />
@@ -301,27 +301,27 @@ export function UsersManager({
       </div>
 
       {/* COLLABORATOR ACCESS SECTION */}
-      <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-4">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-6 space-y-4">
         <div className="flex items-start justify-between">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-md bg-[#bbb4c4] border border-[#a59cb0] text-[#1f1c24] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-md bg-white border border-[#E5E5E5] text-black flex items-center justify-center shrink-0">
               <KeyRound className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <div>
               <h2 className="text-base font-semibold text-[#000000]">Collaborators</h2>
-              <p className="text-xs text-[#1f1c24] mt-0.5">
+              <p className="text-xs text-black mt-0.5">
                 Give designers, agencies, or freelancers temporary access to your store. Collaborators do not count toward your plan&apos;s staff limits.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="p-4 rounded-md border border-[#a59cb0] bg-[#c8c2cf] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span className="text-xs font-semibold text-[#000000] block">
               Collaborator request code
             </span>
-              <p className="text-xs text-[#1f1c24] mt-0.5">
+              <p className="text-xs text-black mt-0.5">
               Partners must enter this 4-digit code to request collaborator access to your admin.
             </p>
           </div>
@@ -329,17 +329,17 @@ export function UsersManager({
           <div className="flex items-center gap-2">
             {collaboratorCode ? (
               <div className="flex items-center gap-1.5">
-                <span className="px-3 py-1.5 font-mono tabular-nums text-sm font-semibold bg-[#d6d1dc] border border-[#968da3] text-[#000000] rounded-md">
+                <span className="px-3 py-1.5 font-mono tabular-nums text-sm font-semibold bg-white border border-[#E5E5E5] text-[#000000] rounded-md">
                   {collaboratorCode}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="p-2 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#1f1c24] hover:text-[#000000] transition-colors"
+                  className="p-2 rounded-md border border-[#E5E5E5] bg-white hover:bg-white text-black hover:text-[#000000] transition-colors"
                   title="Copy access code"
                 >
                   {copiedCode ? (
-                    <Check className="w-4 h-4 text-[#1e3f20]" strokeWidth={1.5} />
+                    <Check className="w-4 h-4 text-black" strokeWidth={1.5} />
                   ) : (
                     <Copy className="w-4 h-4" strokeWidth={1.5} />
                   )}
@@ -348,7 +348,7 @@ export function UsersManager({
                   type="button"
                   disabled={loading}
                   onClick={handleGenerateCode}
-                  className="p-2 rounded-md border border-[#968da3] bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#1f1c24] hover:text-[#000000] transition-colors"
+                  className="p-2 rounded-md border border-[#E5E5E5] bg-white hover:bg-white text-black hover:text-[#000000] transition-colors"
                   title="Generate new code"
                 >
                   <RefreshCw className="w-4 h-4" strokeWidth={1.5} />
@@ -357,7 +357,7 @@ export function UsersManager({
                   type="button"
                   disabled={loading}
                   onClick={handleRevokeCode}
-                  className="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[#b98390] bg-[#d6d1dc] text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors"
+                  className="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[#E5E5E5] bg-white text-[#7f1d1d] hover:bg-[#F5F5F5] transition-colors"
                   title="Revoke code"
                 >
                   Revoke
@@ -368,7 +368,7 @@ export function UsersManager({
                 type="button"
                 disabled={loading}
                 onClick={handleGenerateCode}
-                className="px-3.5 py-1.5 text-xs font-medium rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors"
+                className="px-3.5 py-1.5 text-xs font-medium rounded-md bg-black text-white hover:bg-neutral-800 text-white transition-colors"
               >
                 Generate collaborator code
               </button>
@@ -380,14 +380,14 @@ export function UsersManager({
       {/* ADD USER MODAL */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 bg-[#000000]/50 flex items-center justify-center p-4">
-          <div className="bg-[#d6d1dc] border border-[#968da3] rounded-lg p-6 max-w-lg w-full shadow-xl space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#a59cb0]">
+          <div className="bg-white border border-[#E5E5E5] rounded-lg p-6 max-w-lg w-full shadow-xl space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
               <h3 className="text-base font-semibold text-[#000000]">Add new staff user</h3>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
                 aria-label="Close modal"
-                className="p-1 rounded-md text-[#3d3745] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                className="p-1 rounded-md text-[#737373] hover:text-[#000000] hover:bg-white transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -403,8 +403,8 @@ export function UsersManager({
                   <label
                     className={`p-3 rounded-md border cursor-pointer flex flex-col justify-between transition-colors ${
                       userType === "admin"
-                        ? "border-[#000000] bg-[#bbb4c4] text-[#000000]"
-                        : "border-[#968da3] bg-[#d6d1dc] hover:bg-[#c8c2cf] text-[#000000]"
+                        ? "border-[#000000] bg-white text-[#000000]"
+                        : "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#000000]"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
@@ -414,10 +414,10 @@ export function UsersManager({
                         name="user_type"
                         checked={userType === "admin"}
                         onChange={() => handleUserTypeChange("admin")}
-                        className="accent-[#000000]"
+                        className="accent-black"
                       />
                     </div>
-                    <span className="text-[11px] text-[#1f1c24]">
+                    <span className="text-[11px] text-black">
                       Full access to admin, themes, orders, and all roles.
                     </span>
                   </label>
@@ -425,8 +425,8 @@ export function UsersManager({
                   <label
                     className={`p-3 rounded-md border cursor-pointer flex flex-col justify-between transition-colors ${
                       userType === "pos"
-                        ? "border-[#000000] bg-[#bbb4c4] text-[#000000]"
-                        : "border-[#968da3] bg-[#d6d1dc] hover:bg-[#c8c2cf] text-[#000000]"
+                        ? "border-[#000000] bg-white text-[#000000]"
+                        : "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#000000]"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
@@ -436,10 +436,10 @@ export function UsersManager({
                         name="user_type"
                         checked={userType === "pos"}
                         onChange={() => handleUserTypeChange("pos")}
-                        className="accent-[#000000]"
+                        className="accent-black"
                       />
                     </div>
-                    <span className="text-[11px] text-[#1f1c24]">
+                    <span className="text-[11px] text-black">
                       Restricted to POS floor registers and Point of Sale roles.
                     </span>
                   </label>
@@ -457,7 +457,7 @@ export function UsersManager({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="colleague@yourstore.com"
-                  className="w-full px-3 py-2 text-sm rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
+                  className="w-full px-3 py-2 text-sm rounded-md border border-[#E5E5E5] bg-white text-[#000000] focus:outline-none focus:border-black"
                 />
               </div>
 
@@ -469,7 +469,7 @@ export function UsersManager({
                   </label>
                   <Link
                     href="/dashboard/settings/roles"
-                    className="text-[11px] text-[#000000] underline hover:text-[#1f1c24]"
+                    className="text-[11px] text-[#000000] underline hover:text-black"
                   >
                     Manage roles
                   </Link>
@@ -477,7 +477,7 @@ export function UsersManager({
                 <select
                   value={selectedRoleId}
                   onChange={(e) => setSelectedRoleId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] focus:outline-none focus:border-[#000000]"
+                  className="w-full px-3 py-2 text-sm rounded-md border border-[#E5E5E5] bg-white text-[#000000] focus:outline-none focus:border-black"
                 >
                   {availableRoles.map((role) => (
                     <option key={role.id} value={role.id}>
@@ -488,19 +488,19 @@ export function UsersManager({
               </div>
 
               {/* Secure Sign-in Method Toggle */}
-              <div className="p-3 rounded-md border border-[#a59cb0] bg-[#c8c2cf]">
+              <div className="p-3 rounded-md border border-[#E5E5E5] bg-[#FAFAFA]">
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={secureSigninRequired}
                     onChange={(e) => setSecureSigninRequired(e.target.checked)}
-                    className="mt-0.5 rounded border-[#968da3] accent-[#000000]"
+                    className="mt-0.5 rounded border-[#E5E5E5] accent-black"
                   />
                   <div>
             <span className="text-xs font-semibold text-[#000000] block">
                       Require secure sign-in method
                     </span>
-                    <span className="text-[11px] text-[#1f1c24]">
+                    <span className="text-[11px] text-black">
                       User will be mandated to configure a passkey or two-step authentication (2FA) before gaining access.
                     </span>
                   </div>
@@ -508,18 +508,18 @@ export function UsersManager({
               </div>
 
               {/* Actions */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#a59cb0]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-3.5 py-2 text-xs font-medium rounded-md border border-[#968da3] bg-[#d6d1dc] text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                  className="px-3.5 py-2 text-xs font-medium rounded-md border border-[#E5E5E5] bg-white text-[#000000] hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading || (userType === "admin" && !staffLimitCheck.allowed)}
-                  className="px-4 py-2 text-xs font-medium rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] transition-colors disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-medium rounded-md bg-black text-white hover:bg-neutral-800 text-white transition-colors disabled:opacity-50"
                 >
                   {loading ? "Inviting..." : "Send invitation"}
                 </button>

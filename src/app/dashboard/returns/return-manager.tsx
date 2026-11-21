@@ -95,7 +95,7 @@ export function ReturnManager({
           <h1 className="text-xl font-semibold tracking-tight text-[#000000]">
             Returns &amp; exchanges portal
           </h1>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Self-serve customer return requests, exchange claims, store credit management, and direct WhatsApp resolutions.
           </p>
         </div>
@@ -103,26 +103,26 @@ export function ReturnManager({
 
       {/* Metrics strip */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
-          <div className="text-xs font-medium text-[#1f1c24]">Pending claims</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+          <div className="text-xs font-medium text-black">Pending claims</div>
           <div className="text-lg font-semibold font-mono text-[#b45309] mt-1 tabular-nums">{pendingCount} requests</div>
         </div>
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
-          <div className="text-xs font-medium text-[#1f1c24]">Approved in transit</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+          <div className="text-xs font-medium text-black">Approved in transit</div>
           <div className="text-lg font-semibold font-mono text-[#000000] mt-1 tabular-nums">{approvedCount} claims</div>
         </div>
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
-          <div className="text-xs font-medium text-[#1f1c24]">Completed / settled</div>
-          <div className="text-lg font-semibold font-mono text-[#1e3f20] mt-1 tabular-nums">{completedCount} settled</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+          <div className="text-xs font-medium text-black">Completed / settled</div>
+          <div className="text-lg font-semibold font-mono text-black mt-1 tabular-nums">{completedCount} settled</div>
         </div>
-        <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-4">
-          <div className="text-xs font-medium text-[#1f1c24]">Total claims recorded</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+          <div className="text-xs font-medium text-black">Total claims recorded</div>
           <div className="text-lg font-semibold font-mono text-[#000000] mt-1 tabular-nums">{returns.length} total</div>
         </div>
       </div>
 
       {/* Filters strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#a59cb0] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         {/* Status filter tabs */}
         <div className="flex items-center gap-1.5 flex-wrap">
           {["all", "pending", "approved", "completed", "rejected"].map((st) => (
@@ -131,8 +131,8 @@ export function ReturnManager({
               onClick={() => handleFilter(st, undefined)}
               className={`h-8 px-3 text-xs font-medium rounded-lg capitalize transition-colors ${
                 currentStatus === st
-                  ? "bg-[#1e3f20] text-[#e1dde7]"
-                  : "bg-[#d6d1dc] text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] border border-[#968da3]"
+                  ? "bg-black text-white"
+                  : "bg-white text-black hover:text-[#000000] hover:bg-white border border-[#E5E5E5]"
               }`}
             >
               {st}
@@ -142,11 +142,11 @@ export function ReturnManager({
 
         {/* Request type filter */}
         <div className="flex items-center gap-2">
-          <span className="text-xs text-[#1f1c24]">Type</span>
+          <span className="text-xs text-black">Type</span>
           <select
             value={currentType}
             onChange={(e) => handleFilter(undefined, e.target.value)}
-            className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-2.5 text-xs text-[#000000] focus:border-[#000000] focus:outline-none"
+            className="h-8 rounded-lg border border-[#E5E5E5] bg-white px-2.5 text-xs text-[#000000] focus:border-black focus:outline-none"
           >
             <option value="all">All types</option>
             <option value="refund">Refund</option>
@@ -157,10 +157,10 @@ export function ReturnManager({
       </div>
 
       {/* Returns table */}
-      <div className="overflow-hidden rounded-xl border border-[#a59cb0] bg-[#d6d1dc]">
+      <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#a59cb0] bg-[#c8c2cf] text-[#1f1c24]">
+            <thead className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-black">
               <tr>
                 <th className="px-4 py-3 font-medium">Order &amp; date</th>
                 <th className="px-4 py-3 font-medium">Customer</th>
@@ -170,45 +170,45 @@ export function ReturnManager({
                 <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#a59cb0] text-[#000000]">
+            <tbody className="divide-y divide-[#E5E5E5] text-[#000000]">
               {returns.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-[#1f1c24]">
+                  <td colSpan={6} className="px-4 py-10 text-center text-black">
                     No return or exchange claims found.
                   </td>
                 </tr>
               ) : (
                 returns.map((ret) => (
-                  <tr key={ret.id} className="hover:bg-[#c8c2cf]/70 transition-colors">
+                  <tr key={ret.id} className="hover:bg-[#FAFAFA]/70 transition-colors">
                     <td className="px-4 py-3.5 align-top">
                       <div className="font-mono font-medium text-[#000000] tabular-nums">#{ret.order_code}</div>
-                      <div className="text-[11px] text-[#3d3745] mt-0.5 tabular-nums">
+                      <div className="text-[11px] text-[#737373] mt-0.5 tabular-nums">
                         {new Date(ret.created_at).toLocaleDateString()}
                       </div>
                     </td>
                     <td className="px-4 py-3.5 align-top">
                       <div className="font-medium text-[#000000]">{ret.customer_name}</div>
-                      <div className="text-[11px] text-[#3d3745] font-mono tabular-nums mt-0.5">{ret.customer_phone}</div>
+                      <div className="text-[11px] text-[#737373] font-mono tabular-nums mt-0.5">{ret.customer_phone}</div>
                     </td>
                     <td className="px-4 py-3.5 align-top">
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-medium capitalize border ${
                             ret.request_type === "exchange"
-                              ? "bg-[#bbb4c4] text-[#000000] border-[#968da3]"
+                              ? "bg-white text-[#000000] border-[#E5E5E5]"
                               : ret.request_type === "refund"
-                              ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
-                              : "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
+                              ? "bg-[#F5F5F5] text-[#7f1d1d] border-[#E5E5E5]"
+                              : "bg-[#F5F5F5] text-black border-[#E5E5E5]"
                           }`}
                         >
                           {ret.request_type.replace("_", " ")}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#1f1c24] mt-1 font-medium">
+                      <div className="text-[11px] text-black mt-1 font-medium">
                         {reasonLabels[ret.reason] || ret.reason}
                       </div>
                       {ret.exchange_item_name && (
-                        <div className="text-[11px] text-[#000000] mt-1 bg-[#bbb4c4] px-2 py-1 rounded-md border border-[#a59cb0]">
+                        <div className="text-[11px] text-[#000000] mt-1 bg-white px-2 py-1 rounded-md border border-[#E5E5E5]">
                           Wanted: <span className="font-medium">{ret.exchange_item_name}</span>
                         </div>
                       )}
@@ -221,16 +221,16 @@ export function ReturnManager({
                               <span className="font-mono font-medium tabular-nums">{item.quantity}x</span>{" "}
                               <span>{item.product_name}</span>
                               {item.variant_name && (
-                                <span className="text-[#3d3745]"> ({item.variant_name})</span>
+                                <span className="text-[#737373]"> ({item.variant_name})</span>
                               )}
                             </div>
                           ))}
                         </div>
                       ) : (
-                        <span className="text-[#3d3745]">Whole order claimed</span>
+                        <span className="text-[#737373]">Whole order claimed</span>
                       )}
                       {ret.customer_notes && (
-                        <div className="mt-1.5 text-[11px] text-[#1f1c24] bg-[#c8c2cf] p-2 rounded-md border border-[#a59cb0]">
+                        <div className="mt-1.5 text-[11px] text-black bg-[#FAFAFA] p-2 rounded-md border border-[#E5E5E5]">
                           &ldquo;{ret.customer_notes}&rdquo;
                         </div>
                       )}
@@ -239,23 +239,23 @@ export function ReturnManager({
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-medium capitalize border ${
                           ret.status === "approved"
-                              ? "bg-[#bbb4c4] text-[#000000] border-[#968da3]"
+                              ? "bg-white text-[#000000] border-[#E5E5E5]"
                             : ret.status === "rejected"
-                            ? "bg-[#dfc5cc] text-[#7f1d1d] border-[#b98390]"
+                            ? "bg-[#F5F5F5] text-[#7f1d1d] border-[#E5E5E5]"
                             : ret.status === "completed"
-                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
-                            : "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
+                            ? "bg-[#F5F5F5] text-black border-[#E5E5E5]"
+                            : "bg-[#F5F5F5] text-black border-[#E5E5E5]"
                         }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
                             ret.status === "completed"
-                              ? "bg-[#1e3f20]"
+                              ? "bg-black text-white"
                               : ret.status === "rejected"
                               ? "bg-[#b91c1c]"
                               : ret.status === "approved"
-                              ? "bg-[#1e3f20]"
-                              : "bg-[#87a987]"
+                              ? "bg-black text-white"
+                              : "bg-[#E5E5E5]"
                           }`}
                         />
                         {ret.status}
@@ -268,7 +268,7 @@ export function ReturnManager({
                           href={getWhatsAppReturnUrl(ret)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-md bg-[#1e3f20] px-2.5 py-1 text-[11px] font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
+                          className="inline-flex items-center gap-1 rounded-md bg-black text-white px-2.5 py-1 text-[11px] font-medium text-white hover:bg-neutral-800 transition-colors"
                           title="Open WhatsApp chat with prefilled return context"
                         >
                           <MessageSquare className="w-3 h-3" strokeWidth={1.5} />
@@ -280,13 +280,13 @@ export function ReturnManager({
                           <>
                             <button
                               onClick={() => handleStatusChange(ret.id, "approved")}
-                              className="rounded-md border border-[#968da3] bg-[#bbb4c4] px-2 py-1 text-[11px] font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                              className="rounded-md border border-[#E5E5E5] bg-white px-2 py-1 text-[11px] font-medium text-[#000000] hover:bg-white transition-colors"
                             >
                               Approve
                             </button>
                             <button
                               onClick={() => handleStatusChange(ret.id, "rejected")}
-                              className="rounded-md border border-[#b98390] bg-[#dfc5cc] px-2 py-1 text-[11px] font-medium text-[#7f1d1d] hover:bg-[#fee2e2] transition-colors"
+                              className="rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-2 py-1 text-[11px] font-medium text-[#7f1d1d] hover:bg-[#fee2e2] transition-colors"
                             >
                               Reject
                             </button>
@@ -296,7 +296,7 @@ export function ReturnManager({
                         {ret.status === "approved" && (
                           <button
                             onClick={() => handleStatusChange(ret.id, "completed")}
-                            className="rounded-md border border-[#87a987] bg-[#c1d3c1] px-2 py-1 text-[11px] font-medium text-[#1e3f20] hover:bg-[#e1f1e7] transition-colors"
+                            className="rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-2 py-1 text-[11px] font-medium text-black hover:bg-[#e1f1e7] transition-colors"
                           >
                             Mark completed
                           </button>
@@ -307,14 +307,14 @@ export function ReturnManager({
                             setSelectedReturn(ret);
                             setMerchantNotes(ret.merchant_notes || "");
                           }}
-                              className="rounded-md border border-[#968da3] bg-[#bbb4c4] px-2 py-1 text-[11px] font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                              className="rounded-md border border-[#E5E5E5] bg-white px-2 py-1 text-[11px] font-medium text-[#000000] hover:bg-white transition-colors"
                         >
                           Notes
                         </button>
 
                         <button
                           onClick={() => handleDelete(ret.id)}
-                          className="rounded-md border border-[#a59cb0] bg-[#d6d1dc] p-1.5 text-[#3d3745] hover:text-[#7f1d1d] hover:bg-[#dfc5cc] hover:border-[#b98390] transition-colors"
+                          className="rounded-md border border-[#E5E5E5] bg-white p-1.5 text-[#737373] hover:text-[#7f1d1d] hover:bg-[#F5F5F5] hover:border-[#E5E5E5] transition-colors"
                           title="Delete return record"
                           aria-label="Delete return record"
                         >
@@ -337,10 +337,10 @@ export function ReturnManager({
           onClick={() => setSelectedReturn(null)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
+            className="w-full max-w-md rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <h3 className="text-sm font-semibold text-[#000000] tabular-nums">
                 Return notes — Order #{selectedReturn.order_code}
               </h3>
@@ -348,7 +348,7 @@ export function ReturnManager({
                 type="button"
                 onClick={() => setSelectedReturn(null)}
                 aria-label="Close modal"
-                className="text-[#1f1c24] hover:text-[#000000] p-1 rounded-md hover:bg-[#bbb4c4] transition-colors"
+                className="text-black hover:text-[#000000] p-1 rounded-md hover:bg-white transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -364,22 +364,22 @@ export function ReturnManager({
                   onChange={(e) => setMerchantNotes(e.target.value)}
                   placeholder="e.g. Received package back, item verified unworn, dispatched exchange parcel via Trax."
                   rows={4}
-                  className="w-full rounded-lg border border-[#968da3] bg-[#d6d1dc] p-3 text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E5E5] bg-white p-3 text-xs text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#a59cb0]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={() => setSelectedReturn(null)}
-                  className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                  className="h-8 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-black text-white px-4 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Save notes"}
                 </button>

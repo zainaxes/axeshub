@@ -45,15 +45,15 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg bg-[#1e3f20] text-[#e1dde7] border border-[#1e3f20] shadow-xl text-xs font-medium"
+            className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg bg-black text-white border border-[#000000] shadow-xl text-xs font-medium"
           >
             {toast.type === 'success' && (
-              <span className="text-[#87a987]">
+              <span className="text-[#E5E5E5]">
                 <CheckIcon size={16} />
               </span>
             )}
             {toast.type === 'critical' && (
-              <span className="text-[#dfc5cc]">
+              <span className="text-[#F5F5F5]">
                 <AlertCircleIcon size={16} />
               </span>
             )}
@@ -61,7 +61,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             <button
               onClick={() => removeToast(toast.id)}
               aria-label="Dismiss notification"
-              className="text-[#3d3745] hover:text-[#e1dde7] transition-colors ml-2 p-0.5 rounded"
+              className="text-[#737373] hover:text-white transition-colors ml-2 p-0.5 rounded"
             >
               <CloseIcon size={14} />
             </button>

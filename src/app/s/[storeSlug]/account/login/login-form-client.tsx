@@ -153,7 +153,7 @@ export function LoginFormClient({
 
   return (
     <div
-      className="min-h-screen bg-[#c8c2cf] flex flex-col justify-center py-12 sm:px-6 lg:px-8"
+      className="min-h-screen bg-[#FAFAFA] flex flex-col justify-center py-12 sm:px-6 lg:px-8"
       style={{
         fontFamily: globalSettings.typography.bodyFont,
         color: globalSettings.colors.text,
@@ -179,7 +179,7 @@ export function LoginFormClient({
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-[#d6d1dc] py-8 px-6 sm:px-8 border border-[#a59cb0] rounded-lg">
+        <div className="bg-[#FFFFFF] py-8 px-6 sm:px-8 border border-[#a59cb0] rounded-lg">
           {/* Auth Method Selector Tabs */}
           <div className="flex border-b border-[#a59cb0] mb-6">
             <button
@@ -247,7 +247,7 @@ export function LoginFormClient({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full pl-10 pr-3 py-2 text-sm bg-[#d6d1dc] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
+                        className="w-full pl-10 pr-3 py-2 text-sm bg-[#FFFFFF] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
                       />
                     </div>
                   </div>
@@ -291,7 +291,7 @@ export function LoginFormClient({
                         onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, ""))}
                         placeholder="123456"
                         autoFocus
-                        className="w-full pl-10 pr-3 py-2 text-lg font-mono tracking-widest bg-[#c8c2cf] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000] text-center tabular-nums"
+                        className="w-full pl-10 pr-3 py-2 text-lg font-mono tracking-widest bg-[#FAFAFA] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000] text-center tabular-nums"
                       />
                     </div>
                   </div>
@@ -335,7 +335,7 @@ export function LoginFormClient({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Ali Khan"
-                    className="w-full px-3 py-2 text-sm bg-[#d6d1dc] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-sm bg-[#FFFFFF] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
                   />
                 </div>
               )}
@@ -350,7 +350,7 @@ export function LoginFormClient({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                    className="w-full px-3 py-2 text-sm bg-[#d6d1dc] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-sm bg-[#FFFFFF] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
@@ -364,7 +364,7 @@ export function LoginFormClient({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                    className="w-full px-3 py-2 text-sm bg-[#d6d1dc] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-sm bg-[#FFFFFF] border border-[#968da3] text-[#000000] rounded-md focus:outline-none focus:border-[#000000]"
                 />
               </div>
 

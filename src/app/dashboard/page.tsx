@@ -180,14 +180,14 @@ export default async function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-8 text-[#000000]">
-      {/* Page Title */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/10">
+    <div className="space-y-6 text-black">
+      {/* Page Title & Store Overview */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5E5E5]">
         <div>
-          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#000000]">
+          <h1 className="text-xl font-bold tracking-tight text-black">
             {ctx.storeName}
           </h1>
-          <p className="text-xs text-[#3d3745] mt-1 font-mono tabular-nums">
+          <p className="text-xs text-[#737373] mt-0.5 font-mono tabular-nums">
             Store overview · {storeCurrency}
           </p>
         </div>
@@ -207,137 +207,129 @@ export default async function DashboardPage() {
           )}
           <Link
             href="/dashboard/products/new"
-            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] px-4 text-xs font-medium text-[#e1dde7] transition-colors"
+            className="inline-flex items-center gap-1.5 h-8.5 bg-black hover:bg-neutral-800 px-3.5 text-xs font-medium text-white transition-colors"
           >
             <span>Add product</span>
           </Link>
         </div>
       </div>
 
-      {/* KPI Row */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      {/* Flat Metric Ledger (NO CARDS, NO BENTO GRIDS) */}
+      <div className="border border-[#E5E5E5] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-x divide-y sm:divide-y-0 divide-[#E5E5E5] bg-white">
         {stats.map((s) => (
           <Link
             key={s.label}
             href={s.href}
-            className="rounded-xl border border-black/10 bg-[#bbb4c4] hover:bg-[#c8c2cf]/35 p-4 transition-colors"
+            className="p-4 hover:bg-[#FAFAFA] transition-colors group"
           >
-            <div className="text-xs text-[#3d3745]">{s.label}</div>
-            <div
-              className={`text-2xl font-medium mt-2 font-mono tabular-nums ${
-                s.warn ? "text-[#b91c1c]" : "text-[#000000]"
-              }`}
-            >
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#737373] group-hover:text-black transition-colors">
+              {s.label}
+            </div>
+            <div className="text-2xl font-bold mt-1 text-black font-mono tabular-nums">
               {s.value}
             </div>
           </Link>
         ))}
       </div>
 
-      {/* Axes Agent Operations Bar */}
-      <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-5 text-[#000000]">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#1e3f20] border border-[#1e3f20] flex items-center justify-center text-[#e1dde7] shrink-0 p-1">
-              <HoverLottieIcon
-                animationPath="/animations/agent-bot.json"
-                size={32}
-                loopOnHover
-              />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-sm font-medium text-[#000000]">
-                  Axes Agent
-                </h2>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#1e3f20] font-mono font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
-                  Ready
-                </span>
-              </div>
-              <p className="text-xs text-[#1f1c24] mt-1">
-                Install Axes Agent Companion for AI-powered autonomous management and development of your store.
-              </p>
-            </div>
+      {/* Axes Agent Operations Section (Flat, Monochrome) */}
+      <div className="border border-[#E5E5E5] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white">
+        <div className="flex items-start gap-3.5">
+          <div className="w-9 h-9 bg-black text-white flex items-center justify-center shrink-0">
+            <HoverLottieIcon
+              animationPath="/animations/agent-bot.json"
+              size={24}
+              loopOnHover
+            />
           </div>
-          <div className="flex items-center flex-wrap gap-2 shrink-0">
-            <a
-              href="/axes-agent-companion.zip"
-              download="axes-agent-companion.zip"
-              title="Download & install visual GUI companion application"
-              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-xs font-medium text-[#e1dde7] transition-colors shadow-sm"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Install Axes Agent</span>
-            </a>
-            <Link
-              href="/dashboard/settings/devices"
-              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 text-xs font-medium text-[#000000] transition-colors"
-            >
-              <Laptop className="w-3.5 h-3.5" />
-              <span>Pair Device</span>
-            </Link>
-            <Link
-              href="/dashboard/axes-agent/settings"
-              className="inline-flex items-center h-8 px-3 rounded-lg bg-[#d6d1dc] hover:bg-[#e1dde7] border border-black/15 text-xs font-medium text-[#000000] transition-colors"
-            >
-              Settings
-            </Link>
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-black">
+                Axes Agent
+              </h2>
+              <span className="text-[10px] font-mono border border-black px-1.5 py-0.2 text-black font-medium">
+                ONLINE
+              </span>
+            </div>
+            <p className="text-xs text-[#737373] mt-0.5 max-w-xl">
+              Autonomous operations and live store generation copilot.
+            </p>
           </div>
+        </div>
+        <div className="flex items-center flex-wrap gap-2 shrink-0">
+          <a
+            href="/axes-agent-companion.zip"
+            download="axes-agent-companion.zip"
+            title="Download visual GUI companion application"
+            className="inline-flex items-center gap-1.5 h-8 px-3 bg-black hover:bg-neutral-800 text-xs font-medium text-white transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download Agent</span>
+          </a>
+          <Link
+            href="/dashboard/settings/devices"
+            className="inline-flex items-center gap-1.5 h-8 px-3 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors"
+          >
+            <Laptop className="w-3.5 h-3.5" />
+            <span>Pair Device</span>
+          </Link>
+          <Link
+            href="/dashboard/axes-agent/settings"
+            className="inline-flex items-center h-8 px-3 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors"
+          >
+            Settings
+          </Link>
         </div>
       </div>
 
-      {/* Setup Guide Checklist */}
-      <div className="rounded-xl border border-black/10 bg-[#d6d1dc] overflow-hidden">
-        <div className="p-5 border-b border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Setup Guide (Flat Hairline Ledger) */}
+      <div className="border border-[#E5E5E5] bg-white">
+        <div className="p-4 sm:p-5 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-base font-medium text-[#000000]">Store setup guide</h2>
-              <span className="text-xs font-mono text-[#1e3f20] bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 rounded-md tabular-nums">
-                {completedCount} / {setupTasks.length}
+              <h2 className="text-sm font-semibold text-black">Store setup</h2>
+              <span className="text-xs font-mono border border-[#E5E5E5] px-2 py-0.5 text-black tabular-nums">
+                {completedCount} of {setupTasks.length} complete
               </span>
             </div>
-              <p className="text-xs text-[#3d3745] mt-1">
-              Recommended configuration steps for {ctx.storeName}
+            <p className="text-xs text-[#737373] mt-0.5">
+              Complete these tasks to launch operations on your live store.
             </p>
           </div>
 
-          <div className="w-full sm:w-48 bg-[#bbb4c4] rounded-full h-1.5 overflow-hidden border border-black/10">
+          <div className="w-full sm:w-48 bg-[#E5E5E5] h-1 overflow-hidden">
             <div
-              className="bg-[#1e3f20] h-full transition-[width] duration-300"
+              className="bg-black h-full transition-[width] duration-300"
               style={{ width: `${(completedCount / setupTasks.length) * 100}%` }}
             />
           </div>
         </div>
 
-        <div className="divide-y divide-black/10">
+        <div className="divide-y divide-[#E5E5E5]">
           {setupTasks.map((task) => {
             const Icon = task.icon;
             return (
               <div
                 key={task.title}
-                className="px-5 py-3.5 flex items-center justify-between hover:bg-[#bbb4c4] transition-colors gap-4"
+                className="p-3.5 sm:px-5 sm:py-3 flex items-center justify-between hover:bg-[#FAFAFA] transition-colors gap-4"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="shrink-0">
                     {task.completed ? (
-                      <CheckCircle2 className="w-4 h-4 text-[#1e3f20] stroke-[1.5]" />
+                      <CheckCircle2 className="w-4 h-4 text-black stroke-[2]" />
                     ) : (
-                      <Circle className="w-4 h-4 text-[#3d3745] stroke-[1.5]" />
+                      <Circle className="w-4 h-4 text-[#CCCCCC] stroke-[1.5]" />
                     )}
-                  </div>
-                  <div className="w-8 h-8 rounded-lg bg-[#bbb4c4] border border-black/10 text-[#1f1c24] flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4 stroke-[1.5]" />
                   </div>
                   <div className="min-w-0">
                     <h3
-                      className={`text-sm font-medium truncate ${
-                        task.completed ? "text-[#3d3745] line-through" : "text-[#000000]"
+                      className={`text-xs font-medium truncate ${
+                        task.completed ? "text-[#A3A3A3] line-through" : "text-black"
                       }`}
                     >
                       {task.title}
                     </h3>
-                    <p className="text-xs text-[#3d3745] truncate mt-0.5">{task.desc}</p>
+                    <p className="text-[11px] text-[#737373] truncate mt-0.2">{task.desc}</p>
                   </div>
                 </div>
 
@@ -347,18 +339,18 @@ export default async function DashboardPage() {
                       href={task.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-8 px-3 border border-black/15 bg-[#d6d1dc] hover:bg-[#bbb4c4] rounded-lg text-xs font-medium text-[#000000] transition-colors inline-flex items-center gap-1.5"
+                      className="h-7.5 px-2.5 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors inline-flex items-center gap-1.5"
                     >
                       <span>View</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#3d3745] stroke-[1.5]" />
+                      <ExternalLink className="w-3 h-3 text-[#737373]" />
                     </a>
                   ) : (
                     <Link
                       href={task.href}
-                      className="h-8 px-3 border border-black/15 bg-[#d6d1dc] hover:bg-[#bbb4c4] rounded-lg text-xs font-medium text-[#000000] transition-colors inline-flex items-center gap-1.5"
+                      className="h-7.5 px-2.5 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors inline-flex items-center gap-1.5"
                     >
                       <span>Configure</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#3d3745] stroke-[1.5]" />
+                      <ArrowRight className="w-3 h-3 text-[#737373]" />
                     </Link>
                   )}
                 </div>
@@ -368,29 +360,29 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      {/* Recently Added Products */}
-      <div className="rounded-xl border border-black/10 bg-[#d6d1dc] overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-black/10 flex items-center justify-between">
-          <h2 className="text-sm font-medium text-[#000000]">Recently added products</h2>
+      {/* Recently Added Products (Flat Data Table) */}
+      <div className="border border-[#E5E5E5] bg-white">
+        <div className="px-4 py-3 border-b border-[#E5E5E5] flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-black">Recently added products</h2>
           <Link
             href="/dashboard/products"
-            className="text-xs font-medium text-[#1e3f20] hover:underline"
+            className="text-xs font-medium text-black hover:underline"
           >
-            View all products
+            View all products →
           </Link>
         </div>
 
         {recentProducts && recentProducts.length > 0 ? (
-          <div className="divide-y divide-black/10">
+          <div className="divide-y divide-[#E5E5E5]">
             {recentProducts.map((p) => (
               <Link
                 key={p.id}
                 href={`/dashboard/products/${p.id}/edit`}
-                className="px-5 py-3 flex items-center justify-between hover:bg-[#bbb4c4] text-xs transition-colors"
+                className="px-4 py-3 flex items-center justify-between hover:bg-[#FAFAFA] text-xs transition-colors"
               >
                 <div>
-                  <div className="text-sm font-medium text-[#000000]">{p.name}</div>
-                  <div className="text-[#3d3745] font-mono tabular-nums mt-0.5">
+                  <div className="text-xs font-medium text-black">{p.name}</div>
+                  <div className="text-[#737373] font-mono tabular-nums mt-0.5">
                     {new Date(p.created_at).toLocaleDateString()} · {CURRENCY_SYMBOL}{" "}
                     {Number(p.price).toLocaleString()}
                   </div>
@@ -403,7 +395,7 @@ export default async function DashboardPage() {
             ))}
           </div>
         ) : (
-          <div className="p-8 text-center text-xs text-[#3d3745]">
+          <div className="p-8 text-center text-xs text-[#737373]">
             No products created yet.
           </div>
         )}

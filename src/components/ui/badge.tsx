@@ -19,12 +19,12 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variantStyles: Record<BadgeVariant, string> = {
-    default: "bg-[#1e3f20] text-[#e1dde7]",
-    secondary: "bg-[#bbb4c4] text-[#000000] border border-[#a59cb0]",
-    success: "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]",
-    warning: "bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]",
-    destructive: "bg-[#dfc5cc] text-[#7f1d1d] border border-[#b98390]",
-    outline: "border border-[#a59cb0] text-[#1f1c24] bg-transparent",
+    default: "bg-black text-white",
+    secondary: "bg-white text-[#000000] border border-[#E5E5E5]",
+    success: "bg-[#F5F5F5] text-black border border-[#E5E5E5]",
+    warning: "bg-[#F5F5F5] text-black border border-[#E5E5E5]",
+    destructive: "bg-[#F5F5F5] text-[#7f1d1d] border border-[#E5E5E5]",
+    outline: "border border-[#E5E5E5] text-black bg-transparent",
   };
 
   return (

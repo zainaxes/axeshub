@@ -556,13 +556,13 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                     {/* Online Gateway Notice: Integrated in backend, Coming Soon for customer frontend */}
                     <div className="p-4 flex items-center justify-between bg-[#fbfbfa] text-xs opacity-75">
                       <div className="flex items-center gap-3">
-                        <div className="w-4 h-4 rounded-full border-2 border-[#bbb4c4] flex items-center justify-center">
-                          <div className="w-1.5 h-1.5 rounded-full bg-[#bbb4c4]" />
+                        <div className="w-4 h-4 rounded-full border-2 border-[#FFFFFF] flex items-center justify-center">
+                          <div className="w-1.5 h-1.5 rounded-full bg-white" />
                         </div>
                         <div>
                           <div className="font-medium text-[#202223] flex items-center gap-2">
                             <span>Credit / Debit Card Online Payment</span>
-                            <span className="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-[#d6d1dc]/60 text-[#1e3f20] rounded-full border border-[#bbb4c4]/40">
+                            <span className="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-white/60 text-black rounded-full border border-[#FFFFFF]/40">
                               Coming Soon
                             </span>
                           </div>
@@ -588,7 +588,7 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                       <label
                         key={method.id}
                         className={`p-4 flex items-start gap-3 cursor-pointer transition text-xs ${
-                          selectedPaymentMethod === method.type ? 'bg-[#1e3f20]/5' : 'hover:bg-[#f6f6f7]/80'
+                          selectedPaymentMethod === method.type ? 'bg-black text-white/5' : 'hover:bg-[#f6f6f7]/80'
                         }`}
                       >
                         <input
@@ -596,13 +596,13 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                           name="payment_method"
                           checked={selectedPaymentMethod === method.type}
                           onChange={() => setSelectedPaymentMethod(method.type)}
-                          className="mt-0.5 accent-[#1e3f20]"
+                          className="mt-0.5 accent-black"
                         />
                         <div className="space-y-1 flex-1">
                           <div className="font-semibold text-[#202223] flex items-center justify-between">
                             <span>{method.name}</span>
                             {method.type === 'bank_deposit' && (
-                              <span className="text-[11px] font-medium text-[#1e3f20] bg-[#c1d3c1]/40 px-2 py-0.5 rounded">
+                              <span className="text-[11px] font-medium text-black bg-[#F5F5F5]/40 px-2 py-0.5 rounded">
                                 Direct Bank Transfer
                               </span>
                             )}
@@ -621,10 +621,10 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                       activeManualMethod.bank_name ||
                       activeManualMethod.iban ||
                       activeManualMethod.account_number) && (
-                      <div className="mt-4 p-4 rounded-xl border border-[#c1d3c1] bg-[#f8faf8] space-y-4">
-                        <div className="flex items-center gap-2 pb-2 border-b border-[#c1d3c1]/60">
-                          <Building2 className="w-4 h-4 text-[#1e3f20]" />
-                          <h3 className="text-xs font-bold text-[#1e3f20] uppercase tracking-wider">
+                      <div className="mt-4 p-4 rounded-xl border border-[#F5F5F5] bg-[#f8faf8] space-y-4">
+                        <div className="flex items-center gap-2 pb-2 border-b border-[#F5F5F5]/60">
+                          <Building2 className="w-4 h-4 text-black" />
+                          <h3 className="text-xs font-bold text-black uppercase tracking-wider">
                             Store Bank Account Details
                           </h3>
                         </div>
@@ -659,7 +659,7 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleCopyText(activeManualMethod.account_number!, 'acc')}
-                                className="p-1.5 text-xs text-[#1e3f20] hover:bg-[#c1d3c1]/30 rounded transition flex items-center gap-1 font-semibold"
+                                className="p-1.5 text-xs text-black hover:bg-[#F5F5F5]/30 rounded transition flex items-center gap-1 font-semibold"
                               >
                                 {copiedField === 'acc' ? (
                                   <>
@@ -687,7 +687,7 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleCopyText(activeManualMethod.iban!, 'iban')}
-                                className="p-1.5 text-xs text-[#1e3f20] hover:bg-[#c1d3c1]/30 rounded transition flex items-center gap-1 font-semibold"
+                                className="p-1.5 text-xs text-black hover:bg-[#F5F5F5]/30 rounded transition flex items-center gap-1 font-semibold"
                               >
                                 {copiedField === 'iban' ? (
                                   <>
@@ -708,14 +708,14 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                             <div className="p-3 bg-white rounded-lg border border-[#e1e3e5] flex items-center justify-between sm:col-span-2">
                               <div>
                                 <div className="text-[10px] text-[#6d7175] uppercase font-semibold">Raast ID / Instant Mobile Pay</div>
-                                <div className="text-[#1e3f20] font-mono font-bold text-xs mt-0.5">
+                                <div className="text-black font-mono font-bold text-xs mt-0.5">
                                   {activeManualMethod.raast_id}
                                 </div>
                               </div>
                               <button
                                 type="button"
                                 onClick={() => handleCopyText(activeManualMethod.raast_id!, 'raast')}
-                                className="p-1.5 text-xs text-[#1e3f20] hover:bg-[#c1d3c1]/30 rounded transition flex items-center gap-1 font-semibold"
+                                className="p-1.5 text-xs text-black hover:bg-[#F5F5F5]/30 rounded transition flex items-center gap-1 font-semibold"
                               >
                                 {copiedField === 'raast' ? (
                                   <>
@@ -734,9 +734,9 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                         </div>
 
                         {/* Interactive Payment Receipt / Slip Uploader */}
-                        <div className="pt-2 border-t border-[#c1d3c1]/60">
+                        <div className="pt-2 border-t border-[#F5F5F5]/60">
                           <div className="flex items-center justify-between mb-2">
-                            <span className="text-xs font-semibold text-[#1e3f20] flex items-center gap-1.5">
+                            <span className="text-xs font-semibold text-black flex items-center gap-1.5">
                               <Upload className="w-3.5 h-3.5" />
                               Attach Payment Slip / Screenshot (Recommended)
                             </span>
@@ -744,7 +744,7 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                           </div>
 
                           {!receiptUrl ? (
-                            <div className="relative border-2 border-dashed border-[#c1d3c1] hover:border-[#1e3f20] rounded-xl p-4 text-center bg-white transition cursor-pointer">
+                            <div className="relative border-2 border-dashed border-[#F5F5F5] hover:border-[#000000] rounded-xl p-4 text-center bg-white transition cursor-pointer">
                               <input
                                 type="file"
                                 accept="image/png,image/jpeg,image/webp,application/pdf"
@@ -754,13 +754,13 @@ export const CheckoutFunnel: React.FC<CheckoutFunnelProps> = ({
                               />
                               <div className="flex flex-col items-center justify-center space-y-1">
                                 {uploadingReceipt ? (
-                                  <div className="flex items-center gap-2 text-xs text-[#1e3f20] font-medium py-2">
-                                    <div className="w-4 h-4 border-2 border-[#1e3f20] border-t-transparent rounded-full animate-spin" />
+                                  <div className="flex items-center gap-2 text-xs text-black font-medium py-2">
+                                    <div className="w-4 h-4 border-2 border-[#000000] border-t-transparent rounded-full animate-spin" />
                                     <span>Uploading receipt to secure store vault...</span>
                                   </div>
                                 ) : (
                                   <>
-                                    <div className="w-8 h-8 rounded-full bg-[#1e3f20]/10 text-[#1e3f20] flex items-center justify-center mb-1">
+                                    <div className="w-8 h-8 rounded-full bg-black text-white/10 text-black flex items-center justify-center mb-1">
                                       <ImageIcon className="w-4 h-4" />
                                     </div>
                                     <p className="text-xs font-semibold text-[#202223]">

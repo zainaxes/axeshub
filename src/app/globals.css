@@ -30,37 +30,61 @@
 }
 
 :root {
-  /* Unified Axes Hub Palette (#c8c2cf primary + shade scale + #000000 text) */
-  --brand-primary: #c8c2cf;
-  --background: #c8c2cf;
+  /* Strict Black & White Polaris SaaS Palette */
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #FAFAFA;
+  --bg-surface-hover: #F5F5F5;
+  --bg-surface-active: #EEEEEE;
+  --border-default: #E5E5E5;
+  --border-subdued: #F0F0F0;
+  --border-hover: #D4D4D4;
+  --border-focus: #000000;
+  --text-primary: #000000;
+  --text-secondary: #737373;
+  --text-disabled: #A3A3A3;
+  --action-primary: #000000;
+  --action-primary-hover: #171717;
+  --action-primary-text: #FFFFFF;
+  --action-secondary: #FFFFFF;
+  --action-secondary-border: #E5E5E5;
+  --action-secondary-hover: #F5F5F5;
+  --action-secondary-text: #000000;
+  --sidebar-bg: #FFFFFF;
+  --sidebar-border: #E5E5E5;
+  --header-bg: #000000;
+  --header-border: #1F1F1F;
+
+  --brand-primary: #000000;
+  --background: #FFFFFF;
   --foreground: #000000;
-  --surface: #d6d1dc;
-  --surface-raised: #e1dde7;
-  --surface-subdued: #bbb4c4;
-  --surface-deep: #ada4b8;
-  --muted: #bbb4c4;
-  --muted-foreground: #3d3745;
-  --text-secondary: #1f1c24;
-  --border: rgba(0, 0, 0, 0.14);
-  --border-strong: #1e3f20;
-  --input: rgba(0, 0, 0, 0.2);
-  --primary: #1e3f20;
-  --primary-foreground: #e1dde7;
-  --secondary: #bbb4c4;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-subdued: #FAFAFA;
+  --surface-deep: #F5F5F5;
+  --muted: #FAFAFA;
+  --muted-foreground: #737373;
+  --text-secondary: #737373;
+  --border: #E5E5E5;
+  --border-strong: #000000;
+  --input: #E5E5E5;
+  --primary: #000000;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FFFFFF;
   --secondary-foreground: #000000;
-  --destructive: #7f1d1d;
-  --destructive-foreground: #e1dde7;
-  --accent: #87a987;
-  --accent-foreground: #000000;
-  --card: #d6d1dc;
+  --destructive: #000000;
+  --destructive-foreground: #FFFFFF;
+  --accent: #000000;
+  --accent-foreground: #FFFFFF;
+  --card: #FFFFFF;
   --card-foreground: #000000;
-  --popover: #e1dde7;
+  --popover: #FFFFFF;
   --popover-foreground: #000000;
-  --ring: #1e3f20;
-  --success: #1e3f20;
-  --success-foreground: #e1dde7;
-  --warning: #1e3f20;
-  --warning-foreground: #000000;
+  --ring: #000000;
+  --success: #000000;
+  --success-foreground: #FFFFFF;
+  --warning: #000000;
+  --warning-foreground: #FFFFFF;
 
   /* Unified Motion */
   --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);

@@ -70,13 +70,13 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Quantity breaks &amp; volume discounts</h1>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Incentivize multi-item purchases (e.g. Buy 2 save 10%, Buy 3 save 20%) applied automatically to customer carts.
           </p>
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors"
+          className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-black text-white px-4 text-xs font-medium text-white hover:bg-neutral-800 transition-colors"
         >
           <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>Add volume tier</span>
@@ -84,14 +84,14 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
       </div>
 
       {/* Table */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
         {breaks.length === 0 ? (
           <div className="p-10 text-center">
-            <div className="w-11 h-11 mx-auto rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center text-[#1f1c24] mb-3">
+            <div className="w-11 h-11 mx-auto rounded-lg bg-white border border-[#E5E5E5] flex items-center justify-center text-black mb-3">
               <Layers className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <h2 className="text-sm font-semibold text-[#000000]">No quantity breaks configured</h2>
-            <p className="text-xs text-[#1f1c24] mt-1.5 max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs text-black mt-1.5 max-w-sm mx-auto leading-relaxed">
               Configure volume breaks to apply automatic discounts when customers purchase multiple quantities.
             </p>
           </div>
@@ -99,7 +99,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#a59cb0] bg-[#c8c2cf] text-[#1f1c24] font-medium">
+                <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-black font-medium">
                   <th className="py-3 px-4">Min quantity</th>
                   <th className="py-3 px-4">Discount</th>
                   <th className="py-3 px-4">Badge / Promo tag</th>
@@ -108,9 +108,9 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#a59cb0]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 {breaks.map((qb) => (
-                  <tr key={qb.id} className="hover:bg-[#c8c2cf]/70 transition-colors">
+                  <tr key={qb.id} className="hover:bg-[#FAFAFA]/70 transition-colors">
                     <td className="py-3.5 px-4 font-medium text-[#000000] tabular-nums">
                       Buy {qb.min_quantity}+ items
                     </td>
@@ -119,14 +119,14 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                     </td>
                     <td className="py-3.5 px-4">
                       {qb.badge_label ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#bbb4c4] text-[#000000] border border-[#a59cb0]">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-[#000000] border border-[#E5E5E5]">
                           {qb.badge_label}
                         </span>
                       ) : (
-                        <span className="text-[#3d3745]">None</span>
+                        <span className="text-[#737373]">None</span>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 text-[#1f1c24]">
+                    <td className="py-3.5 px-4 text-black">
                       {qb.product?.name || "All catalog products (Global)"}
                     </td>
                     <td className="py-3.5 px-4">
@@ -134,13 +134,13 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                         onClick={() => handleToggle(qb)}
                         className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium border transition-colors ${
                           qb.is_active
-                            ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
-                            : "bg-[#bbb4c4] text-[#1f1c24] border-[#a59cb0]"
+                            ? "bg-[#F5F5F5] text-black border-[#E5E5E5]"
+                            : "bg-white text-black border-[#E5E5E5]"
                         }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
-                            qb.is_active ? "bg-[#1e3f20]" : "bg-[#3d3745]"
+                            qb.is_active ? "bg-black text-white" : "bg-[#737373]"
                           }`}
                         />
                         {qb.is_active ? "Active" : "Paused"}
@@ -149,7 +149,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => handleDelete(qb.id)}
-                        className="text-[#3d3745] hover:text-[#7f1d1d] hover:bg-[#dfc5cc] transition-colors p-1.5 rounded-md"
+                        className="text-[#737373] hover:text-[#7f1d1d] hover:bg-[#F5F5F5] transition-colors p-1.5 rounded-md"
                         title="Delete volume tier"
                         aria-label="Delete volume tier"
                       >
@@ -171,16 +171,16 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
           onClick={() => setShowModal(false)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-6 shadow-xl space-y-4"
+            className="w-full max-w-md rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#a59cb0] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <h3 className="text-sm font-semibold text-[#000000]">Create volume tier</h3>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
                 aria-label="Close modal"
-                className="text-[#1f1c24] hover:text-[#000000] p-1 rounded-md hover:bg-[#bbb4c4] transition-colors"
+                className="text-black hover:text-[#000000] p-1 rounded-md hover:bg-white transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -188,7 +188,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               {error && (
-                <div className="rounded-lg bg-[#dfc5cc] border border-[#b98390] p-2.5 text-[#7f1d1d]">
+                <div className="rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] p-2.5 text-[#7f1d1d]">
                   {error}
                 </div>
               )}
@@ -198,7 +198,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                 <select
                   value={productId}
                   onChange={(e) => setProductId(e.target.value)}
-                  className="w-full h-9 rounded-lg border border-[#968da3] px-3 text-xs text-[#000000] focus:border-[#000000] outline-none bg-[#d6d1dc]"
+                  className="w-full h-9 rounded-lg border border-[#E5E5E5] px-3 text-xs text-[#000000] focus:border-black outline-none bg-white"
                 >
                   <option value="">All catalog products (Global)</option>
                   {products.map((p) => (
@@ -218,7 +218,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                     required
                     value={minQuantity}
                     onChange={(e) => setMinQuantity(Number(e.target.value))}
-                    className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] focus:border-[#000000] outline-none font-mono tabular-nums"
+                    className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-black outline-none font-mono tabular-nums"
                   />
                 </div>
 
@@ -231,7 +231,7 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                     required
                     value={discountPercentage}
                     onChange={(e) => setDiscountPercentage(Number(e.target.value))}
-                    className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] focus:border-[#000000] outline-none font-mono tabular-nums"
+                    className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-black outline-none font-mono tabular-nums"
                   />
                 </div>
               </div>
@@ -243,22 +243,22 @@ export function BundleManager({ breaks, products }: BundleManagerProps) {
                   placeholder="e.g. Most popular or Best value"
                   value={badgeLabel}
                   onChange={(e) => setBadgeLabel(e.target.value)}
-                  className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] outline-none"
+                  className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] placeholder:text-[#A3A3A3] focus:border-black outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#a59cb0] pt-3">
+              <div className="flex items-center justify-end gap-2 border-t border-[#E5E5E5] pt-3">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                  className="h-8 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="h-8 rounded-lg bg-[#1e3f20] px-4 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] disabled:opacity-50 transition-colors"
+                  className="h-8 rounded-lg bg-black text-white px-4 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors"
                 >
                   {loading ? "Saving..." : "Save tier"}
                 </button>

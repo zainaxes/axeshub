@@ -141,7 +141,7 @@ export function AddressesClient({
   return (
     <div className="space-y-6">
       {/* Top Header Bar */}
-      <div className="bg-[#d6d1dc] rounded-xl border border-neutral-200 p-6 shadow-xs flex items-center justify-between">
+      <div className="bg-[#FFFFFF] rounded-xl border border-neutral-200 p-6 shadow-xs flex items-center justify-between">
         <div>
           <h2
             className="text-lg font-bold text-neutral-900"
@@ -170,7 +170,7 @@ export function AddressesClient({
           {addresses.map((addr) => (
             <div
               key={addr.id}
-              className={`bg-[#d6d1dc] rounded-xl border p-6 shadow-xs relative flex flex-col justify-between ${
+              className={`bg-[#FFFFFF] rounded-xl border p-6 shadow-xs relative flex flex-col justify-between ${
                 addr.is_default
                   ? "border-neutral-900 ring-1 ring-neutral-900"
                   : "border-neutral-200"
@@ -230,7 +230,7 @@ export function AddressesClient({
           ))}
         </div>
       ) : (
-        <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-12 text-center">
+        <div className="bg-[#FFFFFF] rounded-xl border border-[#a59cb0] p-12 text-center">
           <MapPin className="w-8 h-8 text-[#3d3745] mx-auto mb-3" strokeWidth={1.5} />
           <h3 className="text-sm font-semibold text-[#000000]">No addresses saved yet</h3>
           <p className="text-xs text-[#1f1c24] mt-1 max-w-sm mx-auto leading-relaxed">
@@ -249,7 +249,7 @@ export function AddressesClient({
       {/* Add / Edit Address Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 bg-[#000000]/60 flex items-center justify-center p-4">
-          <div className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl max-w-md w-full p-6">
+          <div className="bg-[#FFFFFF] border border-[#a59cb0] rounded-xl max-w-md w-full p-6">
             <div className="flex items-center justify-between pb-4 border-b border-[#a59cb0] mb-4">
               <h3 className="text-base font-semibold text-[#000000]">
                 {editingId ? "Edit address" : "Add delivery address"}
@@ -273,7 +273,7 @@ export function AddressesClient({
                     required
                     value={formData.first_name}
                     onChange={(e) => setFormData({ ...formData, first_name: e.target.value })}
-                    className="w-full px-3 py-2 text-[13px] bg-[#bbb4c4] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-[13px] bg-[#F5F5F5] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
                   />
                 </div>
                 <div>
@@ -285,7 +285,7 @@ export function AddressesClient({
                     required
                     value={formData.last_name}
                     onChange={(e) => setFormData({ ...formData, last_name: e.target.value })}
-                    className="w-full px-3 py-2 text-[13px] bg-[#bbb4c4] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-[13px] bg-[#F5F5F5] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
                   />
                 </div>
               </div>
@@ -300,7 +300,7 @@ export function AddressesClient({
                   placeholder="House, street, and area"
                   value={formData.address1}
                   onChange={(e) => setFormData({ ...formData, address1: e.target.value })}
-                    className="w-full px-3 py-2 text-[13px] bg-[#bbb4c4] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-[13px] bg-[#F5F5F5] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
@@ -312,7 +312,7 @@ export function AddressesClient({
                   type="text"
                   value={formData.address2}
                   onChange={(e) => setFormData({ ...formData, address2: e.target.value })}
-                    className="w-full px-3 py-2 text-[13px] bg-[#bbb4c4] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-[13px] bg-[#F5F5F5] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
                 />
               </div>
 
@@ -326,7 +326,7 @@ export function AddressesClient({
                     required
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full px-3 py-2 text-[13px] bg-[#bbb4c4] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-[13px] bg-[#F5F5F5] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
                   />
                 </div>
                 <div>
@@ -337,7 +337,7 @@ export function AddressesClient({
                     type="text"
                     value={formData.province}
                     onChange={(e) => setFormData({ ...formData, province: e.target.value })}
-                    className="w-full px-3 py-2 text-[13px] bg-[#bbb4c4] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-[13px] bg-[#F5F5F5] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
                   />
                 </div>
               </div>
@@ -351,7 +351,7 @@ export function AddressesClient({
                     type="text"
                     value={formData.postal_code}
                     onChange={(e) => setFormData({ ...formData, postal_code: e.target.value })}
-                    className="w-full px-3 py-2 text-[13px] bg-[#bbb4c4] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-[13px] bg-[#F5F5F5] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
                   />
                 </div>
                 <div>
@@ -362,7 +362,7 @@ export function AddressesClient({
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 text-[13px] bg-[#bbb4c4] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
+                    className="w-full px-3 py-2 text-[13px] bg-[#F5F5F5] text-[#000000] border border-[#968da3] rounded-lg focus:outline-none focus:border-[#000000]"
                   />
                 </div>
               </div>
@@ -384,7 +384,7 @@ export function AddressesClient({
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 py-2 text-[13px] font-medium text-[#000000] bg-[#bbb4c4] hover:bg-[#bbb4c4] border border-[#968da3] rounded-lg cursor-pointer"
+                  className="flex-1 py-2 text-[13px] font-medium text-[#000000] bg-[#F5F5F5] hover:bg-[#F5F5F5] border border-[#968da3] rounded-lg cursor-pointer"
                 >
                   Cancel
                 </button>

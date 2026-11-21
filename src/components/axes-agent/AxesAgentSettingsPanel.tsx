@@ -239,7 +239,7 @@ export function AxesAgentSettingsPanel({
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center py-10 text-xs text-[#3d3745] gap-2">
+      <div className="flex items-center justify-center py-10 text-xs text-[#737373] gap-2">
         <Loader2 className="w-4 h-4 animate-spin" />
         <span>Loading...</span>
       </div>
@@ -249,14 +249,14 @@ export function AxesAgentSettingsPanel({
   return (
     <form onSubmit={handleSave} className={compact ? "space-y-4" : "space-y-5 max-w-3xl"}>
       {/* Provider & Key */}
-      <section className="rounded-xl border border-black/12 bg-[#d6d1dc] p-5 space-y-4">
+      <section className="rounded-xl border border-black/12 bg-white p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-[#000000]">Provider &amp; Model</h3>
           <span
             className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${
               settings.hasKeyConfigured
-                ? "bg-[#c1d3c1] text-[#1e3f20] border-[#87a987]"
-                : "bg-[#bbb4c4] text-[#1f1c24] border-black/10"
+                ? "bg-[#F5F5F5] text-black border-[#E5E5E5]"
+                : "bg-white text-black border-black/10"
             }`}
           >
             {settings.hasKeyConfigured ? "BYOK Active" : "Local Fallback"}
@@ -277,7 +277,7 @@ export function AxesAgentSettingsPanel({
                 }));
                 setDiscoveredModels([]);
               }}
-              className="w-full h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs text-[#000000] focus:outline-none focus:border-[#000000]"
+              className="w-full h-9 rounded-lg border border-black/15 bg-white px-3 text-xs text-[#000000] focus:outline-none focus:border-black"
             >
               {Object.entries(PROVIDER_LABELS).map(([id, label]) => (
                 <option key={id} value={id}>
@@ -295,7 +295,7 @@ export function AxesAgentSettingsPanel({
                   type="button"
                   onClick={handleRefreshSavedModels}
                   disabled={isRefreshing}
-                  className="text-[11px] text-[#1e3f20] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] text-black hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <RefreshCw className={`w-3 h-3 ${isRefreshing ? "animate-spin" : ""}`} />
                   <span>Load models</span>
@@ -307,7 +307,7 @@ export function AxesAgentSettingsPanel({
               <select
                 value={settings.modelId}
                 onChange={(e) => setSettings((prev) => ({ ...prev, modelId: e.target.value }))}
-              className="w-full h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs text-[#000000] focus:outline-none focus:border-[#000000]"
+              className="w-full h-9 rounded-lg border border-black/15 bg-white px-3 text-xs text-[#000000] focus:outline-none focus:border-black"
               >
                 <option value="">Select model...</option>
                 {discoveredModels.map((m) => (
@@ -322,7 +322,7 @@ export function AxesAgentSettingsPanel({
                 value={settings.modelId}
                 onChange={(e) => setSettings((prev) => ({ ...prev, modelId: e.target.value }))}
                 placeholder="Enter or load model ID"
-                className="w-full h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs text-[#000000] font-mono focus:outline-none focus:border-[#000000]"
+                className="w-full h-9 rounded-lg border border-black/15 bg-white px-3 text-xs text-[#000000] font-mono focus:outline-none focus:border-black"
               />
             )}
           </div>
@@ -338,7 +338,7 @@ export function AxesAgentSettingsPanel({
                 setSettings((prev) => ({ ...prev, customBaseUrl: e.target.value }))
               }
               placeholder="https://api.example.com/v1"
-                className="w-full h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs text-[#000000] font-mono focus:outline-none focus:border-[#000000]"
+                className="w-full h-9 rounded-lg border border-black/15 bg-white px-3 text-xs text-[#000000] font-mono focus:outline-none focus:border-black"
             />
           </div>
         )}
@@ -364,13 +364,13 @@ export function AxesAgentSettingsPanel({
               value={apiKeyInput}
               onChange={(e) => setApiKeyInput(e.target.value)}
               placeholder="Paste API key"
-              className="flex-1 h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs text-[#000000] font-mono focus:outline-none focus:border-[#000000]"
+              className="flex-1 h-9 rounded-lg border border-black/15 bg-white px-3 text-xs text-[#000000] font-mono focus:outline-none focus:border-black"
             />
             <button
               type="button"
               onClick={handleTestAndLoadModels}
               disabled={!apiKeyInput.trim() || isTesting}
-              className="h-9 px-3 rounded-lg border border-black/15 bg-[#bbb4c4] hover:bg-[#c8c2cf]/40 text-xs font-medium text-[#000000] disabled:opacity-50 inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-9 px-3 rounded-lg border border-black/15 bg-white hover:bg-[#FAFAFA]/40 text-xs font-medium text-[#000000] disabled:opacity-50 inline-flex items-center gap-1.5 cursor-pointer"
             >
               {isTesting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               <span>Verify &amp; Load Models</span>
@@ -379,7 +379,7 @@ export function AxesAgentSettingsPanel({
           {testResult && (
             <p
               className={`text-xs mt-1.5 flex items-center gap-1.5 ${
-                testResult.success ? "text-[#1e3f20]" : "text-[#7f1d1d]"
+                testResult.success ? "text-black" : "text-[#7f1d1d]"
               }`}
             >
               {testResult.success ? (
@@ -394,7 +394,7 @@ export function AxesAgentSettingsPanel({
       </section>
 
       {/* Mode & Reasoning */}
-      <section className="rounded-xl border border-black/12 bg-[#d6d1dc] p-5 space-y-4">
+      <section className="rounded-xl border border-black/12 bg-white p-5 space-y-4">
         <h3 className="text-sm font-semibold text-[#000000]">Execution</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -405,7 +405,7 @@ export function AxesAgentSettingsPanel({
               onChange={(e) =>
                 setSettings((prev) => ({ ...prev, defaultMode: e.target.value as AxesAgentMode }))
               }
-              className="w-full h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs text-[#000000]"
+              className="w-full h-9 rounded-lg border border-black/15 bg-white px-3 text-xs text-[#000000]"
             >
               <option value="turbo">Turbo</option>
               <option value="auto">Auto</option>
@@ -426,7 +426,7 @@ export function AxesAgentSettingsPanel({
                   reasoningLevel: e.target.value as AxesReasoningLevel,
                 }))
               }
-              className="w-full h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs text-[#000000]"
+              className="w-full h-9 rounded-lg border border-black/15 bg-white px-3 text-xs text-[#000000]"
             >
               <option value="low">Low</option>
               <option value="medium">Medium</option>
@@ -451,7 +451,7 @@ export function AxesAgentSettingsPanel({
       </section>
 
       {/* Notifications & Voice */}
-      <section className="rounded-xl border border-black/12 bg-[#d6d1dc] p-5 space-y-4">
+      <section className="rounded-xl border border-black/12 bg-white p-5 space-y-4">
         <h3 className="text-sm font-semibold text-[#000000]">Notifications &amp; Voice</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -467,7 +467,7 @@ export function AxesAgentSettingsPanel({
                   notificationDisplay: e.target.value as AxesNotificationDisplay,
                 }))
               }
-              className="w-full h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs text-[#000000]"
+              className="w-full h-9 rounded-lg border border-black/15 bg-white px-3 text-xs text-[#000000]"
             >
               <option value="popup_and_badge">Popup + Number badge</option>
               <option value="badge_only">Number badge only</option>
@@ -483,7 +483,7 @@ export function AxesAgentSettingsPanel({
               onChange={(e) =>
                 setSettings((prev) => ({ ...prev, liveVoiceName: e.target.value }))
               }
-              className="w-full h-9 rounded-lg border border-black/15 bg-[#d6d1dc] px-3 text-xs text-[#000000]"
+              className="w-full h-9 rounded-lg border border-black/15 bg-white px-3 text-xs text-[#000000]"
             >
               <option value="Aoede">Aoede</option>
               <option value="Puck">Puck</option>
@@ -523,14 +523,14 @@ export function AxesAgentSettingsPanel({
       </section>
 
       {/* Instructions & History */}
-      <section className="rounded-xl border border-black/12 bg-[#d6d1dc] p-5 space-y-4">
+      <section className="rounded-xl border border-black/12 bg-white p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-[#000000]">Instructions &amp; History</h3>
           {!confirmClearHistory ? (
             <button
               type="button"
               onClick={() => setConfirmClearHistory(true)}
-              className="h-8 px-3 rounded-lg border border-[#b98390] bg-[#dfc5cc] hover:bg-[#dfc5cc] text-xs font-medium text-[#7f1d1d] inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-8 px-3 rounded-lg border border-[#E5E5E5] bg-[#F5F5F5] hover:bg-[#F5F5F5] text-xs font-medium text-[#7f1d1d] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Clear History</span>
@@ -541,14 +541,14 @@ export function AxesAgentSettingsPanel({
                 type="button"
                 onClick={handleClearHistory}
                 disabled={isClearingHistory}
-                className="h-8 px-3 rounded-lg bg-[#7f1d1d] text-xs font-medium text-[#e1dde7] cursor-pointer"
+                className="h-8 px-3 rounded-lg bg-[#7f1d1d] text-xs font-medium text-white cursor-pointer"
               >
                 Confirm Delete
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmClearHistory(false)}
-                className="h-8 px-2.5 rounded-lg border border-black/15 text-xs text-[#1f1c24] cursor-pointer"
+                className="h-8 px-2.5 rounded-lg border border-black/15 text-xs text-black cursor-pointer"
               >
                 Cancel
               </button>
@@ -566,7 +566,7 @@ export function AxesAgentSettingsPanel({
             }))
           }
           placeholder="Custom instructions"
-          className="w-full rounded-lg border border-black/15 bg-[#d6d1dc] p-3 text-xs text-[#000000] focus:outline-none focus:border-[#000000]"
+          className="w-full rounded-lg border border-black/15 bg-white p-3 text-xs text-[#000000] focus:outline-none focus:border-black"
         />
       </section>
 
@@ -574,8 +574,8 @@ export function AxesAgentSettingsPanel({
         <div
           className={`rounded-lg border px-4 py-2 text-xs font-medium flex items-center gap-2 ${
             feedback.type === "success"
-              ? "bg-[#c1d3c1] border-[#87a987] text-[#1e3f20]"
-              : "bg-[#dfc5cc] border-[#b98390] text-[#7f1d1d]"
+              ? "bg-[#F5F5F5] border-[#E5E5E5] text-black"
+              : "bg-[#F5F5F5] border-[#E5E5E5] text-[#7f1d1d]"
           }`}
         >
           {feedback.type === "success" ? (
@@ -591,7 +591,7 @@ export function AxesAgentSettingsPanel({
         <button
           type="submit"
           disabled={isSaving}
-          className="h-9 px-5 rounded-lg bg-[#1e3f20] hover:bg-[#142c16] text-xs font-semibold text-[#e1dde7] inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+          className="h-9 px-5 rounded-lg bg-black text-white hover:bg-neutral-800 text-xs font-semibold text-white inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
         >
           {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
           <span>Save Settings</span>

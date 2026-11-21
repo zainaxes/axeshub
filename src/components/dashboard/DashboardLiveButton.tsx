@@ -33,11 +33,11 @@ export function DashboardLiveButton({
         onClick={handleClick}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#d6d1dc] border border-black/15 hover:bg-[#bbb4c4] text-xs font-medium text-[#000000] transition-colors"
+        className="inline-flex items-center gap-1.5 h-8.5 px-3 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors"
       >
-        <Globe className="w-3.5 h-3.5 text-[#1e3f20] stroke-[1.5]" />
+        <Globe className="w-3.5 h-3.5 text-black stroke-[1.5]" />
         <span>{published ? "View live store" : "Publish live store"}</span>
-        <ExternalLink className="w-3.5 h-3.5 text-[#3d3745] stroke-[1.5]" />
+        <ExternalLink className="w-3 h-3 text-[#737373] stroke-[1.5]" />
       </a>
 
       <PublishStoreModal

@@ -55,3 +55,4 @@ supabase/.temp/
 android/app/debug-release.keystore
 .qodo/
 .kilo/
+.test-dist/

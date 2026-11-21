@@ -98,15 +98,13 @@ export default async function OrdersPage(props: {
           `order_number.eq.${cleanNum},customer_name.ilike.%${q}%,customer_phone.ilike.%${q}%`
         );
       } else {
-        query = query.or(`customer_name.ilike.%${q}%,customer_phone.ilike.%${q}%,city.ilike.%${q}%`);
+        query = query.or(`customer_name.ilike.%${q}%,customer_phone.ilike.%${q}%`);
       }
     }
   }
 
-  query = query.range(from, to);
-
-  const { data: orders, count: filteredCount } = await query;
-  const orderList: (Order & { order_items: any[] })[] = (orders as any) || [];
+  const { data: rawOrders, count: filteredCount } = await query.range(from, to);
+  const orderList = (rawOrders ?? []) as unknown as Order[];
 
   function formatDate(iso: string) {
     const d = new Date(iso);
@@ -119,73 +117,79 @@ export default async function OrdersPage(props: {
   }
 
   return (
-    <div className="space-y-6 text-[#000000]">
+    <div className="space-y-6 text-black">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#a59cb0]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-[#E5E5E5]">
         <div>
-          <h1 className="text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[#000000]">
+          <h1 className="text-xl font-bold tracking-tight text-black">
             Orders
           </h1>
-          <p className="text-xs text-[#3d3745] mt-1">
+          <p className="text-xs text-[#737373] mt-0.5">
             Manage fulfillment, courier dispatch, and payment collection
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/orders/abandoned"
-            className="inline-flex items-center gap-2 h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3.5 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors tabular-nums"
+            className="inline-flex items-center gap-2 h-8.5 border border-[#E5E5E5] bg-white px-3.5 text-xs font-medium text-black hover:bg-[#F5F5F5] transition-colors tabular-nums"
           >
-            <Users className="w-3.5 h-3.5 text-[#1f1c24] stroke-[1.5]" />
+            <Users className="w-3.5 h-3.5 text-black stroke-[1.75]" />
             <span>Abandoned checkouts ({abandonedCount ?? 0})</span>
           </Link>
         </div>
       </div>
 
-      {/* Summary KPI Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-4 flex items-center justify-between">
+      {/* Summary KPI Row: Flat Continuous Ledger (NO CARDS, NO BENTO GRIDS) */}
+      <div className="border border-[#E5E5E5] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E5E5] bg-white">
+        <div className="p-4 flex items-center justify-between">
           <div>
-            <div className="text-xs text-[#3d3745]">Needs packing</div>
-            <div className="text-2xl font-medium font-mono tabular-nums text-[#000000] mt-1">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
+              Needs packing
+            </div>
+            <div className="text-2xl font-bold font-mono tabular-nums text-black mt-1">
               {unfulfilledCount ?? 0}
             </div>
-            <div className="text-xs text-[#1f1c24] mt-0.5">Ready for dispatch</div>
+            <div className="text-xs text-[#737373] mt-0.5">Ready for dispatch</div>
           </div>
-          <div className="h-9 w-9 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center text-[#1f1c24]">
-            <Package className="w-4 h-4 stroke-[1.5]" />
+          <div className="h-8 w-8 bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center text-black">
+            <Package className="w-4 h-4 stroke-[1.75]" />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-4 flex items-center justify-between">
+        <div className="p-4 flex items-center justify-between">
           <div>
-            <div className="text-xs text-[#3d3745]">In transit</div>
-            <div className="text-2xl font-medium font-mono tabular-nums text-[#000000] mt-1">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
+              In transit
+            </div>
+            <div className="text-2xl font-bold font-mono tabular-nums text-black mt-1">
               {shippedCount ?? 0}
             </div>
-            <div className="text-xs text-[#1f1c24] mt-0.5">Dispatched with courier</div>
+            <div className="text-xs text-[#737373] mt-0.5">Dispatched with courier</div>
           </div>
-          <div className="h-9 w-9 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center text-[#1f1c24]">
-            <Truck className="w-4 h-4 stroke-[1.5]" />
+          <div className="h-8 w-8 bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center text-black">
+            <Truck className="w-4 h-4 stroke-[1.75]" />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-4 flex items-center justify-between">
+        <div className="p-4 flex items-center justify-between">
           <div>
-            <div className="text-xs text-[#3d3745]">Delivered</div>
-            <div className="text-2xl font-medium font-mono tabular-nums text-[#1e3f20] mt-1">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
+              Delivered
+            </div>
+            <div className="text-2xl font-bold font-mono tabular-nums text-black mt-1">
               {deliveredCount ?? 0}
             </div>
-            <div className="text-xs text-[#1f1c24] mt-0.5">Completed deliveries</div>
+            <div className="text-xs text-[#737373] mt-0.5">Completed deliveries</div>
           </div>
-          <div className="h-9 w-9 rounded-lg bg-[#c1d3c1] border border-[#87a987] flex items-center justify-center text-[#1e3f20]">
-            <CheckCircle2 className="w-4 h-4 stroke-[1.5]" />
+          <div className="h-8 w-8 bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center text-black">
+            <CheckCircle2 className="w-4 h-4 stroke-[1.75]" />
           </div>
         </div>
       </div>
 
-      {/* Filter Tabs & Search */}
+      {/* Filter Tabs & Search: Strict Monochrome */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 overflow-x-auto pb-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
           {[
             { label: "All", value: "all", count: totalCount },
             { label: "Needs packing", value: "unfulfilled", count: unfulfilledCount },
@@ -202,17 +206,17 @@ export default async function OrdersPage(props: {
                   ...(searchParams.q ? { q: searchParams.q } : {}),
                   ...(tab.value !== "all" ? { status: tab.value } : {}),
                 }).toString()}`}
-                className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors tabular-nums ${
+                className={`inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium whitespace-nowrap transition-colors tabular-nums ${
                   isActive
-                    ? "bg-[#1e3f20] text-[#e1dde7]"
-                    : "bg-[#bbb4c4] text-[#1f1c24] hover:bg-[#bbb4c4] hover:text-[#000000]"
+                    ? "bg-black text-white"
+                    : "border border-[#E5E5E5] bg-white text-black hover:bg-[#F5F5F5]"
                 }`}
               >
                 <span>{tab.label}</span>
                 {tab.count !== undefined && (
                   <span
                     className={`font-mono text-[11px] ${
-                      isActive ? "text-[#3d3745]" : "text-[#3d3745]"
+                      isActive ? "text-[#A3A3A3]" : "text-[#737373]"
                     }`}
                   >
                     {tab.count ?? 0}
@@ -228,10 +232,10 @@ export default async function OrdersPage(props: {
             type="text"
             name="q"
             defaultValue={searchParams.q || ""}
-            placeholder="Search"
-            className={`w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] pl-3 ${
+            placeholder="Search orders..."
+            className={`w-full h-8.5 border border-[#E5E5E5] bg-white pl-3 ${
               searchParams.q ? "pr-8" : "pr-3"
-            } text-xs text-[#000000] placeholder:text-[#3d3745] focus:border-[#000000] focus:outline-none`}
+            } text-xs text-black placeholder:text-[#A3A3A3] focus:border-black focus:outline-none`}
           />
           {searchParams.q && (
             <Link
@@ -240,10 +244,10 @@ export default async function OrdersPage(props: {
                   ? `?status=${searchParams.status}`
                   : ""
               }`}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#3d3745] hover:text-[#000000] p-0.5 rounded"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] hover:text-black p-0.5"
               title="Clear search"
             >
-              <X className="w-3.5 h-3.5 stroke-[1.5]" />
+              <X className="w-3.5 h-3.5 stroke-[1.75]" />
             </Link>
           )}
           {searchParams.status && (
@@ -252,15 +256,15 @@ export default async function OrdersPage(props: {
         </form>
       </div>
 
-      {/* Orders Table */}
-      <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
+      {/* Orders Table: Flat Continuous Ledger (NO CARDS) */}
+      <div className="border border-[#E5E5E5] bg-white overflow-hidden">
         {orderList.length === 0 ? (
           <div className="p-12 text-center space-y-2">
-            <div className="mx-auto w-10 h-10 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center text-[#3d3745]">
-              <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
+            <div className="mx-auto w-9 h-9 bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center text-black">
+              <ShoppingBag className="w-4 h-4 stroke-[1.75]" />
             </div>
-            <h2 className="text-sm font-medium text-[#000000]">No orders found</h2>
-            <p className="text-xs text-[#3d3745] max-w-sm mx-auto">
+            <h2 className="text-sm font-semibold text-black">No orders found</h2>
+            <p className="text-xs text-[#737373] max-w-sm mx-auto">
               Incoming customer orders will appear here for packing and courier dispatch.
             </p>
           </div>
@@ -268,7 +272,7 @@ export default async function OrdersPage(props: {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#a59cb0] bg-[#c8c2cf] text-[#3d3745] font-medium">
+                <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-[#737373] text-[11px] uppercase tracking-wider font-semibold">
                   <th className="py-3 px-4">Order</th>
                   <th className="py-3 px-4">Date</th>
                   <th className="py-3 px-4">Customer</th>
@@ -280,83 +284,80 @@ export default async function OrdersPage(props: {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#a59cb0]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 {orderList.map((order) => {
                   const itemCount =
-                    order.order_items?.reduce(
+                    (order as any).order_items?.reduce(
                       (sum: number, it: any) => sum + (it.quantity || 1),
                       0
                     ) || 0;
 
                   return (
-                    <tr key={order.id} className="hover:bg-[#c8c2cf] transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-medium text-[#000000] tabular-nums">
+                    <tr key={order.id} className="hover:bg-[#FAFAFA] transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-medium text-black tabular-nums">
                         <Link href={`/dashboard/orders/${order.id}`} className="hover:underline">
                           {order.order_code || `#${order.order_number}`}
                         </Link>
                       </td>
-                      <td className="py-3.5 px-4 text-[#3d3745] whitespace-nowrap font-mono tabular-nums">
+                      <td className="py-3.5 px-4 text-[#737373] whitespace-nowrap font-mono tabular-nums">
                         {formatDate(order.created_at)}
                       </td>
                       <td className="py-3.5 px-4">
-                        <div className="font-medium text-[#000000]">{order.customer_name}</div>
-                        <div className="text-[11px] font-mono text-[#3d3745] tabular-nums">
+                        <div className="font-medium text-black">{order.customer_name}</div>
+                        <div className="text-[11px] font-mono text-[#737373] tabular-nums">
                           {order.customer_phone}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-[#000000]">{order.city}</td>
-                      <td className="py-3.5 px-4 text-[#1f1c24] tabular-nums">
+                      <td className="py-3.5 px-4 text-black">{order.city}</td>
+                      <td className="py-3.5 px-4 text-black tabular-nums">
                         {itemCount} {itemCount === 1 ? "item" : "items"}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-mono font-medium text-[#000000] whitespace-nowrap tabular-nums">
+                      <td className="py-3.5 px-4 text-right font-mono font-medium text-black whitespace-nowrap tabular-nums">
                         {CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}
                         {order.discount_amount > 0 && (
-                          <span className="block text-[11px] text-[#3d3745] mt-0.5">
+                          <span className="block text-[11px] text-[#737373] mt-0.5">
                             Saved {CURRENCY_SYMBOL} {order.discount_amount}
                           </span>
                         )}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {order.fulfillment_status === "unfulfilled" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#b45309]" />
+                          <span className="inline-flex items-center gap-1.5 border border-[#E5E5E5] bg-[#F5F5F5] px-2 py-0.5 text-[11px] font-mono text-black">
+                            <span className="w-1.5 h-1.5 bg-black" />
                             Needs packing
                           </span>
                         )}
                         {order.fulfillment_status === "shipped" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#5c5952]" />
+                          <span className="inline-flex items-center gap-1.5 border border-[#E5E5E5] bg-[#F5F5F5] px-2 py-0.5 text-[11px] font-mono text-black">
+                            <span className="w-1.5 h-1.5 bg-[#737373]" />
                             In transit{order.courier_name ? ` (${order.courier_name})` : ""}
                           </span>
                         )}
                         {order.fulfillment_status === "delivered" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
+                          <span className="inline-flex items-center gap-1.5 border border-black bg-black px-2 py-0.5 text-[11px] font-mono text-white">
                             Delivered
                           </span>
                         )}
                         {order.fulfillment_status === "cancelled" && (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#dfc5cc] border border-[#b98390] px-2 py-0.5 text-[11px] font-medium text-[#7f1d1d]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#b91c1c]" />
+                          <span className="inline-flex items-center gap-1.5 border border-[#E5E5E5] bg-white px-2 py-0.5 text-[11px] font-mono text-[#737373] line-through">
                             Cancelled
                           </span>
                         )}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {order.payment_status === "paid" ? (
-                          <span className="inline-flex items-center rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
+                          <span className="inline-flex items-center border border-black bg-black text-white px-2 py-0.5 text-[11px] font-mono">
                             Paid
                           </span>
                         ) : order.payment_receipt_url ? (
                           <div className="flex flex-col items-start gap-1">
-                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 border border-amber-300 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
-                              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                            <span className="inline-flex items-center gap-1 border border-black bg-white text-black px-2 py-0.5 text-[11px] font-mono font-medium">
                               Slip Uploaded
                             </span>
-                            <span className="text-[10px] text-[#3d3745]">Awaiting verification</span>
+                            <span className="text-[10px] text-[#737373]">Awaiting verification</span>
                           </div>
                         ) : (
-                          <span className="inline-flex items-center rounded-md bg-[#d6d1dc] border border-[#bbb4c4] px-2 py-0.5 text-[11px] font-medium text-[#3d3745]">
+                          <span className="inline-flex items-center border border-[#E5E5E5] bg-[#F5F5F5] text-black px-2 py-0.5 text-[11px] font-mono">
                             {order.payment_method === "bank_deposit" ? "Bank unpaid" : "COD unpaid"}
                           </span>
                         )}
@@ -364,10 +365,10 @@ export default async function OrdersPage(props: {
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
                         <Link
                           href={`/dashboard/orders/${order.id}`}
-                          className="inline-flex items-center gap-1 h-7 rounded-md border border-[#968da3] bg-[#d6d1dc] px-2.5 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+                          className="inline-flex items-center gap-1 h-7 border border-[#E5E5E5] bg-white px-2.5 text-xs font-medium text-black hover:bg-[#F5F5F5] transition-colors"
                         >
                           <span>View</span>
-                          <ArrowRight className="w-3 h-3 text-[#3d3745] stroke-[1.5]" />
+                          <ArrowRight className="w-3 h-3 text-[#737373] stroke-[1.75]" />
                         </Link>
                       </td>
                     </tr>
@@ -380,7 +381,7 @@ export default async function OrdersPage(props: {
       </div>
 
       {filteredCount !== null && filteredCount > PAGE_SIZE && (
-        <div className="flex items-center justify-between pt-2 text-xs text-[#3d3745] tabular-nums">
+        <div className="flex items-center justify-between pt-2 text-xs text-[#737373] tabular-nums">
           <div>
             Showing {Math.min(from + 1, filteredCount)} to {Math.min(to + 1, filteredCount)} of{" "}
             {filteredCount} orders
@@ -394,10 +395,10 @@ export default async function OrdersPage(props: {
                   : {}),
                 page: String(Math.max(1, page - 1)),
               }).toString()}`}
-              className={`inline-flex items-center justify-center h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center justify-center h-8 border border-[#E5E5E5] bg-white px-3 text-xs font-medium transition-colors ${
                 page <= 1
-                  ? "pointer-events-none opacity-40 text-[#3d3745]"
-                  : "text-[#000000] hover:bg-[#bbb4c4]"
+                  ? "pointer-events-none opacity-40 text-[#737373]"
+                  : "text-black hover:bg-[#F5F5F5]"
               }`}
             >
               Previous
@@ -410,10 +411,10 @@ export default async function OrdersPage(props: {
                   : {}),
                 page: String(page + 1),
               }).toString()}`}
-              className={`inline-flex items-center justify-center h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center justify-center h-8 border border-[#E5E5E5] bg-white px-3 text-xs font-medium transition-colors ${
                 to + 1 >= filteredCount
-                  ? "pointer-events-none opacity-40 text-[#3d3745]"
-                  : "text-[#000000] hover:bg-[#bbb4c4]"
+                  ? "pointer-events-none opacity-40 text-[#737373]"
+                  : "text-black hover:bg-[#F5F5F5]"
               }`}
             >
               Next

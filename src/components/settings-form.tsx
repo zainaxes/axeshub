@@ -91,7 +91,7 @@ export function SettingsForm({ store }: SettingsFormProps) {
     <form onSubmit={handleSubmit} className="space-y-8 max-w-xl">
       {error && (
         <div
-          className="rounded-md border border-[#b98390] bg-[#dfc5cc] px-4 py-3 text-sm text-[#7f1d1d] font-medium"
+          className="rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-4 py-3 text-sm text-[#7f1d1d] font-medium"
           role="alert"
         >
           {error}
@@ -99,10 +99,10 @@ export function SettingsForm({ store }: SettingsFormProps) {
       )}
       {success && (
         <div
-          className="rounded-md border border-[#87a987] bg-[#c1d3c1] px-4 py-3 text-sm text-[#1e3f20] font-medium flex items-center gap-2"
+          className="rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-4 py-3 text-sm text-black font-medium flex items-center gap-2"
           role="status"
         >
-          <svg className="w-4 h-4 text-[#1e3f20] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+          <svg className="w-4 h-4 text-black flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
           {success}
@@ -162,15 +162,15 @@ export function SettingsForm({ store }: SettingsFormProps) {
           </div>
 
           {customDomain && (
-            <div className="rounded-md bg-[#bbb4c4] border border-[#a59cb0] p-3 text-xs space-y-1.5 font-mono">
+            <div className="rounded-md bg-white border border-[#E5E5E5] p-3 text-xs space-y-1.5 font-mono">
               <div className="font-sans font-semibold text-[#000000] flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-black text-white"></span>
                 DNS Configuration for {customDomain}:
               </div>
-              <div className="text-[#1f1c24] font-sans">
+              <div className="text-black font-sans">
                 Add the following DNS record at your domain provider (GoDaddy, Namecheap, Cloudflare):
               </div>
-              <div className="bg-[#d6d1dc] border border-[#968da3] rounded px-2.5 py-1.5 text-xs text-[#000000] select-all">
+              <div className="bg-white border border-[#E5E5E5] rounded px-2.5 py-1.5 text-xs text-[#000000] select-all">
                 <strong>Type:</strong> CNAME &nbsp;|&nbsp; <strong>Name:</strong> {customDomain.includes(".") && !customDomain.startsWith("www.") ? customDomain.split(".")[0] : "@"} &nbsp;|&nbsp; <strong>Target:</strong> {process.env.NEXT_PUBLIC_CNAME_TARGET || "axeshub.zainaxes.com"}
               </div>
               <p className="font-sans text-[11px] text-muted-foreground">
@@ -357,7 +357,7 @@ export function SettingsForm({ store }: SettingsFormProps) {
           {freeShippingEnabled && (
             <div className="text-muted-foreground">
               • Orders of Rs. {Number(freeShippingThreshold || 0).toLocaleString()}+:{" "}
-              <span className="font-semibold text-[#1e3f20]">FREE SHIPPING</span>
+              <span className="font-semibold text-black">FREE SHIPPING</span>
             </div>
           )}
           <div className="text-muted-foreground">

@@ -679,6 +679,7 @@ export async function getPublishedBuilderPage(
 ): Promise<{
   page_name: string;
   page_slug: string;
+  components_json?: unknown;
   published_document_json: AxesPageDocument | null;
   compiled_html: string | null;
   compiled_css: string | null;
@@ -689,7 +690,7 @@ export async function getPublishedBuilderPage(
   const slug = normalizeSlugKey(rawSlug);
   const { data, error } = await client
     .from("builder_pages")
-    .select("page_name, page_slug, is_published, published_document_json, compiled_html, compiled_css, html, css, published_at")
+    .select("page_name, page_slug, is_published, components_json, published_document_json, compiled_html, compiled_css, html, css, published_at")
     .eq("store_id", storeId)
     .eq("page_slug", slug)
     .maybeSingle();
@@ -701,6 +702,7 @@ export async function getPublishedBuilderPage(
     return data as {
       page_name: string;
       page_slug: string;
+      components_json?: unknown;
       published_document_json: AxesPageDocument | null;
       compiled_html: string | null;
       compiled_css: string | null;
@@ -723,6 +725,7 @@ export async function getPublishedBuilderPage(
   return {
     page_name: fallback.page_name,
     page_slug: fallback.page_slug,
+    components_json: fallback.components_json,
     published_document_json: fallback.published_document_json,
     compiled_html: fallback.compiled_html,
     compiled_css: fallback.compiled_css,

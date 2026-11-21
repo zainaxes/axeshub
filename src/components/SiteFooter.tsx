@@ -3,12 +3,12 @@ import Link from "next/link";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#a59cb0] bg-[#bbb4c4] text-[#1f1c24]">
+    <footer className="border-t border-[#E5E5E5] bg-white text-black">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#a59cb0]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#E5E5E5]">
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-2.5 text-[#000000]">
-              <span className="w-6 h-6 rounded-md overflow-hidden border border-[#a59cb0] bg-[#d6d1dc]">
+              <span className="w-6 h-6 rounded-md overflow-hidden border border-[#E5E5E5] bg-white">
                 <img
                   src="/axes-hub-logo.png"
                   alt="Axes Hub"
@@ -17,10 +17,10 @@ export function SiteFooter() {
               </span>
               <span className="text-[15px] font-medium text-[#000000]">Axes Hub</span>
             </div>
-            <p className="text-sm leading-relaxed max-w-sm text-[#1f1c24]">
+            <p className="text-sm leading-relaxed max-w-sm text-black">
               Unified commerce operating system for direct-to-consumer brands. Storefront engine, Cash-on-Delivery dispatch, and retail POS with zero platform commission.
             </p>
-            <p className="text-xs font-mono text-[#3d3745] tabular-nums">
+            <p className="text-xs font-mono text-[#737373] tabular-nums">
               Developed by Zain ul Abidin (zainaxes) in Layyah, Pakistan
             </p>
           </div>
@@ -108,7 +108,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#3d3745]">
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#737373]">
           <span>Axes Hub Commerce Engine</span>
           <span className="font-mono tabular-nums">2017–2026</span>
         </div>

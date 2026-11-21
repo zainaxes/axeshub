@@ -7,7 +7,7 @@ export function Card({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 text-[#000000] shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${className}`}
+      className={`rounded-xl border border-[#E5E5E5] bg-white p-5 text-[#000000] shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${className}`}
       {...props}
     >
       {children}
@@ -48,7 +48,7 @@ export function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={`text-[13px] text-[#1f1c24] ${className}`} {...props}>
+    <p className={`text-[13px] text-black ${className}`} {...props}>
       {children}
     </p>
   );

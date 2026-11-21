@@ -1,5 +1,7 @@
 import { slugify } from "@/lib/slugify";
 import type { ZedCommand, ZedExecutionContext, ZedToolResult } from "@/lib/zed/types";
+import { executeBatchPlan, type BatchStep } from "./batch-executor";
+import { toCompactTable } from "./serialize";
 import {
   getGrapesPageForEditor,
   listStoreBuilderPages,
@@ -1127,9 +1129,127 @@ export const builderSavePageCommand: ZedCommand = {
   },
 };
 
+export const productsBulkCreateCommand: ZedCommand = {
+  id: "products.bulk_create",
+  name: "Bulk Create Products",
+  description:
+    "Atomically create multiple products in one single database operation. Accepts JSON array: [{ name, price, stock?, categoryId?, description? }].",
+  category: "products",
+  aliases: ["bulk add products", "bulk create products", "create multiple products"],
+  requiredPermissions: ["products.edit"],
+  parameters: [
+    {
+      name: "items",
+      type: "string",
+      description: "JSON array of products to create: [{ name, price, stock?, categoryId?, description? }]",
+      required: true,
+    },
+  ],
+  riskLevel: "medium",
+  handler: async (ctx, params) => {
+    let items: Array<{
+      name: string;
+      price: number;
+      stock?: number;
+      categoryId?: string;
+      description?: string;
+    }> = [];
+
+    try {
+      items = typeof params.items === "string" ? JSON.parse(params.items) : params.items;
+      if (!Array.isArray(items) || items.length === 0) {
+        return fail("Items must be a non-empty array of products.");
+      }
+    } catch {
+      return fail("Failed to parse items JSON array.");
+    }
+
+    const nowIso = new Date().toISOString();
+    const rows = items.map((item, idx) => {
+      const baseSlug = slugify(String(item.name || `product-${idx + 1}`));
+      return {
+        store_id: ctx.storeId,
+        name: String(item.name).trim(),
+        slug: `${baseSlug}-${Date.now().toString(36).slice(-4)}-${idx}`,
+        price: Math.max(0, Number(item.price) || 0),
+        stock_quantity: Math.max(0, Number(item.stock ?? 25)),
+        category_id: item.categoryId || null,
+        description: item.description ? String(item.description).trim() : null,
+        status: "active",
+        created_at: nowIso,
+        updated_at: nowIso,
+      };
+    });
+
+    const { data: inserted, error } = await ctx.client
+      .from("products")
+      .insert(rows)
+      .select("id, name, slug, price, stock_quantity");
+
+    if (error || !inserted) {
+      return fail(error?.message || "Failed to bulk create products.");
+    }
+
+    const compactTable = toCompactTable(inserted, ["id", "name", "price", "stock_quantity"]);
+    return ok(
+      `Created ${inserted.length} products in catalog for ${ctx.storeName}.`,
+      { count: inserted.length, products: inserted, previewTable: compactTable }
+    );
+  },
+};
+
+// ----------------------------------------------------------------------------
+// 9. BATCH PLAN DSL EXECUTOR (Single-turn multi-step atomic workflow)
+// ----------------------------------------------------------------------------
+export const executeBatchPlanCommand: ZedCommand = {
+  id: "system.execute_batch_plan",
+  name: "Execute Batch Plan (Single Turn)",
+  description:
+    "Execute an entire multi-step store creation or bulk mutation workflow in 1 single turn. Accepts a plan array of steps with $ref variable chaining ($refKey.id).",
+  category: "system",
+  aliases: ["execute plan", "batch plan", "run batch"],
+  requiredPermissions: ["settings.edit"],
+  parameters: [
+    {
+      name: "plan",
+      type: "string",
+      description:
+        "JSON array of steps: [{ op: string, ref?: string, args: Record<string, any> }]. Example op: 'categories.create', 'products.bulk_create', 'builder.save_or_publish_page'.",
+      required: true,
+    },
+  ],
+  riskLevel: "medium",
+  handler: async (ctx, params) => {
+    let steps: BatchStep[] = [];
+    try {
+      steps = typeof params.plan === "string" ? JSON.parse(params.plan) : params.plan;
+      if (!Array.isArray(steps) || steps.length === 0) {
+        return fail("Plan must be a non-empty array of step objects.");
+      }
+    } catch {
+      return fail("Failed to parse plan JSON array.");
+    }
+
+    const batchRes = await executeBatchPlan(steps, ctx);
+    if (!batchRes.ok) {
+      return fail(
+        `Batch plan halted at step ${batchRes.executedCount + 1}/${batchRes.totalSteps}: ${batchRes.error}`,
+        batchRes.error
+      );
+    }
+
+    return ok(batchRes.receipt, {
+      executedCount: batchRes.executedCount,
+      logs: batchRes.logs,
+      context: batchRes.context,
+    });
+  },
+};
+
 export const EXTENDED_AXES_COMMANDS: ZedCommand[] = [
   storeOverviewSnapshotCommand,
   productCreateCommand,
+  productsBulkCreateCommand,
   productUpdateCommand,
   productDeleteCommand,
   categoryDeleteCommand,
@@ -1145,4 +1265,5 @@ export const EXTENDED_AXES_COMMANDS: ZedCommand[] = [
   builderListPagesCommand,
   builderGetPageCommand,
   builderSavePageCommand,
+  executeBatchPlanCommand,
 ];

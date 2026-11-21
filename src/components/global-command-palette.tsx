@@ -68,22 +68,22 @@ export function GlobalCommandPalette({ isOpen, onClose }: GlobalCommandPalettePr
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#d6d1dc] border border-[#a59cb0] rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.12)] max-w-xl w-full overflow-hidden text-[#000000]"
+        className="bg-white border border-[#E5E5E5] rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.12)] max-w-xl w-full overflow-hidden text-[#000000]"
       >
-        <div className="flex items-center px-4 h-12 border-b border-[#a59cb0] gap-3">
-          <Search className="w-4 h-4 text-[#3d3745] stroke-[1.5] shrink-0" />
+        <div className="flex items-center px-4 h-12 border-b border-[#E5E5E5] gap-3">
+          <Search className="w-4 h-4 text-[#737373] stroke-[1.5] shrink-0" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search pages or actions"
-            className="w-full bg-transparent text-sm text-[#000000] placeholder:text-[#3d3745] outline-none"
+            className="w-full bg-transparent text-sm text-[#000000] placeholder:text-[#A3A3A3] outline-none"
             autoFocus
           />
           <button
             onClick={onClose}
             aria-label="Close palette"
-            className="p-1 text-[#3d3745] hover:text-[#000000] rounded-md hover:bg-[#bbb4c4] cursor-pointer"
+            className="p-1 text-[#737373] hover:text-[#000000] rounded-md hover:bg-white cursor-pointer"
           >
             <X className="w-4 h-4 stroke-[1.5]" />
           </button>
@@ -91,7 +91,7 @@ export function GlobalCommandPalette({ isOpen, onClose }: GlobalCommandPalettePr
 
         <div className="max-h-80 overflow-y-auto p-2 space-y-1">
           {filtered.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#3d3745]">
+            <div className="py-8 text-center text-xs text-[#737373]">
               No matching pages or actions for &ldquo;{query}&rdquo;
             </div>
           ) : (
@@ -101,17 +101,17 @@ export function GlobalCommandPalette({ isOpen, onClose }: GlobalCommandPalettePr
                 <button
                   key={idx}
                   onClick={() => handleSelect(item.href)}
-                  className="w-full flex items-center justify-between px-3 h-10 rounded-lg hover:bg-[#bbb4c4] text-left transition-colors group cursor-pointer"
+                  className="w-full flex items-center justify-between px-3 h-10 rounded-lg hover:bg-white text-left transition-colors group cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-4 h-4 flex items-center justify-center text-[#3d3745] group-hover:text-[#000000]">
+                    <span className="w-4 h-4 flex items-center justify-center text-[#737373] group-hover:text-[#000000]">
                       <Icon className="w-4 h-4 stroke-[1.5]" />
                     </span>
                     <span className="text-sm font-medium text-[#000000]">{item.label}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-[#3d3745]">{item.category}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#3d3745] group-hover:text-[#000000] stroke-[1.5]" />
+                    <span className="text-xs text-[#737373]">{item.category}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#737373] group-hover:text-[#000000] stroke-[1.5]" />
                   </div>
                 </button>
               );
@@ -119,10 +119,10 @@ export function GlobalCommandPalette({ isOpen, onClose }: GlobalCommandPalettePr
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-[#bbb4c4] border-t border-[#a59cb0] flex items-center justify-between text-xs text-[#3d3745]">
+        <div className="px-4 py-2.5 bg-white border-t border-[#E5E5E5] flex items-center justify-between text-xs text-[#737373]">
           <span>Jump to workspace route</span>
           <span>
-            <kbd className="px-1.5 py-0.5 bg-[#d6d1dc] border border-[#968da3] rounded font-mono text-[11px] text-[#000000]">
+            <kbd className="px-1.5 py-0.5 bg-white border border-[#E5E5E5] rounded font-mono text-[11px] text-[#000000]">
               Esc
             </kbd>{" "}
             to close

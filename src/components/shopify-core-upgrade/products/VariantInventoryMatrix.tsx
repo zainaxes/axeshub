@@ -158,39 +158,39 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
   };
 
   return (
-    <div className="bg-[#d6d1dc] border border-[#a59cb0] rounded-xl overflow-hidden">
+    <div className="bg-white border border-[#E5E5E5] rounded-xl overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-[#a59cb0] flex justify-between items-center bg-[#d6d1dc]">
+      <div className="p-5 border-b border-[#E5E5E5] flex justify-between items-center bg-white">
         <div>
           <h3 className="text-sm font-semibold text-[#000000]">Variants</h3>
-          <p className="text-xs text-[#1f1c24] mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Add variations of this product like size, color, or material.
           </p>
         </div>
         <button
           type="button"
           onClick={addOptionDimension}
-          className="h-8 inline-flex items-center gap-1.5 px-3 text-xs font-medium text-[#000000] bg-[#bbb4c4] border border-[#968da3] hover:bg-[#bbb4c4] rounded-lg transition-colors"
+          className="h-8 inline-flex items-center gap-1.5 px-3 text-xs font-medium text-[#000000] bg-white border border-[#E5E5E5] hover:bg-white rounded-lg transition-colors"
         >
           <PlusIcon size={14} /> Add option
         </button>
       </div>
 
       {/* Options definition pane */}
-      <div className="p-5 border-b border-[#a59cb0] bg-[#c8c2cf] space-y-4">
+      <div className="p-5 border-b border-[#E5E5E5] bg-[#FAFAFA] space-y-4">
         {options.map((opt) => (
-          <div key={opt.id} className="bg-[#d6d1dc] p-4 rounded-xl border border-[#a59cb0] space-y-3">
+          <div key={opt.id} className="bg-white p-4 rounded-xl border border-[#E5E5E5] space-y-3">
             <div className="flex items-center justify-between gap-2">
               <input
                 type="text"
                 value={opt.name}
                 onChange={(e) => updateOptionName(opt.id, e.target.value)}
-                className="h-8 font-medium text-xs text-[#000000] bg-[#d6d1dc] border border-[#968da3] rounded-lg px-2.5 focus:outline-none focus:border-[#000000]"
+                className="h-8 font-medium text-xs text-[#000000] bg-white border border-[#E5E5E5] rounded-lg px-2.5 focus:outline-none focus:border-black"
               />
               <button
                 type="button"
                 onClick={() => removeOptionDimension(opt.id)}
-                className="text-[#3d3745] hover:text-[#7f1d1d] p-1.5 rounded-md hover:bg-[#dfc5cc] transition-colors"
+                className="text-[#737373] hover:text-[#7f1d1d] p-1.5 rounded-md hover:bg-[#F5F5F5] transition-colors"
                 title="Remove option"
                 aria-label="Remove option"
               >
@@ -203,14 +203,14 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
               {opt.values.map((v) => (
                 <span
                   key={v}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#bbb4c4] border border-[#a59cb0] text-xs font-medium text-[#000000] rounded-md"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-[#E5E5E5] text-xs font-medium text-[#000000] rounded-md"
                 >
                   {v}
                   <button
                     type="button"
                     onClick={() => removeOptionValue(opt.id, v)}
                     aria-label={`Remove ${v}`}
-                    className="text-[#1f1c24] hover:text-[#7f1d1d] font-medium text-xs"
+                    className="text-black hover:text-[#7f1d1d] font-medium text-xs"
                   >
                     ×
                   </button>
@@ -221,7 +221,7 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
               <input
                 type="text"
                 placeholder="Add value + Enter"
-                className="h-7 text-xs border border-dashed border-[#968da3] bg-[#d6d1dc] text-[#000000] placeholder:text-[#3d3745] rounded-md px-2.5 focus:outline-none focus:border-[#000000] w-36"
+                className="h-7 text-xs border border-dashed border-[#E5E5E5] bg-white text-[#000000] placeholder:text-[#A3A3A3] rounded-md px-2.5 focus:outline-none focus:border-black w-36"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();
@@ -236,7 +236,7 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
       </div>
 
       {/* Matrix summary stats */}
-      <div className="px-5 py-3 bg-[#d6d1dc] border-b border-[#a59cb0] flex justify-between items-center text-xs text-[#1f1c24]">
+      <div className="px-5 py-3 bg-white border-b border-[#E5E5E5] flex justify-between items-center text-xs text-black">
         <span className="tabular-nums">
           Showing <strong className="font-semibold text-[#000000]">{variants.length}</strong> combined variant lines
         </span>
@@ -247,16 +247,16 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-[#c8c2cf] border-b border-[#a59cb0] text-[#1f1c24] font-medium">
+            <tr className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-black font-medium">
               <th className="py-2.5 px-4">Variant title</th>
               <th className="py-2.5 px-4 w-32">Price (PKR)</th>
               <th className="py-2.5 px-4 w-48">SKU</th>
               <th className="py-2.5 px-4 w-32">Available qty</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#a59cb0]">
+          <tbody className="divide-y divide-[#E5E5E5]">
             {variants.map((variant) => (
-              <tr key={variant.id} className="hover:bg-[#c8c2cf]/70 transition-colors">
+              <tr key={variant.id} className="hover:bg-[#FAFAFA]/70 transition-colors">
                 <td className="py-3 px-4 font-medium text-[#000000]">
                   {variant.title}
                 </td>
@@ -265,7 +265,7 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
                     type="text"
                     value={variant.price}
                     onChange={(e) => updateVariant(variant.id, 'price', e.target.value)}
-                    className="w-full h-7 bg-[#d6d1dc] border border-[#968da3] rounded-md px-2 text-xs font-mono tabular-nums text-[#000000] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-7 bg-white border border-[#E5E5E5] rounded-md px-2 text-xs font-mono tabular-nums text-[#000000] focus:border-black focus:outline-none"
                   />
                 </td>
                 <td className="py-3 px-4">
@@ -273,7 +273,7 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
                     type="text"
                     value={variant.sku}
                     onChange={(e) => updateVariant(variant.id, 'sku', e.target.value)}
-                    className="w-full h-7 bg-[#d6d1dc] border border-[#968da3] rounded-md px-2 text-xs font-mono text-[#000000] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-7 bg-white border border-[#E5E5E5] rounded-md px-2 text-xs font-mono text-[#000000] focus:border-black focus:outline-none"
                   />
                 </td>
                 <td className="py-3 px-4">
@@ -283,7 +283,7 @@ export const VariantInventoryMatrix: React.FC<VariantInventoryMatrixProps> = ({
                     onChange={(e) =>
                       updateVariant(variant.id, 'inventoryQuantity', parseInt(e.target.value) || 0)
                     }
-                    className="w-full h-7 bg-[#d6d1dc] border border-[#968da3] rounded-md px-2 text-xs font-mono tabular-nums text-[#000000] focus:border-[#000000] focus:outline-none"
+                    className="w-full h-7 bg-white border border-[#E5E5E5] rounded-md px-2 text-xs font-mono tabular-nums text-[#000000] focus:border-black focus:outline-none"
                   />
                 </td>
               </tr>

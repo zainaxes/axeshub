@@ -158,20 +158,20 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
     <>
       {liveOrder && (
         <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full">
-          <div className="rounded-xl border border-[#87a987] bg-[#c1d3c1] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.18)] text-[#000000] flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#d6d1dc] border border-[#87a987] text-[#1e3f20] flex items-center justify-center shrink-0">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.18)] text-[#000000] flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-white border border-[#E5E5E5] text-black flex items-center justify-center shrink-0">
               <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1e3f20]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-black">
+                  <span className="w-1.5 h-1.5 rounded-full bg-black text-white" />
                   New order received
                 </span>
                 <button
                   onClick={() => setLiveOrder(null)}
                   aria-label="Dismiss alert"
-                  className="text-[#1f1c24] hover:text-[#000000] p-0.5 rounded cursor-pointer"
+                  className="text-black hover:text-[#000000] p-0.5 rounded cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5 stroke-[1.5]" />
                 </button>
@@ -179,7 +179,7 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
               <div className="text-sm font-semibold truncate mt-0.5 tabular-nums text-[#000000]">
                 #{liveOrder.id} · {liveOrder.currency} {liveOrder.total.toLocaleString()}
               </div>
-              <div className="text-xs text-[#1f1c24] truncate">
+              <div className="text-xs text-black truncate">
                 {liveOrder.customerName} ({liveOrder.city}) · {liveOrder.itemsCount}{" "}
                 {liveOrder.itemsCount === 1 ? "item" : "items"}
               </div>
@@ -187,13 +187,13 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
                 <Link
                   href="/dashboard/orders"
                   onClick={() => setLiveOrder(null)}
-                  className="inline-flex items-center h-7 rounded-md bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium px-2.5 transition-colors"
+                  className="inline-flex items-center h-7 rounded-md bg-black text-white hover:bg-neutral-800 text-white text-xs font-medium px-2.5 transition-colors"
                 >
                   Open orders
                 </Link>
                 <button
                   onClick={() => setLiveOrder(null)}
-                  className="h-7 rounded-md border border-black/15 bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#000000] text-xs px-2.5 transition-colors cursor-pointer"
+                  className="h-7 rounded-md border border-black/15 bg-white hover:bg-white text-[#000000] text-xs px-2.5 transition-colors cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -208,7 +208,7 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
           <button
             type="button"
             onClick={requestNotificationPermission}
-            className="inline-flex items-center gap-1.5 h-7 px-2 text-[11px] font-medium border border-black/15 rounded-md bg-[#d6d1dc] hover:bg-[#bbb4c4] text-[#000000] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-7 px-2 text-[11px] font-medium border border-black/15 rounded-md bg-white hover:bg-white text-[#000000] transition-colors cursor-pointer"
             title="Enable desktop notifications for orders"
           >
             <Bell className="w-3 h-3 stroke-[1.5]" />
@@ -226,8 +226,8 @@ export function OrderSoundAlert({ storeId, storeSlug }: OrderSoundAlertProps) {
           }}
           className={`inline-flex items-center gap-1.5 h-7 px-2 text-[11px] font-medium rounded-md border transition-colors cursor-pointer ${
             soundEnabled
-              ? "border-[#87a987] text-[#1e3f20] bg-[#c1d3c1] hover:bg-[#87a987]/50"
-              : "border-black/15 text-[#1f1c24] bg-[#d6d1dc] hover:bg-[#bbb4c4]"
+              ? "border-[#E5E5E5] text-black bg-[#F5F5F5] hover:bg-[#E5E5E5]/50"
+              : "border-black/15 text-black bg-white hover:bg-white"
           }`}
           title={soundEnabled ? "Mute order chimes" : "Enable order chimes"}
         >

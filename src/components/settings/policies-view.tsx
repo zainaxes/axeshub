@@ -38,39 +38,39 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
   const getPolicyIcon = (type: PolicyType) => {
     switch (type) {
       case "return_refund":
-        return <RotateCcw className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />;
+        return <RotateCcw className="w-5 h-5 text-black" strokeWidth={1.5} />;
       case "privacy":
-        return <Lock className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />;
+        return <Lock className="w-5 h-5 text-black" strokeWidth={1.5} />;
       case "terms_of_service":
-        return <FileText className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />;
+        return <FileText className="w-5 h-5 text-black" strokeWidth={1.5} />;
       case "shipping":
-        return <Truck className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />;
+        return <Truck className="w-5 h-5 text-black" strokeWidth={1.5} />;
       case "contact_information":
-        return <Building2 className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />;
+        return <Building2 className="w-5 h-5 text-black" strokeWidth={1.5} />;
       case "legal_notice":
-        return <Scale className="w-5 h-5 text-[#1f1c24]" strokeWidth={1.5} />;
+        return <Scale className="w-5 h-5 text-black" strokeWidth={1.5} />;
     }
   };
 
   const getStatusBadge = (policy: StorePolicy) => {
     if (policy.status === "published") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F5F5F5] text-black border border-[#E5E5E5]">
+          <span className="w-1.5 h-1.5 rounded-full bg-black text-white" />
           Published
         </span>
       );
     }
     if (policy.status === "automated") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F5F5F5] text-black border border-[#E5E5E5]">
+          <span className="w-1.5 h-1.5 rounded-full bg-black text-white" />
           Automated
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#bbb4c4] text-[#3d3745] border border-[#a59cb0]">
+      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white text-[#737373] border border-[#E5E5E5]">
         No policy set
       </span>
     );
@@ -82,7 +82,7 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
     <div className="space-y-6 max-w-2xl mx-auto pb-20">
       {/* SECTION 1: DEFAULT RULES */}
       <div className="space-y-2.5">
-        <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
+        <div className="rounded-lg border border-[#E5E5E5] bg-white overflow-hidden">
           <button
             type="button"
             onClick={() => {
@@ -93,23 +93,23 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
               }
               setIsRuleModalOpen(true);
             }}
-            className="w-full flex items-center justify-between p-4 hover:bg-[#c8c2cf] transition-colors text-left"
+            className="w-full flex items-center justify-between p-4 hover:bg-[#FAFAFA] transition-colors text-left"
           >
             <div className="space-y-1">
               <h3 className="text-sm font-semibold text-[#000000]">Default rules</h3>
               <div className="pt-0.5">
                 {activeRulesCount > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#c1d3c1] text-[#1e3f20] border border-[#87a987] tabular-nums">
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F5F5F5] text-black border border-[#E5E5E5] tabular-nums">
                     {activeRulesCount} active rule{activeRulesCount > 1 ? "s" : ""}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#bbb4c4] text-[#3d3745] border border-[#a59cb0]">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-[#737373] border border-[#E5E5E5]">
                     No rules set
                   </span>
                 )}
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#3d3745] shrink-0" strokeWidth={1.5} />
+            <ChevronRight className="w-4 h-4 text-[#737373] shrink-0" strokeWidth={1.5} />
           </button>
         </div>
 
@@ -120,9 +120,9 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
             setSelectedRule(null);
             setIsRuleModalOpen(true);
           }}
-          className="w-full flex items-center gap-2.5 p-3.5 rounded-lg border border-[#a59cb0] bg-[#d6d1dc] hover:bg-[#c8c2cf] transition-colors text-[#000000] font-medium text-xs"
+          className="w-full flex items-center gap-2.5 p-3.5 rounded-lg border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] transition-colors text-[#000000] font-medium text-xs"
         >
-          <div className="p-1 rounded-md bg-[#bbb4c4] text-[#000000] border border-[#968da3]">
+          <div className="p-1 rounded-md bg-white text-[#000000] border border-[#E5E5E5]">
             <Plus className="w-4 h-4" strokeWidth={1.5} />
           </div>
           <span>Add rule</span>
@@ -134,7 +134,7 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
         <div className="flex items-start justify-between gap-4 px-1">
           <div>
             <h2 className="text-sm font-semibold text-[#000000]">Written policies</h2>
-            <p className="text-xs text-[#1f1c24] mt-0.5">
+            <p className="text-xs text-black mt-0.5">
               By default, policies appear in the footer of your online store and checkout
             </p>
           </div>
@@ -143,23 +143,23 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
             <button
               type="button"
               onClick={() => setShowOverflowMenu(!showOverflowMenu)}
-              className="p-1.5 rounded-md text-[#3d3745] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+              className="p-1.5 rounded-md text-[#737373] hover:text-[#000000] hover:bg-white transition-colors"
               title="More options"
             >
               <MoreVertical className="w-4 h-4" strokeWidth={1.5} />
             </button>
 
             {showOverflowMenu && (
-              <div className="absolute right-0 top-full mt-1 w-52 rounded-lg border border-[#968da3] bg-[#d6d1dc] shadow-lg py-1 z-20 text-xs">
+              <div className="absolute right-0 top-full mt-1 w-52 rounded-lg border border-[#E5E5E5] bg-white shadow-lg py-1 z-20 text-xs">
                 <button
                   type="button"
                   onClick={() => {
                     setShowOverflowMenu(false);
                     if (policies.length > 0) setSelectedPolicy(policies[0]);
                   }}
-                  className="w-full px-3.5 py-2 text-left hover:bg-[#bbb4c4] flex items-center gap-2 text-[#000000]"
+                  className="w-full px-3.5 py-2 text-left hover:bg-white flex items-center gap-2 text-[#000000]"
                 >
-                  <Eye className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+                  <Eye className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
                   Inspect policy content
                 </button>
                 <button
@@ -169,9 +169,9 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
                     setSelectedRule(null);
                     setIsRuleModalOpen(true);
                   }}
-                  className="w-full px-3.5 py-2 text-left hover:bg-[#bbb4c4] flex items-center gap-2 text-[#000000]"
+                  className="w-full px-3.5 py-2 text-left hover:bg-white flex items-center gap-2 text-[#000000]"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#1f1c24]" strokeWidth={1.5} />
+                  <Plus className="w-3.5 h-3.5 text-black" strokeWidth={1.5} />
                   Configure return rules
                 </button>
               </div>
@@ -180,30 +180,30 @@ export function PoliciesView({ initialPolicies, initialRules }: PoliciesViewProp
         </div>
 
         {/* Written Policies List */}
-        <div className="rounded-lg border border-[#a59cb0] bg-[#d6d1dc] divide-y divide-[#a59cb0] overflow-hidden">
+        <div className="rounded-lg border border-[#E5E5E5] bg-white divide-y divide-[#E5E5E5] overflow-hidden">
           {policies.map((policy) => (
             <button
               key={policy.id}
               type="button"
               onClick={() => setSelectedPolicy(policy)}
-            className="w-full flex items-center justify-between p-4 hover:bg-[#c8c2cf] transition-colors text-left"
+            className="w-full flex items-center justify-between p-4 hover:bg-[#FAFAFA] transition-colors text-left"
             >
               <div className="flex items-start gap-3.5">
-                <div className="p-2 rounded-md bg-[#bbb4c4] border border-[#a59cb0] text-[#000000] shrink-0 mt-0.5">
+                <div className="p-2 rounded-md bg-white border border-[#E5E5E5] text-[#000000] shrink-0 mt-0.5">
                   {getPolicyIcon(policy.policy_type)}
                 </div>
                 <div className="space-y-1">
                   <h3 className="text-sm font-semibold text-[#000000]">{policy.title}</h3>
                   <div className="flex items-center gap-2 pt-0.5">
                     {policy.is_automated && policy.status === "published" && (
-                      <span className="text-[11px] text-[#1f1c24] font-medium">Automated</span>
+                      <span className="text-[11px] text-black font-medium">Automated</span>
                     )}
                     {getStatusBadge(policy)}
                   </div>
                 </div>
               </div>
 
-            <ChevronRight className="w-4 h-4 text-[#3d3745] shrink-0" strokeWidth={1.5} />
+            <ChevronRight className="w-4 h-4 text-[#737373] shrink-0" strokeWidth={1.5} />
             </button>
           ))}
         </div>

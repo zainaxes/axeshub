@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
 
     if (action === "next") {
       const items = await listAxesQueueItems(storeId, conversationId);
-      const pendingItems = items.filter((i) => i.status === "pending");
+      const pendingItems = items.filter((i) => i.status === "waiting");
       const nextItem = pendingItems.length > 0 ? pendingItems[0] : null;
       return NextResponse.json({ item: nextItem });
     }

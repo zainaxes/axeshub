@@ -55,8 +55,8 @@ export default async function CustomerSavedItemsPage({ params }: SavedItemsPageP
       customer={customer}
       globalSettings={globalSettings}
     >
-      <div className="bg-[#d6d1dc] rounded-xl border border-[#a59cb0] p-8 text-center">
-        <div className="w-11 h-11 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center mx-auto mb-4 text-[#000000]">
+      <div className="bg-[#FFFFFF] rounded-xl border border-[#a59cb0] p-8 text-center">
+        <div className="w-11 h-11 rounded-lg bg-[#F5F5F5] border border-[#a59cb0] flex items-center justify-center mx-auto mb-4 text-[#000000]">
           <Heart className="w-5 h-5" strokeWidth={1.5} />
         </div>
         <h2

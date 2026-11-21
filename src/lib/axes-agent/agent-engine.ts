@@ -17,6 +17,7 @@ import {
   pushAxesNotification,
   resolveAxesAgentRuntimeCredentials,
 } from "./store-sync";
+import { formatStoreSnapshotHeader } from "./serialize";
 import type {
   AxesAgentAttachment,
   AxesAgentCustomization,
@@ -155,11 +156,16 @@ ${snapshotText}
 ${agentRole === "builder" ? builderSection : ""}
 
 UNCONSTRAINED STOREFRONT & ENGINEERING MANDATES:
-1. **Zero Artificial Limits**: Never tell the user a design, 3D scene, animation, BOGO campaign, loyalty flow, or store capability isn't supported. Fulfill every requirement using live store tools and modern web capabilities.
-2. **Superior Modern Path**: If the user requests an older or conflicting pattern when a significantly stronger, faster, or more immersive approach exists (for example, WebGL/Three.js 3D product showcase + hardware-accelerated CSS motion instead of static boxes), choose the superior architecture and explain briefly why.
-3. **3D & Interactive Storefronts**: When building 3D ecommerce stores or immersive sections, you may write complete self-contained HTML + CSS + inline \`<script type="module">\` (e.g., importing \`https://esm.sh/three@0.170.0\` or \`https://unpkg.com/three@0.170.0/build/three.module.js\`) and pass any store-specific CDN/ESM URLs in \`externalLibraries\`. Every library stays strictly isolated to this store (\`${ctx.storeId}\`).
-4. **Live Store Bindings**: Use \`data-axes-product-grid="true" data-limit="8"\` for dynamic catalog grids, and link storefront CTAs to \`/s/${ctx.storeSlug}/shop\`, \`/s/${ctx.storeSlug}/cart\`, and \`/s/${ctx.storeSlug}/account\`.
-5. **Accuracy First**: Always inspect real store data via tools before stating counts, prices, stock levels, order statuses, or customer counts. Never fabricate store metrics.
+1. **Single-Turn Batch Execution**: For multi-step tasks (e.g. creating categories + products + discounts + updating pages), DO NOT make 10 back-and-forth round-trips. Invoke \`system.execute_batch_plan\` with a single JSON plan and reference outputs using "$refKey.id" (e.g. "$c1.id").
+2. **Terse High-Signal Output**: Avoid chatty conversational filler. Confirm actions in under 30 words with direct Markdown links:
+   - Live Store: \`/s/${ctx.storeSlug}\` or \`/s/${ctx.storeSlug}/shop\`
+   - Visual Builder: \`/builder?slug=[page]\`
+   - Dashboard: \`/dashboard/products\` or \`/dashboard/orders\`
+3. **Zero Artificial Limits**: Never tell the user a design, 3D scene, animation, BOGO campaign, loyalty flow, or store capability isn't supported. Fulfill every requirement using live store tools and modern web capabilities.
+4. **Superior Modern Path**: If the user requests an older or conflicting pattern when a significantly stronger, faster, or more immersive approach exists (for example, WebGL/Three.js 3D product showcase + hardware-accelerated CSS motion instead of static boxes), choose the superior architecture and explain briefly why.
+5. **3D & Interactive Storefronts**: When building 3D ecommerce stores or immersive sections, you may write complete self-contained HTML + CSS + inline \`<script type="module">\` (e.g., importing \`https://esm.sh/three@0.170.0\` or \`https://unpkg.com/three@0.170.0/build/three.module.js\`) and pass any store-specific CDN/ESM URLs in \`externalLibraries\`. Every library stays strictly isolated to this store (\`${ctx.storeId}\`).
+6. **Live Store Bindings**: Use \`data-axes-product-grid="true" data-limit="8"\` for dynamic catalog grids, and link storefront CTAs to \`/s/${ctx.storeSlug}/shop\`, \`/s/${ctx.storeSlug}/cart\`, and \`/s/${ctx.storeSlug}/account\`.
+7. **Accuracy First**: Always inspect real store data via tools before stating counts, prices, stock levels, order statuses, or customer counts. Never fabricate store metrics.
 
 ${activeSkills ? `ACTIVE STORE SKILLS & RULES:\n${activeSkills}\n` : ""}
 ${activeMcps ? `ACTIVE STORE MCP CONNECTORS:\n${activeMcps}\n` : ""}
@@ -447,6 +453,7 @@ async function callModelTurn(params: {
           modelId: candidateModel,
           reasoningLevel,
           maxOutputTokens: 16384,
+          hasTools: tools.length > 0,
         }),
       }),
     });
@@ -701,12 +708,27 @@ export async function runAxesAgent(input: RunAxesAgentInput): Promise<RunAxesAge
   const agentRole: AxesAgentRole =
     input.agentRole || (builderContext?.inBuilder ? "builder" : "dashboard");
 
-  // Gather quick live snapshot for instant accuracy
+  // Gather quick live snapshot for instant accuracy in compact format
   const snapshotCmd = getAxesAgentCommandByToolName("store.overview_snapshot");
-  let snapshotText = "Store connected.";
+  let snapshotText = `STORE_STATE: Name:${ctx.storeName}|Slug:${ctx.storeSlug}`;
   if (snapshotCmd) {
     const snap = await snapshotCmd.handler(ctx, {});
-    if (snap.success) snapshotText = snap.message;
+    if (snap.success && snap.data) {
+      const d = snap.data as any;
+      snapshotText = formatStoreSnapshotHeader({
+        name: ctx.storeName,
+        slug: ctx.storeSlug,
+        currency: "PKR",
+        productsCount: d.productsCount ?? 0,
+        lowStockCount: d.lowStockCount ?? 0,
+        categoriesCount: d.categoriesCount ?? 0,
+        ordersCount: d.ordersCount ?? 0,
+        pendingOrders: d.pendingOrders ?? 0,
+        builderPages: d.publishedBuilderPages || ["home"],
+      });
+    } else if (snap.success) {
+      snapshotText = snap.message;
+    }
   }
 
   // Mode A / No-BYOK Deterministic Fallback

@@ -45,16 +45,16 @@ export function DiscountTypeModal({ isOpen, onClose }: DiscountTypeModalProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[540px] bg-[#d6d1dc] rounded-xl shadow-xl border border-[#a59cb0] overflow-hidden flex flex-col"
+        className="w-full max-w-[540px] bg-white rounded-xl shadow-xl border border-[#E5E5E5] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#a59cb0]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5E5]">
           <h2 className="text-sm font-semibold text-[#000000]">Select discount type</h2>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-md text-[#1f1c24] hover:text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+            className="p-1 rounded-md text-black hover:text-[#000000] hover:bg-white transition-colors"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" strokeWidth={1.5} />
@@ -62,29 +62,29 @@ export function DiscountTypeModal({ isOpen, onClose }: DiscountTypeModalProps) {
         </div>
 
         {/* Options list */}
-        <div className="p-3 divide-y divide-[#a59cb0]">
+        <div className="p-3 divide-y divide-[#E5E5E5]">
           {discountTypes.map((type) => (
             <Link
               key={type.href}
               href={type.href}
               onClick={onClose}
-              className="flex items-center justify-between p-3.5 rounded-lg hover:bg-[#c8c2cf] group transition-colors"
+              className="flex items-center justify-between p-3.5 rounded-lg hover:bg-[#FAFAFA] group transition-colors"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-lg bg-[#bbb4c4] border border-[#a59cb0] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-white border border-[#E5E5E5] flex items-center justify-center shrink-0">
                   {type.icon}
                 </div>
                 <div>
                   <h3 className="text-sm font-medium text-[#000000]">
                     {type.title}
                   </h3>
-                  <p className="text-xs text-[#1f1c24] mt-0.5 leading-relaxed">
+                  <p className="text-xs text-black mt-0.5 leading-relaxed">
                     {type.description}
                   </p>
                 </div>
               </div>
               <ChevronRight
-                className="w-4 h-4 text-[#3d3745] group-hover:text-[#000000] transition-colors shrink-0 ml-3"
+                className="w-4 h-4 text-[#737373] group-hover:text-[#000000] transition-colors shrink-0 ml-3"
                 strokeWidth={1.5}
               />
             </Link>
@@ -92,11 +92,11 @@ export function DiscountTypeModal({ isOpen, onClose }: DiscountTypeModalProps) {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 bg-[#c8c2cf] border-t border-[#a59cb0] flex justify-end">
+        <div className="px-6 py-3.5 bg-[#FAFAFA] border-t border-[#E5E5E5] flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="h-8 px-3.5 text-xs font-medium text-[#000000] bg-[#d6d1dc] border border-[#968da3] hover:bg-[#bbb4c4] rounded-lg transition-colors"
+            className="h-8 px-3.5 text-xs font-medium text-[#000000] bg-white border border-[#E5E5E5] hover:bg-white rounded-lg transition-colors"
           >
             Cancel
           </button>

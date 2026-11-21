@@ -80,6 +80,7 @@ export interface ProviderGenerateResponse {
     id: string;
     fnName: string;
     args: Record<string, unknown>;
+    thoughtSignature?: string;
   }>;
   usage: NormalizedTokenUsage;
   finishReason: "stop" | "tool_calls" | "length" | "content_filter" | "error";

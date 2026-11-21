@@ -242,6 +242,7 @@ export function buildGeminiGenerationConfig(params: {
   temperature?: number;
   maxOutputTokens?: number;
   responseMimeType?: string;
+  hasTools?: boolean;
 }): Record<string, unknown> {
   const {
     modelId,
@@ -249,6 +250,7 @@ export function buildGeminiGenerationConfig(params: {
     temperature,
     maxOutputTokens = 16384,
     responseMimeType,
+    hasTools = false,
   } = params;
 
   const config: Record<string, unknown> = {
@@ -261,7 +263,7 @@ export function buildGeminiGenerationConfig(params: {
   }
 
   const lower = modelId.toLowerCase();
-  if (/2\.5|3\./.test(lower) && !lower.includes("lite")) {
+  if (/2\.5|3\./.test(lower) && !lower.includes("lite") && !hasTools) {
     const isPro = lower.includes("pro");
     const thinkingBudget =
       reasoningLevel === "high"
@@ -272,6 +274,8 @@ export function buildGeminiGenerationConfig(params: {
             ? 128
             : 0;
     config.thinkingConfig = { thinkingBudget };
+  } else if (/2\.5|3\./.test(lower)) {
+    config.thinkingConfig = { thinkingBudget: 0 };
   }
 
   return config;

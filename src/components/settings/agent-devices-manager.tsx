@@ -136,7 +136,7 @@ export function AgentDevicesManager() {
         <div
           className={`flex items-center gap-2 p-3 rounded-xl border text-sm ${
             feedback.type === "success"
-              ? "bg-[#e2f1e4] border-[#87a987] text-[#1e3f20]"
+              ? "bg-[#e2f1e4] border-[#E5E5E5] text-black"
               : "bg-[#fbe9e9] border-[#e8a5a5] text-[#801818]"
           }`}
         >
@@ -157,14 +157,14 @@ export function AgentDevicesManager() {
       )}
 
       {/* Overview Card */}
-      <div className="rounded-2xl border border-[#a59cb0] bg-[#d6d1dc] p-6 space-y-4">
+      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-base font-semibold text-[#000000] flex items-center gap-2">
-              <Laptop className="w-5 h-5 text-[#3d3745]" />
+              <Laptop className="w-5 h-5 text-[#737373]" />
               Connected Developer Computers
             </h2>
-            <p className="text-xs text-[#3d3745] max-w-xl leading-relaxed">
+            <p className="text-xs text-[#737373] max-w-xl leading-relaxed">
               Axes Agent executes development commands, builds, tests, and file edits locally on your personal computer through the installable Desktop Companion. The AxesHub web application coordinates execution while your computer performs the work.
             </p>
           </div>
@@ -172,7 +172,7 @@ export function AgentDevicesManager() {
             <a
               href="/axes-agent-companion.zip"
               download="axes-agent-companion.zip"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1e3f20] hover:bg-[#142c16] text-[#e1dde7] text-xs font-medium transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-black text-white hover:bg-neutral-800 text-white text-xs font-medium transition-colors shadow-sm"
               title="Download Desktop Companion application"
             >
               <Download className="w-3.5 h-3.5" />
@@ -182,7 +182,7 @@ export function AgentDevicesManager() {
               type="button"
               disabled={isGenerating}
               onClick={handleGeneratePairingCode}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#000000] hover:bg-[#1f1c24] text-[#e1dde7] text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#000000] hover:bg-[#000000] text-white text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
             >
               {isGenerating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
               Connect New Device
@@ -190,7 +190,7 @@ export function AgentDevicesManager() {
             <button
               type="button"
               onClick={fetchDevices}
-              className="p-2 rounded-xl border border-[#a59cb0] hover:bg-[#bbb4c4] text-[#1f1c24] transition-colors"
+              className="p-2 rounded-xl border border-[#E5E5E5] hover:bg-white text-black transition-colors"
               title="Refresh device list"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -200,8 +200,8 @@ export function AgentDevicesManager() {
       </div>
 
       {/* Devices List Table */}
-      <div className="rounded-2xl border border-[#a59cb0] bg-[#d6d1dc] overflow-hidden">
-        <div className="p-4 border-b border-[#a59cb0] flex items-center justify-between">
+      <div className="rounded-2xl border border-[#E5E5E5] bg-white overflow-hidden">
+        <div className="p-4 border-b border-[#E5E5E5] flex items-center justify-between">
           <span className="text-xs font-semibold text-[#000000] uppercase tracking-wider">
             Registered Devices ({devices.length})
           </span>
@@ -217,35 +217,35 @@ export function AgentDevicesManager() {
         </div>
 
         {isLoading ? (
-          <div className="p-8 text-center text-xs text-[#3d3745] flex items-center justify-center gap-2">
+          <div className="p-8 text-center text-xs text-[#737373] flex items-center justify-center gap-2">
             <Loader2 className="w-4 h-4 animate-spin text-[#000000]" />
             Loading registered devices...
           </div>
         ) : devices.length === 0 ? (
           <div className="p-10 text-center space-y-3">
-            <Laptop className="w-10 h-10 text-[#a59cb0] mx-auto stroke-[1.2]" />
+            <Laptop className="w-10 h-10 text-[#E5E5E5] mx-auto stroke-[1.2]" />
             <p className="text-sm font-medium text-[#000000]">No computers connected yet</p>
-            <p className="text-xs text-[#3d3745] max-w-md mx-auto">
+            <p className="text-xs text-[#737373] max-w-md mx-auto">
               Install the Axes Agent Companion on your computer and generate a pairing credential to start executing tasks locally.
             </p>
             <button
               type="button"
               onClick={handleGeneratePairingCode}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#000000] text-[#e1dde7] text-xs font-medium hover:bg-[#1f1c24]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#000000] text-white text-xs font-medium hover:bg-[#000000]"
             >
               <Plus className="w-3.5 h-3.5" />
               Pair First Computer
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-[#a59cb0]">
+          <div className="divide-y divide-[#E5E5E5]">
             {devices.map((device) => (
               <div
                 key={device.id}
                 className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#d0cbd7] transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#bbb4c4] flex items-center justify-center text-[#1f1c24] shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-black shrink-0">
                     <Laptop className="w-4 h-4" />
                   </div>
                   <div>
@@ -254,16 +254,16 @@ export function AgentDevicesManager() {
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded-md font-medium uppercase tracking-wider ${
                           device.status === "active"
-                            ? "bg-[#e2f1e4] text-[#1e3f20]"
+                            ? "bg-[#e2f1e4] text-black"
                             : device.status === "revoked"
                               ? "bg-[#fbe9e9] text-[#801818]"
-                              : "bg-[#bbb4c4] text-[#3d3745]"
+                              : "bg-white text-[#737373]"
                         }`}
                       >
                         {device.status}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#3d3745] flex items-center gap-2 mt-0.5">
+                    <p className="text-[11px] text-[#737373] flex items-center gap-2 mt-0.5">
                       <span>Platform: {device.platform}</span>
                       <span>•</span>
                       <span>Version: v{device.clientVersion}</span>
@@ -280,7 +280,7 @@ export function AgentDevicesManager() {
                   <button
                     type="button"
                     onClick={() => handleRevokeDevice(device.id)}
-                    className="self-end sm:self-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#a59cb0] hover:bg-[#fbe9e9] hover:border-[#e8a5a5] hover:text-[#801818] text-xs text-[#3d3745] transition-colors"
+                    className="self-end sm:self-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E5E5E5] hover:bg-[#fbe9e9] hover:border-[#e8a5a5] hover:text-[#801818] text-xs text-[#737373] transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Revoke
@@ -295,49 +295,49 @@ export function AgentDevicesManager() {
       {/* Pairing Dialog Modal */}
       {pairingModalOpen && pairingData && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="rounded-2xl border border-[#a59cb0] bg-[#d6d1dc] max-w-lg w-full p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#a59cb0]">
+          <div className="rounded-2xl border border-[#E5E5E5] bg-white max-w-lg w-full p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
               <h3 className="text-sm font-semibold text-[#000000] flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#1e3f20]" />
+                <ShieldCheck className="w-4 h-4 text-black" />
                 Pair Companion Computer
               </h3>
               <button
                 type="button"
                 onClick={() => setPairingModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-[#bbb4c4] text-[#3d3745]"
+                className="p-1 rounded-lg hover:bg-white text-[#737373]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-3">
-              <p className="text-xs text-[#3d3745] leading-relaxed">
+              <p className="text-xs text-[#737373] leading-relaxed">
                 Paste this single-use credential into your <strong>Axes Agent Desktop Companion</strong>. This code is encrypted with 256 bits of entropy and expires in <strong>5 minutes</strong>. It will never be displayed again.
               </p>
 
-              <div className="flex items-center gap-2 p-2.5 rounded-xl border border-[#a59cb0] bg-[#e1dde7]">
+              <div className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF]">
                 <code className="text-xs font-mono text-[#000000] flex-1 break-all select-all">
                   {pairingData.rawCredential}
                 </code>
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="p-1.5 rounded-lg bg-[#000000] hover:bg-[#1f1c24] text-[#e1dde7] shrink-0 text-xs flex items-center gap-1"
+                  className="p-1.5 rounded-lg bg-[#000000] hover:bg-[#000000] text-white shrink-0 text-xs flex items-center gap-1"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? "Copied" : "Copy"}</span>
                 </button>
               </div>
 
-              <div className="rounded-xl border border-[#a59cb0] bg-[#e1dde7]/60 p-3 text-[11px] text-[#3d3745] space-y-1.5 font-mono">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF]/60 p-3 text-[11px] text-[#737373] space-y-1.5 font-mono">
                 <div className="font-semibold text-[#000000] font-sans flex items-center gap-1.5">
                   <Terminal className="w-3.5 h-3.5" />
                   Terminal Setup:
                 </div>
-                <div className="bg-[#d6d1dc] p-2 rounded-lg select-all">
+                <div className="bg-white p-2 rounded-lg select-all">
                   axes-companion pair {pairingData.rawCredential}
                 </div>
-                <div className="bg-[#d6d1dc] p-2 rounded-lg select-all">
+                <div className="bg-white p-2 rounded-lg select-all">
                   axes-companion start
                 </div>
               </div>
@@ -355,7 +355,7 @@ export function AgentDevicesManager() {
                   setPairingModalOpen(false);
                   fetchDevices();
                 }}
-                className="px-4 py-2 rounded-xl bg-[#000000] hover:bg-[#1f1c24] text-[#e1dde7] text-xs font-medium"
+                className="px-4 py-2 rounded-xl bg-[#000000] hover:bg-[#000000] text-white text-xs font-medium"
               >
                 Done
               </button>

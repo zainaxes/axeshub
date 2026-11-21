@@ -13,7 +13,7 @@ export default async function AxesAgentPage() {
   }
 
   return (
-    <div className="h-[calc(100vh-8rem)] rounded-2xl border border-[#a59cb0] overflow-hidden bg-[#d6d1dc]">
+    <div className="h-[calc(100vh-8rem)] rounded-2xl border border-[#E5E5E5] overflow-hidden bg-white">
       <AxesAgentWorkspace
         storeName={ctx.storeName}
         storeSlug={ctx.storeSlug}

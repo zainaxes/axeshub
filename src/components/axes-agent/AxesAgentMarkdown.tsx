@@ -22,8 +22,8 @@ function CodeBlock({ language, code }: CodeBlockProps) {
   };
 
   return (
-    <div className="my-2.5 rounded-xl border border-[#a59cb0] bg-[#221f28] text-[#f3f0f7] overflow-hidden text-xs font-mono shadow-xs">
-      <div className="flex items-center justify-between px-3 py-1.5 bg-[#1b1820] border-b border-white/10 text-[11px] text-[#bbb4c4]">
+    <div className="my-2.5 rounded-xl border border-[#E5E5E5] bg-[#221f28] text-[#f3f0f7] overflow-hidden text-xs font-mono shadow-xs">
+      <div className="flex items-center justify-between px-3 py-1.5 bg-[#1b1820] border-b border-white/10 text-[11px] text-[#FFFFFF]">
         <span className="uppercase tracking-wider font-semibold">
           {language || "code"}
         </span>
@@ -31,12 +31,12 @@ function CodeBlock({ language, code }: CodeBlockProps) {
           type="button"
           onClick={handleCopy}
           title="Copy code"
-          className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded hover:bg-white/10 transition-colors cursor-pointer text-[#bbb4c4] hover:text-white"
+          className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded hover:bg-white/10 transition-colors cursor-pointer text-[#FFFFFF] hover:text-white"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-[#87a987]" />
-              <span className="text-[#87a987] font-sans">Copied</span>
+              <Check className="w-3.5 h-3.5 text-[#E5E5E5]" />
+              <span className="text-[#E5E5E5] font-sans">Copied</span>
             </>
           ) : (
             <>
@@ -128,7 +128,7 @@ export function AxesAgentMarkdown({ content, className = "" }: MarkdownProps) {
               href={linkMatch[2]}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#1e3f20] font-medium underline underline-offset-2 hover:opacity-80"
+              className="text-black font-medium underline underline-offset-2 hover:opacity-80"
             >
               {linkMatch[1]}
             </a>
@@ -196,10 +196,10 @@ export function AxesAgentMarkdown({ content, className = "" }: MarkdownProps) {
       const dataRows = rows.slice(2);
 
       elements.push(
-        <div key={`table-${elements.length}`} className="my-3 overflow-x-auto rounded-xl border border-[#a59cb0]">
+        <div key={`table-${elements.length}`} className="my-3 overflow-x-auto rounded-xl border border-[#E5E5E5]">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#c8c2cf] border-b border-[#a59cb0]">
+              <tr className="bg-[#FAFAFA] border-b border-[#E5E5E5]">
                 {headers.map((h, i) => (
                   <th key={i} className="px-3 py-2 font-semibold text-[#000000]">
                     {renderInline(h)}
@@ -209,9 +209,9 @@ export function AxesAgentMarkdown({ content, className = "" }: MarkdownProps) {
             </thead>
             <tbody>
               {dataRows.map((row, rIdx) => (
-                <tr key={rIdx} className="border-b border-[#a59cb0]/60 last:border-0 hover:bg-black/5">
+                <tr key={rIdx} className="border-b border-[#E5E5E5]/60 last:border-0 hover:bg-black/5">
                   {row.map((cell, cIdx) => (
-                    <td key={cIdx} className="px-3 py-2 text-[#1f1c24]">
+                    <td key={cIdx} className="px-3 py-2 text-black">
                       {renderInline(cell)}
                     </td>
                   ))}
@@ -268,7 +268,7 @@ export function AxesAgentMarkdown({ content, className = "" }: MarkdownProps) {
         elements.push(
           <blockquote
             key={i}
-            className="my-2 border-l-3 border-[#1e3f20] pl-3 py-0.5 text-xs text-[#1f1c24] italic bg-black/5 rounded-r-md"
+            className="my-2 border-l-3 border-[#000000] pl-3 py-0.5 text-xs text-black italic bg-black/5 rounded-r-md"
           >
             {renderInline(trimmed.slice(2))}
           </blockquote>

@@ -165,13 +165,13 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
   return (
     <div className="space-y-6 text-[#000000]">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#a59cb0] print:hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#E5E5E5] print:hidden">
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard/orders"
-            className="inline-flex items-center gap-1.5 h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+            className="inline-flex items-center gap-1.5 h-8 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#1f1c24] stroke-[1.5]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-black stroke-[1.5]" />
             <span>Orders</span>
           </Link>
           <h1 className="text-2xl font-medium tracking-[-0.02em] font-mono tabular-nums text-[#000000]">
@@ -182,18 +182,18 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
         <div className="flex items-center gap-2">
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors cursor-pointer"
           >
-            <Printer className="w-3.5 h-3.5 text-[#1f1c24] stroke-[1.5]" />
+            <Printer className="w-3.5 h-3.5 text-black stroke-[1.5]" />
             <span>Print courier label</span>
           </button>
           <a
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#bbb4c4] border border-[#968da3] px-3.5 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-white border border-[#E5E5E5] px-3.5 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-[#1f1c24] stroke-[1.5]" />
+            <MessageSquare className="w-3.5 h-3.5 text-black stroke-[1.5]" />
             <span>Customer WhatsApp</span>
           </a>
         </div>
@@ -202,19 +202,19 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           {/* Status Banner */}
-          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4 print:hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#a59cb0] pb-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4 print:hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
               <div>
-                <div className="text-xs text-[#3d3745]">Order status</div>
+                <div className="text-xs text-[#737373]">Order status</div>
                 <div className="flex flex-wrap items-center gap-2 mt-1.5">
                   {order.fulfillment_status === "unfulfilled" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2.5 py-1 text-xs font-medium text-[#1e3f20]">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2.5 py-1 text-xs font-medium text-black">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#b45309]" />
                       Needs packing and dispatch
                     </span>
                   )}
                   {order.fulfillment_status === "shipped" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#bbb4c4] border border-[#a59cb0] px-2.5 py-1 text-xs font-medium text-[#000000] font-mono tabular-nums">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-white border border-[#E5E5E5] px-2.5 py-1 text-xs font-medium text-[#000000] font-mono tabular-nums">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#5c5952]" />
                       <span>
                         Dispatched ({order.courier_name || "Courier"} ·{" "}
@@ -234,7 +234,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="ml-1 inline-flex items-center gap-0.5 underline text-[#1e3f20]"
+                          className="ml-1 inline-flex items-center gap-0.5 underline text-black"
                         >
                           <span>Track</span>
                           <ExternalLink className="w-3 h-3 stroke-[1.5]" />
@@ -243,24 +243,24 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     </span>
                   )}
                   {order.fulfillment_status === "delivered" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2.5 py-1 text-xs font-medium text-[#1e3f20]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1e3f20]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2.5 py-1 text-xs font-medium text-black">
+                      <span className="w-1.5 h-1.5 rounded-full bg-black text-white" />
                       Delivered
                     </span>
                   )}
                   {order.fulfillment_status === "cancelled" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#dfc5cc] border border-[#b98390] px-2.5 py-1 text-xs font-medium text-[#7f1d1d]">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2.5 py-1 text-xs font-medium text-[#7f1d1d]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#b91c1c]" />
                       Cancelled and restocked
                     </span>
                   )}
 
                   {order.payment_status === "paid" ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2.5 py-1 text-xs font-medium text-[#1e3f20]">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2.5 py-1 text-xs font-medium text-black">
                       Cash paid
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#c1d3c1] border border-[#87a987] px-2.5 py-1 text-xs font-medium text-[#1e3f20]">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2.5 py-1 text-xs font-medium text-black">
                       COD unpaid
                     </span>
                   )}
@@ -272,7 +272,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   <button
                     disabled={loading}
                     onClick={() => setShowShipModal(true)}
-                    className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#1e3f20] px-3.5 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-black text-white px-3.5 text-xs font-medium text-white hover:bg-neutral-800 transition-colors cursor-pointer"
                   >
                     <Truck className="w-3.5 h-3.5 stroke-[1.5]" />
                     <span>Dispatch with courier</span>
@@ -292,7 +292,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#bbb4c4] border border-[#968da3] px-3.5 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-white border border-[#E5E5E5] px-3.5 text-xs font-medium text-[#000000] hover:bg-white transition-colors"
                   >
                     <MessageSquare className="w-3.5 h-3.5 stroke-[1.5]" />
                     <span>Send tracking via WhatsApp</span>
@@ -303,7 +303,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   <button
                     disabled={loading}
                     onClick={handleMarkDelivered}
-                    className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#1e3f20] hover:bg-[#1e3f20] px-3.5 text-xs font-medium text-[#e1dde7] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-9 rounded-lg bg-black text-white hover:bg-black text-white px-3.5 text-xs font-medium text-white transition-colors cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.5]" />
                     <span>Mark delivered</span>
@@ -313,7 +313,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                 <button
                   disabled={loading}
                   onClick={handleTogglePayment}
-                  className="h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors cursor-pointer"
+                  className="h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#000000] hover:bg-white transition-colors cursor-pointer"
                 >
                   {order.payment_status === "paid" ? "Mark unpaid" : "Mark paid"}
                 </button>
@@ -323,23 +323,23 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
             {showShipModal && (
               <form
                 onSubmit={handleMarkShipped}
-                className="rounded-xl border border-[#a59cb0] bg-[#c8c2cf] p-4 space-y-3"
+                className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="text-xs font-medium text-[#000000]">
                     Select courier and consignment ID
                   </div>
-                  <span className="text-xs font-mono text-[#1e3f20]">Auto AWB ready</span>
+                  <span className="text-xs font-mono text-black">Auto AWB ready</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-medium text-[#1f1c24] block mb-1">
+                    <label className="text-xs font-medium text-black block mb-1">
                       Courier partner
                     </label>
                     <select
                       value={courierName}
                       onChange={(e) => setCourierName(e.target.value)}
-                      className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs text-[#000000] focus:outline-none focus:border-[#000000]"
+                      className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:outline-none focus:border-black"
                     >
                       <option value="Trax">Trax Logistics (Auto AWB)</option>
                       <option value="PostEx">PostEx Express (Auto AWB)</option>
@@ -352,7 +352,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-[#1f1c24] block mb-1">
+                    <label className="text-xs font-medium text-black block mb-1">
                       Airway bill / CN (optional)
                     </label>
                     <input
@@ -360,15 +360,15 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                       value={trackingNumber}
                       onChange={(e) => setTrackingNumber(e.target.value)}
                       placeholder="Auto-generated if empty"
-                      className="w-full h-9 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3 text-xs font-mono text-[#000000] placeholder:text-[#3d3745] focus:outline-none focus:border-[#000000]"
+                      className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-mono text-[#000000] placeholder:text-[#A3A3A3] focus:outline-none focus:border-black"
                     />
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#a59cb0]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5E5E5]">
                   <button
                     type="button"
                     onClick={() => setShowShipModal(false)}
-                    className="h-8 px-3 text-xs font-medium text-[#1f1c24] hover:text-[#000000] cursor-pointer"
+                    className="h-8 px-3 text-xs font-medium text-black hover:text-[#000000] cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -377,7 +377,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                       type="button"
                       disabled={loading}
                       onClick={() => handleAutoDispatchCourier()}
-                      className="h-8 rounded-lg bg-[#1e3f20] px-3.5 text-xs font-medium text-[#e1dde7] hover:bg-[#142c16] transition-colors cursor-pointer"
+                      className="h-8 rounded-lg bg-black text-white px-3.5 text-xs font-medium text-white hover:bg-neutral-800 transition-colors cursor-pointer"
                     >
                       Generate AWB and dispatch
                     </button>
@@ -385,7 +385,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                       <button
                         type="submit"
                         disabled={loading}
-                        className="h-8 rounded-lg border border-[#968da3] bg-[#d6d1dc] px-3.5 text-xs font-medium text-[#000000] hover:bg-[#bbb4c4] transition-colors cursor-pointer"
+                        className="h-8 rounded-lg border border-[#E5E5E5] bg-white px-3.5 text-xs font-medium text-[#000000] hover:bg-white transition-colors cursor-pointer"
                       >
                         Save custom CN
                       </button>
@@ -397,16 +397,16 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
           </div>
 
           {/* Line Items */}
-          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
             <h2 className="text-sm font-medium text-[#000000]">
               Items ({items.length})
             </h2>
 
-            <div className="divide-y divide-[#a59cb0]">
+            <div className="divide-y divide-[#E5E5E5]">
               {items.map((it) => (
                 <div key={it.id} className="py-3 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="relative w-12 h-12 rounded-lg bg-[#c8c2cf] border border-[#a59cb0] overflow-hidden shrink-0">
+                    <div className="relative w-12 h-12 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] overflow-hidden shrink-0">
                       {it.image_url ? (
                         <Image
                           src={it.image_url}
@@ -415,7 +415,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                           className="object-contain p-1"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[#3d3745]">
+                        <div className="w-full h-full flex items-center justify-center text-[#737373]">
                           <ImageIcon className="w-4 h-4 stroke-[1.5]" />
                         </div>
                       )}
@@ -423,9 +423,9 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     <div>
                       <div className="text-xs font-medium text-[#000000]">{it.product_name}</div>
                       {it.variant_name && (
-                        <div className="text-[11px] text-[#3d3745]">Option: {it.variant_name}</div>
+                        <div className="text-[11px] text-[#737373]">Option: {it.variant_name}</div>
                       )}
-                      <div className="text-[11px] font-mono text-[#3d3745] mt-0.5 tabular-nums">
+                      <div className="text-[11px] font-mono text-[#737373] mt-0.5 tabular-nums">
                         {CURRENCY_SYMBOL} {Number(it.price).toLocaleString()} × {it.quantity}
                       </div>
                     </div>
@@ -439,22 +439,22 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
               ))}
             </div>
 
-            <div className="border-t border-[#a59cb0] pt-3 space-y-2 text-xs">
-              <div className="flex items-center justify-between text-[#1f1c24]">
+            <div className="border-t border-[#E5E5E5] pt-3 space-y-2 text-xs">
+              <div className="flex items-center justify-between text-black">
                 <span>Subtotal</span>
                 <span className="font-mono tabular-nums">
                   {CURRENCY_SYMBOL} {Number(order.subtotal || order.total_price).toLocaleString()}
                 </span>
               </div>
               {order.discount_amount > 0 && (
-                <div className="flex items-center justify-between text-[#1e3f20]">
+                <div className="flex items-center justify-between text-black">
                   <span>Discount ({order.coupon_code || "Coupon"})</span>
                   <span className="font-mono tabular-nums">
                     -{CURRENCY_SYMBOL} {Number(order.discount_amount).toLocaleString()}
                   </span>
                 </div>
               )}
-              <div className="flex items-center justify-between text-[#1f1c24]">
+              <div className="flex items-center justify-between text-black">
                 <span>Shipping</span>
                 <span className="font-mono tabular-nums">
                   {order.shipping_fee > 0
@@ -462,7 +462,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     : "Free delivery"}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-sm font-medium text-[#000000] pt-2 border-t border-[#a59cb0]">
+              <div className="flex items-center justify-between text-sm font-medium text-[#000000] pt-2 border-t border-[#E5E5E5]">
                 <span>Total to collect</span>
                 <span className="font-mono tabular-nums">
                   {CURRENCY_SYMBOL} {Number(order.total_price).toLocaleString()}
@@ -472,7 +472,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
           </div>
 
           {order.fulfillment_status !== "cancelled" && (
-            <div className="rounded-xl border border-[#b98390] bg-[#dfc5cc] p-4 flex items-center justify-between gap-4 print:hidden">
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] p-4 flex items-center justify-between gap-4 print:hidden">
               <div>
                 <div className="text-xs font-medium text-[#7f1d1d]">Cancel order</div>
                 <div className="text-xs text-[#7f1d1d] mt-0.5">
@@ -482,7 +482,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
               <button
                 onClick={handleCancelOrder}
                 disabled={loading}
-                className="h-8 rounded-lg border border-[#b98390] bg-[#d6d1dc] px-3 text-xs font-medium text-[#7f1d1d] hover:bg-[#fee2e2] transition-colors shrink-0 cursor-pointer"
+                className="h-8 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#7f1d1d] hover:bg-[#fee2e2] transition-colors shrink-0 cursor-pointer"
               >
                 Cancel and restock
               </button>
@@ -493,14 +493,14 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
         {/* Right Column */}
         <div className="space-y-6">
           {/* Bank Payment Verification Card */}
-          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4 print:hidden">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4 print:hidden">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#1e3f20]" />
+                <Building2 className="w-4 h-4 text-black" />
                 <h2 className="text-sm font-semibold text-[#000000]">Payment verification</h2>
               </div>
               {order.payment_status === "paid" ? (
-                <span className="rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-semibold text-[#1e3f20] flex items-center gap-1">
+                <span className="rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2 py-0.5 text-[11px] font-semibold text-black flex items-center gap-1">
                   <Check className="w-3 h-3" />
                   Paid
                 </span>
@@ -510,25 +510,25 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   Slip uploaded
                 </span>
               ) : (
-                <span className="rounded-md bg-[#bbb4c4] border border-[#a59cb0] px-2 py-0.5 text-[11px] font-medium text-[#3d3745]">
+                <span className="rounded-md bg-white border border-[#E5E5E5] px-2 py-0.5 text-[11px] font-medium text-[#737373]">
                   Unpaid
                 </span>
               )}
             </div>
 
             {order.payment_receipt_url ? (
-              <div className="space-y-3 pt-2 border-t border-[#a59cb0]">
-                <div className="text-xs text-[#3d3745]">
+              <div className="space-y-3 pt-2 border-t border-[#E5E5E5]">
+                <div className="text-xs text-[#737373]">
                   The customer uploaded this transfer receipt at checkout:
                 </div>
 
-                <div className="relative group rounded-lg overflow-hidden border border-[#a59cb0] bg-[#c8c2cf] max-h-48 flex items-center justify-center cursor-pointer"
+                <div className="relative group rounded-lg overflow-hidden border border-[#E5E5E5] bg-[#FAFAFA] max-h-48 flex items-center justify-center cursor-pointer"
                      onClick={() => setShowReceiptLightbox(true)}>
                   {order.payment_receipt_url.toLowerCase().endsWith(".pdf") ? (
                     <div className="p-6 text-center space-y-1">
-                      <FileText className="w-10 h-10 mx-auto text-[#1e3f20]" />
+                      <FileText className="w-10 h-10 mx-auto text-black" />
                       <div className="text-xs font-semibold text-[#000000]">PDF receipt attached</div>
-                      <div className="text-[10px] text-[#3d3745]">Click to open document</div>
+                      <div className="text-[10px] text-[#737373]">Click to open document</div>
                     </div>
                   ) : (
                     <img
@@ -544,7 +544,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                 </div>
 
                 {order.payment_receipt_uploaded_at && (
-                  <div className="text-[10px] text-[#3d3745] font-mono">
+                  <div className="text-[10px] text-[#737373] font-mono">
                     Uploaded: {new Date(order.payment_receipt_uploaded_at).toLocaleString()}
                   </div>
                 )}
@@ -554,7 +554,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     type="button"
                     onClick={handleVerifyPayment}
                     disabled={verifyingPayment}
-                    className="w-full py-2.5 rounded-lg bg-[#1e3f20] hover:bg-[#162e17] text-white text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 rounded-lg bg-black text-white hover:bg-[#162e17] text-white text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5"
                   >
                     <Check className="w-4 h-4" />
                     {verifyingPayment ? "Verifying..." : "Verify & mark as paid"}
@@ -562,7 +562,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                 )}
               </div>
             ) : (
-              <div className="text-xs text-[#3d3745] pt-2 border-t border-[#a59cb0]">
+              <div className="text-xs text-[#737373] pt-2 border-t border-[#E5E5E5]">
                 {order.payment_method === "bank_deposit" ? (
                   <div className="space-y-2">
                     <p>No receipt image was uploaded by the customer for this bank transfer.</p>
@@ -571,7 +571,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                         type="button"
                         onClick={handleVerifyPayment}
                         disabled={verifyingPayment}
-                        className="w-full py-2 rounded-lg bg-[#1e3f20] hover:bg-[#162e17] text-white text-xs font-medium transition"
+                        className="w-full py-2 rounded-lg bg-black text-white hover:bg-[#162e17] text-white text-xs font-medium transition"
                       >
                         Manually mark as paid
                       </button>
@@ -585,77 +585,77 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
 
             {/* Bank Snapshot (if captured at order time) */}
             {order.bank_account_snapshot && order.bank_account_snapshot.bank_name && (
-              <div className="p-3 bg-[#c8c2cf] rounded-lg border border-[#a59cb0] text-[11px] space-y-1">
+              <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-[11px] space-y-1">
                 <div className="font-semibold text-[#000000]">Store bank details given:</div>
-                <div className="text-[#3d3745]">{order.bank_account_snapshot.bank_name} • {order.bank_account_snapshot.account_title}</div>
+                <div className="text-[#737373]">{order.bank_account_snapshot.bank_name} • {order.bank_account_snapshot.account_title}</div>
                 {order.bank_account_snapshot.iban && (
                   <div className="font-mono text-[#000000] text-[10px] truncate">IBAN: {order.bank_account_snapshot.iban}</div>
                 )}
                 {order.bank_account_snapshot.raast_id && (
-                  <div className="font-mono text-[#1e3f20] text-[10px]">Raast: {order.bank_account_snapshot.raast_id}</div>
+                  <div className="font-mono text-black text-[10px]">Raast: {order.bank_account_snapshot.raast_id}</div>
                 )}
               </div>
             )}
           </div>
 
-          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4 print:hidden">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4 print:hidden">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-medium text-[#000000]">Customer profile</h2>
               {intelligence.isVip ? (
-                <span className="rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
+                <span className="rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2 py-0.5 text-[11px] font-medium text-black">
                   VIP buyer
                 </span>
               ) : intelligence.isHighRisk ? (
-                <span className="rounded-md bg-[#dfc5cc] border border-[#b98390] px-2 py-0.5 text-[11px] font-medium text-[#7f1d1d]">
+                <span className="rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2 py-0.5 text-[11px] font-medium text-[#7f1d1d]">
                   High return risk
                 </span>
               ) : (
-                <span className="rounded-md bg-[#c1d3c1] border border-[#87a987] px-2 py-0.5 text-[11px] font-medium text-[#1e3f20]">
+                <span className="rounded-md bg-[#F5F5F5] border border-[#E5E5E5] px-2 py-0.5 text-[11px] font-medium text-black">
                   New buyer
                 </span>
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#a59cb0] text-xs">
-              <div className="rounded-lg bg-[#c8c2cf] border border-[#a59cb0] p-3">
-                <div className="text-[11px] text-[#3d3745]">Lifetime orders</div>
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#E5E5E5] text-xs">
+              <div className="rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] p-3">
+                <div className="text-[11px] text-[#737373]">Lifetime orders</div>
                 <div className="text-lg font-medium font-mono tabular-nums text-[#000000] mt-0.5">
                   {intelligence.totalOrders}
                 </div>
-                <div className="text-[11px] text-[#3d3745] tabular-nums">
+                <div className="text-[11px] text-[#737373] tabular-nums">
                   {intelligence.completedOrders} delivered
                 </div>
               </div>
-              <div className="rounded-lg bg-[#c8c2cf] border border-[#a59cb0] p-3">
-                <div className="text-[11px] text-[#3d3745]">Lifetime spend</div>
+              <div className="rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] p-3">
+                <div className="text-[11px] text-[#737373]">Lifetime spend</div>
                 <div className="text-lg font-medium font-mono tabular-nums text-[#000000] mt-0.5">
                   {CURRENCY_SYMBOL} {Number(intelligence.totalSpent).toLocaleString()}
                 </div>
-                <div className="text-[11px] text-[#3d3745]">Store total</div>
+                <div className="text-[11px] text-[#737373]">Store total</div>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#a59cb0] bg-[#d6d1dc] p-5 space-y-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
             <h2 className="text-sm font-medium text-[#000000]">Delivery details</h2>
 
             <div className="space-y-3 text-xs">
               <div>
-                <div className="text-[#3d3745]">Name</div>
+                <div className="text-[#737373]">Name</div>
                 <div className="text-sm font-medium text-[#000000] mt-0.5">
                   {order.customer_name}
                 </div>
               </div>
 
               <div>
-                <div className="text-[#3d3745]">Phone</div>
+                <div className="text-[#737373]">Phone</div>
                 <div className="flex items-center gap-3 mt-0.5">
                   <span className="font-mono font-medium text-[#000000] text-sm tabular-nums">
                     {order.customer_phone}
                   </span>
                   <a
                     href={`tel:${order.customer_phone}`}
-                    className="text-xs text-[#1e3f20] hover:underline"
+                    className="text-xs text-black hover:underline"
                   >
                     Call
                   </a>
@@ -664,13 +664,13 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
 
               {order.customer_email && (
                 <div>
-                  <div className="text-[#3d3745]">Email</div>
+                  <div className="text-[#737373]">Email</div>
                   <div className="text-[#000000] mt-0.5">{order.customer_email}</div>
                 </div>
               )}
 
-              <div className="border-t border-[#a59cb0] pt-3">
-                <div className="text-[#3d3745]">Address</div>
+              <div className="border-t border-[#E5E5E5] pt-3">
+                <div className="text-[#737373]">Address</div>
                 <div className="text-[#000000] mt-0.5 leading-relaxed">
                   {order.shipping_address}
                 </div>
@@ -681,14 +681,14 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
               </div>
 
               {order.order_notes && (
-                <div className="rounded-lg bg-[#c8c2cf] border border-[#a59cb0] p-3 text-xs text-[#1f1c24]">
+                <div className="rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] p-3 text-xs text-black">
                   <span className="font-medium text-[#000000] block mb-0.5">Notes</span>
                   {order.order_notes}
                 </div>
               )}
 
-              <div className="border-t border-[#a59cb0] pt-3">
-                <div className="text-[#3d3745]">Payment method</div>
+              <div className="border-t border-[#E5E5E5] pt-3">
+                <div className="text-[#737373]">Payment method</div>
                 <div className="font-medium text-[#000000] mt-0.5">
                   {order.payment_method === "cod"
                     ? "Cash on delivery (COD)"
@@ -699,7 +699,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
           </div>
 
           {/* Printable 4x6 Thermal Airway Bill */}
-          <div className="hidden print:block border-2 border-black p-4 text-black bg-[#d6d1dc] rounded font-mono text-xs">
+          <div className="hidden print:block border-2 border-black p-4 text-black bg-white rounded font-mono text-xs">
             <div className="border-b-2 border-black pb-2 mb-2 flex justify-between items-center">
               <div>
                 <div className="text-lg font-medium">{storeName}</div>
@@ -783,8 +783,8 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
           >
             <div className="p-4 border-b border-[#e1e3e5] flex items-center justify-between bg-[#f8faf8]">
               <div className="flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#1e3f20]" />
-                <h3 className="text-xs font-bold text-[#1e3f20] uppercase tracking-wider">
+                <Building2 className="w-4 h-4 text-black" />
+                <h3 className="text-xs font-bold text-black uppercase tracking-wider">
                   Payment Slip — Order {order.order_code || `#${order.order_number}`}
                 </h3>
               </div>
@@ -793,7 +793,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                   href={order.payment_receipt_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-1.5 text-xs text-[#1e3f20] hover:bg-[#c1d3c1]/30 rounded transition flex items-center gap-1 font-semibold"
+                  className="p-1.5 text-xs text-black hover:bg-[#F5F5F5]/30 rounded transition flex items-center gap-1 font-semibold"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Open full size</span>
@@ -836,7 +836,7 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
                     handleVerifyPayment();
                   }}
                   disabled={verifyingPayment}
-                  className="px-4 py-2 bg-[#1e3f20] hover:bg-[#162e17] text-white text-xs font-bold rounded-lg shadow-sm transition flex items-center gap-1.5"
+                  className="px-4 py-2 bg-black text-white hover:bg-[#162e17] text-white text-xs font-bold rounded-lg shadow-sm transition flex items-center gap-1.5"
                 >
                   <Check className="w-4 h-4" />
                   <span>Confirm Receipt & Mark Paid</span>
