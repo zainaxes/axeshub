@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Axes Hub — Offline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 360px;
+      border: 1px solid #e5e5e5;
+      background: #ffffff;
+      padding: 28px;
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      color: #737373;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
+    p { font-size: 13px; color: #737373; line-height: 1.5; margin-bottom: 20px; }
+    button {
+      width: 100%;
+      height: 40px;
+      background: #000000;
+      color: #ffffff;
+      border: 0;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="code">Connection unavailable</div>
+    <h1>Unable to reach Axes Hub</h1>
+    <p>Check your mobile data or Wi-Fi connection, then retry to sync your store dashboard.</p>
+    <button type="button" onclick="window.location.href='https://axeshub.zainaxes.com/dashboard'">
+      Retry connection
+    </button>
+  </div>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { confirmDialog } from "@/components/ui/feedback";
 import {
   Shield,
@@ -27,6 +28,7 @@ import {
   generateCollaboratorCode,
   deleteCollaboratorCode,
   reviewCollaboratorRequest,
+  deleteOwnAccount,
 } from "@/app/dashboard/settings/privacy-policy-actions";
 
 interface SecurityOverviewViewProps {
@@ -38,12 +40,15 @@ export function SecurityOverviewView({
   initialSettings,
   initialRequests,
 }: SecurityOverviewViewProps) {
+  const router = useRouter();
   const [settings, setSettings] = useState<CollaboratorSecuritySettings>(initialSettings);
   const [requests, setRequests] = useState<StoreCollaboratorRequest[]>(initialRequests);
   const [copied, setCopied] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [reviewingId, setReviewingId] = useState<string | null>(null);
+  const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const showNotification = (type: "success" | "error", message: string) => {
@@ -372,6 +377,54 @@ export function SecurityOverviewView({
             ))}
           </div>
         )}
+      </div>
+
+      {/* Account Deletion */}
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-5 space-y-4">
+        <div className="space-y-1">
+          <h3 className="text-sm font-medium text-[#7f1d1d]">Delete account</h3>
+          <p className="text-xs text-[#737373] leading-relaxed">
+            Permanently delete your Axes Hub account. If you are the store owner, your store, catalog, orders, and uploaded media will be permanently removed.
+          </p>
+        </div>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <input
+            type="text"
+            value={deleteConfirmText}
+            onChange={(e) => setDeleteConfirmText(e.target.value)}
+            placeholder='Type "DELETE" to confirm'
+            aria-label='Type "DELETE" to confirm account deletion'
+            className="h-9 px-3 text-xs border border-[#E5E5E5] rounded-md bg-white text-black placeholder:text-[#A3A3A3] focus:border-black focus:outline-none sm:w-64"
+          />
+          <button
+            type="button"
+            disabled={isDeletingAccount || deleteConfirmText.trim().toUpperCase() !== "DELETE"}
+            onClick={async () => {
+              setIsDeletingAccount(true);
+              try {
+                const res = await deleteOwnAccount(deleteConfirmText);
+                if (res.success) {
+                  router.push("/login");
+                  router.refresh();
+                } else {
+                  showNotification("error", res.error || "Failed to delete account.");
+                }
+              } catch {
+                showNotification("error", "Network error deleting account.");
+              } finally {
+                setIsDeletingAccount(false);
+              }
+            }}
+            className="h-9 px-4 rounded-md border border-[#E5E5E5] bg-[#fee2e2] text-[#7f1d1d] hover:bg-[#fecaca] disabled:opacity-50 disabled:cursor-not-allowed text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          >
+            {isDeletingAccount ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
+            ) : (
+              <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+            )}
+            <span>Delete account permanently</span>
+          </button>
+        </div>
       </div>
     </div>
   );

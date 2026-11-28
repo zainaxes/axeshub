@@ -185,9 +185,14 @@ export async function POST(
   let subtotal = 0;
 
   for (const item of items) {
-    if (!item.productId || !item.quantity || item.quantity <= 0) {
+    if (
+      !item.productId ||
+      typeof item.quantity !== "number" ||
+      !Number.isInteger(item.quantity) ||
+      item.quantity <= 0
+    ) {
       return NextResponse.json(
-        { error: "Invalid product or quantity in order items" },
+        { error: "Invalid product or integer quantity in order items" },
         { status: 400, headers: { "Access-Control-Allow-Origin": "*" } }
       );
     }

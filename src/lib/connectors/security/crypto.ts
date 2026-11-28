@@ -12,7 +12,10 @@ function deriveStoreKek(storeId: string): Buffer {
   const masterSecret =
     process.env.AXES_BACKUP_KEK ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    "axes-hub-secure-backup-kek-default";
+    (process.env.NODE_ENV === "production" ? "" : "axes-hub-local-dev-backup-kek");
+  if (!masterSecret) {
+    throw new Error("Missing AXES_BACKUP_KEK environment variable in production.");
+  }
   return crypto
     .createHmac("sha256", masterSecret)
     .update(`axes_backup_kek_v1::${storeId}`)

@@ -49,10 +49,12 @@ supabase/.temp/
 .agents/
 .aagent/
 
-# android binary builds
+# android binary builds & signing keys
 *.apk
 *.apk.idsig
-android/app/debug-release.keystore
+android/app/*.keystore
+android/keystore.properties
+android/local.properties
 .qodo/
 .kilo/
 .test-dist/

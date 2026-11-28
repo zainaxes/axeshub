@@ -1,45 +1,53 @@
-import { createAdminClient } from "@/lib/supabase/admin";
+import { getStoreAndClient } from "@/lib/current-store";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: Request) {
-  const supabase = createAdminClient();
-  const url = new URL(req.url);
-  const storeId = url.searchParams.get("storeId");
+export async function GET() {
+  try {
+    const { storeId, client: supabase } = await getStoreAndClient();
 
-  let query = supabase.from("hero_banners").select("*").order("sort_order", { ascending: true });
-  if (storeId) {
-    query = query.eq("store_id", storeId);
+    const { data: banners, error } = await supabase
+      .from("hero_banners")
+      .select("*")
+      .eq("store_id", storeId)
+      .order("sort_order", { ascending: true });
+
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    return NextResponse.json({ data: banners });
+  } catch (err: any) {
+    const message = err?.message || "Unauthorized";
+    const status = message.toLowerCase().includes("no store") ? 401 : 500;
+    return NextResponse.json({ error: message }, { status });
   }
-
-  const { data: banners, error } = await query;
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json({ data: banners });
 }
 
 export async function POST(req: Request) {
-  const supabase = createAdminClient();
   try {
+    const { storeId, client: supabase } = await getStoreAndClient();
     const body = await req.json();
-    const { action, id, storeId, imageUrl, title, subtitle, sortOrder, isActive } = body;
+    const { action, id, imageUrl, title, subtitle, sortOrder, isActive } = body;
 
     if (action === "delete") {
       if (!id) return NextResponse.json({ error: "Banner ID is required" }, { status: 400 });
-      const { error } = await supabase.from("hero_banners").delete().eq("id", id);
+      const { error } = await supabase
+        .from("hero_banners")
+        .delete()
+        .eq("id", id)
+        .eq("store_id", storeId);
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
       return NextResponse.json({ success: true });
     }
 
-    if (!storeId || !imageUrl) {
-      return NextResponse.json({ error: "Store ID and Image URL are required" }, { status: 400 });
+    if (!imageUrl) {
+      return NextResponse.json({ error: "Image URL is required" }, { status: 400 });
     }
 
     if (id) {
-      // Update
+      // Update strictly within authenticated store
       const { data, error } = await supabase
         .from("hero_banners")
         .update({
@@ -51,13 +59,14 @@ export async function POST(req: Request) {
           updated_at: new Date().toISOString(),
         })
         .eq("id", id)
+        .eq("store_id", storeId)
         .select()
         .single();
 
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
       return NextResponse.json({ data });
     } else {
-      // Create
+      // Create strictly within authenticated store
       const { data, error } = await supabase
         .from("hero_banners")
         .insert({
@@ -75,6 +84,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ data });
     }
   } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    const message = err?.message || "Unauthorized";
+    const status = message.toLowerCase().includes("no store") ? 401 : 500;
+    return NextResponse.json({ error: message }, { status });
   }
 }

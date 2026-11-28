@@ -1,0 +1,325 @@
+import { QueryClient } from "@tanstack/react-query";
+import { ENV } from "@/config/env";
+import { supabase } from "./supabase";
+import { getStoredActiveStoreId } from "@/storage/secure";
+import type {
+  AgentConversationSummary,
+  AnalyticsResponse,
+  CategoryRecord,
+  ContextResponse,
+  CouponRecord,
+  CustomerRecord,
+  MarketAppRecord,
+  OperationsResponse,
+  OrderEvent,
+  OrderItem,
+  OrderSummary,
+  ProductRecord,
+  StoreSettingsResponse,
+} from "./types";
+
+export class ApiError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 25_000,
+      gcTime: 5 * 60_000,
+      retry: 1,
+    },
+  },
+});
+
+export const queryKeys = {
+  context: (storeId?: string | null) => ["context", storeId || "default"] as const,
+  orders: (storeId: string | null, filters: Record<string, string | number>) =>
+    ["orders", storeId || "default", filters] as const,
+  order: (storeId: string | null, id: string) => ["order", storeId || "default", id] as const,
+  products: (storeId: string | null, filters: Record<string, string | number>) =>
+    ["products", storeId || "default", filters] as const,
+  product: (storeId: string | null, id: string) => ["product", storeId || "default", id] as const,
+  categories: (storeId: string | null) => ["categories", storeId || "default"] as const,
+  customers: (storeId: string | null, q: string) => ["customers", storeId || "default", q] as const,
+  customer: (storeId: string | null, id: string) => ["customer", storeId || "default", id] as const,
+  analytics: (storeId: string | null, days: number) =>
+    ["analytics", storeId || "default", days] as const,
+  marketing: (storeId: string | null) => ["marketing", storeId || "default"] as const,
+  operations: (storeId: string | null) => ["operations", storeId || "default"] as const,
+  apps: (storeId: string | null) => ["apps", storeId || "default"] as const,
+  agent: (storeId: string | null, conversationId?: string) =>
+    ["agent", storeId || "default", conversationId || "list"] as const,
+  settings: (storeId: string | null) => ["settings", storeId || "default"] as const,
+};
+
+async function resolveAuthHeaders(extraHeaders?: Record<string, string>): Promise<Record<string, string>> {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  let accessToken = session?.access_token;
+  if (!accessToken) {
+    const refreshed = await supabase.auth.refreshSession();
+    accessToken = refreshed.data.session?.access_token;
+  }
+  if (!accessToken) {
+    throw new ApiError("Your session has expired. Please sign in again.", 401);
+  }
+
+  const activeStoreId = await getStoredActiveStoreId();
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${accessToken}`,
+    ...(activeStoreId ? { "x-store-id": activeStoreId } : {}),
+    ...extraHeaders,
+  };
+}
+
+export async function apiRequest<T>(
+  path: string,
+  options: {
+    method?: "GET" | "POST" | "PATCH" | "DELETE";
+    body?: unknown;
+    signal?: AbortSignal;
+    authenticated?: boolean;
+  } = {}
+): Promise<T> {
+  const { method = "GET", body, signal, authenticated = true } = options;
+  const headers = authenticated
+    ? await resolveAuthHeaders()
+    : { "Content-Type": "application/json" };
+
+  const url = `${ENV.apiUrl}${path.startsWith("/") ? path : `/${path}`}`;
+  const res = await fetch(url, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+    signal,
+  });
+
+  const json = await res.json().catch(() => null);
+  if (!res.ok) {
+    const message = json?.error || json?.message || `Request failed (${res.status})`;
+    throw new ApiError(message, res.status);
+  }
+  return json as T;
+}
+
+export const mobileApi = {
+  getContext: (signal?: AbortSignal) =>
+    apiRequest<ContextResponse>("/api/mobile/v1/context", { signal }),
+
+  getOrders: (
+    params: { status?: string; payment?: string; q?: string; page?: number; limit?: number },
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.status) qs.set("status", params.status);
+    if (params.payment) qs.set("payment", params.payment);
+    if (params.q) qs.set("q", params.q);
+    if (params.page) qs.set("page", String(params.page));
+    if (params.limit) qs.set("limit", String(params.limit));
+    return apiRequest<{ orders: OrderSummary[]; total: number; page: number; pageSize: number }>(
+      `/api/mobile/v1/orders?${qs.toString()}`,
+      { signal }
+    );
+  },
+
+  getOrderDetail: (id: string, signal?: AbortSignal) =>
+    apiRequest<{ order: OrderSummary; items: OrderItem[]; events: OrderEvent[] }>(
+      `/api/mobile/v1/orders/${encodeURIComponent(id)}`,
+      { signal }
+    ),
+
+  updateOrder: (
+    id: string,
+    payload:
+      | { action: "cancel"; restock?: boolean }
+      | { action: "dispatch"; provider: string; trackingNumber?: string }
+      | { fulfillment_status?: string; payment_status?: string; admin_notes?: string }
+  ) =>
+    apiRequest<{ success: boolean; trackingNumber?: string; trackingUrl?: string }>(
+      `/api/mobile/v1/orders/${encodeURIComponent(id)}`,
+      { method: "PATCH", body: payload }
+    ),
+
+  getProducts: (
+    params: { q?: string; status?: string; stock?: string; categoryId?: string; page?: number; limit?: number },
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.q) qs.set("q", params.q);
+    if (params.status) qs.set("status", params.status);
+    if (params.stock) qs.set("stock", params.stock);
+    if (params.categoryId) qs.set("categoryId", params.categoryId);
+    if (params.page) qs.set("page", String(params.page));
+    if (params.limit) qs.set("limit", String(params.limit));
+    return apiRequest<{ products: ProductRecord[]; total: number; page: number; pageSize: number }>(
+      `/api/mobile/v1/products?${qs.toString()}`,
+      { signal }
+    );
+  },
+
+  getProductDetail: (id: string, signal?: AbortSignal) =>
+    apiRequest<{ product: ProductRecord }>(`/api/mobile/v1/products/${encodeURIComponent(id)}`, {
+      signal,
+    }),
+
+  createProduct: (payload: {
+    name: string;
+    price: number;
+    salePrice?: number | null;
+    sku?: string;
+    barcode?: string;
+    categoryId?: string | null;
+    description?: string;
+    stockTrackingEnabled?: boolean;
+    stockQuantity?: number;
+    status?: "published" | "draft";
+    variants?: { name: string; stockQuantity: number; sku?: string }[];
+  }) =>
+    apiRequest<{ success: boolean; product: ProductRecord }>("/api/mobile/v1/products", {
+      method: "POST",
+      body: payload,
+    }),
+
+  updateProduct: (id: string, payload: Record<string, any>) =>
+    apiRequest<{ success: boolean; newStock?: number; image?: any }>(
+      `/api/mobile/v1/products/${encodeURIComponent(id)}`,
+      { method: "PATCH", body: payload }
+    ),
+
+  deleteProduct: (id: string) =>
+    apiRequest<{ success: boolean }>(`/api/mobile/v1/products/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }),
+
+  getCategories: (signal?: AbortSignal) =>
+    apiRequest<{ categories: CategoryRecord[] }>("/api/mobile/v1/categories", { signal }),
+
+  createCategory: (name: string) =>
+    apiRequest<{ success: boolean; category: CategoryRecord }>("/api/mobile/v1/categories", {
+      method: "POST",
+      body: { name },
+    }),
+
+  deleteCategory: (id: string) =>
+    apiRequest<{ success: boolean }>(`/api/mobile/v1/categories?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }),
+
+  getCustomers: (q = "", signal?: AbortSignal) =>
+    apiRequest<{ customers: CustomerRecord[] }>(
+      `/api/mobile/v1/customers?q=${encodeURIComponent(q)}`,
+      { signal }
+    ),
+
+  getCustomerDetail: (id: string, signal?: AbortSignal) =>
+    apiRequest<{ customer: CustomerRecord; orders: OrderSummary[] }>(
+      `/api/mobile/v1/customers?id=${encodeURIComponent(id)}`,
+      { signal }
+    ),
+
+  getAnalytics: (days: number, signal?: AbortSignal) =>
+    apiRequest<AnalyticsResponse>(`/api/mobile/v1/analytics?days=${days}`, { signal }),
+
+  getMarketing: (signal?: AbortSignal) =>
+    apiRequest<{ coupons: CouponRecord[]; discounts: any[]; abandonedCheckouts: any[] }>(
+      "/api/mobile/v1/marketing",
+      { signal }
+    ),
+
+  createCoupon: (payload: {
+    code: string;
+    discountType: "percentage" | "fixed" | "free_shipping";
+    discountValue: number;
+    minOrderAmount?: number;
+    usageLimit?: number | null;
+  }) => apiRequest<{ success: boolean; coupon: CouponRecord }>("/api/mobile/v1/marketing", {
+    method: "POST",
+    body: payload,
+  }),
+
+  toggleCoupon: (id: string, isActive: boolean) =>
+    apiRequest<{ success: boolean }>("/api/mobile/v1/marketing", {
+      method: "PATCH",
+      body: { id, isActive },
+    }),
+
+  deleteCoupon: (id: string) =>
+    apiRequest<{ success: boolean }>(`/api/mobile/v1/marketing?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }),
+
+  getOperations: (signal?: AbortSignal) =>
+    apiRequest<OperationsResponse>("/api/mobile/v1/operations", { signal }),
+
+  updateOperation: (payload: Record<string, any>) =>
+    apiRequest<{ success: boolean; session?: any }>("/api/mobile/v1/operations", {
+      method: "PATCH",
+      body: payload,
+    }),
+
+  getApps: (signal?: AbortSignal) =>
+    apiRequest<{ apps: MarketAppRecord[] }>("/api/mobile/v1/apps", { signal }),
+
+  mutateApp: (slug: string, action: "install" | "uninstall" | "settings", settings?: Record<string, any>) =>
+    apiRequest<{ success: boolean; message?: string }>("/api/mobile/v1/apps", {
+      method: "POST",
+      body: { slug, action, settings },
+    }),
+
+  getAgentList: (signal?: AbortSignal) =>
+    apiRequest<{
+      conversations: AgentConversationSummary[];
+      hasApiKeyConfigured: boolean;
+      providerId: string;
+      modelId: string;
+    }>("/api/mobile/v1/agent", { signal }),
+
+  getAgentConversation: (conversationId: string, signal?: AbortSignal) =>
+    apiRequest<{ conversation: any }>(
+      `/api/mobile/v1/agent?conversationId=${encodeURIComponent(conversationId)}`,
+      { signal }
+    ),
+
+  sendAgentMessage: (payload: { conversationId?: string; message: string; providerId?: string; modelId?: string }) =>
+    apiRequest<{
+      conversationId: string;
+      reply: string;
+      toolHistory: { id: string; toolName: string; success: boolean; message: string }[];
+    }>("/api/mobile/v1/agent", { method: "POST", body: payload }),
+
+  getSettings: (signal?: AbortSignal) =>
+    apiRequest<StoreSettingsResponse>("/api/mobile/v1/settings", { signal }),
+
+  updateSettings: (payload: Record<string, any>) =>
+    apiRequest<{ success: boolean; backup?: any }>("/api/mobile/v1/settings", {
+      method: "PATCH",
+      body: payload,
+    }),
+
+  deleteAccount: () =>
+    apiRequest<{ success: boolean }>("/api/mobile/v1/settings", {
+      method: "DELETE",
+      body: { confirmation: "DELETE" },
+    }),
+
+  checkSlugAvailability: (slug: string) =>
+    apiRequest<{ available: boolean; error?: string }>(
+      `/api/stores/check-slug?slug=${encodeURIComponent(slug)}`,
+      { authenticated: false }
+    ),
+
+  registerStore: (payload: Record<string, any>) =>
+    apiRequest<{
+      success: boolean;
+      store: { id: string; name: string; slug: string };
+      liveUrl: string;
+    }>("/api/stores/register", { method: "POST", body: payload, authenticated: false }),
+};

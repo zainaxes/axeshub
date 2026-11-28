@@ -35,12 +35,18 @@ export async function POST(req: Request) {
     const body: AgentRequestBody = await req.json();
     const { messages, mode = "dashboard", workspaceContext, providerConfig } = body;
 
-    // Resolve store session and multi-tenant RLS context
+    // Resolve store session and multi-tenant RLS context (fail closed if unauthenticated)
     const currentStore = await getCurrentStoreContext();
-    const storeId = currentStore?.storeId || body.storeId || "default_store";
-    const storeName = currentStore?.storeName || "Axes Store";
-    const storeSlug = currentStore?.storeSlug || "axes-store";
-    const userId = currentStore?.userId;
+    if (!currentStore || !currentStore.storeId) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    const storeId = currentStore.storeId;
+    const storeName = currentStore.storeName || "Axes Store";
+    const storeSlug = currentStore.storeSlug || "axes-store";
+    const userId = currentStore.userId;
 
     // 1. Multi-Provider BYOK Engine
     const model = resolveBYOKModel(

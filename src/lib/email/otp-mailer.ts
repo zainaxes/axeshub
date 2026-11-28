@@ -15,22 +15,15 @@ export async function sendTransactionalEmail({
   htmlContent,
   replyTo,
 }: TransactionalEmailParams): Promise<{ delivered: boolean; provider: string; error?: string }> {
-  const brevoKey =
-    process.env.BREVO_SMTP_KEY ||
-    process.env.SMTP_PASS ||
-    "xsmtpsib-e26a563eaeacbc4fdba25f2135cb853fb0d687412f30c3598e9c660be77dc5c3-O8qGx0IIi0mqhTMc";
-  const brevoLogin =
-    process.env.BREVO_SMTP_LOGIN ||
-    process.env.SMTP_USER ||
-    "c3413f001@smtp-brevo.com";
+  const brevoKey = process.env.BREVO_SMTP_KEY || process.env.SMTP_PASS || "";
+  const brevoLogin = process.env.BREVO_SMTP_LOGIN || process.env.SMTP_USER || "";
   const brevoHost = process.env.BREVO_SMTP_HOST || process.env.SMTP_HOST || "smtp-relay.brevo.com";
   const brevoPort = Number(process.env.BREVO_SMTP_PORT || process.env.SMTP_PORT || 587);
   const fromEmail = process.env.BREVO_SENDER_EMAIL || process.env.SMTP_FROM_EMAIL || "verify@zainaxes.com";
-  const resendApiKey = process.env.RESEND_API_KEY || "re_d3PnQA9U_9ZAPfrZU3C4vxyndatsrZs4M";
+  const resendApiKey = process.env.RESEND_API_KEY || "";
 
   const brevoApiKey =
-    process.env.BREVO_API_KEY ||
-    (brevoKey.startsWith("xkeysib-") ? brevoKey : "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");
+    process.env.BREVO_API_KEY || (brevoKey.startsWith("xkeysib-") ? brevoKey : "");
 
   // 1. PRIMARY: Brevo REST API v3 (Fastest, zero socket hangs)
   if (brevoApiKey) {

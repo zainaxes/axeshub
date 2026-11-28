@@ -90,13 +90,25 @@ export async function getCurrentStoreContext(): Promise<StoreContext | null> {
     };
   }
 
-  // Regular client store owner
-  if (!profile?.store_id) return null;
+  // Regular client store owner or active store staff member
+  let resolvedStoreId = profile?.store_id || null;
+  if (!resolvedStoreId) {
+    const { data: staffMembership } = await supabase
+      .from("store_staff")
+      .select("store_id")
+      .eq("user_id", user.id)
+      .eq("status", "active")
+      .limit(1)
+      .maybeSingle();
+    resolvedStoreId = staffMembership?.store_id || null;
+  }
+
+  if (!resolvedStoreId) return null;
 
   const { data: store } = await supabase
     .from("stores")
     .select("id, name, slug")
-    .eq("id", profile.store_id)
+    .eq("id", resolvedStoreId)
     .maybeSingle();
 
   return {
@@ -104,7 +116,7 @@ export async function getCurrentStoreContext(): Promise<StoreContext | null> {
     userEmail: user.email || "",
     isSuperAdmin: false,
     isManagingStore: false,
-    storeId: profile.store_id,
+    storeId: resolvedStoreId,
     storeName: store?.name || "My Store",
     storeSlug: store?.slug || "",
   };

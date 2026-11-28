@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { lookup } from "node:dns/promises";
 import net from "node:net";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getCurrentStoreContext } from "@/lib/current-store";
 
 export const dynamic = "force-dynamic";
 
@@ -83,6 +85,9 @@ async function fetchPublicImageAsBase64(
  * Passes both shopper photo and product reference image to supporting providers.
  */
 export async function POST(request: NextRequest) {
+  const rateCheck = checkRateLimit(getClientIp(request), 10);
+  if (!rateCheck.allowed) return rateCheck.response;
+
   try {
     const body: AiTryOnRequestBody = await request.json();
     const {
@@ -103,6 +108,15 @@ export async function POST(request: NextRequest) {
 
     const headerKey = request.headers.get("x-api-key") || "";
     const activeKey = customApiKey || headerKey;
+    if (!activeKey) {
+      const ctx = await getCurrentStoreContext();
+      if (!ctx) {
+        return NextResponse.json(
+          { error: "Authentication or a personal API key is required for AI Try-On." },
+          { status: 401 }
+        );
+      }
+    }
 
     const geminiKey =
       (provider === "gemini" ? activeKey : null) ||

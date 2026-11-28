@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Compiled/vendored artifacts:
+    "companion/dist/**",
+    "vendor/**",
+    ".open-next/**",
+    ".test-dist/**",
+    "mobile/**",
   ]),
 ]);
 

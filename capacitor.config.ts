@@ -1,17 +1,25 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.zedot.shopify',
-  appName: 'zedot Shopify',
-  webDir: 'public',
+  appId: 'com.zainaxes.axeshub',
+  appName: 'Axes Hub',
+  webDir: 'public/mobile-shell',
   server: {
-    // Allows loading live Next.js app in development or preview mode
-    url: 'http://localhost:3000/shopify-preview',
-    cleartext: true,
+    url: process.env.CAPACITOR_SERVER_URL || 'https://axeshub.zainaxes.com/dashboard',
+    cleartext: false,
+    errorPath: 'offline.html',
+    allowNavigation: [
+      'axeshub.zainaxes.com',
+      '*.zainaxes.com',
+      '*.supabase.co',
+      'accounts.google.com',
+      'github.com',
+    ],
   },
   android: {
-    allowMixedContent: true,
+    allowMixedContent: false,
     captureInput: true,
+    backgroundColor: '#161518',
   },
 };
 

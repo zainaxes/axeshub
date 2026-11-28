@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
 import { provisionStoreSubdomain, STORE_BASE_DOMAIN } from "@/lib/domains/cloudflare";
 import { isDigitsOnlyPhone, isPasswordValid } from "@/lib/validation/auth-inputs";
 import { seedAppifyDefaultPages } from "@/lib/theme-engine/appify-defaults";
@@ -82,28 +83,52 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Create or resolve Auth User
-    let userId: string;
-    const { data: authData, error: authError } = await admin.auth.admin.createUser({
-      email,
-      password,
-      email_confirm: true,
-      user_metadata: { store_name: storeName.trim(), preferred_currency: currency }
-    });
+    // 3. Create or resolve Auth User (never allow unauthenticated hijacking of existing accounts)
+    const sessionClient = await createClient();
+    const {
+      data: { user: sessionUser },
+    } = await sessionClient.auth.getUser();
 
-    if (authError) {
-      // If user already exists in auth, find their ID
-      if (authError.message.toLowerCase().includes("already registered") || authError.message.toLowerCase().includes("already exists")) {
-        const { data: usersData, error: listError } = await admin.auth.admin.listUsers();
-        const found = usersData?.users.find(u => u.email?.toLowerCase() === email);
-        if (!found) {
-          return NextResponse.json({ error: "Account exists but could not be resolved. Please log in first." }, { status: 400 });
+    let userId: string;
+    if (sessionUser) {
+      if (sessionUser.email && sessionUser.email.toLowerCase() !== email) {
+        return NextResponse.json(
+          { error: "Email must match your signed-in account." },
+          { status: 403 }
+        );
+      }
+      const { data: existingProfile } = await admin
+        .from("profiles")
+        .select("store_id")
+        .eq("user_id", sessionUser.id)
+        .maybeSingle();
+      if (existingProfile?.store_id) {
+        return NextResponse.json(
+          { error: "Your account already owns an active store." },
+          { status: 409 }
+        );
+      }
+      userId = sessionUser.id;
+    } else {
+      const { data: authData, error: authError } = await admin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: { store_name: storeName.trim(), preferred_currency: currency }
+      });
+
+      if (authError) {
+        if (
+          authError.message.toLowerCase().includes("already registered") ||
+          authError.message.toLowerCase().includes("already exists")
+        ) {
+          return NextResponse.json(
+            { error: "An account with this email already exists. Please sign in first to create a store." },
+            { status: 409 }
+          );
         }
-        userId = found.id;
-      } else {
         return NextResponse.json({ error: authError.message }, { status: 400 });
       }
-    } else {
       userId = authData.user.id;
     }
 

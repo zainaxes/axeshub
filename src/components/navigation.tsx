@@ -34,11 +34,14 @@ import {
   ArrowLeft,
   LayoutTemplate,
   Sliders,
-  Sparkles,
+  Terminal,
   Menu,
   X,
   AppWindow,
+  Smartphone,
+  Plus,
 } from "lucide-react";
+import type { MobileRemoteConfig, RemoteNavItem } from "@/lib/mobile/remote-config";
 
 export interface NavigationProps {
   isSuperAdmin?: boolean;
@@ -77,6 +80,56 @@ const appsNavItems = [
   { label: "Loyalty", href: "/dashboard/loyalty", icon: Award },
   { label: "Support", href: "/dashboard/support", icon: Headphones },
 ];
+
+function useRemoteNavFilter() {
+  const [remoteConfig, setRemoteConfig] = useState<MobileRemoteConfig | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/mobile/config")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: MobileRemoteConfig | null) => {
+        if (active && data) setRemoteConfig(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const disabled = new Set(remoteConfig?.disabledFeatures || []);
+  const isEnabled = (href: string, label: string) => {
+    const slug = href.split("/").pop()?.toLowerCase() || "";
+    return (
+      !disabled.has(href.toLowerCase()) &&
+      !disabled.has(label.toLowerCase()) &&
+      !disabled.has(slug)
+    );
+  };
+
+  const mergeSection = <T extends { label: string; href: string; icon: any; external?: boolean }>(
+    base: T[],
+    section: RemoteNavItem["section"]
+  ) => {
+    const filtered = base.filter((item) => isEnabled(item.href, item.label));
+    const extras = (remoteConfig?.customNavItems || [])
+      .filter((item) => item.section === section && isEnabled(item.href, item.label))
+      .map((item) => ({
+        label: item.label,
+        href: item.href,
+        icon: ExternalLink,
+        external: item.external,
+      }));
+    return [...filtered, ...extras];
+  };
+
+  return {
+    coreItems: mergeSection(coreNavItems, "core"),
+    channelItems: mergeSection(salesChannelItems, "channels"),
+    appItems: mergeSection(appsNavItems, "apps"),
+    remoteVersion: remoteConfig?.latestVersionName,
+  };
+}
 
 // Lightweight cross-component mobile drawer signal
 let mobileDrawerListener: ((open: boolean) => void) | null = null;
@@ -218,14 +271,14 @@ export function DashboardTopBar({
             </a>
           )}
 
-          {/* Axes Agent Sparkle Button */}
+          {/* Axes Agent Button */}
           <button
             type="button"
             onClick={() => axesAgentSidebarStore.toggle()}
             title="Toggle Axes Agent"
             className="inline-flex items-center gap-1.5 h-8 px-3 rounded bg-white hover:bg-neutral-200 text-black text-xs font-medium transition-colors cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" />
+            <Terminal className="w-3.5 h-3.5 stroke-[1.75]" />
             <span className="hidden sm:inline">Axes Agent</span>
           </button>
 
@@ -276,6 +329,7 @@ export function Sidebar({
 }: NavigationProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { coreItems, channelItems, appItems } = useRemoteNavFilter();
 
   async function handleExit() {
     await exitStoreManagement();
@@ -319,13 +373,24 @@ export function Sidebar({
               <BarChart3 className="w-4 h-4 stroke-[1.75]" />
               <span>Error monitor</span>
             </Link>
+            <Link
+              href="/dashboard/admin/mobile"
+              className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs transition-colors ${
+                pathname.startsWith("/dashboard/admin/mobile")
+                  ? "bg-[#F5F5F5] text-black font-semibold"
+                  : "text-[#525252] hover:text-black hover:bg-[#F5F5F5]"
+              }`}
+            >
+              <Smartphone className="w-4 h-4 stroke-[1.75]" />
+              <span>Mobile & OTA config</span>
+            </Link>
           </div>
         )}
 
         {/* 1. Core Section */}
         {(!isSuperAdmin || isManagingStore) && (
           <div className="space-y-0.5">
-            {coreNavItems.map((item) => {
+            {coreItems.map((item) => {
               const Icon = item.icon;
               const isActive =
                 item.href === "/dashboard"
@@ -361,7 +426,7 @@ export function Sidebar({
               Sales channels
             </div>
 
-            {salesChannelItems.map((item) => {
+            {channelItems.map((item) => {
               const Icon = item.icon;
               const isActive = !item.external && pathname.startsWith(item.href);
 
@@ -424,7 +489,7 @@ export function Sidebar({
               Apps & Tools
             </div>
 
-            {appsNavItems.map((item) => {
+            {appItems.map((item) => {
               const Icon = item.icon;
               const isActive = pathname.startsWith(item.href);
 
@@ -494,9 +559,15 @@ export function Sidebar({
   );
 }
 
-export function MobileNav({ storeSlug = "", storeName = "Store" }: NavigationProps) {
+export function MobileNav({
+  isSuperAdmin = false,
+  isManagingStore = false,
+  storeSlug = "",
+  storeName = "Store",
+}: NavigationProps) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { coreItems, channelItems, appItems, remoteVersion } = useRemoteNavFilter();
 
   useEffect(() => {
     mobileDrawerListener = (open: boolean) => {
@@ -511,13 +582,13 @@ export function MobileNav({ storeSlug = "", storeName = "Store" }: NavigationPro
     { label: "Home", href: "/dashboard", icon: Home },
     { label: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
     { label: "Products", href: "/dashboard/products", icon: Tag },
-    { label: "Online Store", href: "/dashboard/theme", icon: Globe },
+    { label: "Apps", href: "/dashboard/apps", icon: AppWindow },
   ];
 
   return (
     <>
       {/* Fixed Bottom Dock */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 flex md:hidden border-t border-[#E5E5E5] bg-white text-black">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 flex md:hidden border-t border-[#E5E5E5] bg-white text-black pb-[env(safe-area-inset-bottom)]">
         {quickItems.map((item) => {
           const Icon = item.icon;
           const isActive =
@@ -529,7 +600,7 @@ export function MobileNav({ storeSlug = "", storeName = "Store" }: NavigationPro
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-1 flex-col items-center justify-center gap-1 h-13 text-[10px] transition-colors ${
+              className={`flex flex-1 flex-col items-center justify-center gap-1 h-14 text-[10px] transition-colors ${
                 isActive ? "text-black font-semibold bg-[#F5F5F5]" : "text-[#737373] hover:text-black"
               }`}
             >
@@ -542,7 +613,7 @@ export function MobileNav({ storeSlug = "", storeName = "Store" }: NavigationPro
         <button
           type="button"
           onClick={() => toggleMobileDrawer(true)}
-          className={`flex flex-1 flex-col items-center justify-center gap-1 h-13 text-[10px] transition-colors ${
+          className={`flex flex-1 flex-col items-center justify-center gap-1 h-14 text-[10px] transition-colors cursor-pointer ${
             drawerOpen ? "text-black font-semibold bg-[#F5F5F5]" : "text-[#737373] hover:text-black"
           }`}
         >
@@ -559,9 +630,9 @@ export function MobileNav({ storeSlug = "", storeName = "Store" }: NavigationPro
             onClick={() => toggleMobileDrawer(false)}
           />
 
-          <div className="relative w-[280px] max-w-[85vw] bg-white h-full flex flex-col z-10 text-black border-r border-[#E5E5E5]">
+          <div className="relative w-[290px] max-w-[85vw] bg-white h-full flex flex-col z-10 text-black border-r border-[#E5E5E5]">
             <div className="p-4 border-b border-[#E5E5E5] flex items-center justify-between bg-white">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-6 h-6 min-w-[24px] max-w-[24px] h-[24px] min-h-[24px] max-h-[24px] rounded overflow-hidden flex items-center justify-center shrink-0 bg-black">
                   <img
                     src="/axes-hub-logo.png"
@@ -577,106 +648,168 @@ export function MobileNav({ storeSlug = "", storeName = "Store" }: NavigationPro
               <button
                 type="button"
                 onClick={() => toggleMobileDrawer(false)}
-                className="p-1 text-[#737373] hover:text-black"
+                aria-label="Close menu"
+                className="p-1.5 text-[#737373] hover:text-black cursor-pointer"
               >
                 <X className="w-4 h-4 stroke-[1.75]" />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-3 space-y-4">
-              <div>
-                <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
-                  Core
+              {(!isSuperAdmin || isManagingStore) && (
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    href="/dashboard/products/new"
+                    onClick={() => toggleMobileDrawer(false)}
+                    className="h-9 px-2.5 rounded-md bg-black text-white text-xs font-medium flex items-center justify-center gap-1.5"
+                  >
+                    <Plus className="w-3.5 h-3.5 stroke-[1.75]" />
+                    <span>Add product</span>
+                  </Link>
+                  {storeSlug ? (
+                    <a
+                      href={`/s/${storeSlug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => toggleMobileDrawer(false)}
+                      className="h-9 px-2.5 rounded-md border border-[#E5E5E5] bg-white text-black text-xs font-medium flex items-center justify-center gap-1.5"
+                    >
+                      <Eye className="w-3.5 h-3.5 stroke-[1.75]" />
+                      <span>View store</span>
+                    </a>
+                  ) : null}
                 </div>
+              )}
+
+              {isSuperAdmin && !isManagingStore && (
                 <div className="space-y-0.5">
-                  {coreNavItems.map((item) => {
-                    const Icon = item.icon;
-                    const isActive =
-                      item.href === "/dashboard"
-                        ? pathname === "/dashboard"
-                        : pathname.startsWith(item.href);
-
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => toggleMobileDrawer(false)}
-                        className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs ${
-                          isActive
-                            ? "bg-[#F5F5F5] text-black font-semibold"
-                            : "text-[#525252] hover:bg-[#F5F5F5]"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4 stroke-[1.75]" />
-                        <span>{item.label}</span>
-                      </Link>
-                    );
-                  })}
+                  <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
+                    Master Control
+                  </div>
+                  <Link
+                    href="/dashboard/admin/stores"
+                    onClick={() => toggleMobileDrawer(false)}
+                    className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs text-black hover:bg-[#F5F5F5]"
+                  >
+                    <Building2 className="w-4 h-4 stroke-[1.75]" />
+                    <span>All client stores</span>
+                  </Link>
+                  <Link
+                    href="/dashboard/admin/errors"
+                    onClick={() => toggleMobileDrawer(false)}
+                    className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs text-black hover:bg-[#F5F5F5]"
+                  >
+                    <BarChart3 className="w-4 h-4 stroke-[1.75]" />
+                    <span>Error monitor</span>
+                  </Link>
+                  <Link
+                    href="/dashboard/admin/mobile"
+                    onClick={() => toggleMobileDrawer(false)}
+                    className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs text-black hover:bg-[#F5F5F5]"
+                  >
+                    <Smartphone className="w-4 h-4 stroke-[1.75]" />
+                    <span>Mobile & OTA config</span>
+                  </Link>
                 </div>
-              </div>
+              )}
 
-              <div>
-                <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
-                  Sales channels
-                </div>
-                <div className="space-y-0.5">
-                  {salesChannelItems.map((item) => {
-                    const Icon = item.icon;
-                    const isActive = !item.external && pathname.startsWith(item.href);
+              {(!isSuperAdmin || isManagingStore) && (
+                <>
+                  <div>
+                    <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
+                      Core
+                    </div>
+                    <div className="space-y-0.5">
+                      {coreItems.map((item) => {
+                        const Icon = item.icon;
+                        const isActive =
+                          item.href === "/dashboard"
+                            ? pathname === "/dashboard"
+                            : pathname.startsWith(item.href);
 
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => toggleMobileDrawer(false)}
-                        className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs ${
-                          isActive
-                            ? "bg-[#F5F5F5] text-black font-semibold"
-                            : "text-[#525252] hover:bg-[#F5F5F5]"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4 stroke-[1.75]" />
-                        <span>{item.label}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => toggleMobileDrawer(false)}
+                            className={`flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs ${
+                              isActive
+                                ? "bg-[#F5F5F5] text-black font-semibold"
+                                : "text-[#525252] hover:bg-[#F5F5F5]"
+                            }`}
+                          >
+                            <Icon className="w-4 h-4 stroke-[1.75]" />
+                            <span>{item.label}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
 
-              <div>
-                <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
-                  Apps & Tools
-                </div>
-                <div className="space-y-0.5">
-                  {appsNavItems.map((item) => {
-                    const Icon = item.icon;
-                    const isActive = pathname.startsWith(item.href);
+                  <div>
+                    <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
+                      Sales channels
+                    </div>
+                    <div className="space-y-0.5">
+                      {channelItems.map((item) => {
+                        const Icon = item.icon;
+                        const isActive = !item.external && pathname.startsWith(item.href);
 
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => toggleMobileDrawer(false)}
-                        className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs ${
-                          isActive
-                            ? "bg-[#F5F5F5] text-black font-semibold"
-                            : "text-[#525252] hover:bg-[#F5F5F5]"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4 stroke-[1.75]" />
-                        <span>{item.label}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => toggleMobileDrawer(false)}
+                            className={`flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs ${
+                              isActive
+                                ? "bg-[#F5F5F5] text-black font-semibold"
+                                : "text-[#525252] hover:bg-[#F5F5F5]"
+                            }`}
+                          >
+                            <Icon className="w-4 h-4 stroke-[1.75]" />
+                            <span>{item.label}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
+                      Apps & Tools
+                    </div>
+                    <div className="space-y-0.5">
+                      {appItems.map((item) => {
+                        const Icon = item.icon;
+                        const isActive = pathname.startsWith(item.href);
+
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => toggleMobileDrawer(false)}
+                            className={`flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs ${
+                              isActive
+                                ? "bg-[#F5F5F5] text-black font-semibold"
+                                : "text-[#525252] hover:bg-[#F5F5F5]"
+                            }`}
+                          >
+                            <Icon className="w-4 h-4 stroke-[1.75]" />
+                            <span>{item.label}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
 
-            <div className="p-3 border-t border-[#E5E5E5] bg-white space-y-1">
+            <div className="p-3 border-t border-[#E5E5E5] bg-white space-y-1 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
               <Link
                 href="/dashboard/axes-agent/settings"
                 onClick={() => toggleMobileDrawer(false)}
-                className="flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs text-[#525252] hover:bg-[#F5F5F5]"
+                className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs text-[#525252] hover:bg-[#F5F5F5]"
               >
                 <Sliders className="w-4 h-4 stroke-[1.75]" />
                 <span>Axes Agent Settings</span>
@@ -684,13 +817,15 @@ export function MobileNav({ storeSlug = "", storeName = "Store" }: NavigationPro
               <Link
                 href="/dashboard/settings"
                 onClick={() => toggleMobileDrawer(false)}
-                className="flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs text-[#525252] hover:bg-[#F5F5F5]"
+                className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs text-[#525252] hover:bg-[#F5F5F5]"
               >
                 <Settings className="w-4 h-4 stroke-[1.75]" />
                 <span>Settings</span>
               </Link>
               <div className="pt-2 border-t border-[#E5E5E5] flex justify-between items-center px-1">
-                <span className="text-xs text-[#737373] truncate">{storeName}</span>
+                <span className="text-[11px] font-mono text-[#737373] truncate">
+                  {storeName} {remoteVersion ? `· v${remoteVersion}` : ""}
+                </span>
                 <LogoutButton />
               </div>
             </div>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getStoreAndClient } from "@/lib/current-store";
 import {
   MedusaProductService,
   MedusaCartService,
@@ -236,10 +237,20 @@ export async function POST(
       return NextResponse.json({ cart, discount_amount: discountAmount }, { headers });
     }
 
-    // 5. POST /api/medusa/admin/products (Admin Product Creation)
+    // 5. POST /api/medusa/admin/products (Authenticated Admin Product Creation)
     if (path === "admin/products") {
-      const newProduct = await MedusaProductService.createProduct(body as never);
-      return NextResponse.json({ product: newProduct }, { status: 201, headers });
+      let storeId: string;
+      try {
+        const ctx = await getStoreAndClient();
+        storeId = ctx.storeId;
+      } catch {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
+      const newProduct = await MedusaProductService.createProduct({
+        ...(body as Record<string, unknown>),
+        store_id: storeId,
+      } as never);
+      return NextResponse.json({ product: newProduct }, { status: 201 });
     }
 
     return NextResponse.json({ error: `Method POST not supported for /${path}` }, { status: 404, headers });

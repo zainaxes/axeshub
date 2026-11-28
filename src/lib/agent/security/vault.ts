@@ -13,7 +13,11 @@ function resolveVaultKey(): Buffer {
     process.env.AXES_VAULT_SECRET ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
     process.env.NEXTAUTH_SECRET ||
-    "axes-agent-local-dev-vault-key-change-in-production";
+    (process.env.NODE_ENV === "production" ? "" : "axes-agent-local-dev-vault-key-change-in-production");
+
+  if (!rawSecret) {
+    throw new Error("Missing AXES_VAULT_SECRET environment variable in production.");
+  }
 
   return crypto
     .createHash("sha256")

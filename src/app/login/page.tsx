@@ -84,12 +84,6 @@ export default function AuthPage() {
     setError(null);
     setLoading(true);
 
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      setError("Configuration notice: Database environment variables are initializing.");
-      setLoading(false);
-      return;
-    }
-
     try {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithPassword({
@@ -138,14 +132,14 @@ export default function AuthPage() {
 
       setTimeout(() => {
         router.push(
-          `/create-store?email=${encodeURIComponent(signupEmail)}&name=${encodeURIComponent(signupStoreName)}`
+          `/create-store?email=${encodeURIComponent(signupEmail)}&name=${encodeURIComponent(signupStoreName)}&phone=${encodeURIComponent(signupWhatsapp)}`
         );
       }, 900);
     } catch {
       setSignupError("Redirecting to store setup.");
       setTimeout(() => {
         router.push(
-          `/create-store?email=${encodeURIComponent(signupEmail)}&name=${encodeURIComponent(signupStoreName)}`
+          `/create-store?email=${encodeURIComponent(signupEmail)}&name=${encodeURIComponent(signupStoreName)}&phone=${encodeURIComponent(signupWhatsapp)}`
         );
       }, 900);
     }
@@ -419,6 +413,12 @@ export default function AuthPage() {
                   >
                     {signupLoading ? "Registering" : "Continue to store setup"}
                   </button>
+                  <Link
+                    href="/create-store"
+                    className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black flex items-center justify-center transition-colors"
+                  >
+                    Open store creation wizard directly
+                  </Link>
                 </form>
               )}
             </div>

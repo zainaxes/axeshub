@@ -1,23 +1,37 @@
 apply plugin: 'com.android.application'
 
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
 android {
-    namespace = "com.zedot.shopify"
+    namespace = "com.zainaxes.axeshub"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.zedot.shopify"
+        applicationId "com.zainaxes.axeshub"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 12
+        versionName "2.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
-             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            def storePath = System.getenv("AXESHUB_KEYSTORE_PATH") ?: keystoreProperties['storeFile'] ?: 'axeshub-release.keystore'
+            storeFile file(storePath)
+            storePassword System.getenv("AXESHUB_KEYSTORE_PASSWORD") ?: keystoreProperties['storePassword']
+            keyAlias System.getenv("AXESHUB_KEY_ALIAS") ?: keystoreProperties['keyAlias'] ?: 'axeshub'
+            keyPassword System.getenv("AXESHUB_KEY_PASSWORD") ?: keystoreProperties['keyPassword']
         }
     }
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
@@ -25,7 +39,7 @@ android {
 }
 
 repositories {
-    flatDir{
+    flatDir {
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
     }
 }
@@ -45,19 +59,37 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    implementation project(':capacitor-cordova-android-plugins')
+
+    // Firebase SDKs for App Testing, Analytics, Remote Config & Messaging
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-config'
+    implementation 'com.google.firebase:firebase-messaging'
+
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
-    implementation project(':capacitor-cordova-android-plugins')
 }
 
 apply from: 'capacitor.build.gradle'
 
-try {
-    def servicesJSON = file('google-services.json')
-    if (servicesJSON.text) {
-        apply plugin: 'com.google.gms.google-services'
+def servicesJsonFile = file('google-services.json')
+if (servicesJsonFile.exists() && servicesJsonFile.text.trim()) {
+    apply plugin: 'com.google.gms.google-services'
+    apply plugin: 'com.google.firebase.appdistribution'
+
+    firebaseAppDistribution {
+        artifactType = "APK"
+        releaseNotes = "Axes Hub v2.0.0 — Cloudflare OTA & Remote Config enabled build"
+        groups = System.getenv("FIREBASE_TESTER_GROUPS") ?: "testers"
+        if (System.getenv("FIREBASE_APP_ID")) {
+            appId = System.getenv("FIREBASE_APP_ID")
+        }
+        if (System.getenv("FIREBASE_SERVICE_CREDENTIALS")) {
+            serviceCredentialsFile = System.getenv("FIREBASE_SERVICE_CREDENTIALS")
+        }
     }
-} catch(Exception e) {
-    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+} else {
+    logger.info("android/app/google-services.json not found — add it from Firebase Console to activate Firebase App Distribution & Push.")
 }

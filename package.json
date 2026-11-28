@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start -p 3000 -H 0.0.0.0",
     "lint": "eslint",
+    "mobile:sync": "cap sync android",
+    "mobile:apk": "cap sync android && cd android && ./gradlew assembleRelease",
+    "mobile:firebase": "./scripts/distribute-firebase.sh",
     "deploy:ota": "node scripts/deploy-ota.js",
     "preview:cf": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy:cf": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"

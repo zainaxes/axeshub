@@ -1,27 +1,22 @@
 {
-  "name": "Axes Hub — AI-Powered E-Commerce Platform",
+  "name": "Axes Hub — Commerce Operating System",
   "short_name": "Axes Hub",
-  "description": "Axes Hub (AxesHub) is an AI-native SaaS e-commerce platform and high-speed Shopify alternative featuring interactive product previews, automated AI store creation, and edge-native order management.",
-  "start_url": "/",
+  "description": "Manage products, orders, inventory, analytics, storefront themes, and POS directly from your phone.",
+  "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F8FAFC",
-  "theme_color": "#2563EB",
+  "background_color": "#161518",
+  "theme_color": "#000000",
   "orientation": "portrait-primary",
-  "categories": ["business", "shopping", "productivity", "saas"],
+  "categories": ["business", "shopping", "productivity"],
   "icons": [
     {
-      "src": "/favicon-48x48.png",
-      "sizes": "48x48",
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
       "type": "image/png"
     },
     {
-      "src": "/favicon-96x96.png",
-      "sizes": "96x96",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-192x192.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
@@ -31,11 +26,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
     }
   ]
 }

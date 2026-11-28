@@ -2,6 +2,8 @@
 
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { deleteManyStorageFiles } from "@/lib/storage";
 import { revalidatePath } from "next/cache";
 import { enforcePermission } from "@/lib/settings/rbac";
 import { dispatchDomainEvent } from "@/lib/events/domain-events";
@@ -960,5 +962,101 @@ export async function reviewCollaboratorRequest(
     return { success: true };
   } catch (err: any) {
     return { success: false, error: err?.message || "Failed to update collaborator request" };
+  }
+}
+
+// ==============================================================================
+// SELF-SERVICE ACCOUNT DELETION
+// ==============================================================================
+
+export async function deleteOwnAccount(
+  confirmationText: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const ctx = await getCurrentStoreContext();
+    if (!ctx) {
+      return { success: false, error: "Unauthorized access." };
+    }
+
+    if (ctx.isSuperAdmin) {
+      return {
+        success: false,
+        error: "Super Admin accounts cannot be deleted from store security settings.",
+      };
+    }
+
+    if (confirmationText.trim().toUpperCase() !== "DELETE") {
+      return {
+        success: false,
+        error: 'Please type "DELETE" to confirm permanent account deletion.',
+      };
+    }
+
+    const adminClient = createAdminClient();
+
+    // Check if user is the store owner in profiles
+    const { data: ownerProfile } = await adminClient
+      .from("profiles")
+      .select("user_id, store_id")
+      .eq("user_id", ctx.userId)
+      .maybeSingle();
+
+    if (ownerProfile?.store_id && ownerProfile.store_id === ctx.storeId) {
+      // Store owner: clean up storage objects and delete the store (cascades store records)
+      const { data: images } = await adminClient
+        .from("product_images")
+        .select("storage_path")
+        .eq("store_id", ctx.storeId);
+
+      if (images && images.length > 0) {
+        const paths = images.map((img: { storage_path: string }) => img.storage_path).filter(Boolean);
+        if (paths.length > 0) {
+          await deleteManyStorageFiles(paths, adminClient);
+        }
+      }
+
+      const { error: storeDeleteErr } = await adminClient
+        .from("stores")
+        .delete()
+        .eq("id", ctx.storeId);
+
+      if (storeDeleteErr) {
+        return {
+          success: false,
+          error: `Failed to delete store data: ${storeDeleteErr.message}`,
+        };
+      }
+    } else {
+      // Staff member: remove only their staff membership, preserve the store
+      await adminClient
+        .from("store_staff")
+        .delete()
+        .eq("user_id", ctx.userId)
+        .eq("store_id", ctx.storeId);
+    }
+
+    // Delete auth user and sign out active session
+    const { error: authDeleteErr } = await adminClient.auth.admin.deleteUser(ctx.userId);
+    if (authDeleteErr) {
+      return {
+        success: false,
+        error: `Failed to delete authentication account: ${authDeleteErr.message}`,
+      };
+    }
+
+    try {
+      const sessionClient = await createClient();
+      await sessionClient.auth.signOut();
+    } catch {
+      // Session already invalidated by user deletion
+    }
+
+    return { success: true };
+  } catch (err: any) {
+    console.error("deleteOwnAccount error:", err);
+    return {
+      success: false,
+      error: err?.message || "Failed to delete account.",
+    };
   }
 }

@@ -423,6 +423,14 @@ export async function togglePaymentGateway(
 
     await enforcePermission(storeId, userId, "settings.manage_other_payments");
 
+    const unimplementedGateways = new Set(["jazzcash", "easypaisa", "payfast", "stripe"]);
+    if (isEnabled && unimplementedGateways.has(providerKey.toLowerCase())) {
+      return {
+        success: false,
+        error: `Live checkout processing for ${providerKey} is not yet available. Use Cash on Delivery (COD) or Manual Bank Transfer / Raast / IBFT.`,
+      };
+    }
+
     // Dual-layer persistence
     try {
       const updatePayload: Record<string, any> = {

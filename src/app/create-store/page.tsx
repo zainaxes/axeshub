@@ -13,7 +13,6 @@ import {
   Building2,
   ShieldCheck,
   Store,
-  Sparkles,
 } from "lucide-react";
 import { PasswordRulesChecklist } from "@/components/ui/password-rules-checklist";
 import { isPasswordValid, sanitizeDigitsOnly } from "@/lib/validation/auth-inputs";
@@ -69,8 +68,10 @@ export default function CreateStorePage() {
     const params = new URLSearchParams(window.location.search);
     const paramName = params.get("name");
     const paramEmail = params.get("email");
+    const paramPhone = params.get("phone");
     if (paramName && !storeName) setStoreName(paramName);
     if (paramEmail && !email) setEmail(paramEmail);
+    if (paramPhone && !whatsappNumber) setWhatsappNumber(sanitizeDigitsOnly(paramPhone));
   }, []);
 
   useEffect(() => {
@@ -184,9 +185,9 @@ export default function CreateStorePage() {
 
         <div className="flex items-center gap-3 text-xs">
           {currentUser ? (
-            <div className="flex items-center gap-2">
-              <span className="text-[#737373]">Logged in as</span>
-              <span className="font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-[#737373] hidden sm:inline">Logged in as</span>
+              <span className="font-medium text-black bg-[#F5F5F5] border border-[#E5E5E5] px-2 py-0.5 rounded truncate max-w-[140px] sm:max-w-none">
                 {currentUser.email}
               </span>
             </div>
@@ -630,10 +631,10 @@ export default function CreateStorePage() {
                     isSubmitting ||
                     (!currentUser && (!email.trim() || !isPasswordValid(password)))
                   }
-                  className="h-10 px-6 rounded-lg bg-black hover:bg-neutral-800 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm cursor-pointer transition-colors duration-150 flex items-center gap-2"
+                  className="h-10 px-6 rounded-lg bg-black hover:bg-neutral-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-sm cursor-pointer transition-colors duration-150 flex items-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4 text-emerald-400" />
-                  <span>{isSubmitting ? "Creating store..." : "Launch Store Now"}</span>
+                  <Store className="w-4 h-4 stroke-[1.75]" />
+                  <span>{isSubmitting ? "Creating store" : "Create store"}</span>
                 </button>
               </div>
             </div>

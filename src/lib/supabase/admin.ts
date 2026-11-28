@@ -2,7 +2,6 @@ import { createClient as createSupabaseClient, type SupabaseClient } from "@supa
 import { createMockSupabaseClient } from "./mock";
 
 const DEFAULT_SUPABASE_URL = "https://qdfresnjlausbeqsjyez.supabase.co";
-const DEFAULT_SUPABASE_SERVICE_ROLE_KEY = "sb_secret_gIwGLqDV7cbeELQjKGacGQ_l1VfBrLB";
 
 /**
  * Service-role Supabase client. Bypasses RLS.
@@ -11,10 +10,13 @@ const DEFAULT_SUPABASE_SERVICE_ROLE_KEY = "sb_secret_gIwGLqDV7cbeELQjKGacGQ_l1Vf
  */
 export function createAdminClient(): SupabaseClient<any, "public"> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || DEFAULT_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || DEFAULT_SUPABASE_SERVICE_ROLE_KEY;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!url || !key) {
-    return createMockSupabaseClient() as SupabaseClient<any, "public">;
+    if (process.env.NODE_ENV === "test") {
+      return createMockSupabaseClient() as SupabaseClient<any, "public">;
+    }
+    throw new Error("Missing SUPABASE_SERVICE_ROLE_KEY environment variable.");
   }
 
   return createSupabaseClient(url, key, {

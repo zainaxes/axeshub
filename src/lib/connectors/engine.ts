@@ -268,35 +268,29 @@ export class BackupEngine {
     const d = parsed.data || {};
     const restoredCounts: Record<string, number> = {};
 
-    // 5. Restore Products
-    if (Array.isArray(d.products) && d.products.length > 0) {
-      const sanitizedProducts = d.products.map((p: any) => ({
-        ...p,
-        store_id: storeId, // strictly enforce target store_id
-      }));
-      await this.client.from("products").upsert(sanitizedProducts, { onConflict: "id" });
-      restoredCounts.products = sanitizedProducts.length;
-    }
-
-    // 6. Restore Categories
-    if (Array.isArray(d.categories) && d.categories.length > 0) {
-      const sanitizedCategories = d.categories.map((c: any) => ({
-        ...c,
+    const upsertStoreTable = async (table: string, rows: unknown) => {
+      if (!Array.isArray(rows) || rows.length === 0) return;
+      const sanitized = rows.map((row: Record<string, unknown>) => ({
+        ...row,
         store_id: storeId,
       }));
-      await this.client.from("categories").upsert(sanitizedCategories, { onConflict: "id" });
-      restoredCounts.categories = sanitizedCategories.length;
-    }
+      const { error } = await this.client.from(table).upsert(sanitized, { onConflict: "id" });
+      if (error) {
+        throw new Error(`Failed restoring ${table}: ${error.message}`);
+      }
+      restoredCounts[table] = sanitized.length;
+    };
 
-    // 7. Restore Discounts
-    if (Array.isArray(d.discounts) && d.discounts.length > 0) {
-      const sanitizedDiscounts = d.discounts.map((dc: any) => ({
-        ...dc,
-        store_id: storeId,
-      }));
-      await this.client.from("discounts").upsert(sanitizedDiscounts, { onConflict: "id" });
-      restoredCounts.discounts = sanitizedDiscounts.length;
-    }
+    // Restore in foreign-key dependency order
+    await upsertStoreTable("categories", d.categories);
+    await upsertStoreTable("products", d.products);
+    await upsertStoreTable("product_variants", d.product_variants);
+    await upsertStoreTable("product_images", d.product_images);
+    await upsertStoreTable("customers", d.customers);
+    await upsertStoreTable("discounts", d.discounts);
+    await upsertStoreTable("orders", d.orders);
+    await upsertStoreTable("order_items", d.order_items);
+    await upsertStoreTable("support_tickets", d.support_tickets);
 
     return {
       success: true,
