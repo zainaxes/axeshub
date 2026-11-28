@@ -232,56 +232,6 @@ export default async function DashboardPage() {
         ))}
       </div>
 
-      {/* Axes Agent Operations Section (Flat, Monochrome) */}
-      <div className="border border-[#E5E5E5] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white">
-        <div className="flex items-start gap-3.5">
-          <div className="w-9 h-9 bg-black text-white flex items-center justify-center shrink-0">
-            <HoverLottieIcon
-              animationPath="/animations/agent-bot.json"
-              size={24}
-              loopOnHover
-            />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold text-black">
-                Axes Agent
-              </h2>
-              <span className="text-[10px] font-mono border border-black px-1.5 py-0.2 text-black font-medium">
-                ONLINE
-              </span>
-            </div>
-            <p className="text-xs text-[#737373] mt-0.5 max-w-xl">
-              Autonomous operations and live store generation copilot.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center flex-wrap gap-2 shrink-0">
-          <a
-            href="/axes-agent-companion.zip"
-            download="axes-agent-companion.zip"
-            title="Download visual GUI companion application"
-            className="inline-flex items-center gap-1.5 h-8 px-3 bg-black hover:bg-neutral-800 text-xs font-medium text-white transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download Agent</span>
-          </a>
-          <Link
-            href="/dashboard/settings/devices"
-            className="inline-flex items-center gap-1.5 h-8 px-3 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors"
-          >
-            <Laptop className="w-3.5 h-3.5" />
-            <span>Pair Device</span>
-          </Link>
-          <Link
-            href="/dashboard/axes-agent/settings"
-            className="inline-flex items-center h-8 px-3 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors"
-          >
-            Settings
-          </Link>
-        </div>
-      </div>
-
       {/* Setup Guide (Flat Hairline Ledger) */}
       <div className="border border-[#E5E5E5] bg-white">
         <div className="p-4 sm:p-5 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">

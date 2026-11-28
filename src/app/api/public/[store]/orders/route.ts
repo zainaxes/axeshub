@@ -7,7 +7,6 @@ import { dispatchDomainEvent } from "@/lib/events/domain-events";
 import { adjustProductStockAtomic, adjustVariantStockAtomic } from "@/lib/inventory";
 import { CheckoutEngine } from "@/lib/commerce/checkout-engine";
 import { CurrencyEngine } from "@/lib/commerce/currency";
-import { pushAxesNotification } from "@/lib/axes-agent/store-sync";
 
 export const dynamic = "force-dynamic";
 
@@ -663,16 +662,6 @@ ${itemsSummaryText}`;
     paymentMethod: String(paymentMethod),
     storeName: String(store.name),
   };
-
-  // 0. If payment receipt was uploaded, send immediate Axes Agent notification to Store Dashboard
-  if (paymentReceiptUrl) {
-    pushAxesNotification(supabase, store.id, {
-      title: `Payment Slip Uploaded: Order ${newOrder.order_code || newOrder.order_number}`,
-      message: `Customer ${customerName.trim()} submitted a payment receipt for ${formatStoreAmount(totalPrice)}. Review and verify on the Accounts/Orders screen.`,
-      status: "needs_approval",
-      actionLink: `/dashboard/orders/${newOrder.id}`,
-    }).catch((err) => console.warn("[OrdersAPI] Push payment notification error:", err));
-  }
 
   // 1. Dispatch Telegram push alert to merchant (background, non-blocking)
   OrderNotificationService.sendTelegramAlert(notificationPayload).catch(() => { });

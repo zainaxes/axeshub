@@ -4,9 +4,8 @@ import React, { useState } from "react";
 import { Puck, Render, type Data } from "@measured/puck";
 import "@measured/puck/puck.css";
 import { puckStoreConfig, type PuckComponents } from "./puck-store-config";
-import { ArrowLeft, Save, Eye, Sparkles, Bot, X } from "lucide-react";
+import { ArrowLeft, Save, Eye, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { AxesAgentWorkspace } from "../axes-agent/AxesAgentWorkspace";
 
 interface PuckStudioProps {
   storeName: string;
@@ -89,7 +88,6 @@ export function PuckStudio({
   const [data, setData] = useState<Data<PuckComponents>>(initialData);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
-  const [isAgentOpen, setIsAgentOpen] = useState(false);
 
   const handleSave = async (savedData: Data<PuckComponents>) => {
     setIsSaving(true);
@@ -143,19 +141,6 @@ export function PuckStudio({
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setIsAgentOpen((v) => !v)}
-            className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
-              isAgentOpen
-                ? "bg-purple-600 border-purple-500 text-white"
-                : "border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300"
-            }`}
-          >
-            <Bot className="w-3.5 h-3.5" />
-            <span>Builder Agent</span>
-          </button>
-
           <Link
             href={`/s/${storeSlug}`}
             target="_blank"
@@ -192,37 +177,6 @@ export function PuckStudio({
           />
         </div>
 
-        {/* Builder Agent Sidebar Drawer */}
-        {isAgentOpen && (
-          <aside className="w-[420px] max-w-[85vw] border-l border-zinc-800 bg-white text-[#000000] flex flex-col z-30 shrink-0 shadow-2xl transition-all">
-            <div className="h-10 px-3 bg-white border-b border-black/10 flex items-center justify-between text-xs font-semibold">
-              <div className="flex items-center gap-1.5 text-black">
-                <Bot className="w-4 h-4" />
-                <span>Builder Agent</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsAgentOpen(false)}
-                className="p-1 rounded hover:bg-black/10 text-neutral-600 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-hidden">
-              <AxesAgentWorkspace
-                storeName={storeName}
-                storeSlug={storeSlug}
-                variant="builder-sidebar"
-                agentRole="builder"
-                builderContext={{
-                  inBuilder: true,
-                  pageSlug: initialSlug,
-                  pageTitle: initialSlug.toUpperCase(),
-                }}
-              />
-            </div>
-          </aside>
-        )}
       </div>
     </div>
   );

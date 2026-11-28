@@ -7,9 +7,7 @@ import { exitStoreManagement } from "@/app/dashboard/admin/stores/actions";
 import { OrderSoundAlert } from "@/components/order-sound-alert";
 import { LogoutButton } from "@/components/logout-button";
 import { GlobalCommandPalette } from "@/components/global-command-palette";
-import { AxesAgentTopNotifications } from "@/components/axes-agent/AxesAgentTopNotifications";
 import { PublishStoreModal } from "@/components/storefront/PublishStoreModal";
-import { axesAgentSidebarStore } from "@/lib/axes-agent/sidebar-store";
 import {
   Home,
   ShoppingBag,
@@ -271,19 +269,6 @@ export function DashboardTopBar({
             </a>
           )}
 
-          {/* Axes Agent Button */}
-          <button
-            type="button"
-            onClick={() => axesAgentSidebarStore.toggle()}
-            title="Toggle Axes Agent"
-            className="inline-flex items-center gap-1.5 h-8 px-3 rounded bg-white hover:bg-neutral-200 text-black text-xs font-medium transition-colors cursor-pointer"
-          >
-            <Terminal className="w-3.5 h-3.5 stroke-[1.75]" />
-            <span className="hidden sm:inline">Axes Agent</span>
-          </button>
-
-          <AxesAgentTopNotifications />
-
           {/* User Profile Pill */}
           <div className="flex items-center gap-2 pl-2 border-l border-[#262626]">
             <div className="w-7 h-7 bg-[#1A1A1A] border border-[#333333] text-white flex items-center justify-center text-xs font-semibold shrink-0">
@@ -518,20 +503,6 @@ export function Sidebar({
 
       {/* 4. Bottom Dock */}
       <div className="p-3 border-t border-[#E5E5E5] space-y-1 bg-white">
-        {(!isSuperAdmin || isManagingStore) && (
-          <Link
-            href="/dashboard/axes-agent/settings"
-            className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs transition-colors ${
-              pathname.startsWith("/dashboard/axes-agent/settings")
-                ? "bg-[#F5F5F5] text-black font-semibold"
-                : "text-[#525252] hover:text-black hover:bg-[#F5F5F5]"
-            }`}
-          >
-            <Sliders className="w-4 h-4 stroke-[1.75] text-[#737373]" />
-            <span className="truncate">Axes Agent Settings</span>
-          </Link>
-        )}
-
         <Link
           href="/dashboard/settings"
           className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs transition-colors ${
@@ -806,14 +777,6 @@ export function MobileNav({
             </div>
 
             <div className="p-3 border-t border-[#E5E5E5] bg-white space-y-1 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-              <Link
-                href="/dashboard/axes-agent/settings"
-                onClick={() => toggleMobileDrawer(false)}
-                className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs text-[#525252] hover:bg-[#F5F5F5]"
-              >
-                <Sliders className="w-4 h-4 stroke-[1.75]" />
-                <span>Axes Agent Settings</span>
-              </Link>
               <Link
                 href="/dashboard/settings"
                 onClick={() => toggleMobileDrawer(false)}

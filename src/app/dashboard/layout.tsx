@@ -1,8 +1,7 @@
 import { getCurrentStoreContext } from "@/lib/current-store";
 import { DashboardTopBar, Sidebar, MobileNav } from "@/components/navigation";
 import { LogoutButton } from "@/components/logout-button";
-import { DashboardMainShell } from "@/components/axes-agent/DashboardMainShell";
-import { AxesAgentSidebar } from "@/components/axes-agent/AxesAgentSidebar";
+import { MobileUpdateBanner } from "@/components/mobile/MobileUpdateBanner";
 import Link from "next/link";
 import { exitStoreManagement } from "./admin/stores/actions";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
@@ -101,11 +100,12 @@ export default async function DashboardLayout({
           storeSlug={storeSlug}
         />
 
-        <DashboardMainShell>
+        <main className="flex-1 overflow-y-auto bg-[var(--bg-canvas)] pb-24 md:pb-4">
+          <MobileUpdateBanner />
           <div className="min-h-full max-w-7xl mx-auto px-6 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10 bg-white">
             {children}
           </div>
-        </DashboardMainShell>
+        </main>
       </div>
 
       <MobileNav
@@ -114,14 +114,6 @@ export default async function DashboardLayout({
         storeSlug={storeSlug}
         storeName={storeName}
       />
-
-      {(!isSuperAdmin || isManagingStore) && (
-        <AxesAgentSidebar
-          storeName={storeName}
-          storeSlug={storeSlug}
-          userName={ctx.userEmail}
-        />
-      )}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
 import type { PublicStore } from "@/lib/types";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
-import { sanitizePublicThemeConfig } from "@/lib/agent/security/public-sanitizer";
+import { sanitizePublicThemeConfig } from "@/lib/security/public-sanitizer";
 
 export const dynamic = "force-dynamic";
 

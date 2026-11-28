@@ -1,4 +1,4 @@
-import { encryptSecret, decryptSecret } from "@/lib/agent/security/vault";
+import { encryptSecret, decryptSecret } from "@/lib/security/vault";
 import { BackblazeB2Adapter } from "./adapters/backblaze-b2";
 import { KoofrWebDavAdapter } from "./adapters/koofr";
 import type {

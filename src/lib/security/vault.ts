@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import type { AgentProviderId } from "../types";
+export type AgentProviderId = string;
 
 const ENCRYPTED_PREFIX = "axv1:";
 
