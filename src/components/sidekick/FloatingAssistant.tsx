@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useCopilotChatHeadless_c } from "@copilotkit/react-core";
+import { useCopilotChatInternal } from "@copilotkit/react-core";
 import {
   ArrowUp,
   Brain,
@@ -79,7 +79,7 @@ export function FloatingAssistant({ storeName }: { storeName: string }) {
     reset,
     isLoading,
     interrupt,
-  } = useCopilotChatHeadless_c();
+  } = useCopilotChatInternal();
 
   const [windowState, setWindowState] = useState<"closed" | "open" | "minimized">("closed");
   const [expanded, setExpanded] = useState(false);
