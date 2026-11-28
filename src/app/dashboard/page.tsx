@@ -3,7 +3,6 @@ import { LOW_STOCK_THRESHOLD, CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import { StockBadge } from "@/components/stock-badge";
 import { redirect } from "next/navigation";
-import { DashboardLiveButton } from "@/components/dashboard/DashboardLiveButton";
 import { HoverLottieIcon } from "@/components/common/HoverLottieIcon";
 import {
   Terminal,
@@ -132,13 +131,6 @@ export default async function DashboardPage() {
       icon: Tag,
     },
     {
-      title: "Customize your store theme",
-      desc: "Configure fonts, sections, and storefront layout.",
-      href: "/dashboard/theme",
-      completed: themeCustomized,
-      icon: Palette,
-    },
-    {
       title: "Set up Point of Sale (POS)",
       desc: "Pair retail registers and track in-person cash sales.",
       href: "/dashboard/pos",
@@ -158,14 +150,6 @@ export default async function DashboardPage() {
       href: "/dashboard/settings/payments",
       completed: paymentConfigured,
       icon: CreditCard,
-    },
-    {
-      title: "Launch and verify live storefront worldwide",
-      desc: "Connect your custom domain or publish on free .zainaxes.com to go live worldwide.",
-      href: "/dashboard/settings/domains",
-      completed: Boolean(tc.is_published),
-      icon: Globe,
-      external: false,
     },
   ];
 
@@ -192,19 +176,6 @@ export default async function DashboardPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          {ctx.storeSlug && (
-            <DashboardLiveButton
-              storeSlug={ctx.storeSlug}
-              isPublished={Boolean(tc.is_published)}
-              liveUrl={
-                tc.custom_domain
-                  ? `https://${tc.custom_domain}`
-                  : tc.subdomain
-                  ? `https://${tc.subdomain}`
-                  : `https://${ctx.storeSlug}.zainaxes.com`
-              }
-            />
-          )}
           <Link
             href="/dashboard/products/new"
             className="inline-flex items-center gap-1.5 h-8.5 bg-black hover:bg-neutral-800 px-3.5 text-xs font-medium text-white transition-colors"
@@ -284,25 +255,13 @@ export default async function DashboardPage() {
                 </div>
 
                 <div className="shrink-0">
-                  {task.external ? (
-                    <a
-                      href={task.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="h-7.5 px-2.5 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <span>View</span>
-                      <ExternalLink className="w-3 h-3 text-[#737373]" />
-                    </a>
-                  ) : (
-                    <Link
-                      href={task.href}
-                      className="h-7.5 px-2.5 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <span>Configure</span>
-                      <ArrowRight className="w-3 h-3 text-[#737373]" />
-                    </Link>
-                  )}
+                  <Link
+                    href={task.href}
+                    className="h-7.5 px-2.5 border border-[#E5E5E5] bg-white hover:bg-[#F5F5F5] text-xs font-medium text-black transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span>Configure</span>
+                    <ArrowRight className="w-3 h-3 text-[#737373]" />
+                  </Link>
                 </div>
               </div>
             );

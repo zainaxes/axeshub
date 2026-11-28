@@ -168,15 +168,8 @@ export function BlocksView({ initialState }: Props) {
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
           <div>
             <h1 className="text-base font-semibold text-[#292923] tracking-tight">Blocks</h1>
-            <p className="text-xs text-[#68665D] mt-0.5">Component catalogue and layouts for storefront pages.</p>
+            <p className="text-xs text-[#68665D] mt-0.5">Component catalogue and headless block schemas.</p>
           </div>
-          <Link
-            href="/dashboard/builder"
-            className="text-xs text-[#292923] underline hover:text-black inline-flex items-center gap-1 self-start sm:self-auto"
-          >
-            <span>Open Canvas</span>
-            <ExternalLink className="w-3 h-3" />
-          </Link>
         </div>
 
         {/* Tab Navigation: Pure Typographic Strip */}

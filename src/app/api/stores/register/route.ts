@@ -2,9 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import { provisionStoreSubdomain, STORE_BASE_DOMAIN } from "@/lib/domains/cloudflare";
 import { isDigitsOnlyPhone, isPasswordValid } from "@/lib/validation/auth-inputs";
-import { seedAppifyDefaultPages } from "@/lib/theme-engine/appify-defaults";
 
 export const dynamic = "force-dynamic";
 
@@ -222,13 +220,6 @@ export async function POST(req: NextRequest) {
       console.warn("[Register] Profile link notice:", profileError.message);
     }
 
-    // 5b. Idempotently Seed Appify Default Pages (13 Connected Pages)
-    try {
-      await seedAppifyDefaultPages(admin, newStore.id);
-    } catch (seedPagesErr) {
-      console.warn("[Register] Appify pages seeding notice:", seedPagesErr);
-    }
-
     // 5c. Seed Default Shipping Zone & Shipping Methods (Domestic Pakistan)
     try {
       const { data: defaultZone } = await admin
@@ -307,9 +298,6 @@ export async function POST(req: NextRequest) {
       console.warn("[Register] Payment configuration seed notice:", paymentSeedErr);
     }
 
-    // 6. Provision subdomain routing on Cloudflare DNS when configured
-    const domainResult = await provisionStoreSubdomain(newStore.slug);
-
     return NextResponse.json({
       success: true,
       store: {
@@ -321,9 +309,6 @@ export async function POST(req: NextRequest) {
         id: userId,
         email
       },
-      storefrontUrl: `/s/${newStore.slug}`,
-      liveUrl: `https://${newStore.slug}.${STORE_BASE_DOMAIN}`,
-      domainStatus: domainResult,
     });
   } catch (error: any) {
     console.error("[Register] Error:", error);

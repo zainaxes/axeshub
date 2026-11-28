@@ -32,8 +32,6 @@ export async function proxy(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl;
-  const hostHeader = request.headers.get("host")?.toLowerCase() || "";
-  const host = hostHeader.split(":")[0];
 
   if (pathname === "/login.html") {
     const url = request.nextUrl.clone();
@@ -41,78 +39,10 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // ─── LOCAL DEV & PREVIEW DETECTION ───────────────────────────────────────────
-  const isLocalDev =
-    host === "localhost" ||
-    host === "127.0.0.1" ||
-    host === "0.0.0.0" ||
-    host.endsWith(".run.app") ||
-    host.endsWith(".aistudio.google.com") ||
-    host.endsWith(".googleusercontent.com") ||
-    host.endsWith(".cloudworkstations.dev");
-
-  // ─── CUSTOM DOMAIN & SUBDOMAIN TENANT RESOLUTION (Option B: Edge Router) ─────
-  const configuredBaseDomain = (process.env.NEXT_PUBLIC_STORE_BASE_DOMAIN || "zainaxes.com").toLowerCase().trim();
-  const rootHosts = new Set([
-    "axeshub.zainaxes.com",
-    "www.axeshub.zainaxes.com",
-    configuredBaseDomain,
-    `www.${configuredBaseDomain}`,
-    "zianaxes.com",
-    "www.zianaxes.com",
-    "zainaxes.com",
-    "www.zainaxes.com",
-    "axeshub.com",
-    "www.axeshub.com",
-  ]);
-  const isRootPlatformHost = rootHosts.has(host);
-
-  const isConfiguredSubdomain =
-    host.endsWith(`.${configuredBaseDomain}`) && !isRootPlatformHost;
-  const isZianaxesSubdomain =
-    host.endsWith(".zianaxes.com") && !isRootPlatformHost;
-  const isZainaxesComSubdomain =
-    host.endsWith(".zainaxes.com") && !isRootPlatformHost;
-
-  const isTenantRequest =
-    (isConfiguredSubdomain ||
-      isZianaxesSubdomain ||
-      isZainaxesComSubdomain ||
-      (!isLocalDev && !isRootPlatformHost && !host.includes("vercel.app") && !host.includes("workers.dev"))) &&
-    !pathname.startsWith("/api") &&
-    !pathname.startsWith("/_next");
-
-  if (isTenantRequest) {
-    let tenantIdentifier = host;
-
-    if (isConfiguredSubdomain) {
-      tenantIdentifier = host.replace(`.${configuredBaseDomain}`, "").trim();
-    } else if (isZianaxesSubdomain) {
-      tenantIdentifier = host.replace(".zianaxes.com", "").trim();
-    } else if (isZainaxesComSubdomain) {
-      tenantIdentifier = host.replace(".zainaxes.com", "").trim();
-    }
-
-    const customUrl = request.nextUrl.clone();
-    if (pathname === "/" || pathname === "") {
-      customUrl.pathname = `/s/${tenantIdentifier}`;
-    } else if (!pathname.startsWith("/s/")) {
-      customUrl.pathname = `/s/${tenantIdentifier}${pathname}`;
-    }
-
-    const rewriteResponse = NextResponse.rewrite(customUrl);
-    rewriteResponse.headers.set("x-axeshub-tenant-host", host);
-    rewriteResponse.headers.set("x-axeshub-tenant-id", tenantIdentifier);
-    rewriteResponse.headers.set("x-axeshub-routing-tier", "edge-isolated");
-    return rewriteResponse;
-  }
-
   // ─── ENGINE ROUTE GUARD ───────────────────────────────────────────────────────
   // /login and /create-store are publicly accessible to all visitors.
-  // Only /dashboard and /builder require authentication.
-
-  // Redirect unauthenticated users away from dashboard and builder (applies in dev and prod)
-  if (!user && (pathname.startsWith("/dashboard") || pathname.startsWith("/builder"))) {
+  // Only /dashboard requires authentication.
+  if (!user && pathname.startsWith("/dashboard")) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);

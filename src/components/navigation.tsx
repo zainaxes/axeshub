@@ -7,7 +7,6 @@ import { exitStoreManagement } from "@/app/dashboard/admin/stores/actions";
 import { OrderSoundAlert } from "@/components/order-sound-alert";
 import { LogoutButton } from "@/components/logout-button";
 import { GlobalCommandPalette } from "@/components/global-command-palette";
-import { PublishStoreModal } from "@/components/storefront/PublishStoreModal";
 import {
   Home,
   ShoppingBag,
@@ -63,9 +62,12 @@ const coreNavItems = [
 ];
 
 // Sales Channels
-const salesChannelItems = [
-  { label: "Online Store", href: "/dashboard/theme", icon: Globe },
-  { label: "Page Builder", href: "/builder", icon: LayoutTemplate, external: true },
+const salesChannelItems: Array<{
+  label: string;
+  href: string;
+  icon: typeof CreditCard;
+  external?: boolean;
+}> = [
   { label: "Point of Sale", href: "/dashboard/pos", icon: CreditCard },
 ];
 
@@ -148,37 +150,6 @@ export function DashboardTopBar({
   isManagingStore = false,
 }: NavigationProps) {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
-  const [liveDomainInfo, setLiveDomainInfo] = useState<{
-    isPublished: boolean;
-    liveUrl: string;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!storeSlug) return;
-    let isMounted = true;
-    fetch("/api/admin/domains")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.store && isMounted) {
-          setLiveDomainInfo({
-            isPublished: Boolean(data.store.isPublished),
-            liveUrl: data.store.liveUrl || `https://${data.store.slug}.zainaxes.com`,
-          });
-        }
-      })
-      .catch(() => {});
-    return () => {
-      isMounted = false;
-    };
-  }, [storeSlug]);
-
-  const handleLiveStoreClick = (e: React.MouseEvent) => {
-    if (!liveDomainInfo?.isPublished) {
-      e.preventDefault();
-      setIsPublishModalOpen(true);
-    }
-  };
 
   useEffect(() => {
     function handleShortcut(e: KeyboardEvent) {
@@ -254,21 +225,6 @@ export function DashboardTopBar({
 
         {/* Right Controls */}
         <div className="flex items-center gap-2 shrink-0">
-          {storeSlug && (
-            <a
-              href={liveDomainInfo?.liveUrl || `/s/${storeSlug}`}
-              onClick={handleLiveStoreClick}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={liveDomainInfo?.isPublished ? "Visit live store" : "Setup & publish live store"}
-              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded bg-transparent hover:bg-[#1A1A1A] border border-[#2E2E2E] text-white text-xs font-medium transition-colors"
-            >
-              <Eye className="w-3.5 h-3.5 stroke-[1.75]" />
-              <span className="hidden lg:inline text-xs">Live store</span>
-              <ExternalLink className="w-3 h-3 text-[#737373] stroke-[1.5]" />
-            </a>
-          )}
-
           {/* User Profile Pill */}
           <div className="flex items-center gap-2 pl-2 border-l border-[#262626]">
             <div className="w-7 h-7 bg-[#1A1A1A] border border-[#333333] text-white flex items-center justify-center text-xs font-semibold shrink-0">
@@ -285,16 +241,6 @@ export function DashboardTopBar({
           </div>
         </div>
       </header>
-
-      <PublishStoreModal
-        isOpen={isPublishModalOpen}
-        onClose={() => setIsPublishModalOpen(false)}
-        storeSlug={storeSlug}
-        onPublished={(newUrl) => {
-          setLiveDomainInfo({ isPublished: true, liveUrl: newUrl });
-          window.open(newUrl, "_blank");
-        }}
-      />
 
       <GlobalCommandPalette
         isOpen={isCommandPaletteOpen}
@@ -450,17 +396,6 @@ export function Sidebar({
                     />
                     <span className="truncate">{item.label}</span>
                   </Link>
-                  {storeSlug && item.href === "/dashboard/theme" && (
-                    <a
-                      href={`/s/${storeSlug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="View live storefront"
-                      className="p-1 rounded text-[#737373] hover:text-black"
-                    >
-                      <Eye className="w-3.5 h-3.5 stroke-[1.75]" />
-                    </a>
-                  )}
                 </div>
               );
             })}
@@ -642,7 +577,7 @@ export function MobileNav({
 
             <div className="flex-1 overflow-y-auto p-3 space-y-4">
               {(!isSuperAdmin || isManagingStore) && (
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   <Link
                     href="/dashboard/products/new"
                     onClick={() => toggleMobileDrawer(false)}
@@ -651,18 +586,6 @@ export function MobileNav({
                     <Plus className="w-3.5 h-3.5 stroke-[1.75]" />
                     <span>Add product</span>
                   </Link>
-                  {storeSlug ? (
-                    <a
-                      href={`/s/${storeSlug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => toggleMobileDrawer(false)}
-                      className="h-9 px-2.5 rounded-md border border-[#E5E5E5] bg-white text-black text-xs font-medium flex items-center justify-center gap-1.5"
-                    >
-                      <Eye className="w-3.5 h-3.5 stroke-[1.75]" />
-                      <span>View store</span>
-                    </a>
-                  ) : null}
                 </div>
               )}
 
