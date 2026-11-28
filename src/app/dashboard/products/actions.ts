@@ -17,18 +17,22 @@ async function getStoreId(): Promise<string> {
 }
 
 function revalidateProductPaths(storeSlug?: string, productId?: string) {
-  revalidatePath("/dashboard/products");
-  revalidatePath("/dashboard");
-  if (productId) {
-    revalidatePath(`/dashboard/products/${productId}/edit`);
-  }
-  if (storeSlug) {
-    revalidatePath(`/s/${storeSlug}`);
-    revalidatePath(`/s/${storeSlug}/products`);
-    revalidatePath(`/s/${storeSlug}/shop`);
-    revalidatePath(`/s/${storeSlug}/new-drops`);
-    revalidatePath(`/s/${storeSlug}/cart`);
-    revalidatePath(`/s/${storeSlug}/search`);
+  try {
+    revalidatePath("/dashboard/products");
+    revalidatePath("/dashboard");
+    if (productId) {
+      revalidatePath(`/dashboard/products/${productId}/edit`);
+    }
+    if (storeSlug) {
+      revalidatePath(`/s/${storeSlug}`);
+      revalidatePath(`/s/${storeSlug}/products`);
+      revalidatePath(`/s/${storeSlug}/shop`);
+      revalidatePath(`/s/${storeSlug}/new-drops`);
+      revalidatePath(`/s/${storeSlug}/cart`);
+      revalidatePath(`/s/${storeSlug}/search`);
+    }
+  } catch (err) {
+    console.warn("revalidateProductPaths non-fatal:", err);
   }
 }
 

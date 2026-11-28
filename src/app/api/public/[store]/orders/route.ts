@@ -37,9 +37,9 @@ export async function POST(
   // Resolve store
   const { data: store, error: storeErr } = await supabase
     .from("stores")
-    .select("id, name, slug, currency, whatsapp_number, theme_config, order_id_prefix, order_id_suffix, auto_fulfill_mode, auto_archive_orders, payment_capture_method")
+    .select("id, name, slug, whatsapp_number, theme_config")
     .eq("slug", storeSlug)
-    .single();
+    .maybeSingle();
 
   if (storeErr || !store) {
     return NextResponse.json(

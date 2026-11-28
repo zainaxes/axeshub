@@ -48,11 +48,13 @@ export default async function EditProductPage(
   // Fetch categories and store currency
   const [{ data: categories }, { data: storeRow }] = await Promise.all([
     supabase.from("categories").select("*").eq("store_id", storeId).order("sort_order"),
-    supabase.from("stores").select("currency, theme_config").eq("id", storeId).maybeSingle(),
+    supabase.from("stores").select("theme_config").eq("id", storeId).maybeSingle(),
   ]);
 
   const currencyCode = String(
-    (storeRow as any)?.currency || (storeRow as any)?.theme_config?.general_settings?.currency || "PKR"
+    (storeRow as any)?.theme_config?.general_settings?.currency ||
+      (storeRow as any)?.theme_config?.currency ||
+      "PKR"
   ).toUpperCase();
 
   // Format images with public URLs (supports Cloudflare R2 & Supabase)

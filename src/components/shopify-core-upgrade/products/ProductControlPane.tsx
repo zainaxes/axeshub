@@ -4,11 +4,6 @@ import React, { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { VariantInventoryMatrix, GeneratedVariant } from './VariantInventoryMatrix';
 import { DragHandleIcon, DeleteIcon, PlusIcon } from '../icons/PolarisIcons';
-import { createProduct, updateProduct } from '@/app/dashboard/products/actions';
-import {
-  uploadProductImages,
-  deleteProductImage,
-} from '@/app/dashboard/products/image-actions';
 import { compressImageInBrowser } from '@/lib/client-image-compressor';
 import { ContextualSaveBar } from '@/components/ui/contextual-save-bar';
 import type { Product, ProductVariant, ProductImage, Category } from '@/lib/types';
@@ -117,7 +112,9 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
 
   const handleRemoveMedia = async (item: MediaItem) => {
     if (item.isExisting && product?.id) {
-      await deleteProductImage(item.id);
+      await fetch(`/api/dashboard/products/${product.id}/images?imageId=${encodeURIComponent(item.id)}`, {
+        method: 'DELETE',
+      });
     } else if (item.url) {
       URL.revokeObjectURL(item.url);
     }
@@ -191,10 +188,15 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
         variants: parsedVariants,
       };
 
-      let result;
+      let result: { success: boolean; productId?: string; error?: string };
       if (mode === 'create') {
-        result = await createProduct(payload);
-        if (!result.success || !result.productId) {
+        const res = await fetch('/api/dashboard/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        result = await res.json();
+        if (!res.ok || !result.success || !result.productId) {
           throw new Error(result.error || 'Failed to create product.');
         }
 
@@ -208,17 +210,30 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
             const compressed = await compressImageInBrowser(file);
             uploadData.append('images', compressed.file);
           }
-          await uploadProductImages(newProductId, uploadData);
+          const imgRes = await fetch(`/api/dashboard/products/${newProductId}/images`, {
+            method: 'POST',
+            body: uploadData,
+          });
+          if (!imgRes.ok) {
+            const imgJson = await imgRes.json().catch(() => ({}));
+            console.warn('Image upload warning:', imgJson?.error);
+          }
         }
 
         setSuccessMessage('Product created successfully with variants & media!');
+        setIsDirty(false);
         setTimeout(() => {
           router.push('/dashboard/products');
           router.refresh();
-        }, 1200);
+        }, 900);
       } else if (product?.id) {
-        result = await updateProduct(product.id, payload);
-        if (!result.success) {
+        const res = await fetch(`/api/dashboard/products/${product.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        result = await res.json();
+        if (!res.ok || !result.success) {
           throw new Error(result.error || 'Failed to update product.');
         }
 
@@ -230,10 +245,14 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
             const compressed = await compressImageInBrowser(file);
             uploadData.append('images', compressed.file);
           }
-          await uploadProductImages(product.id, uploadData);
+          await fetch(`/api/dashboard/products/${product.id}/images`, {
+            method: 'POST',
+            body: uploadData,
+          });
         }
 
         setSuccessMessage('Product updated successfully!');
+        setIsDirty(false);
         router.refresh();
       }
     } catch (err: any) {

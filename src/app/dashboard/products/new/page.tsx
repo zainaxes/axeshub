@@ -15,11 +15,13 @@ export default async function NewProductPage() {
   // Fetch categories and store currency
   const [{ data: categories }, { data: storeRow }] = await Promise.all([
     client.from("categories").select("*").eq("store_id", ctx.storeId).order("sort_order"),
-    client.from("stores").select("currency, theme_config").eq("id", ctx.storeId).maybeSingle(),
+    client.from("stores").select("theme_config").eq("id", ctx.storeId).maybeSingle(),
   ]);
 
   const currencyCode = String(
-    (storeRow as any)?.currency || (storeRow as any)?.theme_config?.general_settings?.currency || "PKR"
+    (storeRow as any)?.theme_config?.general_settings?.currency ||
+      (storeRow as any)?.theme_config?.currency ||
+      "PKR"
   ).toUpperCase();
 
   return (
