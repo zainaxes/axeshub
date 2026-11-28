@@ -288,12 +288,56 @@ export const mobileApi = {
       { signal }
     ),
 
-  sendAgentMessage: (payload: { conversationId?: string; message: string; providerId?: string; modelId?: string }) =>
+  sendAgentMessage: (
+    payload: {
+      conversationId?: string;
+      message: string;
+      providerId?: string;
+      modelId?: string;
+      mode?: "auto" | "plan" | "build" | "ask";
+      reasoningLevel?: "low" | "medium" | "high";
+      attachments?: Array<{
+        id: string;
+        name: string;
+        mimeType: string;
+        size: number;
+        dataUrl?: string;
+        textPreview?: string;
+      }>;
+    },
+    signal?: AbortSignal
+  ) =>
     apiRequest<{
       conversationId: string;
+      runId?: string;
       reply: string;
-      toolHistory: { id: string; toolName: string; success: boolean; message: string }[];
-    }>("/api/mobile/v1/agent", { method: "POST", body: payload }),
+      steps?: {
+        id: string;
+        label: string;
+        detail: string;
+        toolName: string;
+        status: "done" | "error";
+        durationMs?: number;
+      }[];
+      toolHistory: { id: string; toolName: string; fnName?: string; success: boolean; message: string }[];
+      mode?: string;
+      providerId?: string;
+      modelId?: string;
+      usedToday?: number;
+      dailyLimit?: number | null;
+    }>("/api/mobile/v1/agent", { method: "POST", body: payload, signal }),
+
+  transcribeAgentVoice: (payload: { audioBase64: string; mimeType: string }) =>
+    apiRequest<{ text: string }>("/api/mobile/v1/agent", {
+      method: "POST",
+      body: { action: "transcribe", ...payload },
+    }),
+
+  cancelAgentRun: (runId: string) =>
+    apiRequest<{ success: boolean }>("/api/mobile/v1/agent", {
+      method: "POST",
+      body: { action: "cancel", runId },
+    }),
 
   getSettings: (signal?: AbortSignal) =>
     apiRequest<StoreSettingsResponse>("/api/mobile/v1/settings", { signal }),
@@ -316,10 +360,10 @@ export const mobileApi = {
       { authenticated: false }
     ),
 
-  registerStore: (payload: Record<string, any>) =>
+  registerStore: (payload: Record<string, any>, authenticated = false) =>
     apiRequest<{
       success: boolean;
       store: { id: string; name: string; slug: string };
       liveUrl: string;
-    }>("/api/stores/register", { method: "POST", body: payload, authenticated: false }),
+    }>("/api/stores/register", { method: "POST", body: payload, authenticated }),
 };

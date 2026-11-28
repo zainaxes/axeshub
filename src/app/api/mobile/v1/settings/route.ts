@@ -15,12 +15,12 @@ export async function GET(req: Request) {
     const [storeRes, staffRes, rolesRes, connectorsRes, backupsRes] = await Promise.all([
       ctx.client
         .from("stores")
-        .select("id, name, slug, currency, whatsapp_number, contact_number, plan_tier, theme_config")
+        .select("id, name, slug, whatsapp_number, contact_number, theme_config")
         .eq("id", ctx.storeId)
         .single(),
       ctx.client
         .from("store_staff")
-        .select("id, email, full_name, status, role_id, created_at")
+        .select("id, email, user_type, status, role_id, created_at")
         .eq("store_id", ctx.storeId),
       ctx.client
         .from("store_roles")
@@ -45,10 +45,10 @@ export async function GET(req: Request) {
         id: storeRes.data?.id,
         name: storeRes.data?.name,
         slug: storeRes.data?.slug,
-        currency: storeRes.data?.currency || "PKR",
+        currency: String(tc.currency || ctx.currency || "PKR"),
         whatsappNumber: storeRes.data?.whatsapp_number || "",
         contactNumber: storeRes.data?.contact_number || "",
-        planTier: storeRes.data?.plan_tier || tc.plan_tier || "basic",
+        planTier: String(tc.plan_tier || "basic"),
         shippingFee: tc.shipping?.deliveryFee ?? tc.shipping?.flatRate ?? 250,
         freeShippingThreshold: tc.shipping?.freeShippingThreshold ?? 3000,
         codEnabled: tc.checkout_payment?.codEnabled !== false,
@@ -137,7 +137,7 @@ export async function PATCH(req: Request) {
     if (body.name !== undefined && String(body.name).trim()) {
       storeUpdates.name = String(body.name).trim();
     }
-    if (body.currency !== undefined) storeUpdates.currency = String(body.currency).trim();
+    if (body.currency !== undefined) tc.currency = String(body.currency).trim() || "PKR";
     if (body.whatsappNumber !== undefined) {
       storeUpdates.whatsapp_number = String(body.whatsappNumber).trim() || null;
       storeUpdates.contact_number = String(body.whatsappNumber).trim() || null;

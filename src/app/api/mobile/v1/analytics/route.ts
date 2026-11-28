@@ -26,7 +26,7 @@ export async function GET(req: Request) {
         .from("order_items")
         .select("order_id, product_id, product_name, quantity, line_total")
         .eq("store_id", ctx.storeId),
-      ctx.client.from("stores").select("currency, theme_config").eq("id", ctx.storeId).maybeSingle(),
+      ctx.client.from("stores").select("theme_config").eq("id", ctx.storeId).maybeSingle(),
     ]);
 
     const orders = ordersRes.data || [];
@@ -83,7 +83,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({
       days,
-      currency: storeRes.data?.currency || ctx.currency,
+      currency: String(tc.currency || ctx.currency || "PKR"),
       summary: {
         grossSales,
         netSales,

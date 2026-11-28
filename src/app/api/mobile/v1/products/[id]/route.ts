@@ -15,7 +15,7 @@ export async function GET(req: Request, props: { params: Promise<{ id: string }>
     const { data: product, error } = await ctx.client
       .from("products")
       .select(
-        "*, categories(id, name), product_images(id, storage_path, sort_order), product_variants(id, name, stock_quantity, sku, barcode)"
+        "*, categories(id, name), product_images(id, storage_path, sort_order), product_variants(id, name, stock_quantity, sku, price, sale_price)"
       )
       .eq("id", id)
       .eq("store_id", ctx.storeId)
@@ -128,10 +128,7 @@ export async function PATCH(req: Request, props: { params: Promise<{ id: string 
     if (body.status !== undefined && ["published", "draft"].includes(body.status)) updates.status = body.status;
     if (body.categoryId !== undefined) updates.category_id = body.categoryId || null;
     if (body.description !== undefined) updates.description = body.description ? String(body.description).trim() : null;
-    if (body.sku !== undefined) updates.sku = body.sku ? String(body.sku).trim() : null;
-    if (body.barcode !== undefined) updates.barcode = body.barcode ? String(body.barcode).trim() : null;
-    if (body.seoTitle !== undefined) updates.seo_title = body.seoTitle ? String(body.seoTitle).trim() : null;
-    if (body.seoDescription !== undefined) updates.seo_description = body.seoDescription ? String(body.seoDescription).trim() : null;
+    updates.updated_at = new Date().toISOString();
 
     if (Object.keys(updates).length > 0) {
       const { error } = await ctx.client

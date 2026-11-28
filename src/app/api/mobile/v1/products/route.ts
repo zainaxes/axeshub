@@ -23,7 +23,7 @@ export async function GET(req: Request) {
     let query = ctx.client
       .from("products")
       .select(
-        "id, name, slug, price, sale_price, sku, barcode, stock_quantity, stock_tracking_enabled, status, category_id, categories(id, name), product_images(id, storage_path, sort_order), product_variants(id, name, stock_quantity, sku, barcode), created_at",
+        "id, name, slug, price, sale_price, stock_quantity, stock_tracking_enabled, status, category_id, categories(id, name), product_images(id, storage_path, sort_order), product_variants(id, name, stock_quantity, sku, price, sale_price), created_at",
         { count: "exact" }
       )
       .eq("store_id", ctx.storeId)
@@ -31,7 +31,7 @@ export async function GET(req: Request) {
 
     if (q) {
       const safeQ = q.slice(0, 100).replace(/[%_]/g, "");
-      query = query.or(`name.ilike.%${safeQ}%,sku.ilike.%${safeQ}%,barcode.ilike.%${safeQ}%`);
+      query = query.ilike("name", `%${safeQ}%`);
     }
     if (status && ["published", "draft"].includes(status)) {
       query = query.eq("status", status);
@@ -127,18 +127,11 @@ export async function POST(req: Request) {
         slug,
         price,
         sale_price: salePrice,
-        sku: body.sku ? String(body.sku).trim() : null,
-        barcode: body.barcode ? String(body.barcode).trim() : null,
         category_id: body.categoryId || null,
         description: body.description ? String(body.description).trim() : null,
         stock_tracking_enabled: stockTrackingEnabled,
         stock_quantity: stockQuantity,
         status,
-        tags: Array.isArray(body.tags) ? body.tags : [],
-        seo_title: body.seoTitle ? String(body.seoTitle).trim() : null,
-        seo_description: body.seoDescription ? String(body.seoDescription).trim() : null,
-        weight: body.weight ? Number(body.weight) : null,
-        weight_unit: body.weightUnit || "kg",
       })
       .select()
       .single();
@@ -156,11 +149,20 @@ export async function POST(req: Request) {
           name: String(v.name).trim(),
           stock_quantity: Math.max(0, Math.floor(Number(v.stockQuantity || 0))),
           sku: v.sku ? String(v.sku).trim() : null,
-          barcode: v.barcode ? String(v.barcode).trim() : null,
+          price,
         }));
       if (variantRows.length > 0) {
         await ctx.client.from("product_variants").insert(variantRows);
       }
+    } else if (body.sku && String(body.sku).trim()) {
+      await ctx.client.from("product_variants").insert({
+        store_id: ctx.storeId,
+        product_id: created.id,
+        name: "Default",
+        stock_quantity: stockQuantity,
+        sku: String(body.sku).trim(),
+        price,
+      });
     }
 
     return NextResponse.json({ success: true, product: created }, { status: 201 });

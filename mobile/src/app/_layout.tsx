@@ -36,10 +36,12 @@ function AppNavigatorGate() {
 
   useEffect(() => {
     if (booting) return;
-    const inAuthGroup = segments[0] === "(auth)";
+    const segList = segments as string[];
+    const inAuthGroup = segList[0] === "(auth)";
+    const onCreateStore = inAuthGroup && segList[1] === "create-store";
     if (!session && !inAuthGroup) {
       router.replace("/(auth)/login");
-    } else if (session && inAuthGroup) {
+    } else if (session && inAuthGroup && !onCreateStore) {
       router.replace("/(tabs)");
     }
   }, [booting, session, segments, router]);

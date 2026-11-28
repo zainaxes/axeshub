@@ -8,14 +8,9 @@ export async function GET(req: Request) {
     const ctx = await resolveMobileStoreContext(req);
     if (!ctx) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const [couponsRes, discountsRes, abandonedRes] = await Promise.all([
+    const [couponsRes, abandonedRes] = await Promise.all([
       ctx.client
         .from("coupons")
-        .select("*")
-        .eq("store_id", ctx.storeId)
-        .order("created_at", { ascending: false }),
-      ctx.client
-        .from("discounts")
         .select("*")
         .eq("store_id", ctx.storeId)
         .order("created_at", { ascending: false }),
@@ -34,7 +29,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({
       coupons: couponsRes.data || [],
-      discounts: discountsRes.data || [],
+      discounts: [],
       abandonedCheckouts,
     });
   } catch (err: any) {

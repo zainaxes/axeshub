@@ -14,12 +14,12 @@ export async function GET(req: Request, props: { params: Promise<{ id: string }>
     if (!ctx) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const { id } = await props.params;
 
-    const [orderRes, itemsRes, eventsRes] = await Promise.all([
+    const [orderRes, itemsRes, notesRes] = await Promise.all([
       ctx.client.from("orders").select("*").eq("id", id).eq("store_id", ctx.storeId).maybeSingle(),
       ctx.client.from("order_items").select("*").eq("order_id", id).eq("store_id", ctx.storeId),
       ctx.client
-        .from("order_events")
-        .select("*")
+        .from("order_notes")
+        .select("id, author, note, created_at")
         .eq("order_id", id)
         .order("created_at", { ascending: false }),
     ]);
@@ -28,10 +28,17 @@ export async function GET(req: Request, props: { params: Promise<{ id: string }>
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
+    const events = (notesRes.data || []).map((n: any) => ({
+      id: n.id,
+      event_type: n.author || "order_note",
+      message: n.note,
+      created_at: n.created_at,
+    }));
+
     return NextResponse.json({
       order: orderRes.data,
       items: itemsRes.data || [],
-      events: eventsRes.data || [],
+      events,
     });
   } catch (err: any) {
     return NextResponse.json({ error: err?.message || "Failed loading order" }, { status: 500 });
@@ -91,12 +98,12 @@ export async function PATCH(req: Request, props: { params: Promise<{ id: string 
         .eq("store_id", ctx.storeId);
       if (updErr) return NextResponse.json({ error: updErr.message }, { status: 500 });
 
-      await ctx.client.from("order_events").insert({
+      await ctx.client.from("order_notes").insert({
         order_id: id,
-        event_type: "order_cancelled",
-        actor_type: "STAFF",
-        actor_id: ctx.userId,
-        message: "Order cancelled via mobile app.",
+        store_id: ctx.storeId,
+        author: ctx.userEmail || "Staff",
+        note: "Order cancelled via mobile app.",
+        is_customer_note: false,
       });
 
       return NextResponse.json({ success: true });
@@ -138,12 +145,12 @@ export async function PATCH(req: Request, props: { params: Promise<{ id: string 
         .eq("store_id", ctx.storeId);
       if (updErr) return NextResponse.json({ error: updErr.message }, { status: 500 });
 
-      await ctx.client.from("order_events").insert({
+      await ctx.client.from("order_notes").insert({
         order_id: id,
-        event_type: "fulfillment_status_updated",
-        actor_type: "STAFF",
-        actor_id: ctx.userId,
-        message: `Dispatched via ${provider.toUpperCase()} (${booking.trackingNumber})`,
+        store_id: ctx.storeId,
+        author: ctx.userEmail || "Staff",
+        note: `Dispatched via ${provider.toUpperCase()} (${booking.trackingNumber})`,
+        is_customer_note: false,
       });
 
       dispatchDomainEvent({

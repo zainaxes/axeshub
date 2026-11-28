@@ -46,9 +46,12 @@ export async function resolveMobileStoreContext(req: Request): Promise<MobileAut
     const admin = createAdminClient();
     const { data: storeRow } = await admin
       .from("stores")
-      .select("id, name, slug, currency")
+      .select("id, name, slug, theme_config")
       .eq("id", webCtx.storeId)
       .maybeSingle();
+
+    const tc = (storeRow?.theme_config as Record<string, any>) || {};
+    const currency = String(tc.currency || "PKR");
 
     return {
       userId: webCtx.userId,
@@ -57,14 +60,14 @@ export async function resolveMobileStoreContext(req: Request): Promise<MobileAut
       storeId: webCtx.storeId,
       storeName: storeRow?.name || webCtx.storeName,
       storeSlug: storeRow?.slug || webCtx.storeSlug,
-      currency: storeRow?.currency || "PKR",
+      currency,
       role: webCtx.isSuperAdmin ? "superadmin" : "owner",
       availableStores: [
         {
           id: webCtx.storeId,
           name: storeRow?.name || webCtx.storeName,
           slug: storeRow?.slug || webCtx.storeSlug,
-          currency: storeRow?.currency || "PKR",
+          currency,
           role: webCtx.isSuperAdmin ? "superadmin" : "owner",
         },
       ],
@@ -102,16 +105,17 @@ export async function resolveMobileStoreContext(req: Request): Promise<MobileAut
   if (isSuperAdmin) {
     const { data: allStores } = await admin
       .from("stores")
-      .select("id, name, slug, currency")
+      .select("id, name, slug, theme_config")
       .order("created_at", { ascending: false })
       .limit(100);
 
     for (const s of allStores || []) {
+      const tc = (s.theme_config as Record<string, any>) || {};
       availableStores.push({
         id: s.id,
         name: s.name,
         slug: s.slug,
-        currency: s.currency || "PKR",
+        currency: String(tc.currency || "PKR"),
         role: "superadmin",
       });
     }
@@ -126,15 +130,16 @@ export async function resolveMobileStoreContext(req: Request): Promise<MobileAut
     if (profile?.store_id) {
       const { data: ownedStore } = await admin
         .from("stores")
-        .select("id, name, slug, currency")
+        .select("id, name, slug, theme_config")
         .eq("id", profile.store_id)
         .maybeSingle();
       if (ownedStore) {
+        const tc = (ownedStore.theme_config as Record<string, any>) || {};
         availableStores.push({
           id: ownedStore.id,
           name: ownedStore.name,
           slug: ownedStore.slug,
-          currency: ownedStore.currency || "PKR",
+          currency: String(tc.currency || "PKR"),
           role: "owner",
         });
       }
@@ -143,18 +148,19 @@ export async function resolveMobileStoreContext(req: Request): Promise<MobileAut
     // 2. Staff memberships via store_staff
     const { data: staffRows } = await admin
       .from("store_staff")
-      .select("store_id, stores(id, name, slug, currency)")
+      .select("store_id, stores(id, name, slug, theme_config)")
       .eq("user_id", user.id)
       .eq("status", "active");
 
     for (const row of (staffRows || []) as Array<{ store_id: string; stores: any }>) {
       const st = row.stores;
       if (st && !availableStores.some((s) => s.id === st.id)) {
+        const tc = (st.theme_config as Record<string, any>) || {};
         availableStores.push({
           id: st.id,
           name: st.name,
           slug: st.slug,
-          currency: st.currency || "PKR",
+          currency: String(tc.currency || "PKR"),
           role: "staff",
         });
       }

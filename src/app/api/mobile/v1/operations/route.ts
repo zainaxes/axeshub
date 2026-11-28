@@ -9,10 +9,10 @@ export async function GET(req: Request) {
     const ctx = await resolveMobileStoreContext(req);
     if (!ctx) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const [returnsRes, reviewsRes, ticketsRes, posRes] = await Promise.all([
+    const [returnsRes, reviewsRes, ticketsRes] = await Promise.all([
       ctx.client
-        .from("order_returns")
-        .select("*")
+        .from("return_cases")
+        .select("id, rma_number, order_id, status, resolution_type, refund_amount_cents, customer_note, merchant_note, created_at")
         .eq("store_id", ctx.storeId)
         .order("created_at", { ascending: false })
         .limit(50),
@@ -28,19 +28,19 @@ export async function GET(req: Request) {
         .eq("store_id", ctx.storeId)
         .order("created_at", { ascending: false })
         .limit(50),
-      ctx.client
-        .from("pos_register_sessions")
-        .select("*")
-        .eq("store_id", ctx.storeId)
-        .order("opened_at", { ascending: false })
-        .limit(20),
     ]);
 
+    const returns = (returnsRes.data || []).map((r: any) => ({
+      ...r,
+      reason: r.customer_note || r.resolution_type || r.rma_number || "Return request",
+      merchant_notes: r.merchant_note || "",
+    }));
+
     return NextResponse.json({
-      returns: returnsRes.data || [],
+      returns,
       reviews: reviewsRes.data || [],
       tickets: ticketsRes.data || [],
-      posSessions: posRes.data || [],
+      posSessions: [],
     });
   } catch (err: any) {
     return NextResponse.json({ error: err?.message || "Failed loading operations" }, { status: 500 });
@@ -60,10 +60,10 @@ export async function PATCH(req: Request) {
     if (body.domain === "return") {
       await enforcePermission(ctx.storeId, ctx.userId, "orders.return_exchange");
       const { error } = await ctx.client
-        .from("order_returns")
+        .from("return_cases")
         .update({
           status: body.status,
-          merchant_notes: body.merchantNotes ? String(body.merchantNotes).trim() : null,
+          merchant_note: body.merchantNotes ? String(body.merchantNotes).trim() : null,
           updated_at: new Date().toISOString(),
         })
         .eq("id", body.id)

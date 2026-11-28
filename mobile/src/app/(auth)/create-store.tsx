@@ -16,6 +16,7 @@ import {
 } from "@/design/components";
 import { slugifyText } from "@/utils/format";
 import { getPasswordRules, isPasswordValid, sanitizeDigitsOnly } from "@/utils/validation";
+import { useAuthStore } from "@/context/AuthStoreContext";
 
 const CATEGORIES = [
   { value: "General", label: "General" },
@@ -35,6 +36,8 @@ const CURRENCIES = [
 
 export default function CreateStoreScreen() {
   const router = useRouter();
+  const { session, refreshContext } = useAuthStore();
+  const isExistingUser = Boolean(session?.user?.id);
   const [step, setStep] = useState(1);
 
   // Step 1: Store Identity
@@ -63,6 +66,12 @@ export default function CreateStoreScreen() {
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (session?.user?.email && !email) {
+      setEmail(session.user.email);
+    }
+  }, [session?.user?.email, email]);
 
   useEffect(() => {
     if (!slugTouched) {
@@ -125,46 +134,57 @@ export default function CreateStoreScreen() {
 
   const handleCreate = async () => {
     setSubmitError(null);
-    const cleanEmail = email.trim().toLowerCase();
+    const cleanEmail = (isExistingUser ? session?.user?.email || email : email).trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes("@")) {
       setSubmitError("Enter a valid owner email address.");
       return;
     }
-    if (!passwordValid) {
-      setSubmitError("Password must meet all requirements below.");
-      return;
-    }
-    if (password !== confirmPassword) {
-      setSubmitError("Passwords do not match.");
-      return;
+    if (!isExistingUser) {
+      if (!passwordValid) {
+        setSubmitError("Password must meet all requirements below.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        setSubmitError("Passwords do not match.");
+        return;
+      }
     }
 
     setSubmitting(true);
     try {
-      await mobileApi.registerStore({
-        storeName: storeName.trim(),
-        slug: slugifyText(slug),
-        category,
-        whatsappNumber: whatsappNumber.trim(),
-        currency,
-        bankName: bankName.trim() || undefined,
-        accountTitle: accountTitle.trim() || undefined,
-        accountNumber: accountNumber.trim() || undefined,
-        iban: iban.trim() || undefined,
-        raastId: raastId.trim() || undefined,
-        email: cleanEmail,
-        password,
-      });
+      await mobileApi.registerStore(
+        {
+          storeName: storeName.trim(),
+          slug: slugifyText(slug),
+          category,
+          whatsappNumber: whatsappNumber.trim(),
+          currency,
+          bankName: bankName.trim() || undefined,
+          accountTitle: accountTitle.trim() || undefined,
+          accountNumber: accountNumber.trim() || undefined,
+          iban: iban.trim() || undefined,
+          raastId: raastId.trim() || undefined,
+          email: cleanEmail,
+          ...(isExistingUser ? {} : { password }),
+        },
+        isExistingUser
+      );
 
-      const { error: signErr } = await supabase.auth.signInWithPassword({
-        email: cleanEmail,
-        password,
-      });
-      if (signErr) {
-        setSubmitError(
-          "Store created. Please verify your email if prompted or sign in from the login screen."
-        );
+      if (!isExistingUser) {
+        const { error: signErr } = await supabase.auth.signInWithPassword({
+          email: cleanEmail,
+          password,
+        });
+        if (signErr) {
+          setSubmitError(
+            "Store created. Please verify your email if prompted or sign in from the login screen."
+          );
+          return;
+        }
       }
+
+      await refreshContext();
+      router.replace("/(tabs)");
     } catch (err: any) {
       setSubmitError(err?.message || "Failed to create store.");
     } finally {
@@ -307,6 +327,18 @@ export default function CreateStoreScreen() {
       ) : null}
 
       {step === 4 ? (
+        isExistingUser ? (
+          <SectionCard
+            title="Link to your signed-in account"
+            subtitle={`This new storefront will be connected to ${session?.user?.email}.`}
+          >
+            <AlertBanner
+              tone="neutral"
+              title="Ready to launch"
+              message={`Owner: ${session?.user?.email}\nStore URL: https://${slug || "your-store"}.${ENV.storeBaseDomain}`}
+            />
+          </SectionCard>
+        ) : (
         <SectionCard title="Merchant login credentials" subtitle="Use these details to manage your store on mobile or web.">
           <FormField
             label="Owner Email"
@@ -347,6 +379,7 @@ export default function CreateStoreScreen() {
             placeholder="Re-enter password"
           />
         </SectionCard>
+        )
       ) : null}
     </ScreenShell>
   );

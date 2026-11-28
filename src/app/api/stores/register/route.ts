@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { provisionStoreSubdomain, STORE_BASE_DOMAIN } from "@/lib/domains/cloudflare";
@@ -26,6 +27,29 @@ export async function POST(req: NextRequest) {
       branchCode,
     } = body;
 
+    // Resolve signed-in user from either Next.js cookies or mobile Bearer token
+    const authHeader = req.headers.get("authorization") || "";
+    const bearerToken = authHeader.startsWith("Bearer ")
+      ? authHeader.slice("Bearer ".length).trim()
+      : "";
+
+    let sessionUser: { id: string; email?: string } | null = null;
+    if (bearerToken) {
+      const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://qdfresnjlausbeqsjyez.supabase.co";
+      const anonKey =
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_X4wMZ-S1Tq8Z4A9tM6FZTQ_-eXGXoJD";
+      const tokenClient = createSupabaseClient(url, anonKey, {
+        auth: { autoRefreshToken: false, persistSession: false },
+      });
+      const { data } = await tokenClient.auth.getUser(bearerToken);
+      if (data?.user) sessionUser = data.user;
+    }
+    if (!sessionUser) {
+      const sessionClient = await createClient();
+      const { data } = await sessionClient.auth.getUser();
+      sessionUser = data.user;
+    }
+
     // 1. Validation
     if (!storeName || !storeName.trim()) {
       return NextResponse.json({ error: "Store name is required." }, { status: 400 });
@@ -33,10 +57,11 @@ export async function POST(req: NextRequest) {
     if (!rawSlug || !rawSlug.trim()) {
       return NextResponse.json({ error: "Store web address (slug) is required." }, { status: 400 });
     }
-    if (!rawEmail || !rawEmail.includes("@")) {
+    const email = (rawEmail || sessionUser?.email || "").trim().toLowerCase();
+    if (!email || !email.includes("@")) {
       return NextResponse.json({ error: "A valid email address is required." }, { status: 400 });
     }
-    if (!password || !isPasswordValid(String(password))) {
+    if (!sessionUser && (!password || !isPasswordValid(String(password)))) {
       return NextResponse.json(
         { error: "Password does not meet complexity requirements." },
         { status: 400 }
@@ -48,8 +73,6 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-
-    const email = rawEmail.trim().toLowerCase();
     const slug = rawSlug
       .trim()
       .toLowerCase()
@@ -84,11 +107,6 @@ export async function POST(req: NextRequest) {
     }
 
     // 3. Create or resolve Auth User (never allow unauthenticated hijacking of existing accounts)
-    const sessionClient = await createClient();
-    const {
-      data: { user: sessionUser },
-    } = await sessionClient.auth.getUser();
-
     let userId: string;
     if (sessionUser) {
       if (sessionUser.email && sessionUser.email.toLowerCase() !== email) {
@@ -133,7 +151,24 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. Create Store Row
-    const defaultThemeConfig = {
+    const normalizedCurrency = String(currency || "PKR").split(" ")[0].trim() || "PKR";
+    const defaultThemeConfig: Record<string, any> = {
+      currency: normalizedCurrency,
+      plan_tier: "basic",
+      shipping: { deliveryFee: 250, flatRate: 250, freeShippingThreshold: 3000 },
+      checkout_payment: { codEnabled: true },
+      ...(bankName || accountTitle || accountNumber || iban || raastId
+        ? {
+            manual_bank_details: {
+              bankName: bankName?.trim() || null,
+              accountTitle: accountTitle?.trim() || null,
+              accountNumber: accountNumber?.trim() || null,
+              iban: iban?.trim() || null,
+              raastId: raastId?.trim() || null,
+              branchCode: branchCode?.trim() || null,
+            },
+          }
+        : {}),
       announcement: {
         enabled: true,
         text: `WELCOME TO ${storeName.toUpperCase()} // FREE EXPRESS DELIVERY AVAILABLE`
@@ -201,10 +236,8 @@ export async function POST(req: NextRequest) {
         .insert({
           store_id: newStore.id,
           name: "Domestic (All Pakistan)",
-          zone_type: "country",
           regions: ["PK"],
           is_enabled: true,
-          sort_order: 1,
         })
         .select()
         .single();
@@ -214,21 +247,19 @@ export async function POST(req: NextRequest) {
           {
             zone_id: defaultZone.id,
             store_id: newStore.id,
-            name: "Standard Courier Delivery",
+            title: "Standard Courier Delivery",
             method_type: "flat_rate",
             cost: 250,
             is_enabled: true,
-            sort_order: 1,
           },
           {
             zone_id: defaultZone.id,
             store_id: newStore.id,
-            name: "Free Express Shipping (Orders over 3,000)",
+            title: "Free Express Shipping (Orders over 3,000)",
             method_type: "free_shipping",
             cost: 0,
             min_order_amount: 3000,
             is_enabled: true,
-            sort_order: 2,
           },
         ]);
       }

@@ -15,11 +15,11 @@ export async function GET(req: Request) {
     const todayStart = new Date();
     todayStart.setHours(0, 0, 0, 0);
 
-    const [storeRes, productsRes, categoriesRes, discountsRes, ordersRes, customersRes] =
+    const [storeRes, productsRes, categoriesRes, couponsRes, ordersRes, customersRes] =
       await Promise.all([
         client
           .from("stores")
-          .select("id, name, slug, currency, whatsapp_number, contact_number, theme_config, plan_tier")
+          .select("id, name, slug, whatsapp_number, contact_number, theme_config")
           .eq("id", storeId)
           .maybeSingle(),
         client
@@ -28,7 +28,7 @@ export async function GET(req: Request) {
           .eq("store_id", storeId)
           .order("created_at", { ascending: false }),
         client.from("categories").select("id", { count: "exact", head: true }).eq("store_id", storeId),
-        client.from("discounts").select("id", { count: "exact", head: true }).eq("store_id", storeId),
+        client.from("coupons").select("id", { count: "exact", head: true }).eq("store_id", storeId),
         client
           .from("orders")
           .select("id, order_number, order_code, customer_name, total_price, fulfillment_status, payment_status, created_at")
@@ -87,8 +87,8 @@ export async function GET(req: Request) {
         storeId: ctx.storeId,
         storeName: storeRes.data?.name || ctx.storeName,
         storeSlug: storeRes.data?.slug || ctx.storeSlug,
-        currency: storeRes.data?.currency || ctx.currency || "PKR",
-        planTier: storeRes.data?.plan_tier || tc.plan_tier || "basic",
+        currency: String(tc.currency || ctx.currency || "PKR"),
+        planTier: String(tc.plan_tier || "basic"),
         isPublished: Boolean(tc.is_published),
         liveUrl: tc.custom_domain
           ? `https://${tc.custom_domain}`
@@ -103,7 +103,7 @@ export async function GET(req: Request) {
         pendingOrdersCount,
         totalProductsCount: products.length,
         totalCategoriesCount: categoriesRes.count || 0,
-        totalDiscountsCount: discountsRes.count || 0,
+        totalDiscountsCount: couponsRes.count || 0,
         totalCustomersCount: customersRes.count || 0,
         outOfStockCount: outOfStockProducts.length,
         lowStockCount: lowStockProducts.length,
