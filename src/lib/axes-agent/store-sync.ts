@@ -268,12 +268,9 @@ export async function resolveAxesAgentRuntimeCredentials(
     };
   }
 
-  // 1. Built-in LiteLLM Free Proxy Hook:
-  // If the merchant does not have their own BYOK key configured, automatically route
-  // to the local/hosted LiteLLM Proxy with zero setup and free tier models.
-  const liteLlmUrl = process.env.LITELLM_PROXY_URL || "http://127.0.0.1:4000";
-  const isLiteLlmAvailable = true; // Local LiteLLM daemon is actively running
-  if (!apiKey && isLiteLlmAvailable) {
+  // 1. Built-in LiteLLM Free Proxy Hook (used when LITELLM_PROXY_URL is explicitly configured):
+  const liteLlmUrl = (process.env.LITELLM_PROXY_URL || "").trim().replace(/\/+$/, "");
+  if (!apiKey && liteLlmUrl) {
     return {
       providerId: "litellm",
       apiKey: process.env.LITELLM_MASTER_KEY || "sk-litellm-free-tier",
@@ -288,15 +285,27 @@ export async function resolveAxesAgentRuntimeCredentials(
     };
   }
 
-  // Platform-key backend hook (disabled unless explicitly configured and enabled)
+  // 2. Platform-key backend hook (when enabled and platform keys are configured)
   const allowPlatformFallback = process.env.AXES_AGENT_ENABLE_PLATFORM_KEY === "true";
   const platformGeminiKey =
     process.env.AXES_PLATFORM_GEMINI_API_KEY || process.env.GEMINI_API_KEY || "";
-  if (allowPlatformFallback && providerId === "gemini" && platformGeminiKey) {
+  if (allowPlatformFallback && platformGeminiKey && (providerId === "gemini" || !process.env.GROQ_API_KEY)) {
     return {
       providerId: "gemini",
       apiKey: platformGeminiKey,
-      modelId: settings.modelId,
+      modelId: providerId === "gemini" ? settings.modelId : "gemini-2.5-flash",
+      customBaseUrl,
+      keySource: "platform",
+      settings,
+    };
+  }
+
+  const platformGroqKey = process.env.GROQ_API_KEY || "";
+  if (allowPlatformFallback && platformGroqKey) {
+    return {
+      providerId: "groq",
+      apiKey: platformGroqKey,
+      modelId: providerId === "groq" ? settings.modelId : "openai/gpt-oss-120b",
       customBaseUrl,
       keySource: "platform",
       settings,

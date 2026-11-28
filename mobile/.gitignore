@@ -15,7 +15,9 @@ ios/
 keystore.properties
 google-services.json
 GoogleService-Info.plist
-.env*.local
+.env
+.env.*
+!.env.example
 .DS_Store
 npm-debug.*
 yarn-debug.*

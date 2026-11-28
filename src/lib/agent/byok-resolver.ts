@@ -37,7 +37,7 @@ export function resolveBYOKModel(config: BYOKConfig): LanguageModel {
         throw new Error("Groq API key is missing. Please provide a BYOK key in agent settings.");
       }
       const groq = createGroq({ apiKey });
-      return groq(modelId || "llama-3.1-8b-instant");
+      return groq(modelId || "openai/gpt-oss-120b");
     }
 
     case "openrouter": {
