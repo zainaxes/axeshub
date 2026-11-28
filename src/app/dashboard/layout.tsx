@@ -2,6 +2,7 @@ import { getCurrentStoreContext } from "@/lib/current-store";
 import { DashboardTopBar, Sidebar, MobileNav } from "@/components/navigation";
 import { LogoutButton } from "@/components/logout-button";
 import { MobileUpdateBanner } from "@/components/mobile/MobileUpdateBanner";
+import { SidekickProvider } from "@/components/sidekick/SidekickProvider";
 import Link from "next/link";
 import { exitStoreManagement } from "./admin/stores/actions";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
@@ -55,7 +56,14 @@ export default async function DashboardLayout({
   const storeSlug = ctx.storeSlug;
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-white text-black">
+    <SidekickProvider
+      storeId={storeId}
+      storeName={storeName}
+      storeSlug={storeSlug}
+      userEmail={ctx.userEmail}
+      enabled={!isSuperAdmin || isManagingStore}
+    >
+      <div className="flex h-screen flex-col overflow-hidden bg-white text-black">
       <DashboardTopBar
         storeId={storeId}
         storeName={storeName}
@@ -114,6 +122,7 @@ export default async function DashboardLayout({
         storeSlug={storeSlug}
         storeName={storeName}
       />
-    </div>
+      </div>
+    </SidekickProvider>
   );
 }

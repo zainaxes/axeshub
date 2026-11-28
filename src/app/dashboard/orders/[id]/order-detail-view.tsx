@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCopilotReadable } from "@copilotkit/react-core";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import Image from "next/image";
@@ -43,6 +44,27 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
   const [loading, setLoading] = useState(false);
   const [courierName, setCourierName] = useState(order.courier_name || "Trax");
   const [trackingNumber, setTrackingNumber] = useState(order.tracking_number || "");
+
+  useCopilotReadable({
+    description: "Currently viewed order details, line items, and customer intelligence.",
+    value: {
+      orderId: order.id,
+      orderCode: order.order_code || order.order_number,
+      customerName: order.customer_name,
+      customerEmail: order.customer_email,
+      totalPrice: order.total_price,
+      fulfillmentStatus: order.fulfillment_status,
+      paymentStatus: order.payment_status,
+      courierName,
+      trackingNumber,
+      items: items.map((i) => ({
+        name: i.product_name,
+        variant: i.variant_name,
+        quantity: i.quantity,
+        totalPrice: i.total_price,
+      })),
+    },
+  });
   const [showShipModal, setShowShipModal] = useState(false);
   const [showReceiptLightbox, setShowReceiptLightbox] = useState(false);
   const [verifyingPayment, setVerifyingPayment] = useState(false);

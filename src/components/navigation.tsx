@@ -503,6 +503,20 @@ export function Sidebar({
 
       {/* 4. Bottom Dock */}
       <div className="p-3 border-t border-[#E5E5E5] space-y-1 bg-white">
+        {(!isSuperAdmin || isManagingStore) && (
+          <Link
+            href="/dashboard/settings/ai"
+            className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs transition-colors ${
+              pathname.startsWith("/dashboard/settings/ai")
+                ? "bg-[#F5F5F5] text-black font-semibold"
+                : "text-[#525252] hover:text-black hover:bg-[#F5F5F5]"
+            }`}
+          >
+            <Sliders className="w-4 h-4 stroke-[1.75] text-[#737373]" />
+            <span className="truncate">AI Sidekick (BYOK)</span>
+          </Link>
+        )}
+
         <Link
           href="/dashboard/settings"
           className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs transition-colors ${
@@ -777,6 +791,14 @@ export function MobileNav({
             </div>
 
             <div className="p-3 border-t border-[#E5E5E5] bg-white space-y-1 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+              <Link
+                href="/dashboard/settings/ai"
+                onClick={() => toggleMobileDrawer(false)}
+                className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs text-[#525252] hover:bg-[#F5F5F5]"
+              >
+                <Sliders className="w-4 h-4 stroke-[1.75]" />
+                <span>AI Sidekick (BYOK)</span>
+              </Link>
               <Link
                 href="/dashboard/settings"
                 onClick={() => toggleMobileDrawer(false)}

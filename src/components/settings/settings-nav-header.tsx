@@ -91,6 +91,11 @@ export function SettingsNavHeader({
       exact: true,
     },
     {
+      label: "AI Sidekick",
+      href: "/dashboard/settings/ai",
+      icon: <Sliders className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
+    },
+    {
       label: "Plan & billing",
       href: "/dashboard/settings/plan",
       icon: <CreditCard className="w-4 h-4 shrink-0" strokeWidth={1.5} />,

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useCopilotReadable } from "@copilotkit/react-core";
 import { Calendar } from "lucide-react";
 
 interface DailySeriesPoint {
@@ -44,6 +45,20 @@ export function AnalyticsClient({
   dailySeries,
   currencySymbol,
 }: AnalyticsClientProps) {
+  useCopilotReadable({
+    description: "Active store analytics dashboard metrics currently on screen.",
+    value: {
+      netSales,
+      grossSales,
+      totalOrdersCount,
+      completedOrdersCount,
+      averageOrderValue,
+      grossProfit,
+      profitMargin,
+      topProducts,
+      currencySymbol,
+    },
+  });
   const [windowDays, setWindowDays] = useState<7 | 14>(14);
 
   const totalSales = netSales + shippingCharges + taxesAmount;
