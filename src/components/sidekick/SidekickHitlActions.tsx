@@ -33,6 +33,56 @@ export function SidekickHitlActions() {
   });
 
   useCopilotAction({
+    name: "requestToolApproval",
+    description:
+      "Request explicit Allow/Deny user approval before executing a policy-gated backend tool (required in Default mode or for critical operations).",
+    parameters: [
+      { name: "toolName", type: "string", description: "Exact backend tool name", required: true },
+      { name: "resourceSummary", type: "string", description: "Human-readable description of the operation and target resource", required: true },
+      { name: "argumentsJson", type: "string", description: "JSON-encoded arguments object for the tool", required: true },
+    ],
+    renderAndWaitForResponse: ({ args, status, respond }) => (
+      <HitlConfirmCard
+        title={`Approve ${args.toolName || "operation"}`}
+        description={String(args.resourceSummary || "Allow the assistant to execute this operation?")}
+        details={[{ label: "Tool", value: String(args.toolName || "") }]}
+        confirmLabel="Allow"
+        destructive={false}
+        status={status}
+        onCancel={() =>
+          respond?.({
+            approved: false,
+            denied: true,
+            message: `User denied "${args.toolName}".`,
+          })
+        }
+        onConfirm={async () => {
+          let parsedArgs: Record<string, unknown> = {};
+          try {
+            parsedArgs = args.argumentsJson ? JSON.parse(String(args.argumentsJson)) : {};
+          } catch {
+            parsedArgs = {};
+          }
+          const res = await fetch("/api/sidekick/approve-tool", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              toolName: args.toolName,
+              args: parsedArgs,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            throw new Error(data.error || "Approved tool execution failed");
+          }
+          router.refresh();
+          respond?.({ approved: true, result: data.result });
+        }}
+      />
+    ),
+  });
+
+  useCopilotAction({
     name: "confirmDeleteProduct",
     description:
       "Request user confirmation before permanently deleting a single product.",

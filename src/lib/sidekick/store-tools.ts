@@ -3,6 +3,12 @@ import { z } from "zod";
 import { getScopedClient, type StoreContext } from "@/lib/current-store";
 import { adjustProductStockAtomic, adjustVariantStockAtomic } from "@/lib/inventory";
 import {
+  classifyToolRisk,
+  evaluateExecutionPolicy,
+  recordPolicyAudit,
+} from "./execution-policy";
+import type { ExecutionMode } from "./models";
+import {
   createProduct,
   updateProduct,
   toggleProductStatus,
@@ -18,8 +24,115 @@ import { updateReviewStatus, replyToReview } from "@/app/dashboard/reviews/actio
 import { createDiscount, toggleDiscountActive } from "@/app/dashboard/discounts/actions";
 import { createCoupon, toggleCouponActive } from "@/app/dashboard/coupons/actions";
 
-export function buildStoreTools(ctx: StoreContext) {
+export interface ToolPolicyContext {
+  mode: ExecutionMode;
+  approvedTools?: Set<string>;
+  standingCriticalApproved?: boolean;
+}
+
+export function buildStoreTools(
+  ctx: StoreContext,
+  policyCtx: ToolPolicyContext = { mode: "auto" }
+) {
   const storeId = ctx.storeId;
+
+  const runWithPolicy = async <T>(
+    toolName: string,
+    resourceSummary: string,
+    fn: () => Promise<T>
+  ): Promise<T | Record<string, unknown>> => {
+    const riskLevel = classifyToolRisk(toolName);
+    const decision = evaluateExecutionPolicy({
+      mode: policyCtx.mode,
+      storeId: ctx.storeId,
+      userId: ctx.userId,
+      toolName,
+      riskLevel,
+      resourceSummary,
+      approvedTools: policyCtx.approvedTools,
+      standingCriticalApproved: policyCtx.standingCriticalApproved,
+    });
+
+    if (!decision.permitted) {
+      recordPolicyAudit({
+        timestamp: new Date().toISOString(),
+        storeId: ctx.storeId,
+        userId: ctx.userId,
+        mode: policyCtx.mode,
+        toolName,
+        riskLevel,
+        decision: decision.requiresApproval ? "approval_required" : "blocked",
+        resourceSummary,
+      });
+
+      if (decision.requiresApproval) {
+        return {
+          success: false,
+          status: "approval_required",
+          requiresApproval: true,
+          toolName,
+          riskLevel,
+          resourceSummary,
+          message: `${decision.reason} Call requestToolApproval with toolName="${toolName}" and resourceSummary="${resourceSummary}" to ask the user for permission.`,
+        };
+      }
+
+      return {
+        success: false,
+        status: "blocked",
+        message: decision.reason,
+      };
+    }
+
+    const maxAttempts = policyCtx.mode === "turbo" ? 2 : 1;
+    let lastError: unknown;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        const result = await fn();
+        recordPolicyAudit({
+          timestamp: new Date().toISOString(),
+          storeId: ctx.storeId,
+          userId: ctx.userId,
+          mode: policyCtx.mode,
+          toolName,
+          riskLevel,
+          decision: "executed",
+          resourceSummary,
+        });
+        return result;
+      } catch (err) {
+        lastError = err;
+        if (attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 250));
+        }
+      }
+    }
+
+    recordPolicyAudit({
+      timestamp: new Date().toISOString(),
+      storeId: ctx.storeId,
+      userId: ctx.userId,
+      mode: policyCtx.mode,
+      toolName,
+      riskLevel,
+      decision: "error",
+      resourceSummary,
+    });
+
+    return {
+      success: false,
+      error: lastError instanceof Error ? lastError.message : "Tool execution failed",
+    };
+  };
+
+  const withPolicy = <TArgs, TRes>(
+    toolName: string,
+    describeResource: (args: TArgs) => string,
+    fn: (args: TArgs) => Promise<TRes>
+  ) => {
+    return (args: TArgs) =>
+      runWithPolicy(toolName, describeResource(args), () => fn(args));
+  };
 
   // =========================================================================
   // 1. PRODUCTS & INVENTORY
@@ -790,7 +903,7 @@ export function buildStoreTools(ctx: StoreContext) {
     },
   });
 
-  return [
+  const rawTools = [
     searchProducts,
     getProductDetails,
     createStoreProduct,
@@ -821,4 +934,45 @@ export function buildStoreTools(ctx: StoreContext) {
     getStoreSettings,
     updateStoreMetadata,
   ];
+
+  return rawTools.map((toolDef) => {
+    const originalExecute = toolDef.execute as
+      | ((args: Record<string, unknown>) => Promise<unknown>)
+      | undefined;
+    if (!originalExecute) return toolDef;
+
+    return {
+      ...toolDef,
+      execute: async (args: Record<string, unknown>) =>
+        runWithPolicy(
+          toolDef.name,
+          `${toolDef.name}(${JSON.stringify(args ?? {}).slice(0, 140)})`,
+          () => originalExecute(args)
+        ),
+    };
+  });
+}
+
+export async function executeApprovedStoreTool(
+  ctx: StoreContext,
+  toolName: string,
+  args: Record<string, unknown>
+): Promise<unknown> {
+  const tools = buildStoreTools(ctx, {
+    mode: "auto",
+    approvedTools: new Set([toolName]),
+    standingCriticalApproved: true,
+  });
+  const target = tools.find((t) => t.name === toolName);
+  if (!target || !target.execute) {
+    return { success: false, error: `Unknown tool: ${toolName}` };
+  }
+  const parsed = target.parameters.safeParse(args);
+  if (!parsed.success) {
+    return {
+      success: false,
+      error: parsed.error.issues[0]?.message || "Invalid tool arguments",
+    };
+  }
+  return await (target.execute as (a: unknown) => Promise<unknown>)(parsed.data);
 }

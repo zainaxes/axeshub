@@ -1,15 +1,21 @@
-export type SidekickProviderId =
-  | "google"
-  | "openai"
-  | "anthropic"
-  | "groq"
-  | "custom";
+import {
+  MODEL_CATALOG,
+  resolveThinkingEffortForModel,
+  type ExecutionMode,
+  type SidekickProviderId,
+  type ThinkingEffort,
+} from "./models";
+
+export type { ExecutionMode, SidekickProviderId, ThinkingEffort };
 
 export interface SidekickByokConfig {
   provider: SidekickProviderId;
   apiKey: string;
   model: string;
   baseUrl?: string;
+  mode: ExecutionMode;
+  thinkingEffort: ThinkingEffort | null;
+  standingTurboConsent?: boolean;
 }
 
 export interface SidekickProviderMeta {
@@ -26,41 +32,35 @@ export const SIDEKICK_PROVIDERS: Record<SidekickProviderId, SidekickProviderMeta
     id: "google",
     label: "Google Gemini",
     defaultModel: "gemini-3-flash-preview",
-    suggestedModels: [
-      "gemini-3-flash-preview",
-      "gemini-3.8-flash",
-      "gemini-3.5-flash",
-      "gemini-flash-latest",
-      "gemini-3.1-pro-preview",
-    ],
+    suggestedModels: MODEL_CATALOG.google.map((m) => m.id),
     keyPlaceholder: "AIza...",
   },
   openai: {
     id: "openai",
     label: "OpenAI",
     defaultModel: "gpt-4o-mini",
-    suggestedModels: ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"],
+    suggestedModels: MODEL_CATALOG.openai.map((m) => m.id),
     keyPlaceholder: "sk-...",
   },
   anthropic: {
     id: "anthropic",
     label: "Anthropic",
     defaultModel: "claude-3-5-sonnet-latest",
-    suggestedModels: ["claude-3-5-sonnet-latest", "claude-3-5-haiku-latest"],
+    suggestedModels: MODEL_CATALOG.anthropic.map((m) => m.id),
     keyPlaceholder: "sk-ant-...",
   },
   groq: {
     id: "groq",
     label: "Groq",
     defaultModel: "llama-3.3-70b-versatile",
-    suggestedModels: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+    suggestedModels: MODEL_CATALOG.groq.map((m) => m.id),
     keyPlaceholder: "gsk_...",
   },
   custom: {
     id: "custom",
     label: "Custom OpenAI-Compatible",
     defaultModel: "gpt-4o-mini",
-    suggestedModels: ["gpt-4o-mini", "llama3.1", "qwen2.5-coder"],
+    suggestedModels: MODEL_CATALOG.custom.map((m) => m.id),
     keyPlaceholder: "sk-... (optional for local)",
     requiresBaseUrl: true,
   },
@@ -73,6 +73,9 @@ export const DEFAULT_BYOK_CONFIG: SidekickByokConfig = {
   apiKey: "",
   model: "gemini-3-flash-preview",
   baseUrl: "",
+  mode: "auto",
+  thinkingEffort: "medium",
+  standingTurboConsent: false,
 };
 
 export function loadByokConfig(): SidekickByokConfig {
@@ -95,11 +98,23 @@ export function loadByokConfig(): SidekickByokConfig {
     ) {
       model = "gemini-3-flash-preview";
     }
+    const mode: ExecutionMode =
+      parsed.mode === "default" || parsed.mode === "auto" || parsed.mode === "turbo"
+        ? parsed.mode
+        : "auto";
+    const thinkingEffort = resolveThinkingEffortForModel(
+      provider,
+      model,
+      parsed.thinkingEffort
+    );
     return {
       provider,
       apiKey: typeof parsed.apiKey === "string" ? parsed.apiKey : "",
       model,
       baseUrl: typeof parsed.baseUrl === "string" ? parsed.baseUrl : "",
+      mode,
+      thinkingEffort,
+      standingTurboConsent: Boolean(parsed.standingTurboConsent),
     };
   } catch {
     return DEFAULT_BYOK_CONFIG;
@@ -115,7 +130,14 @@ export function buildByokHeaders(config: SidekickByokConfig): Record<string, str
   const headers: Record<string, string> = {
     "x-ai-provider": config.provider,
     "x-ai-model": config.model || SIDEKICK_PROVIDERS[config.provider].defaultModel,
+    "x-ai-mode": config.mode || "auto",
   };
+  if (config.thinkingEffort) {
+    headers["x-ai-thinking-effort"] = config.thinkingEffort;
+  }
+  if (config.standingTurboConsent) {
+    headers["x-ai-standing-consent"] = "true";
+  }
   if (config.apiKey.trim()) {
     headers["x-ai-key"] = config.apiKey.trim();
   }
