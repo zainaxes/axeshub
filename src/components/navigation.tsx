@@ -196,11 +196,11 @@ export function DashboardTopBar({
               <span className="font-medium text-xs tracking-tight text-white flex items-center gap-1.5">
                 {storeName}
                 <span className="text-[10px] text-[#A3A3A3] font-mono border border-[#333333] px-1 py-0.2 rounded-xs hidden sm:inline">
-                  LIVE
+                  HEADLESS
                 </span>
               </span>
               <span className="text-[10px] text-[#737373] font-mono leading-none truncate max-w-[120px] hidden sm:inline">
-                {storeSlug ? `${storeSlug}.zainaxes.com` : "axes hub"}
+                {storeSlug ? `${storeSlug} · engine` : "axes hub"}
               </span>
             </div>
           </Link>

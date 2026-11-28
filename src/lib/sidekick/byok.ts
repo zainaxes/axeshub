@@ -25,8 +25,8 @@ export const SIDEKICK_PROVIDERS: Record<SidekickProviderId, SidekickProviderMeta
   google: {
     id: "google",
     label: "Google Gemini",
-    defaultModel: "gemini-2.5-flash",
-    suggestedModels: ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"],
+    defaultModel: "gemini-3.0-flash",
+    suggestedModels: ["gemini-3.0-flash", "gemini-3-flash-preview", "gemini-2.5-pro"],
     keyPlaceholder: "AIza...",
   },
   openai: {
@@ -65,7 +65,7 @@ export const BYOK_STORAGE_KEY = "axeshub_sidekick_byok_v1";
 export const DEFAULT_BYOK_CONFIG: SidekickByokConfig = {
   provider: "google",
   apiKey: "",
-  model: "gemini-2.5-flash",
+  model: "gemini-3.0-flash",
   baseUrl: "",
 };
 
@@ -79,13 +79,17 @@ export function loadByokConfig(): SidekickByokConfig {
       parsed.provider && parsed.provider in SIDEKICK_PROVIDERS
         ? parsed.provider
         : "google";
+    let model =
+      typeof parsed.model === "string" && parsed.model.trim()
+        ? parsed.model.trim()
+        : SIDEKICK_PROVIDERS[provider].defaultModel;
+    if (provider === "google" && model === "gemini-2.5-flash") {
+      model = "gemini-3.0-flash";
+    }
     return {
       provider,
       apiKey: typeof parsed.apiKey === "string" ? parsed.apiKey : "",
-      model:
-        typeof parsed.model === "string" && parsed.model.trim()
-          ? parsed.model.trim()
-          : SIDEKICK_PROVIDERS[provider].defaultModel,
+      model,
       baseUrl: typeof parsed.baseUrl === "string" ? parsed.baseUrl : "",
     };
   } catch {

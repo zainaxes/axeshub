@@ -105,3 +105,54 @@ body {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* ── Axes Hub Sidekick Minimalist Monochrome Theme ─────────────────────────── */
+:root {
+  --copilot-kit-primary-color: #000000;
+  --copilot-kit-contrast-color: #ffffff;
+  --copilot-kit-background-color: #ffffff;
+  --copilot-kit-input-background-color: #fafafa;
+  --copilot-kit-secondary-color: #f5f5f5;
+  --copilot-kit-secondary-contrast-color: #000000;
+  --copilot-kit-separator-color: #e5e5e5;
+  --copilot-kit-muted-color: #737373;
+  --copilot-kit-shadow-sm: none;
+  --copilot-kit-shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --copilot-kit-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.poweredBy,
+.copilotKitDevConsole {
+  display: none !important;
+}
+
+.copilotKitSidebar .copilotKitWindow {
+  border-left: 1px solid #e5e5e5 !important;
+  border-radius: 0 !important;
+  font-family: var(--font-sans) !important;
+}
+
+.copilotKitMessage.copilotKitUserMessage {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+}
+
+.copilotKitMessage.copilotKitAssistantMessage {
+  background-color: #fafafa !important;
+  color: #000000 !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+}
+
+.copilotKitInput {
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 6px !important;
+  background-color: #ffffff !important;
+}
+
+.copilotKitInput:focus-within {
+  border-color: #000000 !important;
+}
