@@ -10,41 +10,24 @@ import { stepCountIs, streamText, type ModelMessage } from "ai";
 import { getCurrentStoreContext } from "@/lib/current-store";
 import { resolveByokLanguageModel } from "@/lib/sidekick/model-factory";
 import { buildStoreTools } from "@/lib/sidekick/store-tools";
-import { normalizeExecutionMode } from "@/lib/sidekick/execution-policy";
-import type { ExecutionMode } from "@/lib/sidekick/models";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
-function buildAssistantSystemPrompt(
-  storeName: string,
-  storeSlug: string,
-  mode: ExecutionMode
-): string {
-  const modeDirectives: Record<ExecutionMode, string> = {
-    default: `EXECUTION MODE: DEFAULT (Full Supervision).
-- Every tool operation is policy-gated. When any backend tool returns status="approval_required", immediately call the frontend \`requestToolApproval\` action with the exact \`toolName\`, \`resourceSummary\`, and \`argumentsJson\` (JSON string of the arguments you passed).
-- Wait for the user's Allow/Deny decision. If denied, acknowledge it calmly and continue the conversation without forcing execution.
-- Normal conversational replies (e.g. "hi", questions, explanations) do NOT require approval.`,
-    auto: `EXECUTION MODE: AUTO (Supervised Autonomy).
-- Routine read and safe single-item write operations execute automatically within store scope.
-- Critical/destructive operations (deleting products/discounts/coupons/categories, bulk status/price changes, cancelling/refunding orders) MUST pause for explicit user confirmation via the \`confirm*\` or \`requestToolApproval\` frontend actions.`,
-    turbo: `EXECUTION MODE: TURBO (Maximum Authorized Autonomy).
-- Break multi-step objectives into clear steps and coordinate the required authorized tools end-to-end without unnecessary intermediate pauses.
-- Validate results after execution and present a concise summary of completed work.
-- Still respect authentication, store boundaries, and any critical-operation approval prompts if returned by policy.`,
-  };
+function buildSidekickSystemPrompt(storeName: string, storeSlug: string): string {
+  return `You are Axes Sidekick, an expert autonomous e-commerce operations assistant for the store "${storeName}" (slug: ${storeSlug}).
 
-  return `You are Axes Assistant, an autonomous, professional e-commerce operations assistant for "${storeName}" (store slug: ${storeSlug}).
-
-IDENTITY & BEHAVIOR:
-1. Be composed, concise, technically capable, and honest about what you did or cannot do. Never fabricate completed actions.
-2. Conversational greetings or general questions should be answered directly without forcing unnecessary tool calls.
-3. READ-BEFORE-WRITE: Never guess or invent a product ID, order ID, category ID, discount ID, coupon ID, or customer email. Always look up exact IDs first.
-4. UI SYNC: After mutating store data, call \`refreshDashboardView\` if available so the dashboard reflects the updated state.
-5. SCREEN AWARENESS: Use the active route and screen context provided by the dashboard to answer questions about what the user is currently viewing.
-
-${modeDirectives[mode]}`;
+BEHAVIOR RULES:
+1. CONVERSATIONAL FIRST: If the user greets you ("hi", "hello") or asks a general question ("what can you do?", "summarize this page"), respond naturally and concisely without forcing unnecessary tool calls.
+2. READ-BEFORE-WRITE (STRICT): Never guess or invent a product ID, order ID, category ID, discount ID, coupon ID, or customer ID. Always call the appropriate search/lookup tool first (e.g., searchProducts, searchOrders, listCategories, listDiscounts, listCoupons, searchCustomers) to retrieve exact database UUIDs before any update or delete.
+3. MULTI-STEP EXECUTION: For multi-step requests (e.g., "Find all out-of-stock hoodies and set them to draft"), search first, inspect the matching items, and then execute the required updates or confirmation cards sequentially.
+4. HUMAN-IN-THE-LOOP SAFETY: For ALL destructive or bulk high-impact mutations, NEVER bypass confirmation. Always invoke the dedicated frontend confirmation action so the user sees an interactive Confirm/Cancel card:
+   - Deleting a product or multiple products -> confirmDeleteProduct / confirmBulkDeleteProducts
+   - Bulk status changes or bulk price updates -> confirmBulkUpdateProductStatus / confirmBulkUpdateProductPrice
+   - Cancelling or refunding an order -> confirmCancelAndRefundOrder
+   - Deleting a discount, coupon, or category -> confirmDeleteDiscount / confirmDeleteCoupon / confirmDeleteCategory
+5. UI SYNC: Whenever you complete a data mutation via a backend tool, call \`refreshDashboardView\` if available so the merchant's screen updates immediately.
+6. SCREEN AWARENESS: Use the readable context provided by the dashboard (current route, active product, active order, analytics, etc.) to answer questions like "what is on my screen?" or "summarize this product".`;
 }
 
 const runtime = new CopilotRuntime({
@@ -54,31 +37,23 @@ const runtime = new CopilotRuntime({
       throw new Error("Unauthorized: please sign in to an active store dashboard.");
     }
 
-    const mode = normalizeExecutionMode(request.headers.get("x-ai-mode"));
-    const standingCriticalApproved =
-      request.headers.get("x-ai-standing-consent") === "true";
-
-    const { model, providerOptions } = resolveByokLanguageModel(request);
-    const tools = buildStoreTools(ctx, {
-      mode,
-      standingCriticalApproved,
-    });
+    const { model } = resolveByokLanguageModel(request);
+    const tools = buildStoreTools(ctx);
 
     return {
       default: new BuiltInAgent({
-        name: "AxesAssistant",
+        name: "AxesSidekick",
         type: "aisdk",
         factory: ({ input, abortSignal }) =>
           streamText({
             model,
-            system: buildAssistantSystemPrompt(ctx.storeName, ctx.storeSlug, mode),
+            system: buildSidekickSystemPrompt(ctx.storeName, ctx.storeSlug),
             messages: convertMessagesToVercelAISDKMessages(input.messages) as ModelMessage[],
             tools: {
               ...(convertToolDefinitionsToVercelAITools(tools) as Record<string, any>),
               ...(convertToolsToVercelAITools(input.tools) as Record<string, any>),
             },
-            ...(providerOptions ? { providerOptions } : {}),
-            stopWhen: stepCountIs(mode === "turbo" ? 15 : 10),
+            stopWhen: stepCountIs(10),
             abortSignal,
           }),
       }),
@@ -97,7 +72,7 @@ export async function POST(req: Request) {
   try {
     return await handler(req);
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Assistant runtime error";
+    const message = err instanceof Error ? err.message : "Sidekick runtime error";
     const status = message.toLowerCase().includes("unauthorized") ? 401 : 400;
     return Response.json({ error: message }, { status });
   }

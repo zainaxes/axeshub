@@ -132,6 +132,20 @@ body {
   font-family: var(--font-sans) !important;
 }
 
+.axes-chat-shell .copilotKitChat {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background-color: #ffffff !important;
+  font-family: var(--font-sans) !important;
+}
+
+.axes-chat-shell .copilotKitMessages {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  padding: 14px !important;
+}
+
 .copilotKitMessage.copilotKitUserMessage {
   background-color: #000000 !important;
   color: #ffffff !important;
