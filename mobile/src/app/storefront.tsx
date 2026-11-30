@@ -1,31 +1,29 @@
 import React from "react";
 import { View, Text, StyleSheet, Pressable, Linking } from "react-native";
 import { router } from "expo-router";
-import { useAuth } from "../context/AuthContext";
-import { PageHeader, Card, palette, spacing } from "../design/components";
+import { useAuthStore } from "../context/AuthStoreContext";
+import { ScreenShell, SectionCard } from "../design/components";
+import { colors, spacing } from "../design/tokens";
 
 export default function StoreOperationsScreen() {
-  const { activeStore } = useAuth();
+  const { activeStore } = useAuthStore();
   const storeSlug = activeStore?.slug || "";
   const storeUrl = storeSlug ? `https://${storeSlug}.axeshub.com` : "";
 
   return (
-    <View style={styles.container}>
-      <PageHeader
-        title="Store Operations"
-        subtitle={activeStore?.name || "Manage your live store"}
-      />
-
+    <ScreenShell
+      title="Store Operations"
+      subtitle={activeStore?.name || "Manage your live store"}
+    >
       <View style={styles.grid}>
         {storeUrl ? (
           <Pressable
             style={styles.cardBtn}
             onPress={() => Linking.openURL(storeUrl)}
           >
-            <Card>
-              <Text style={styles.cardTitle}>Visit Live Store</Text>
+            <SectionCard title="Visit Live Store">
               <Text style={styles.cardSub}>{storeUrl}</Text>
-            </Card>
+            </SectionCard>
           </Pressable>
         ) : null}
 
@@ -33,67 +31,53 @@ export default function StoreOperationsScreen() {
           style={styles.cardBtn}
           onPress={() => router.push("/(tabs)/products" as any)}
         >
-          <Card>
-            <Text style={styles.cardTitle}>Product Management</Text>
+          <SectionCard title="Product Management">
             <Text style={styles.cardSub}>Add, edit, and track inventory</Text>
-          </Card>
+          </SectionCard>
         </Pressable>
 
         <Pressable
           style={styles.cardBtn}
           onPress={() => router.push("/(tabs)/orders" as any)}
         >
-          <Card>
-            <Text style={styles.cardTitle}>Orders &amp; Fulfillment</Text>
+          <SectionCard title="Orders & Fulfillment">
             <Text style={styles.cardSub}>Process orders and returns</Text>
-          </Card>
+          </SectionCard>
         </Pressable>
 
         <Pressable
           style={styles.cardBtn}
           onPress={() => router.push("/analytics" as any)}
         >
-          <Card>
-            <Text style={styles.cardTitle}>Store Analytics</Text>
+          <SectionCard title="Store Analytics">
             <Text style={styles.cardSub}>Revenue, traffic, and conversion</Text>
-          </Card>
+          </SectionCard>
         </Pressable>
 
         <Pressable
           style={styles.cardBtn}
           onPress={() => router.push("/settings" as any)}
         >
-          <Card>
-            <Text style={styles.cardTitle}>Store Settings</Text>
-            <Text style={styles.cardSub}>Domain verification &amp; preferences</Text>
-          </Card>
+          <SectionCard title="Store Settings">
+            <Text style={styles.cardSub}>
+              Domain verification &amp; preferences
+            </Text>
+          </SectionCard>
         </Pressable>
       </View>
-    </View>
+    </ScreenShell>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: palette.bg,
-    padding: spacing.lg,
-  },
   grid: {
     gap: spacing.md,
-    marginTop: spacing.md,
   },
   cardBtn: {
     width: "100%",
   },
-  cardTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: palette.text,
-  },
   cardSub: {
     fontSize: 13,
-    color: palette.textMuted,
-    marginTop: 4,
+    color: colors.textMuted,
   },
 });
