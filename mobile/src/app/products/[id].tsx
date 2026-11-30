@@ -40,10 +40,12 @@ export default function ProductDetailScreen() {
   const [banner, setBanner] = useState<{ type: "success" | "critical"; text: string } | null>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
 
+  const isNew = String(id) === "new";
+
   const query = useQuery({
     queryKey: queryKeys.product(activeStoreId, String(id)),
     queryFn: ({ signal }) => mobileApi.getProductDetail(String(id), signal),
-    enabled: Boolean(id && activeStoreId),
+    enabled: Boolean(id && !isNew && activeStoreId),
   });
 
   const catsQuery = useQuery({
@@ -76,8 +78,26 @@ export default function ProductDetailScreen() {
   };
 
   const patchMutation = useMutation({
-    mutationFn: (payload: Record<string, any>) => mobileApi.updateProduct(String(id), payload),
-    onSuccess: (_res, vars) => {
+    mutationFn: (payload: Record<string, any>) =>
+      isNew
+        ? mobileApi.createProduct({
+            name: payload.name,
+            price: payload.price,
+            sale_price: payload.sale_price,
+            stock_quantity: Number(stockQuantity) || 0,
+            stock_tracking_enabled: trackingEnabled,
+            category_id: payload.category_id,
+            description: payload.description,
+            status: payload.status,
+          })
+        : mobileApi.updateProduct(String(id), payload),
+    onSuccess: (res: any, vars) => {
+      if (isNew && res?.product?.id) {
+        setBanner({ type: "success", text: "Product created." });
+        invalidate();
+        router.replace(`/products/${res.product.id}` as any);
+        return;
+      }
       if (vars.action === "adjust_stock") {
         setBanner({ type: "success", text: "Stock level updated." });
       } else if (vars.action === "upload_image") {

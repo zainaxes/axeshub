@@ -23,6 +23,7 @@
     "@copilotkit/react-core": "^1.90.2",
     "@copilotkit/react-ui": "^1.90.2",
     "@copilotkit/runtime": "^1.90.2",
+    "@google/genai": "^3.6.1",
     "@mediapipe/tasks-vision": "^1.1.0",
     "@medusajs/js-sdk": "^2.21.2",
     "@supabase/ssr": "^0.12.7",

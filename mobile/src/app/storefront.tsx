@@ -1,99 +1,99 @@
-import React, { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { useRouter } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
-import { ExternalLink, Globe, Layout } from "lucide-react-native";
-import { useAuthStore } from "@/context/AuthStoreContext";
-import { ENV } from "@/config/env";
-import { colors, spacing, typography } from "@/design/tokens";
-import {
-  ActionButton,
-  AlertBanner,
-  ScreenShell,
-  SectionCard,
-  StatusBadge,
-} from "@/design/components";
+import React from "react";
+import { View, Text, StyleSheet, Pressable, Linking } from "react-native";
+import { router } from "expo-router";
+import { useAuth } from "../context/AuthContext";
+import { PageHeader, Card, palette, spacing } from "../design/components";
 
-export default function StorefrontScreen() {
-  const router = useRouter();
-  const { merchantData, isOffline } = useAuthStore();
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const ctx = merchantData?.context;
-  const liveUrl = ctx?.liveUrl || `https://${ENV.storeBaseDomain}`;
+export default function StoreOperationsScreen() {
+  const { activeStore } = useAuth();
+  const storeSlug = activeStore?.slug || "";
+  const storeUrl = storeSlug ? `https://${storeSlug}.axeshub.com` : "";
 
   return (
-    <ScreenShell
-      title="Online store"
-      subtitle={ctx?.storeSlug || "Storefront"}
-      onBack={() => router.back()}
-      isOffline={isOffline}
-    >
-      {notice ? <AlertBanner tone="neutral" title={notice} /> : null}
+    <View style={styles.container}>
+      <PageHeader
+        title="Store Operations"
+        subtitle={activeStore?.name || "Manage your live store"}
+      />
 
-      <SectionCard
-        title={ctx?.storeName || "Storefront"}
-        subtitle={liveUrl}
-        rightAction={
-          <StatusBadge
-            label={ctx?.isPublished ? "Published" : "Draft"}
-            tone={ctx?.isPublished ? "success" : "warning"}
-          />
-        }
-      >
-        <Text style={styles.desc}>
-          Your storefront domain and mobile theme render automatically from your active Axes Hub catalog.
-        </Text>
-        <ActionButton
-          label="Open Live Storefront"
-          icon={<Globe size={15} color={colors.textOnPrimary} />}
-          onPress={async () => {
-            try {
-              await WebBrowser.openBrowserAsync(liveUrl);
-            } catch {
-              setNotice("Unable to open storefront browser on this device.");
-            }
-          }}
-        />
-      </SectionCard>
+      <View style={styles.grid}>
+        {storeUrl ? (
+          <Pressable
+            style={styles.cardBtn}
+            onPress={() => Linking.openURL(storeUrl)}
+          >
+            <Card>
+              <Text style={styles.cardTitle}>Visit Live Store</Text>
+              <Text style={styles.cardSub}>{storeUrl}</Text>
+            </Card>
+          </Pressable>
+        ) : null}
 
-      <SectionCard
-        title="Visual Page Builder (AxesBuilder)"
-        subtitle="Desktop-oriented layout & drag-and-drop block editor"
-      >
-        <AlertBanner
-          tone="warning"
-          title="Recommended on wide screens"
-          message="Full drag-and-drop storefront page assembly in AxesBuilder requires a desktop or tablet viewport. You can still launch the web builder session below if needed."
-        />
-        <View style={styles.btnPair}>
-          <ActionButton
-            label="Launch Web Builder"
-            variant="secondary"
-            icon={<Layout size={15} color={colors.textPrimary} />}
-            onPress={() => WebBrowser.openBrowserAsync(`${ENV.apiUrl}/dashboard/builder`)}
-            style={styles.flex}
-          />
-          <ActionButton
-            label="Theme Dashboard"
-            variant="secondary"
-            icon={<ExternalLink size={15} color={colors.textPrimary} />}
-            onPress={() => WebBrowser.openBrowserAsync(`${ENV.apiUrl}/dashboard`)}
-            style={styles.flex}
-          />
-        </View>
-      </SectionCard>
-    </ScreenShell>
+        <Pressable
+          style={styles.cardBtn}
+          onPress={() => router.push("/(tabs)/products" as any)}
+        >
+          <Card>
+            <Text style={styles.cardTitle}>Product Management</Text>
+            <Text style={styles.cardSub}>Add, edit, and track inventory</Text>
+          </Card>
+        </Pressable>
+
+        <Pressable
+          style={styles.cardBtn}
+          onPress={() => router.push("/(tabs)/orders" as any)}
+        >
+          <Card>
+            <Text style={styles.cardTitle}>Orders &amp; Fulfillment</Text>
+            <Text style={styles.cardSub}>Process orders and returns</Text>
+          </Card>
+        </Pressable>
+
+        <Pressable
+          style={styles.cardBtn}
+          onPress={() => router.push("/analytics" as any)}
+        >
+          <Card>
+            <Text style={styles.cardTitle}>Store Analytics</Text>
+            <Text style={styles.cardSub}>Revenue, traffic, and conversion</Text>
+          </Card>
+        </Pressable>
+
+        <Pressable
+          style={styles.cardBtn}
+          onPress={() => router.push("/settings" as any)}
+        >
+          <Card>
+            <Text style={styles.cardTitle}>Store Settings</Text>
+            <Text style={styles.cardSub}>Domain verification &amp; preferences</Text>
+          </Card>
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1 },
-  desc: {
-    fontFamily: typography.fontSansRegular,
-    fontSize: 13,
-    color: colors.textSecondary,
-    lineHeight: 19,
+  container: {
+    flex: 1,
+    backgroundColor: palette.bg,
+    padding: spacing.lg,
   },
-  btnPair: { flexDirection: "row", gap: spacing.sm },
+  grid: {
+    gap: spacing.md,
+    marginTop: spacing.md,
+  },
+  cardBtn: {
+    width: "100%",
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: palette.text,
+  },
+  cardSub: {
+    fontSize: 13,
+    color: palette.textMuted,
+    marginTop: 4,
+  },
 });
