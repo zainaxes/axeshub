@@ -8,8 +8,8 @@
 
 | Phase | Title | Status | Commit | Verification |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 0** | Codebase Audit & Implementation Plan | **DONE** | _Phase 0 commit_ | `npx tsc --noEmit` (0), mobile checks (4/4), `npm run build` (0), `wrangler whoami` (ok) |
-| **Phase 1** | Security, DB Schema & Typed Tool Registry | PENDING | — | — |
+| **Phase 0** | Codebase Audit & Implementation Plan | **DONE** | `02043f3` | `npx tsc --noEmit` (0), mobile checks (4/4), `npm run build` (0), `wrangler whoami` (ok) |
+| **Phase 1** | Security, DB Schema & Typed Tool Registry | **DONE** | _Phase 1 commit_ | `tsc` (0), `eslint src/lib/agent` (0), `phase1-security-registry.test.ts` (5/5), `npm run build` (0) |
 | **Phase 2** | Token-Efficient Orchestrator, Router & Compaction | PENDING | — | — |
 | **Phase 3** | Typed SSE Streaming, Resumability & HITL State Machine | PENDING | — | — |
 | **Phase 4** | Billion-Dollar SaaS Chat UI & Generative Components | PENDING | — | — |
@@ -159,3 +159,23 @@
 - `npm run build`: Exited `0` (Next.js `16.4.6` production build compiled cleanly).
 - `npx wrangler whoami`: Authenticated (`Help.zyd@gmail.com's Account`).
 - `npm run lint`: Exited `1` on pre-existing repo files (`android/app/build/**`, `public/6a87100...`, `companion/**`, legacy `any` usage); `npx eslint src/lib/sidekick/execution-policy.ts` exited `0`.
+
+
+---
+
+## Phase 1 Execution Log — Security, DB Schema & Typed Tool Registry
+- **Files Created:**
+  - `supabase/migrations/065_axes_agent_v2.sql`
+  - `src/lib/agent/types.ts`
+  - `src/lib/agent/auth/rbac.ts`
+  - `src/lib/agent/security/vault.ts`
+  - `src/lib/agent/tools/registry.ts`
+  - `src/lib/agent/tools/index.ts`
+  - `src/lib/agent/tools/packs/{core,shopper,catalog,orders-cod,discounts,theme-engine,seo-geo,analytics,founder-ops,automations}.ts`
+  - `src/lib/agent/__tests__/phase1-security-registry.test.ts`
+- **Verification Gate Results:**
+  - `npx tsc --noEmit`: Exited `0`
+  - `npx eslint src/lib/agent`: Exited `0` (0 errors, 0 warnings)
+  - `node scripts/run-test.js src/lib/agent/__tests__/phase1-security-registry.test.ts`: Exited `0` (5/5 tests passed)
+  - `npm run build`: Exited `0`
+- **Note for Supabase Deployment:** Apply `supabase/migrations/065_axes_agent_v2.sql` via Supabase SQL Editor (since `SUPABASE_ACCESS_TOKEN` / `DATABASE_URL` is not present in local `.env`).
