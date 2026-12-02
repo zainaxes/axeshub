@@ -12,8 +12,8 @@
 | **Phase 1** | Security, DB Schema & Typed Tool Registry | **DONE** | `a1f25a3` | `tsc` (0), `eslint src/lib/agent` (0), `phase1-security-registry.test.ts` (5/5), `npm run build` (0) |
 | **Phase 2** | Token-Efficient Orchestrator, Router & Compaction | **DONE** | `737032e` | `tsc` (0), `eslint src/lib/agent` (0), Phase 1+2 tests (10/10), `npm run build` (0) |
 | **Phase 3** | Typed SSE Streaming, Resumability & HITL State Machine | **DONE** | `5fbbd7a` | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1+2+3 tests (15/15), `npm run build` (0) |
-| **Phase 4** | Billion-Dollar SaaS Chat UI & Generative Components | **DONE** | _Phase 4 commit_ | `tsc` (0), `eslint` (0 errors on agent/nav/pages), Phase 1–4 tests (16/16), `npm run build` (0) |
-| **Phase 5** | Founder "Another Me" Executive Suite, Memory & Background Jobs | PENDING | — | — |
+| **Phase 4** | Billion-Dollar SaaS Chat UI & Generative Components | **DONE** | `98125fc` | `tsc` (0), `eslint` (0 errors on agent/nav/pages), Phase 1–4 tests (16/16), `npm run build` (0) |
+| **Phase 5** | Founder "Another Me" Executive Suite, Memory & Background Jobs | **DONE** | _Phase 5 commit_ | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1–5 tests (19/19), `npm run build` (0) |
 | **Phase 6** | Adversarial Hardening & Full Spec Audit | PENDING | — | — |
 | **Phase 7** | Web App & Android Remote Sync + Push | PENDING | — | — |
 
@@ -243,3 +243,21 @@
   - `npx eslint src/components/agent src/components/clair/ClairChat.tsx src/components/navigation.tsx src/components/sidekick/ByokSettingsPanel.tsx src/app/dashboard/agent src/app/dashboard/clair src/app/dashboard/settings/ai src/app/concierge src/lib/agent`: Exited `0` (0 errors)
   - Phase 1–4 tests: Exited `0` (16/16 pass)
   - `npm run build`: Exited `0` (`/dashboard/agent`, `/dashboard/clair`, `/dashboard/settings/ai`, `/concierge/[storeSlug]` compiled)
+
+---
+
+## Phase 5 Execution Log — Founder Memory, Playbooks, Starters & Background Jobs
+- **Files Created / Updated:**
+  - `src/lib/agent/orchestrator/router.ts` — Expanded Tier 0 deterministic command routing for `/digest`, `/cod-risk`, `/top-products`, `/store-audit`, `/launch-check`
+  - `src/lib/agent/founder/memory-service.ts` — Persistent Memory & Playbook rules service (`BUILTIN_FOUNDER_PLAYBOOKS`, `BUILTIN_MERCHANT_PLAYBOOKS`, CRUD with role/tenant guards)
+  - `src/lib/agent/founder/starter-cards.ts` — Dynamic telemetry-driven proactive starter cards generator scoped by `FOUNDER_OWNER` / `PUBLIC_MERCHANT` / `PUBLIC_SHOPPER`
+  - `src/lib/agent/jobs/queue.ts` — Durable `agent_jobs` queue with recurring schedule advancement, HITL approval pause notifications, and creator privilege re-verification
+  - `src/lib/agent/runtime/run-service.ts` — Custom `/` Playbook trigger resolution before Tier 0/1/2 routing
+  - API routes: `src/app/api/agent/memories/route.ts`, `src/app/api/agent/jobs/route.ts`, `src/app/api/agent/starters/route.ts`, `src/app/api/cron/agent-jobs/route.ts`
+  - UI components: `src/components/agent/ApprovalAuditDrawer.tsx`, `src/components/agent/FounderPlaybooksPanel.tsx`, updated `src/components/agent/AgentEmptyState.tsx`, `src/components/agent/AgentWorkspace.tsx`, `src/components/agent/AgentSidePanel.tsx`
+  - `src/lib/agent/__tests__/phase5-founder-jobs.test.ts`
+- **Verification Gate Results:**
+  - `npx tsc --noEmit`: Exited `0`
+  - `npx eslint src/lib/agent src/components/agent src/app/api/agent src/app/api/cron/agent-jobs`: Exited `0` (0 errors, 0 warnings)
+  - Phase 1–5 tests: Exited `0` (19/19 pass)
+  - `npm run build`: Exited `0` (`/api/agent/memories`, `/api/agent/jobs`, `/api/agent/starters`, `/api/cron/agent-jobs` compiled)

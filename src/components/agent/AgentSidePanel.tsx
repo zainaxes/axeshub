@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Download, Maximize2, Plus, X } from "lucide-react";
+import { Download, Maximize2, Plus, ShieldCheck, X } from "lucide-react";
 import { useAgent } from "./AgentProvider";
 import { AgentComposer } from "./AgentComposer";
 import { AgentEmptyState } from "./AgentEmptyState";
 import { AgentMessageList } from "./AgentMessageList";
+import { ApprovalAuditDrawer } from "./ApprovalAuditDrawer";
 import { AxesMark } from "./icons/AxesMark";
 
 const PANEL_WIDTH_STORAGE_KEY = "axes_agent_panel_width_v2";
@@ -46,6 +47,7 @@ export function AgentSidePanel() {
 
   const [panelWidth, setPanelWidth] = useState(420);
   const [resizing, setResizing] = useState(false);
+  const [governanceOpen, setGovernanceOpen] = useState(false);
 
   const isDedicatedPage =
     currentRoute.startsWith("/dashboard/agent") ||
@@ -179,6 +181,15 @@ export function AgentSidePanel() {
 
             <button
               type="button"
+              onClick={() => setGovernanceOpen(true)}
+              title="Approvals, Audit & Jobs"
+              className="h-7 w-7 rounded border border-transparent hover:border-[#E5E5E5] hover:bg-white flex items-center justify-center text-[#525252] hover:text-black cursor-pointer"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 stroke-[1.5]" />
+            </button>
+
+            <button
+              type="button"
               onClick={exportThreadMarkdown}
               title="Export transcript (.md)"
               className="h-7 w-7 rounded border border-transparent hover:border-[#E5E5E5] hover:bg-white flex items-center justify-center text-[#525252] hover:text-black cursor-pointer"
@@ -272,6 +283,7 @@ export function AgentSidePanel() {
           compact
         />
       </aside>
+      <ApprovalAuditDrawer open={governanceOpen} onClose={() => setGovernanceOpen(false)} />
     </>
   );
 }

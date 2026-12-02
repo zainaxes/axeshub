@@ -159,13 +159,55 @@ export class AgentRunService {
     events: TypedStreamEvent[];
   }> {
     const mode: ExecutionMode = input.executionMode || "auto";
-    const routing = routeAgentRequest({
-      message: input.message,
+    let effectiveMessage = input.message;
+    let routing = routeAgentRequest({
+      message: effectiveMessage,
       identity: input.identity,
       currentRoute: input.currentRoute,
       forceTier: input.forceTier,
       hasAttachments: Boolean(input.attachments && input.attachments.length > 0),
     });
+
+    // Resolve saved custom Playbook triggers (e.g. `/weekly-margin`) when not handled by Tier 0
+    const trimmedCmd = effectiveMessage.trim().split(/\s+/)[0]?.toLowerCase() || "";
+    if (
+      routing.tier !== "tier0" &&
+      trimmedCmd.startsWith("/") &&
+      input.identity.roleMode !== "PUBLIC_SHOPPER"
+    ) {
+      let pbQuery = this.supabase
+        .from("agent_memories")
+        .select("title, value_json")
+        .eq("scope", "playbook")
+        .eq("is_active", true)
+        .eq("trigger_slash", trimmedCmd)
+        .limit(1);
+
+      pbQuery =
+        input.identity.roleMode === "FOUNDER_OWNER"
+          ? input.identity.storeId
+            ? pbQuery.or(`store_id.eq.${input.identity.storeId},store_id.is.null`)
+            : pbQuery.is("store_id", null)
+          : pbQuery.eq("store_id", input.identity.storeId!);
+
+      const { data: customPb } = await pbQuery.maybeSingle();
+      if (customPb?.value_json) {
+        const val = customPb.value_json as { content?: string };
+        if (val.content) {
+          const restArgs = effectiveMessage.trim().slice(trimmedCmd.length).trim();
+          effectiveMessage = `[Execute Playbook: ${String(customPb.title || trimmedCmd)}]\n${val.content}${
+            restArgs ? `\nParameters: ${restArgs}` : ""
+          }`;
+          routing = routeAgentRequest({
+            message: effectiveMessage,
+            identity: input.identity,
+            currentRoute: input.currentRoute,
+            forceTier: input.forceTier,
+            hasAttachments: Boolean(input.attachments && input.attachments.length > 0),
+          });
+        }
+      }
+    }
 
     const threadId = await this.ensureThread({
       identity: input.identity,
@@ -236,7 +278,7 @@ export class AgentRunService {
         threadId,
         identity: input.identity,
         supabase: this.supabase,
-        message: input.message,
+        message: effectiveMessage,
         history: priorHistory,
         executionMode: mode,
         preferredProvider: input.providerId,

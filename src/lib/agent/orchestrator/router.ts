@@ -78,9 +78,9 @@ export function matchTier0FastPath(
   }
 
   // Merchant or Founder commands
-  if (cmd === "/stats") {
+  if (cmd === "/stats" || cmd === "/digest") {
     const daysMatch = argText.match(/(\d+)/);
-    const days = daysMatch ? Math.min(365, Math.max(1, Number(daysMatch[1]))) : argText === "today" ? 1 : 30;
+    const days = daysMatch ? Math.min(365, Math.max(1, Number(daysMatch[1]))) : argText === "today" || cmd === "/digest" ? 1 : 30;
     if (identity.roleMode === "FOUNDER_OWNER" && !identity.storeId) {
       return {
         matched: true,
@@ -94,6 +94,15 @@ export function matchTier0FastPath(
       command: cmd,
       toolName: "analytics_store_digest",
       args: { days },
+    };
+  }
+
+  if (cmd === "/top-products") {
+    return {
+      matched: true,
+      command: cmd,
+      toolName: "catalog_search_products",
+      args: { status: "published", limit: 15 },
     };
   }
 
@@ -124,7 +133,7 @@ export function matchTier0FastPath(
     };
   }
 
-  if (cmd === "/cod-sweep") {
+  if (cmd === "/cod-sweep" || cmd === "/cod-risk") {
     if (identity.roleMode === "FOUNDER_OWNER" && !identity.storeId) {
       return {
         matched: true,
@@ -141,7 +150,15 @@ export function matchTier0FastPath(
     };
   }
 
-  if (cmd === "/seo-audit") {
+  if (cmd === "/seo-audit" || cmd === "/launch-check") {
+    if (identity.roleMode === "FOUNDER_OWNER" && !identity.storeId && cmd === "/launch-check") {
+      return {
+        matched: true,
+        command: cmd,
+        toolName: "founder_platform_digest",
+        args: { hours: 24 },
+      };
+    }
     return {
       matched: true,
       command: cmd,
@@ -176,12 +193,12 @@ export function matchTier0FastPath(
         args: { limit: 15 },
       };
     }
-    if (cmd === "/stores") {
+    if (cmd === "/stores" || cmd === "/store-audit") {
       return {
         matched: true,
         command: cmd,
-        toolName: "founder_list_stores",
-        args: argText ? { query: argText, limit: 15 } : { limit: 15 },
+        toolName: argText ? "founder_inspect_store" : "founder_list_stores",
+        args: argText ? { slug: argText } : { limit: 15 },
       };
     }
     if (cmd === "/global-cod") {

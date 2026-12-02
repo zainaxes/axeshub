@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  BookOpen,
   Download,
   KeyRound,
   MessageSquare,
@@ -10,6 +11,7 @@ import {
   Pencil,
   Plus,
   Search,
+  ShieldCheck,
   Trash2,
   X,
 } from "lucide-react";
@@ -17,6 +19,8 @@ import { useAgent } from "./AgentProvider";
 import { AgentComposer } from "./AgentComposer";
 import { AgentEmptyState } from "./AgentEmptyState";
 import { AgentMessageList } from "./AgentMessageList";
+import { ApprovalAuditDrawer } from "./ApprovalAuditDrawer";
+import { FounderPlaybooksPanel } from "./FounderPlaybooksPanel";
 import { DataCard, type DataCardColumn, type DataCardKpi } from "./cards/DataCard";
 import { ThemePreviewCard } from "./cards/ThemePreviewCard";
 import { AxesCanvasIcon, AxesMark } from "./icons/AxesMark";
@@ -62,6 +66,8 @@ export function AgentWorkspace({
   const [threadSearch, setThreadSearch] = useState("");
   const [editingThreadId, setEditingThreadId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState("");
+  const [governanceOpen, setGovernanceOpen] = useState(false);
+  const [playbooksOpen, setPlaybooksOpen] = useState(false);
 
   const filteredThreads = useMemo(() => {
     const q = threadSearch.trim().toLowerCase();
@@ -218,6 +224,22 @@ export function AgentWorkspace({
           </div>
 
           <div className="p-2.5 border-t border-[#E5E5E5] bg-[#FAFAFA] space-y-1 text-xs">
+            <button
+              type="button"
+              onClick={() => setGovernanceOpen(true)}
+              className="w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white text-[#525252] hover:text-black transition-colors cursor-pointer text-left"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 stroke-[1.5]" />
+              <span>Approvals, Audit & Jobs</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPlaybooksOpen(true)}
+              className="w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white text-[#525252] hover:text-black transition-colors cursor-pointer text-left"
+            >
+              <BookOpen className="w-3.5 h-3.5 stroke-[1.5]" />
+              <span>Playbooks & Memory</span>
+            </button>
             <Link
               href="/dashboard/settings/ai"
               className="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white text-[#525252] hover:text-black transition-colors"
@@ -400,6 +422,9 @@ export function AgentWorkspace({
           </div>
         </aside>
       )}
+
+      <ApprovalAuditDrawer open={governanceOpen} onClose={() => setGovernanceOpen(false)} />
+      <FounderPlaybooksPanel open={playbooksOpen} onClose={() => setPlaybooksOpen(false)} />
     </div>
   );
 }
