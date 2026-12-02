@@ -17,7 +17,7 @@ export const ENV = {
   supabaseAnonKey:
     process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_X4wMZ-S1Tq8Z4A9tM6FZTQ_-eXGXoJD",
   storeBaseDomain: process.env.EXPO_PUBLIC_STORE_BASE_DOMAIN || "zainaxes.com",
-  appVersion: "2.0.1",
-  androidVersionCode: 13,
+  appVersion: "2.0.2",
+  androidVersionCode: 14,
   packageId: "com.zainaxes.axeshub",
 } as const;

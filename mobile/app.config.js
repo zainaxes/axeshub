@@ -14,7 +14,7 @@ module.exports = ({ config }) => {
     name: "Axes Hub",
     slug: "axeshub",
     scheme: "axeshub",
-    version: "2.0.1",
+    version: "2.0.2",
     orientation: "portrait",
     icon: "./assets/icon.png",
     userInterfaceStyle: "light",
@@ -30,7 +30,7 @@ module.exports = ({ config }) => {
     },
     android: {
       package: "com.zainaxes.axeshub",
-      versionCode: 13,
+      versionCode: 14,
       adaptiveIcon: {
         backgroundColor: "#161518",
         foregroundImage: "./assets/android-icon-foreground.png",
