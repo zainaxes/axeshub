@@ -10,8 +10,8 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 0** | Codebase Audit & Implementation Plan | **DONE** | `02043f3` | `npx tsc --noEmit` (0), mobile checks (4/4), `npm run build` (0), `wrangler whoami` (ok) |
 | **Phase 1** | Security, DB Schema & Typed Tool Registry | **DONE** | `a1f25a3` | `tsc` (0), `eslint src/lib/agent` (0), `phase1-security-registry.test.ts` (5/5), `npm run build` (0) |
-| **Phase 2** | Token-Efficient Orchestrator, Router & Compaction | **DONE** | _Phase 2 commit_ | `tsc` (0), `eslint src/lib/agent` (0), Phase 1+2 tests (10/10), `npm run build` (0) |
-| **Phase 3** | Typed SSE Streaming, Resumability & HITL State Machine | PENDING | — | — |
+| **Phase 2** | Token-Efficient Orchestrator, Router & Compaction | **DONE** | `737032e` | `tsc` (0), `eslint src/lib/agent` (0), Phase 1+2 tests (10/10), `npm run build` (0) |
+| **Phase 3** | Typed SSE Streaming, Resumability & HITL State Machine | **DONE** | _Phase 3 commit_ | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1+2+3 tests (15/15), `npm run build` (0) |
 | **Phase 4** | Billion-Dollar SaaS Chat UI & Generative Components | PENDING | — | — |
 | **Phase 5** | Founder "Another Me" Executive Suite, Memory & Background Jobs | PENDING | — | — |
 | **Phase 6** | Adversarial Hardening & Full Spec Audit | PENDING | — | — |
@@ -202,3 +202,24 @@
   - `node scripts/run-test.js src/lib/agent/__tests__/phase1-security-registry.test.ts`: Exited `0` (5/5 pass)
   - `node scripts/run-test.js src/lib/agent/__tests__/phase2-orchestrator-compaction.test.ts`: Exited `0` (5/5 pass)
   - `npm run build`: Exited `0`
+
+---
+
+## Phase 3 Execution Log — Typed SSE Streaming, Resumability & HITL State Machine
+- **Files Created / Updated:**
+  - `src/lib/agent/events/stream-bus.ts` — Durable Supabase `agent_run_events` persistence + in-memory ring-buffer + cross-isolate polling reconnect via `afterSeq` / `Last-Event-ID` + active `AbortController` map
+  - `src/lib/agent/hitl/approval-manager.ts` — Atomic `AWAITING_APPROVAL` claim, frozen `args_json` deterministic execution, Tier 3 typed confirmation gate, `/reject` handler, `/undo` rollback restoration, and resumed assistant message persistence
+  - `src/lib/agent/hitl/slash-commands.ts` — Zero-token inline HITL slash commands (`/approve`, `/reject`, `/undo`)
+  - `src/lib/agent/runtime/run-service.ts` — Thread hydration, memory injection, run tracking, message & usage ledger persistence
+  - `src/lib/agent/http/responses.ts`, `src/lib/agent/http/run-stream-handler.ts`, `src/lib/agent/http/transcribe-helper.ts`
+  - `src/lib/agent/orchestrator/engine.ts` — Clean `AbortError` -> `CANCELLED` status handling
+  - API routes under `src/app/api/agent/`: `runs/route.ts`, `runs/[runId]/route.ts`, `runs/[runId]/events/route.ts`, `runs/[runId]/cancel/route.ts`, `runs/[runId]/approve/route.ts`, `runs/[runId]/reject/route.ts`, `audit/route.ts`, `audit/[auditId]/undo/route.ts`, `threads/route.ts`, `threads/[threadId]/route.ts`, `credentials/route.ts`, `mentions/route.ts`, `upload/route.ts`, `transcribe/route.ts`, `public/[storeSlug]/runs/route.ts`
+  - `src/app/api/mobile/v1/agent/route.ts` & updated `src/app/api/clair/chat/route.ts`
+  - `src/lib/agent/__tests__/phase3-streaming-hitl.test.ts`
+- **Verification Gate Results:**
+  - `npx tsc --noEmit`: Exited `0`
+  - `npx eslint src/lib/agent src/app/api/agent src/app/api/mobile/v1/agent src/app/api/clair/chat`: Exited `0` (0 errors, 0 warnings)
+  - `node scripts/run-test.js src/lib/agent/__tests__/phase1-security-registry.test.ts`: Exited `0` (5/5 pass)
+  - `node scripts/run-test.js src/lib/agent/__tests__/phase2-orchestrator-compaction.test.ts`: Exited `0` (5/5 pass)
+  - `node scripts/run-test.js src/lib/agent/__tests__/phase3-streaming-hitl.test.ts`: Exited `0` (5/5 pass)
+  - `npm run build`: Exited `0` (all `/api/agent/**`, `/api/mobile/v1/agent`, `/api/clair/chat` compiled)

@@ -417,27 +417,47 @@ export class OrchestratorEngine {
         params.identity,
         params.activePacks
       );
-      const stepRes = params.customStepStreamer
-        ? await params.customStepStreamer({
-            system: immutableSystemPrefix,
-            messages,
-            tools: visibleTools,
-            onTextDelta: async (delta) => {
-              accumulatedText += delta;
-              await params.onEvent({ type: "text.delta", messageId, delta });
-            },
-          })
-        : await streamModelStep({
-            runtime: runtime!,
-            system: immutableSystemPrefix,
-            messages,
-            tools: visibleTools,
-            abortSignal: params.abortSignal,
-            onTextDelta: async (delta) => {
-              accumulatedText += delta;
-              await params.onEvent({ type: "text.delta", messageId, delta });
-            },
+      let stepRes;
+      try {
+        stepRes = params.customStepStreamer
+          ? await params.customStepStreamer({
+              system: immutableSystemPrefix,
+              messages,
+              tools: visibleTools,
+              onTextDelta: async (delta) => {
+                accumulatedText += delta;
+                await params.onEvent({ type: "text.delta", messageId, delta });
+              },
+            })
+          : await streamModelStep({
+              runtime: runtime!,
+              system: immutableSystemPrefix,
+              messages,
+              tools: visibleTools,
+              abortSignal: params.abortSignal,
+              onTextDelta: async (delta) => {
+                accumulatedText += delta;
+                await params.onEvent({ type: "text.delta", messageId, delta });
+              },
+            });
+      } catch (err) {
+        if (
+          params.abortSignal?.aborted ||
+          (err instanceof Error && err.name === "AbortError")
+        ) {
+          await params.onEvent({
+            type: "run.error",
+            code: "ABORTED",
+            message: "Run aborted by user.",
           });
+          return {
+            status: "CANCELLED",
+            finalText: accumulatedText || "Run stopped.",
+            metrics: aggregateMetrics,
+          };
+        }
+        throw err;
+      }
 
       aggregateMetrics.inputTokens += stepRes.metrics.inputTokens;
       aggregateMetrics.cachedTokens += stepRes.metrics.cachedTokens;
