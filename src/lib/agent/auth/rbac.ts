@@ -216,6 +216,7 @@ export async function resolveAgentIdentity(
       storeSlug: mob.storeSlug,
       isSuperAdmin: isFounder,
       founderMfaVerified: false,
+      merchantRole: mob.role === "staff" ? "staff" : "owner",
       authSource: "bearer",
     };
   }
@@ -291,6 +292,12 @@ export async function resolveAgentIdentity(
     );
   }
 
+  const { data: profileRow } = await supabase
+    .from("profiles")
+    .select("store_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
   return {
     roleMode: "PUBLIC_MERCHANT",
     userId: user.id,
@@ -302,6 +309,7 @@ export async function resolveAgentIdentity(
     storeSlug: storeCtx.storeSlug,
     isSuperAdmin: isFounder,
     founderMfaVerified: false,
+    merchantRole: profileRow?.store_id === storeCtx.storeId ? "owner" : "staff",
     authSource: "cookie",
   };
 }
@@ -365,7 +373,11 @@ export async function authorizeToolExecution(
     return { authorized: true };
   }
 
-  // PUBLIC_MERCHANT: verify staff RBAC permissions if tool specifies requiredPermissions
+  // PUBLIC_MERCHANT: primary store owners hold full store privileges; staff are verified per permission key
+  if (identity.merchantRole === "owner") {
+    return { authorized: true };
+  }
+
   if (tool.requiredPermissions && tool.requiredPermissions.length > 0) {
     if (!identity.storeId || !identity.userId) {
       return {

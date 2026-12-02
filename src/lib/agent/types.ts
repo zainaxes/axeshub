@@ -57,6 +57,7 @@ export interface AgentIdentity {
   storeSlug: string | null;
   isSuperAdmin: boolean;
   founderMfaVerified: boolean;
+  merchantRole?: "owner" | "staff";
   authSource: "cookie" | "bearer" | "customer_session" | "anonymous_storefront";
 }
 
@@ -249,3 +250,9 @@ export type TypedStreamEvent =
       code: string;
       message: string;
     };
+
+export type TypedStreamEventInput = TypedStreamEvent extends infer E
+  ? E extends TypedStreamEvent
+    ? Omit<E, "seq" | "ts">
+    : never
+  : never;

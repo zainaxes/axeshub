@@ -102,6 +102,7 @@ export function createMockSupabaseClient(): any {
           error: { message: "Supabase environment variables are not configured." },
         }),
         listUsers: async () => ({ data: { users: [] }, error: null }),
+        getUserById: async () => ({ data: { user: null }, error: null }),
         deleteUser: async () => ({ data: { user: null }, error: null }),
       },
     },

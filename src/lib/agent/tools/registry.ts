@@ -334,7 +334,7 @@ export class ToolRegistry {
         .eq("idempotency_key", ctx.idempotencyKey)
         .maybeSingle();
 
-      if (existingAudit) {
+      if (existingAudit && typeof existingAudit.id === "string") {
         return {
           status: "executed",
           envelope: {
