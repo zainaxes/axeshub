@@ -222,10 +222,15 @@ export async function resolveAgentIdentity(
   }
 
   // Cookie-authenticated web session
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let supabase;
+  let user = null;
+  try {
+    supabase = await createClient();
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
+  } catch {
+    throw new AgentAuthError("Unauthorized: authentication required.", 401, "UNAUTHORIZED");
+  }
 
   if (!user) {
     throw new AgentAuthError("Unauthorized: authentication required.", 401, "UNAUTHORIZED");

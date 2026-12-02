@@ -13,8 +13,8 @@
 | **Phase 2** | Token-Efficient Orchestrator, Router & Compaction | **DONE** | `737032e` | `tsc` (0), `eslint src/lib/agent` (0), Phase 1+2 tests (10/10), `npm run build` (0) |
 | **Phase 3** | Typed SSE Streaming, Resumability & HITL State Machine | **DONE** | `5fbbd7a` | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1+2+3 tests (15/15), `npm run build` (0) |
 | **Phase 4** | Billion-Dollar SaaS Chat UI & Generative Components | **DONE** | `98125fc` | `tsc` (0), `eslint` (0 errors on agent/nav/pages), Phase 1–4 tests (16/16), `npm run build` (0) |
-| **Phase 5** | Founder "Another Me" Executive Suite, Memory & Background Jobs | **DONE** | _Phase 5 commit_ | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1–5 tests (19/19), `npm run build` (0) |
-| **Phase 6** | Adversarial Hardening & Full Spec Audit | PENDING | — | — |
+| **Phase 5** | Founder "Another Me" Executive Suite, Memory & Background Jobs | **DONE** | `2005c46` | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1–5 tests (19/19), `npm run build` (0) |
+| **Phase 6** | Adversarial Hardening & Full Spec Audit | **DONE** | _Phase 6 commit_ | `tsc` (0), `eslint` (0 errors, 0 warnings), 8 test suites (29/29), `npm run build` (0), Playwright E2E (10/10 + Chromium 0 errors) |
 | **Phase 7** | Web App & Android Remote Sync + Push | PENDING | — | — |
 
 ---
@@ -261,3 +261,20 @@
   - `npx eslint src/lib/agent src/components/agent src/app/api/agent src/app/api/cron/agent-jobs`: Exited `0` (0 errors, 0 warnings)
   - Phase 1–5 tests: Exited `0` (19/19 pass)
   - `npm run build`: Exited `0` (`/api/agent/memories`, `/api/agent/jobs`, `/api/agent/starters`, `/api/cron/agent-jobs` compiled)
+
+---
+
+## Phase 6 Execution Log — Adversarial Hardening & Full Spec Audit
+- **Files Created / Updated / Removed:**
+  - `src/lib/agent/auth/rbac.ts` — Wrapped `createClient()` safely to fail closed (`401 UNAUTHORIZED`) outside HTTP request cookie contexts
+  - `src/components/agent/cards/ApprovalCard.tsx` — Replaced `eslint-disable` with memoized `useCallback` keyboard handler (`0` suppressions across all Axes Agent code)
+  - `src/app/api/copilotkit/route.ts` — Decommissioned legacy CopilotKit runtime to `410 Gone`, eliminating CopilotKit telemetry warnings & bundle overhead
+  - Removed unused legacy files: `SidekickProvider.tsx`, `FloatingAssistant.tsx`, `SidekickHitlActions.tsx`, `HitlConfirmCard.tsx`, `store-tools.ts`, `model-factory.ts`, `src/lib/clair/tools.ts`
+  - `src/lib/agent/__tests__/phase6-adversarial.test.ts` — Prompt injection quarantine breakout tests, secret redaction, fail-closed RBAC & tenant spoofing matrix, AES-256-GCM tamper rejection, HMAC founder assertion tests, telemetry & frozen approval idempotency checks, and zero `TODO`/`eslint-disable`/`@copilotkit` scan
+  - `scripts/verify-agent-ui.mjs` — Headless Playwright Chromium & live production server verification (`next start`)
+- **Verification Gate Results:**
+  - `npx tsc --noEmit`: Exited `0`
+  - `npx eslint src/lib/agent src/components/agent src/app/api/agent src/app/api/copilotkit src/app/api/mobile/v1/agent src/app/api/clair src/app/api/cron/agent-jobs scripts/verify-agent-ui.mjs`: Exited `0` (0 errors, 0 warnings)
+  - All 8 test suites (29/29 tests passing: `execution-policy` 4/4, `remote-config` 1/1, `phase1` 5/5, `phase2` 5/5, `phase3` 5/5, `phase4` 1/1, `phase5` 3/3, `phase6` 5/5)
+  - `npm run build`: Exited `0` (clean production build, zero CopilotKit warnings)
+  - `node scripts/verify-agent-ui.mjs`: Exited `0` (10/10 HTTP auth fail-closed checks + Chromium render/redirect checks with 0 page errors)

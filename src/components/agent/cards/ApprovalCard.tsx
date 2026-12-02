@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ShieldAlert, ShieldCheck, Check, X, Loader2 } from "lucide-react";
 import type { DryRunDiff, RiskTier } from "@/lib/agent/types";
 
@@ -46,7 +46,7 @@ export function ApprovalCard({
   const confirmationSatisfied = !isTier3 || typedText.trim() === requiredPhrase;
   const isPending = status === "PENDING";
 
-  const handleApproveClick = async () => {
+  const handleApproveClick = useCallback(async () => {
     if (!isPending || submitting || !confirmationSatisfied) return;
     setSubmitting("approve");
     setErrorMsg(null);
@@ -61,7 +61,7 @@ export function ApprovalCard({
     } finally {
       setSubmitting(null);
     }
-  };
+  }, [isPending, submitting, confirmationSatisfied, onApprove, runId, approvalId, isTier3, typedText]);
 
   const handleRejectClick = async () => {
     if (!isPending || submitting) return;
@@ -86,8 +86,7 @@ export function ApprovalCard({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPending, confirmationSatisfied, submitting, typedText]);
+  }, [isPending, confirmationSatisfied, submitting, handleApproveClick]);
 
   const items = Array.isArray(diff?.items) ? diff.items : [];
 
