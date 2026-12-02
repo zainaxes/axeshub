@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { requireClairOwner } from "@/lib/clair/auth";
 import { GEMINI_MODEL, getGeminiClient } from "@/lib/gemini";
-import { getCurrentStoreContext } from "@/lib/current-store";
+import { getCurrentStoreContext, type StoreContext } from "@/lib/current-store";
+import { resolveMobileStoreContext } from "@/lib/mobile/auth";
 import { executeClairTool } from "@/lib/clair/tools";
 
 const ChatSchema = z.object({
@@ -468,7 +469,21 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
 
-  const storeCtx = await getCurrentStoreContext();
+  let storeCtx: StoreContext | null = await getCurrentStoreContext();
+  if (!storeCtx) {
+    const mob = await resolveMobileStoreContext(req);
+    if (mob) {
+      storeCtx = {
+        userId: mob.userId,
+        userEmail: mob.userEmail,
+        isSuperAdmin: mob.isSuperAdmin,
+        isManagingStore: true,
+        storeId: mob.storeId,
+        storeName: mob.storeName,
+        storeSlug: mob.storeSlug,
+      };
+    }
+  }
   if (!storeCtx) {
     return NextResponse.json(
       { error: "No active store context found" },

@@ -24,9 +24,13 @@ export default function AuthPage() {
   const [signupLoading, setSignupLoading] = useState(false);
   const [signupError, setSignupError] = useState<string | null>(null);
 
-  // Forgot Password States
+  // Forgot Password States (6-digit OTP + Masked Email)
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotMaskedEmail, setForgotMaskedEmail] = useState("");
+  const [forgotOtp, setForgotOtp] = useState("");
+  const [forgotNewPassword, setForgotNewPassword] = useState("");
+  const [forgotStep, setForgotStep] = useState<"email" | "otp" | "done">("email");
   const [forgotLoading, setForgotLoading] = useState(false);
   const [forgotSuccess, setForgotSuccess] = useState(false);
   const [forgotError, setForgotError] = useState<string | null>(null);
@@ -63,17 +67,46 @@ export default function AuthPage() {
     setForgotError(null);
     setForgotLoading(true);
     try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail, {
-        redirectTo: `${window.location.origin}/dashboard/settings/security`,
-      });
-      if (error) {
-        setForgotError(error.message);
-      } else {
+      if (forgotStep === "email") {
+        const res = await fetch("/api/auth/otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "send",
+            purpose: "password_reset",
+            email: forgotEmail.trim().toLowerCase(),
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          setForgotError(json.error || "Unable to send 6-digit OTP.");
+        } else {
+          setForgotMaskedEmail(json.maskedEmail || "");
+          setForgotStep("otp");
+        }
+      } else if (forgotStep === "otp") {
+        const supabase = createClient();
+        const { error: otpErr } = await supabase.auth.verifyOtp({
+          email: forgotEmail.trim().toLowerCase(),
+          token: forgotOtp.trim(),
+          type: "email",
+        });
+        if (otpErr) {
+          setForgotError(otpErr.message || "Invalid 6-digit OTP.");
+          return;
+        }
+        const { error: pwErr } = await supabase.auth.updateUser({
+          password: forgotNewPassword,
+        });
+        if (pwErr) {
+          setForgotError(pwErr.message || "Failed to update password.");
+          return;
+        }
+        setForgotStep("done");
         setForgotSuccess(true);
       }
     } catch {
-      setForgotError("Unable to send reset email. Please try again.");
+      setForgotError("Unable to process password reset. Please try again.");
     } finally {
       setForgotLoading(false);
     }
@@ -480,11 +513,17 @@ export default function AuthPage() {
             {forgotSuccess ? (
               <div className="space-y-4">
                 <p className="text-xs text-emerald-700 leading-relaxed">
-                  A password reset link was sent to <strong>{forgotEmail}</strong>.
+                  Password updated successfully for <strong>{forgotMaskedEmail || forgotEmail}</strong>. You can now sign in with your new password.
                 </p>
                 <button
                   type="button"
-                  onClick={() => setShowForgotModal(false)}
+                  onClick={() => {
+                    setShowForgotModal(false);
+                    setForgotStep("email");
+                    setForgotSuccess(false);
+                    setForgotOtp("");
+                    setForgotNewPassword("");
+                  }}
                   className="w-full h-9 rounded-lg bg-black text-white font-medium text-xs cursor-pointer hover:bg-neutral-800"
                 >
                   Done
@@ -493,25 +532,54 @@ export default function AuthPage() {
             ) : (
               <form onSubmit={handleResetPassword} className="space-y-4">
                 <p className="text-xs text-[#737373] leading-relaxed">
-                  Enter your store owner email address to receive reset instructions.
+                  {forgotStep === "email"
+                    ? "Enter your store owner email address to receive a 6-digit OTP."
+                    : `Enter the 6-digit OTP sent to ${forgotMaskedEmail} and choose a new password.`}
                 </p>
                 {forgotError && (
                   <p className="text-xs text-rose-800 bg-rose-50 border border-rose-200 p-2.5 rounded-lg">
                     {forgotError}
                   </p>
                 )}
-                <input
-                  type="email"
-                  value={forgotEmail}
-                  onChange={(e) => setForgotEmail(e.target.value)}
-                  placeholder="name@company.com"
-                  required
-                  className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
-                />
+                {forgotStep === "email" ? (
+                  <input
+                    type="email"
+                    value={forgotEmail}
+                    onChange={(e) => setForgotEmail(e.target.value)}
+                    placeholder="name@company.com"
+                    required
+                    className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
+                  />
+                ) : (
+                  <>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={forgotOtp}
+                      onChange={(e) => setForgotOtp(e.target.value.replace(/\D/g, ""))}
+                      placeholder="6-digit OTP code"
+                      required
+                      className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
+                    />
+                    <input
+                      type="password"
+                      minLength={8}
+                      value={forgotNewPassword}
+                      onChange={(e) => setForgotNewPassword(e.target.value)}
+                      placeholder="New password (min 8 characters)"
+                      required
+                      className="w-full h-9 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] placeholder:text-[#A3A3A3] focus:border-black focus:outline-none"
+                    />
+                  </>
+                )}
                 <div className="flex items-center justify-end gap-2 pt-1">
                   <button
                     type="button"
-                    onClick={() => setShowForgotModal(false)}
+                    onClick={() => {
+                      setShowForgotModal(false);
+                      setForgotStep("email");
+                    }}
                     className="h-9 px-3 text-xs font-medium text-[#737373] hover:text-[#000000] cursor-pointer"
                   >
                     Cancel
@@ -521,7 +589,11 @@ export default function AuthPage() {
                     disabled={forgotLoading}
                     className="h-9 px-4 rounded-lg bg-black hover:bg-neutral-800 text-white font-medium text-xs transition-colors cursor-pointer"
                   >
-                    {forgotLoading ? "Sending" : "Send reset link"}
+                    {forgotLoading
+                      ? "Processing..."
+                      : forgotStep === "email"
+                      ? "Send 6-digit OTP"
+                      : "Verify OTP & Reset"}
                   </button>
                 </div>
               </form>

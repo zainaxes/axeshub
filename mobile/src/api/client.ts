@@ -366,4 +366,53 @@ export const mobileApi = {
       store: { id: string; name: string; slug: string };
       liveUrl: string;
     }>("/api/stores/register", { method: "POST", body: payload, authenticated }),
+
+  clairChat: (payload: {
+    message: string;
+    previousInteractionId?: string;
+    imageBase64?: string;
+    imageMimeType?: string;
+  }) =>
+    apiRequest<{ ok: boolean; interactionId?: string; reply: string }>(
+      "/api/clair/chat",
+      { method: "POST", body: payload }
+    ),
+
+  clairTts: (text: string) =>
+    apiRequest<{ ok: boolean; mode?: string; audioBase64: string; mimeType: string }>(
+      "/api/clair/tts",
+      { method: "POST", body: { text } }
+    ),
+
+  verifyDomain: (payload: {
+    domain: string;
+    token: string;
+    method: "meta" | "dns_txt" | "well_known";
+  }) =>
+    apiRequest<{ ok: boolean; verified: boolean; domain?: string; error?: string }>(
+      "/api/stores/verify-domain",
+      { method: "POST", body: payload }
+    ),
+
+  otpAction: (payload: {
+    action: "send" | "verify";
+    purpose: "signup" | "password_reset" | "account_deletion";
+    email: string;
+    token?: string;
+  }) =>
+    apiRequest<{
+      ok: boolean;
+      maskedEmail?: string;
+      verified?: boolean;
+      message?: string;
+    }>("/api/auth/otp", { method: "POST", body: payload, authenticated: false }),
+
+  scheduleAccountDeletion: (payload: { password: string; otp: string }) =>
+    apiRequest<{
+      ok: boolean;
+      graceDays: number;
+      purgeAt: string;
+      reactivateUrl: string;
+      message: string;
+    }>("/api/auth/account-deletion", { method: "POST", body: payload }),
 };

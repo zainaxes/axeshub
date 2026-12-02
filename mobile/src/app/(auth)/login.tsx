@@ -16,6 +16,7 @@ import * as WebBrowser from "expo-web-browser";
 import * as Linking from "expo-linking";
 import { Store, X } from "lucide-react-native";
 import { supabase } from "@/api/supabase";
+import { mobileApi } from "@/api/client";
 import { ENV } from "@/config/env";
 import { colors, radii, spacing, typography } from "@/design/tokens";
 import { ActionButton, AlertBanner, FormField, SectionCard } from "@/design/components";
@@ -32,6 +33,10 @@ export default function LoginScreen() {
 
   const [resetOpen, setResetOpen] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
+  const [resetMasked, setResetMasked] = useState("");
+  const [resetOtp, setResetOtp] = useState("");
+  const [resetNewPw, setResetNewPw] = useState("");
+  const [resetStep, setResetStep] = useState<"email" | "otp">("email");
   const [resetLoading, setResetLoading] = useState(false);
   const [resetStatus, setResetStatus] = useState<{ type: "success" | "critical"; text: string } | null>(
     null
@@ -119,19 +124,45 @@ export default function LoginScreen() {
     }
     setResetLoading(true);
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(target, {
-        redirectTo: `${ENV.apiUrl}/reset-password`,
-      });
-      if (error) {
-        setResetStatus({ type: "critical", text: error.message });
-      } else {
+      if (resetStep === "email") {
+        const res = await mobileApi.otpAction({
+          action: "send",
+          purpose: "password_reset",
+          email: target,
+        });
+        setResetMasked(res.maskedEmail || target);
+        setResetStep("otp");
         setResetStatus({
           type: "success",
-          text: `Password reset link sent to ${target}. Check your inbox.`,
+          text: `6-digit OTP sent to ${res.maskedEmail || target}.`,
         });
+      } else {
+        const { error: otpErr } = await supabase.auth.verifyOtp({
+          email: target,
+          token: resetOtp.trim(),
+          type: "email",
+        });
+        if (otpErr) {
+          setResetStatus({ type: "critical", text: otpErr.message });
+          return;
+        }
+        const { error: pwErr } = await supabase.auth.updateUser({
+          password: resetNewPw,
+        });
+        if (pwErr) {
+          setResetStatus({ type: "critical", text: pwErr.message });
+          return;
+        }
+        setResetStatus({
+          type: "success",
+          text: "Password updated! You can now sign in.",
+        });
+        setResetStep("email");
+        setResetOtp("");
+        setResetNewPw("");
       }
     } catch (err: any) {
-      setResetStatus({ type: "critical", text: err?.message || "Failed requesting reset link." });
+      setResetStatus({ type: "critical", text: err?.message || "Failed requesting OTP." });
     } finally {
       setResetLoading(false);
     }
@@ -260,30 +291,55 @@ export default function LoginScreen() {
               </Pressable>
             </View>
             <Text style={styles.modalSub}>
-              Enter the email linked to your store to receive a password reset link.
+              {resetStep === "email"
+                ? "Enter the email linked to your store to receive a 6-digit OTP."
+                : `Enter the 6-digit OTP sent to ${resetMasked} and set a new password.`}
             </Text>
             {resetStatus ? (
               <View style={{ marginBottom: spacing.md }}>
                 <AlertBanner tone={resetStatus.type} title={resetStatus.text} />
               </View>
             ) : null}
-            <FormField
-              label="Account Email"
-              value={resetEmail}
-              onChangeText={setResetEmail}
-              autoCapitalize="none"
-              keyboardType="email-address"
-              placeholder="merchant@store.com"
-            />
+            {resetStep === "email" ? (
+              <FormField
+                label="Account Email"
+                value={resetEmail}
+                onChangeText={setResetEmail}
+                autoCapitalize="none"
+                keyboardType="email-address"
+                placeholder="merchant@store.com"
+              />
+            ) : (
+              <>
+                <FormField
+                  label="6-Digit OTP Code"
+                  value={resetOtp}
+                  onChangeText={(t) => setResetOtp(t.replace(/\D/g, ""))}
+                  keyboardType="number-pad"
+                  maxLength={6}
+                  placeholder="123456"
+                />
+                <FormField
+                  label="New Password"
+                  value={resetNewPw}
+                  onChangeText={setResetNewPw}
+                  secureTextEntry
+                  placeholder="Min 8 characters"
+                />
+              </>
+            )}
             <View style={styles.modalBtns}>
               <ActionButton
                 label="Close"
                 variant="secondary"
-                onPress={() => setResetOpen(false)}
+                onPress={() => {
+                  setResetOpen(false);
+                  setResetStep("email");
+                }}
                 style={styles.flex}
               />
               <ActionButton
-                label="Send Reset Link"
+                label={resetStep === "email" ? "Send 6-Digit OTP" : "Verify & Reset"}
                 loading={resetLoading}
                 onPress={handlePasswordReset}
                 style={styles.flex}

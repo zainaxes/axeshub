@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 
 export const CLAIR_OWNER_EMAIL = (
@@ -14,9 +15,25 @@ export async function requireClairOwner(): Promise<
 > {
   try {
     const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+
+    // Support both cookie sessions (Web) and Bearer JWTs (Android native app)
+    let user = null;
+    try {
+      const hdrs = await headers();
+      const authHeader = hdrs.get("authorization");
+      if (authHeader && authHeader.startsWith("Bearer ")) {
+        const token = authHeader.slice("Bearer ".length).trim();
+        const { data } = await supabase.auth.getUser(token);
+        user = data.user;
+      }
+    } catch {
+      // Outside request header context
+    }
+
+    if (!user) {
+      const { data } = await supabase.auth.getUser();
+      user = data.user;
+    }
 
     if (!user) {
       return { authorized: false, status: 401, error: "Unauthorized" };

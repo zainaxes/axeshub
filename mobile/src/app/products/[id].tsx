@@ -78,15 +78,15 @@ export default function ProductDetailScreen() {
   };
 
   const patchMutation = useMutation({
-    mutationFn: (payload: Record<string, any>) =>
+    mutationFn: async (payload: Record<string, any>): Promise<any> =>
       isNew
         ? mobileApi.createProduct({
             name: payload.name,
             price: payload.price,
-            sale_price: payload.sale_price,
-            stock_quantity: Number(stockQuantity) || 0,
-            stock_tracking_enabled: trackingEnabled,
-            category_id: payload.category_id,
+            salePrice: payload.sale_price ?? payload.salePrice,
+            stockQuantity: Number(stockQuantity) || 0,
+            stockTrackingEnabled: trackingEnabled,
+            categoryId: payload.category_id ?? payload.categoryId,
             description: payload.description,
             status: payload.status,
           })

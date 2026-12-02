@@ -21,7 +21,9 @@ import { DividerRow, ScreenShell, SectionCard } from "@/design/components";
 
 export default function MoreScreen() {
   const router = useRouter();
-  const { merchantData, isOffline, isFeatureDisabled, remoteConfig } = useAuthStore();
+  const { session, merchantData, isOffline, isFeatureDisabled, remoteConfig } = useAuthStore();
+  const isClairOwner =
+    session?.user?.email?.toLowerCase() === "info.zainaxes@gmail.com";
 
   const customNav = remoteConfig?.customNavItems || [];
 
@@ -86,10 +88,14 @@ export default function MoreScreen() {
         ) : null}
         {!isFeatureDisabled("agent") ? (
           <DividerRow
-            title="Axes Agent AI"
-            subtitle="Store intelligence & task assistant"
+            title={isClairOwner ? "Clair (Personal AI)" : "Axes Agent AI"}
+            subtitle={
+              isClairOwner
+                ? "Private AI co-founder with voice & full access"
+                : "Store intelligence & task assistant"
+            }
             leftSlot={<Sparkles size={18} color={colors.textPrimary} />}
-            onPress={() => router.push("/agent")}
+            onPress={() => router.push(isClairOwner ? "/clair" : "/agent")}
             showBorder={false}
           />
         ) : null}

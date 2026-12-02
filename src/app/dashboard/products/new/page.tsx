@@ -1,5 +1,6 @@
 import { getCurrentStoreContext, getScopedClient } from "@/lib/current-store";
 import { ProductControlPane } from "@/components/shopify-core-upgrade";
+import { GeminiCopyGenerator } from "@/components/products/GeminiCopyGenerator";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +28,7 @@ export default async function NewProductPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-xl font-semibold tracking-tight text-[#000000]">Add product</h1>
+      <GeminiCopyGenerator />
       <ProductControlPane categories={categories ?? []} mode="create" currencyCode={currencyCode} />
     </div>
   );

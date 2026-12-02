@@ -40,7 +40,10 @@ export default function HomeDashboardScreen() {
     refreshContext,
     switchStore,
     signOut,
+    session,
   } = useAuthStore();
+  const isClairOwner =
+    session?.user?.email?.toLowerCase() === "info.zainaxes@gmail.com";
   const [refreshing, setRefreshing] = useState(false);
   const [storeModalOpen, setStoreModalOpen] = useState(false);
 
@@ -185,11 +188,11 @@ export default function HomeDashboardScreen() {
           style={styles.flex}
         />
         <ActionButton
-          label="Axes Agent"
+          label={isClairOwner ? "Clair" : "Axes Agent"}
           variant="secondary"
           compact
           icon={<Sparkles size={15} color={colors.textPrimary} />}
-          onPress={() => router.push("/agent")}
+          onPress={() => router.push(isClairOwner ? "/clair" : "/agent")}
           style={styles.flex}
         />
       </View>

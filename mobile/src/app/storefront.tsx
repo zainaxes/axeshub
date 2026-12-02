@@ -6,14 +6,15 @@ import { ScreenShell, SectionCard } from "../design/components";
 import { colors, spacing } from "../design/tokens";
 
 export default function StoreOperationsScreen() {
-  const { activeStore } = useAuthStore();
-  const storeSlug = activeStore?.slug || "";
+  const { merchantData } = useAuthStore();
+  const ctx = merchantData?.context;
+  const storeSlug = ctx?.storeSlug || "";
   const storeUrl = storeSlug ? `https://${storeSlug}.axeshub.com` : "";
 
   return (
     <ScreenShell
       title="Store Operations"
-      subtitle={activeStore?.name || "Manage your live store"}
+      subtitle={ctx?.storeName || "Manage your live store"}
     >
       <View style={styles.grid}>
         {storeUrl ? (

@@ -9,6 +9,7 @@ import { colors, radii, spacing, typography } from "@/design/tokens";
 import {
   ActionButton,
   AlertBanner,
+  ConfirmModal,
   FilterChipBar,
   FormField,
   ScreenShell,
@@ -47,6 +48,8 @@ export default function CreateStoreScreen() {
   const [category, setCategory] = useState("General");
   const [slugStatus, setSlugStatus] = useState<"idle" | "checking" | "available" | "taken">("idle");
   const [slugError, setSlugError] = useState<string | null>(null);
+  const [slugConfirmOpen, setSlugConfirmOpen] = useState(false);
+  const [slugConfirmed, setSlugConfirmed] = useState(false);
 
   // Step 2: Contact & Currency
   const [whatsappNumber, setWhatsappNumber] = useState("");
@@ -122,6 +125,10 @@ export default function CreateStoreScreen() {
       }
       if (slugStatus === "taken") {
         setSubmitError(slugError || "Choose another store web address.");
+        return;
+      }
+      if (!slugConfirmed) {
+        setSlugConfirmOpen(true);
         return;
       }
     }
@@ -237,23 +244,37 @@ export default function CreateStoreScreen() {
             placeholder="e.g. Studio Karakoram"
           />
           <FormField
-            label="Store Web Address"
+            label="Store Web Address (Permanent)"
             value={slug}
             onChangeText={(text) => {
               setSlugTouched(true);
+              setSlugConfirmed(false);
               setSlug(text.toLowerCase().replace(/[^a-z0-9-]/g, ""));
             }}
             autoCapitalize="none"
             monospace
+            placeholder="e.g. veronica (Permanent — cannot be changed)"
             suffix={`.${ENV.storeBaseDomain}`}
             error={slugError || undefined}
             helper={
               slugStatus === "checking"
                 ? "Checking availability..."
                 : slugStatus === "available"
-                  ? `${slug}.${ENV.storeBaseDomain} is available.`
-                  : "Only lowercase letters, numbers, and hyphens."
+                  ? `${slug}.${ENV.storeBaseDomain} is available. Warning: permanent one-time slug.`
+                  : "Warning: Store slug is permanent & one-time only. Cannot be changed later."
             }
+          />
+          <ConfirmModal
+            visible={slugConfirmOpen}
+            title="Confirm Permanent Store Slug"
+            message={`You are about to lock in "${slugifyText(slug)}". Store slugs are permanent and cannot be changed or reassigned later.`}
+            confirmLabel="Yes, Lock Slug"
+            onCancel={() => setSlugConfirmOpen(false)}
+            onConfirm={() => {
+              setSlugConfirmed(true);
+              setSlugConfirmOpen(false);
+              setStep(2);
+            }}
           />
           <View style={{ gap: 6 }}>
             <Text style={styles.fieldLabel}>Business Category</Text>

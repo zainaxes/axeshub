@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Linking as RNLinking, StyleSheet, Switch, Text, View } from "react-native";
+import { Linking as RNLinking, Modal, StyleSheet, Switch, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Bell, Database, LogOut, RefreshCw, Trash2 } from "lucide-react-native";
@@ -32,7 +32,7 @@ const CURRENCIES = [
 
 export default function SettingsScreen() {
   const router = useRouter();
-  const { activeStoreId, isOffline, remoteConfig, refreshRemoteConfig, signOut } = useAuthStore();
+  const { session, activeStoreId, isOffline, remoteConfig, refreshRemoteConfig, signOut } = useAuthStore();
 
   const [storeName, setStoreName] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
@@ -46,6 +46,14 @@ export default function SettingsScreen() {
   const [pushStatus, setPushStatus] = useState<string | null>(null);
   const [otaBusy, setOtaBusy] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteOtp, setDeleteOtp] = useState("");
+  const [deleteOtpSent, setDeleteOtpSent] = useState(false);
+
+  const [customDomain, setCustomDomain] = useState("");
+  const [verifyMethod, setVerifyMethod] = useState<"meta" | "dns_txt" | "well_known">("meta");
+  const [verifyResult, setVerifyResult] = useState<string | null>(null);
+  const verifyToken = `axeshub-verify-${(activeStoreId || "store").slice(0, 12)}`;
 
   const query = useQuery({
     queryKey: queryKeys.settings(activeStoreId),
@@ -80,15 +88,36 @@ export default function SettingsScreen() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: () => mobileApi.deleteAccount(),
-    onSuccess: async () => {
+    mutationFn: () =>
+      mobileApi.scheduleAccountDeletion({
+        password: deletePassword,
+        otp: deleteOtp.trim(),
+      }),
+    onSuccess: async (res) => {
       setDeleteOpen(false);
+      setStatusBanner({ type: "neutral", text: res.message });
       await signOut();
     },
     onError: (err: Error) => {
-      setDeleteOpen(false);
       setStatusBanner({ type: "critical", text: err.message });
     },
+  });
+
+  const verifyDomainMutation = useMutation({
+    mutationFn: () =>
+      mobileApi.verifyDomain({
+        domain: customDomain.trim(),
+        token: verifyToken,
+        method: verifyMethod,
+      }),
+    onSuccess: (res) => {
+      setVerifyResult(
+        res.verified
+          ? `Verified ownership of ${res.domain}!`
+          : `Verification token not found yet on ${res.domain}.`
+      );
+    },
+    onError: (err: Error) => setVerifyResult(err.message),
   });
 
   const handleSaveSettings = () => {
@@ -292,6 +321,40 @@ export default function SettingsScreen() {
             </View>
           </SectionCard>
 
+          <SectionCard title="Custom Domain Verification (Host-Agnostic)">
+            <FormField
+              label="Custom Domain"
+              value={customDomain}
+              onChangeText={setCustomDomain}
+              autoCapitalize="none"
+              placeholder="shop.yourbrand.com"
+            />
+            <FilterChipBar
+              options={[
+                { value: "meta", label: "Meta Tag" },
+                { value: "dns_txt", label: "DNS TXT" },
+                { value: "well_known", label: ".well-known" },
+              ]}
+              value={verifyMethod}
+              onChange={(v) => setVerifyMethod(v as any)}
+            />
+            <Text style={styles.meta}>
+              {verifyMethod === "meta"
+                ? `<meta name="site-verification" content="${verifyToken}" />`
+                : verifyMethod === "dns_txt"
+                ? `DNS TXT record value: ${verifyToken}`
+                : `Host at /.well-known/verification.txt: ${verifyToken}`}
+            </Text>
+            {verifyResult ? <AlertBanner tone="neutral" title={verifyResult} /> : null}
+            <ActionButton
+              label="Verify Domain Ownership"
+              variant="secondary"
+              loading={verifyDomainMutation.isPending}
+              disabled={!customDomain.trim()}
+              onPress={() => verifyDomainMutation.mutate()}
+            />
+          </SectionCard>
+
           <SectionCard title="Account & session">
             <View style={{ gap: spacing.sm }}>
               <ActionButton
@@ -311,17 +374,68 @@ export default function SettingsScreen() {
         </>
       )}
 
-      <ConfirmModal
+      <Modal
         visible={deleteOpen}
-        title="Permanently delete account?"
-        message="This removes your merchant account and owned storefront data permanently. This cannot be undone."
-        confirmLabel="Delete Forever"
-        destructive
-        requiredPhrase="DELETE"
-        loading={deleteMutation.isPending}
-        onCancel={() => setDeleteOpen(false)}
-        onConfirm={() => deleteMutation.mutate()}
-      />
+        transparent
+        animationType="fade"
+        onRequestClose={() => setDeleteOpen(false)}
+      >
+        <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.6)", justifyContent: "center", padding: 20 }}>
+          <View style={{ backgroundColor: colors.bgSurface, borderRadius: 14, padding: 20, gap: 12 }}>
+            <Text style={{ fontFamily: typography.fontSansBold, fontSize: 17, color: colors.textPrimary }}>
+              Schedule Account Deletion (14-Day Grace)
+            </Text>
+            <Text style={styles.meta}>
+              Your username and store slug stay reserved for 14 days with a one-click reactivation link before permanent purge.
+            </Text>
+            <ActionButton
+              label={deleteOtpSent ? "Resend 6-Digit OTP" : "Send 6-Digit OTP to Email"}
+              variant="secondary"
+              compact
+              onPress={async () => {
+                if (!session?.user?.email) return;
+                await mobileApi.otpAction({
+                  action: "send",
+                  purpose: "account_deletion",
+                  email: session.user.email,
+                });
+                setDeleteOtpSent(true);
+              }}
+            />
+            <FormField
+              label="Confirm Password"
+              value={deletePassword}
+              onChangeText={setDeletePassword}
+              secureTextEntry
+              placeholder="Your password"
+            />
+            <FormField
+              label="6-Digit OTP Code"
+              value={deleteOtp}
+              onChangeText={(t) => setDeleteOtp(t.replace(/\D/g, ""))}
+              keyboardType="number-pad"
+              maxLength={6}
+              placeholder="123456"
+            />
+            <View style={styles.btnPair}>
+              <ActionButton
+                label="Cancel"
+                variant="secondary"
+                onPress={() => setDeleteOpen(false)}
+                style={styles.flex}
+              />
+              <ActionButton
+                label="Schedule Deletion"
+                variant="destructive"
+                loading={deleteMutation.isPending}
+                disabled={!deletePassword || deleteOtp.length !== 6}
+                onPress={() => deleteMutation.mutate()}
+                style={styles.flex}
+              />
+            </View>
+          </View>
+        </View>
+      </Modal>
     </ScreenShell>
   );
 }

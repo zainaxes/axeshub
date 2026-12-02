@@ -37,6 +37,7 @@ import {
   AppWindow,
   Smartphone,
   Plus,
+  Sparkles,
 } from "lucide-react";
 import type { MobileRemoteConfig, RemoteNavItem } from "@/lib/mobile/remote-config";
 
@@ -257,7 +258,9 @@ export function Sidebar({
   storeId = "",
   storeName = "My Store",
   storeSlug = "",
+  userEmail = "",
 }: NavigationProps) {
+  const isClairOwner = userEmail.toLowerCase() === "info.zainaxes@gmail.com";
   const pathname = usePathname();
   const router = useRouter();
   const { coreItems, channelItems, appItems } = useRemoteNavFilter();
@@ -314,6 +317,23 @@ export function Sidebar({
             >
               <Smartphone className="w-4 h-4 stroke-[1.75]" />
               <span>Mobile & OTA config</span>
+            </Link>
+          </div>
+        )}
+
+        {/* 0. Clair Personal Assistant (Owner-only) */}
+        {isClairOwner && (
+          <div className="mb-3 pb-3 border-b border-[#E5E5E5]">
+            <Link
+              href="/dashboard/clair"
+              className={`flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs font-medium transition-colors ${
+                pathname.startsWith("/dashboard/clair")
+                  ? "bg-indigo-600 text-white"
+                  : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+              }`}
+            >
+              <Sparkles className="w-4 h-4 stroke-[1.75]" />
+              <span>Clair (Personal AI)</span>
             </Link>
           </div>
         )}
@@ -484,7 +504,9 @@ export function MobileNav({
   isManagingStore = false,
   storeSlug = "",
   storeName = "Store",
+  userEmail = "",
 }: NavigationProps) {
+  const isClairOwner = userEmail.toLowerCase() === "info.zainaxes@gmail.com";
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { coreItems, channelItems, appItems, remoteVersion } = useRemoteNavFilter();
@@ -576,6 +598,16 @@ export function MobileNav({
             </div>
 
             <div className="flex-1 overflow-y-auto p-3 space-y-4">
+              {isClairOwner && (
+                <Link
+                  href="/dashboard/clair"
+                  onClick={() => toggleMobileDrawer(false)}
+                  className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs font-medium bg-indigo-600 text-white"
+                >
+                  <Sparkles className="w-4 h-4 stroke-[1.75]" />
+                  <span>Clair (Personal AI)</span>
+                </Link>
+              )}
               {(!isSuperAdmin || isManagingStore) && (
                 <div className="grid grid-cols-1 gap-2">
                   <Link
