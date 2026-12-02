@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { useCopilotReadable } from '@copilotkit/react-core';
+import { useAgentPageContext } from '@/components/agent/AgentProvider';
 import { VariantInventoryMatrix, GeneratedVariant } from './VariantInventoryMatrix';
 import { DragHandleIcon, DeleteIcon, PlusIcon } from '../icons/PolarisIcons';
 import { compressImageInBrowser } from '@/lib/client-image-compressor';
@@ -45,9 +45,10 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
   const [description, setDescription] = useState(product?.description ?? '');
   const [status, setStatus] = useState<'published' | 'draft'>(normalizeStatus(product?.status));
 
-  useCopilotReadable({
-    description: 'Currently viewed or edited product in the product editor.',
-    value: {
+  useAgentPageContext(
+    'active_product_editor',
+    'Currently viewed or edited product in the product editor.',
+    {
       mode,
       productId: product?.id || null,
       title,
@@ -57,8 +58,8 @@ export const ProductControlPane: React.FC<ProductControlPaneProps> = ({
       salePrice: product?.sale_price ?? null,
       stockQuantity: product?.stock_quantity ?? null,
       variantsCount: variants.length,
-    },
-  });
+    }
+  );
   const [price, setPrice] = useState(product?.price !== undefined && product?.price !== null ? String(product.price) : '');
   const [salePrice, setSalePrice] = useState(product?.sale_price !== undefined && product?.sale_price !== null ? String(product.sale_price) : '');
   const [sku, setSku] = useState(product?.sku ?? '');

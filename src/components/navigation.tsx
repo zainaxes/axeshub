@@ -7,6 +7,8 @@ import { exitStoreManagement } from "@/app/dashboard/admin/stores/actions";
 import { OrderSoundAlert } from "@/components/order-sound-alert";
 import { LogoutButton } from "@/components/logout-button";
 import { GlobalCommandPalette } from "@/components/global-command-palette";
+import { useOptionalAgent } from "@/components/agent/AgentProvider";
+import { AxesMark } from "@/components/agent/icons/AxesMark";
 import {
   Home,
   ShoppingBag,
@@ -21,15 +23,12 @@ import {
   Boxes,
   Headphones,
   BarChart3,
-  Globe,
   CreditCard,
   Settings,
   Search,
   ExternalLink,
   Building2,
-  Eye,
   ArrowLeft,
-  LayoutTemplate,
   Sliders,
   Terminal,
   Menu,
@@ -37,7 +36,6 @@ import {
   AppWindow,
   Smartphone,
   Plus,
-  Sparkles,
 } from "lucide-react";
 import type { MobileRemoteConfig, RemoteNavItem } from "@/lib/mobile/remote-config";
 
@@ -108,7 +106,14 @@ function useRemoteNavFilter() {
     );
   };
 
-  const mergeSection = <T extends { label: string; href: string; icon: any; external?: boolean }>(
+  const mergeSection = <
+    T extends {
+      label: string;
+      href: string;
+      icon: React.ComponentType<{ className?: string }>;
+      external?: boolean;
+    },
+  >(
     base: T[],
     section: RemoteNavItem["section"]
   ) => {
@@ -146,13 +151,14 @@ export function toggleMobileDrawer(forced?: boolean) {
 export function DashboardTopBar({
   storeName = "Store",
   storeSlug = "",
-  userEmail = "owner",
   isSuperAdmin = false,
   isManagingStore = false,
 }: NavigationProps) {
+  const agent = useOptionalAgent();
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
   useEffect(() => {
+    if (agent) return;
     function handleShortcut(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -161,7 +167,7 @@ export function DashboardTopBar({
     }
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
-  }, []);
+  }, [agent]);
 
   const storeInitial = (storeName || "A").charAt(0).toUpperCase();
 
@@ -211,12 +217,12 @@ export function DashboardTopBar({
         <div className="flex-1 max-w-md mx-4">
           <button
             type="button"
-            onClick={() => setIsCommandPaletteOpen(true)}
+            onClick={() => (agent ? agent.openLauncher() : setIsCommandPaletteOpen(true))}
             className="w-full h-8.5 flex items-center justify-between px-3 rounded bg-[#111111] hover:bg-[#1A1A1A] border border-[#262626] hover:border-[#383838] text-xs text-[#8C8C8C] hover:text-white transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2 truncate">
               <Search className="w-3.5 h-3.5 text-[#737373] shrink-0 stroke-[1.75]" />
-              <span className="truncate">Search orders, products, settings...</span>
+              <span className="truncate">Search orders, products, or ask Axes Agent...</span>
             </span>
             <kbd className="hidden sm:inline-block px-1 py-0.5 text-[10px] font-mono text-[#737373] bg-black rounded border border-[#2E2E2E]">
               ⌘K
@@ -226,6 +232,17 @@ export function DashboardTopBar({
 
         {/* Right Controls */}
         <div className="flex items-center gap-2 shrink-0">
+          {agent && (
+            <button
+              type="button"
+              onClick={() => agent.togglePanel()}
+              aria-label="Toggle Axes Agent Panel"
+              className="h-7 px-2.5 rounded bg-[#141414] hover:bg-[#1F1F1F] border border-[#2E2E2E] text-white text-[11px] font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <AxesMark className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Agent</span>
+            </button>
+          )}
           {/* User Profile Pill */}
           <div className="flex items-center gap-2 pl-2 border-l border-[#262626]">
             <div className="w-7 h-7 bg-[#1A1A1A] border border-[#333333] text-white flex items-center justify-center text-xs font-semibold shrink-0">
@@ -321,22 +338,36 @@ export function Sidebar({
           </div>
         )}
 
-        {/* 0. Clair Personal Assistant (Owner-only) */}
-        {isClairOwner && (
-          <div className="mb-3 pb-3 border-b border-[#E5E5E5]">
+        {/* 0. Axes Agent & Founder Console (Monochrome Polaris Surfaces) */}
+        <div className="mb-3 pb-3 border-b border-[#E5E5E5] space-y-1">
+          <Link
+            href="/dashboard/agent"
+            className={`flex items-center justify-between h-9 rounded-md px-2.5 text-xs font-medium transition-colors ${
+              pathname.startsWith("/dashboard/agent")
+                ? "bg-black text-white"
+                : "bg-[#FAFAFA] border border-[#E5E5E5] text-[#171717] hover:bg-[#F5F5F5]"
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <AxesMark className="w-4 h-4" />
+              <span>Axes Agent</span>
+            </span>
+            <kbd className="text-[10px] font-mono opacity-60">⌘J</kbd>
+          </Link>
+          {isClairOwner && (
             <Link
               href="/dashboard/clair"
-              className={`flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs font-medium transition-colors ${
+              className={`flex items-center gap-2 h-8.5 rounded-md px-2.5 text-xs font-medium transition-colors ${
                 pathname.startsWith("/dashboard/clair")
-                  ? "bg-indigo-600 text-white"
-                  : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+                  ? "bg-[#F5F5F5] text-black font-semibold"
+                  : "text-[#525252] hover:text-black hover:bg-[#F5F5F5]"
               }`}
             >
-              <Sparkles className="w-4 h-4 stroke-[1.75]" />
-              <span>Clair (Personal AI)</span>
+              <Terminal className="w-3.5 h-3.5 stroke-[1.75]" />
+              <span>Founder Console</span>
             </Link>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* 1. Core Section */}
         {(!isSuperAdmin || isManagingStore) && (
@@ -458,19 +489,17 @@ export function Sidebar({
 
       {/* 4. Bottom Dock */}
       <div className="p-3 border-t border-[#E5E5E5] space-y-1 bg-white">
-        {(!isSuperAdmin || isManagingStore) && (
-          <Link
-            href="/dashboard/settings/ai"
-            className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs transition-colors ${
-              pathname.startsWith("/dashboard/settings/ai")
-                ? "bg-[#F5F5F5] text-black font-semibold"
-                : "text-[#525252] hover:text-black hover:bg-[#F5F5F5]"
-            }`}
-          >
-            <Sliders className="w-4 h-4 stroke-[1.75] text-[#737373]" />
-            <span className="truncate">AI Sidekick (BYOK)</span>
-          </Link>
-        )}
+        <Link
+          href="/dashboard/settings/ai"
+          className={`flex items-center gap-2.5 h-8.5 rounded-md px-2.5 text-xs transition-colors ${
+            pathname.startsWith("/dashboard/settings/ai")
+              ? "bg-[#F5F5F5] text-black font-semibold"
+              : "text-[#525252] hover:text-black hover:bg-[#F5F5F5]"
+          }`}
+        >
+          <Sliders className="w-4 h-4 stroke-[1.75] text-[#737373]" />
+          <span className="truncate">AI Vault & Models</span>
+        </Link>
 
         <Link
           href="/dashboard/settings"
@@ -502,7 +531,6 @@ export function Sidebar({
 export function MobileNav({
   isSuperAdmin = false,
   isManagingStore = false,
-  storeSlug = "",
   storeName = "Store",
   userEmail = "",
 }: NavigationProps) {
@@ -598,16 +626,26 @@ export function MobileNav({
             </div>
 
             <div className="flex-1 overflow-y-auto p-3 space-y-4">
-              {isClairOwner && (
+              <div className="space-y-1">
                 <Link
-                  href="/dashboard/clair"
+                  href="/dashboard/agent"
                   onClick={() => toggleMobileDrawer(false)}
-                  className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs font-medium bg-indigo-600 text-white"
+                  className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs font-medium bg-black text-white"
                 >
-                  <Sparkles className="w-4 h-4 stroke-[1.75]" />
-                  <span>Clair (Personal AI)</span>
+                  <AxesMark className="w-4 h-4" />
+                  <span>Axes Agent</span>
                 </Link>
-              )}
+                {isClairOwner && (
+                  <Link
+                    href="/dashboard/clair"
+                    onClick={() => toggleMobileDrawer(false)}
+                    className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs font-medium border border-[#E5E5E5] bg-[#FAFAFA] text-[#171717]"
+                  >
+                    <Terminal className="w-4 h-4 stroke-[1.75]" />
+                    <span>Founder Console</span>
+                  </Link>
+                )}
+              </div>
               {(!isSuperAdmin || isManagingStore) && (
                 <div className="grid grid-cols-1 gap-2">
                   <Link
@@ -752,7 +790,7 @@ export function MobileNav({
                 className="flex items-center gap-2.5 h-9 rounded-md px-2.5 text-xs text-[#525252] hover:bg-[#F5F5F5]"
               >
                 <Sliders className="w-4 h-4 stroke-[1.75]" />
-                <span>AI Sidekick (BYOK)</span>
+                <span>AI Vault & Models</span>
               </Link>
               <Link
                 href="/dashboard/settings"

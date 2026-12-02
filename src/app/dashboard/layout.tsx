@@ -2,7 +2,10 @@ import { getCurrentStoreContext } from "@/lib/current-store";
 import { DashboardTopBar, Sidebar, MobileNav } from "@/components/navigation";
 import { LogoutButton } from "@/components/logout-button";
 import { MobileUpdateBanner } from "@/components/mobile/MobileUpdateBanner";
-import { SidekickProvider } from "@/components/sidekick/SidekickProvider";
+import { AgentProvider } from "@/components/agent/AgentProvider";
+import { AgentCommandLauncher } from "@/components/agent/AgentCommandLauncher";
+import { AgentSidePanel } from "@/components/agent/AgentSidePanel";
+import { DashboardMainShell } from "@/components/agent/DashboardMainShell";
 import Link from "next/link";
 import { exitStoreManagement } from "./admin/stores/actions";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
@@ -56,12 +59,13 @@ export default async function DashboardLayout({
   const storeSlug = ctx.storeSlug;
 
   return (
-    <SidekickProvider
+    <AgentProvider
       storeId={storeId}
       storeName={storeName}
       storeSlug={storeSlug}
       userEmail={ctx.userEmail}
-      enabled={!isSuperAdmin || isManagingStore}
+      isSuperAdmin={isSuperAdmin}
+      isManagingStore={isManagingStore}
     >
       <div className="flex h-screen flex-col overflow-hidden bg-white text-black">
       <DashboardTopBar
@@ -106,14 +110,12 @@ export default async function DashboardLayout({
           storeId={storeId}
           storeName={storeName}
           storeSlug={storeSlug}
+          userEmail={ctx.userEmail}
         />
 
-        <main className="flex-1 overflow-y-auto bg-[var(--bg-canvas)] pb-24 md:pb-4">
-          <MobileUpdateBanner />
-          <div className="min-h-full max-w-7xl mx-auto px-6 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10 bg-white">
-            {children}
-          </div>
-        </main>
+        <DashboardMainShell banner={<MobileUpdateBanner />}>
+          {children}
+        </DashboardMainShell>
       </div>
 
       <MobileNav
@@ -121,8 +123,12 @@ export default async function DashboardLayout({
         isManagingStore={isManagingStore}
         storeSlug={storeSlug}
         storeName={storeName}
+        userEmail={ctx.userEmail}
       />
+
+      <AgentCommandLauncher />
+      <AgentSidePanel />
       </div>
-    </SidekickProvider>
+    </AgentProvider>
   );
 }

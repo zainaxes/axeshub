@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useCopilotReadable } from "@copilotkit/react-core";
+import { useAgentPageContext } from "@/components/agent/AgentProvider";
 import { CURRENCY_SYMBOL } from "@/lib/constants";
 import Link from "next/link";
 import Image from "next/image";
@@ -45,9 +45,10 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
   const [courierName, setCourierName] = useState(order.courier_name || "Trax");
   const [trackingNumber, setTrackingNumber] = useState(order.tracking_number || "");
 
-  useCopilotReadable({
-    description: "Currently viewed order details, line items, and customer intelligence.",
-    value: {
+  useAgentPageContext(
+    "active_order",
+    "Currently viewed order details, line items, and customer intelligence.",
+    {
       orderId: order.id,
       orderCode: order.order_code || order.order_number,
       customerName: order.customer_name,
@@ -63,8 +64,8 @@ export function OrderDetailView({ order, items, storeName, intelligence }: Order
         quantity: i.quantity,
         totalPrice: i.total_price,
       })),
-    },
-  });
+    }
+  );
   const [showShipModal, setShowShipModal] = useState(false);
   const [showReceiptLightbox, setShowReceiptLightbox] = useState(false);
   const [verifyingPayment, setVerifyingPayment] = useState(false);

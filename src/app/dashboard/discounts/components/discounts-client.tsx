@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useCopilotReadable } from "@copilotkit/react-core";
+import { useAgentPageContext } from "@/components/agent/AgentProvider";
 import { Check, Download, Pause, Play, Plus, Scissors, Search, Tag, Trash2 } from "lucide-react";
 import { DiscountTypeModal } from "./discount-type-modal";
 import { toggleDiscountActive, deleteDiscount } from "../actions";
@@ -19,9 +19,10 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
   const [statusFilter, setStatusFilter] = useState<"ALL" | "ACTIVE" | "EXPIRED">("ALL");
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
-  useCopilotReadable({
-    description: "Discounts currently visible on screen with active search and status filters.",
-    value: {
+  useAgentPageContext(
+    "active_discounts",
+    "Discounts currently visible on screen with active search and status filters.",
+    {
       searchQuery,
       statusFilter,
       discountCount: discounts.length,
@@ -33,8 +34,8 @@ export function DiscountsClient({ discounts: initialDiscounts }: DiscountsClient
         valueType: d.value_type,
         value: d.value,
       })),
-    },
-  });
+    }
+  );
 
   const handleCopy = (code: string) => {
     navigator.clipboard.writeText(code);

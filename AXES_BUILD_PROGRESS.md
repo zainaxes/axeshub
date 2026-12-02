@@ -11,8 +11,8 @@
 | **Phase 0** | Codebase Audit & Implementation Plan | **DONE** | `02043f3` | `npx tsc --noEmit` (0), mobile checks (4/4), `npm run build` (0), `wrangler whoami` (ok) |
 | **Phase 1** | Security, DB Schema & Typed Tool Registry | **DONE** | `a1f25a3` | `tsc` (0), `eslint src/lib/agent` (0), `phase1-security-registry.test.ts` (5/5), `npm run build` (0) |
 | **Phase 2** | Token-Efficient Orchestrator, Router & Compaction | **DONE** | `737032e` | `tsc` (0), `eslint src/lib/agent` (0), Phase 1+2 tests (10/10), `npm run build` (0) |
-| **Phase 3** | Typed SSE Streaming, Resumability & HITL State Machine | **DONE** | _Phase 3 commit_ | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1+2+3 tests (15/15), `npm run build` (0) |
-| **Phase 4** | Billion-Dollar SaaS Chat UI & Generative Components | PENDING | — | — |
+| **Phase 3** | Typed SSE Streaming, Resumability & HITL State Machine | **DONE** | `5fbbd7a` | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1+2+3 tests (15/15), `npm run build` (0) |
+| **Phase 4** | Billion-Dollar SaaS Chat UI & Generative Components | **DONE** | _Phase 4 commit_ | `tsc` (0), `eslint` (0 errors on agent/nav/pages), Phase 1–4 tests (16/16), `npm run build` (0) |
 | **Phase 5** | Founder "Another Me" Executive Suite, Memory & Background Jobs | PENDING | — | — |
 | **Phase 6** | Adversarial Hardening & Full Spec Audit | PENDING | — | — |
 | **Phase 7** | Web App & Android Remote Sync + Push | PENDING | — | — |
@@ -223,3 +223,23 @@
   - `node scripts/run-test.js src/lib/agent/__tests__/phase2-orchestrator-compaction.test.ts`: Exited `0` (5/5 pass)
   - `node scripts/run-test.js src/lib/agent/__tests__/phase3-streaming-hitl.test.ts`: Exited `0` (5/5 pass)
   - `npm run build`: Exited `0` (all `/api/agent/**`, `/api/mobile/v1/agent`, `/api/clair/chat` compiled)
+
+---
+
+## Phase 4 Execution Log — SaaS Chat UI & Generative Components
+- **Files Created / Updated:**
+  - `src/components/agent/icons/AxesMark.tsx` — Custom geometric 1.5px monochrome vector icons (zero sparkles/robots/emojis)
+  - `src/components/agent/client-types.ts` & `src/components/agent/AgentProvider.tsx` — Unified SSE stream consumer + auto-reconnect replay (`afterSeq`), one-time legacy localStorage BYOK migration & wipe, `useAgentPageContext`, and global `Cmd+K`/`Cmd+J`/`Esc` bindings
+  - Generative cards in `src/components/agent/cards/`: `ExecutionTrace.tsx`, `ApprovalCard.tsx` (`Cmd+Enter` & Tier 3 typed confirmation), `ActionResultCard.tsx` (with 1-click Undo), `DataCard.tsx` (sortable, searchable, CSV export, Canvas expand), `ThemePreviewCard.tsx` (sandboxed iframe Desktop/Mobile viewport toggle), `ClarificationChips.tsx`, `TelemetryFooter.tsx` (`tabular-nums` cache hit % + cost)
+  - `src/components/agent/AgentMessageList.tsx`, `src/components/agent/AgentEmptyState.tsx`, `src/components/agent/AgentComposer.tsx` (`/` slash commands, `@` debounced mentions, drag-drop/paste/upload, voice waveform, Stop/Steer, `↑` draft restore)
+  - `src/components/agent/AgentCommandLauncher.tsx` (`Cmd+K`), `src/components/agent/AgentSidePanel.tsx` (380–560px resizable right drawer + mobile bottom sheet), `src/components/agent/AgentWorkspace.tsx` (full-screen 3-pane split workspace + Live Canvas)
+  - `src/components/agent/AgentByokSettingsPanel.tsx` & `src/components/agent/StorefrontConciergeWidget.tsx`
+  - `src/components/agent/DashboardMainShell.tsx`
+  - New pages: `src/app/dashboard/agent/page.tsx`, `src/app/concierge/[storeSlug]/page.tsx`
+  - Refactored: `src/app/dashboard/layout.tsx`, `src/components/navigation.tsx`, `src/components/clair/ClairChat.tsx`, `src/app/dashboard/clair/page.tsx`, `src/app/dashboard/settings/ai/page.tsx`, `src/components/sidekick/ByokSettingsPanel.tsx`, `src/app/globals.css`, plus replaced `useCopilotReadable` in `order-detail-view.tsx`, `analytics-client.tsx`, `discounts-client.tsx`, `ProductControlPane.tsx`
+  - `src/lib/agent/__tests__/phase4-ui-audit.test.ts`
+- **Verification Gate Results:**
+  - `npx tsc --noEmit`: Exited `0`
+  - `npx eslint src/components/agent src/components/clair/ClairChat.tsx src/components/navigation.tsx src/components/sidekick/ByokSettingsPanel.tsx src/app/dashboard/agent src/app/dashboard/clair src/app/dashboard/settings/ai src/app/concierge src/lib/agent`: Exited `0` (0 errors)
+  - Phase 1–4 tests: Exited `0` (16/16 pass)
+  - `npm run build`: Exited `0` (`/dashboard/agent`, `/dashboard/clair`, `/dashboard/settings/ai`, `/concierge/[storeSlug]` compiled)
