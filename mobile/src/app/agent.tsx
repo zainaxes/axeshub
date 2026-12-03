@@ -41,8 +41,9 @@ import {
   Paperclip,
   Plus,
   RotateCcw,
-  Sparkles,
+  ShieldAlert,
   Square,
+  Terminal,
   X,
 } from "lucide-react-native";
 import { mobileApi, queryClient, queryKeys } from "@/api/client";
@@ -70,12 +71,25 @@ interface AgentStep {
   durationMs?: number;
 }
 
+interface PendingApprovalMeta {
+  approvalId: string;
+  runId: string;
+  riskTier: number;
+  title: string;
+  description: string;
+  decided?: "APPROVED" | "REJECTED";
+}
+
 interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   content: string;
   attachments?: StagedAttachment[];
   steps?: AgentStep[];
+  pendingApproval?: PendingApprovalMeta | null;
+  undoSnapshotId?: string;
+  rolledBack?: boolean;
+  metricsLabel?: string;
   stopped?: boolean;
   error?: boolean;
   promptForRetry?: string;
@@ -91,8 +105,8 @@ const MODE_LABELS: Record<AgentModeOption, string> = {
 };
 
 const MODEL_OPTIONS = [
-  { providerId: "gemini", modelId: "gemini-2.5-flash", label: "Gemini 2.5 Flash" },
-  { providerId: "groq", modelId: "openai/gpt-oss-120b", label: "GPT-OSS 120B (Fast)" },
+  { providerId: "google", modelId: "gemini-3-flash-preview", label: "Gemini 3 Flash" },
+  { providerId: "groq", modelId: "llama-3.3-70b-versatile", label: "Llama 3.3 70B" },
 ] as const;
 
 const STARTER_PROMPTS = [
@@ -513,12 +527,20 @@ export default function AxesAgentScreen() {
 
       setConversationId(res.conversationId);
       const asstId = `asst-${Date.now()}`;
+      const undoCard = (res.uiCards || []).find((c) => Boolean(c.undoSnapshotId));
+      const metricsLabel =
+        res.metrics && typeof res.metrics.inputTokens === "number"
+          ? `${res.metrics.modelId || activeModel.modelId} · ${res.metrics.inputTokens} in / ${res.metrics.outputTokens || 0} out`
+          : undefined;
       setMessages((prev) => [
         ...prev,
         {
           id: asstId,
           role: "assistant",
           content: res.reply,
+          pendingApproval: res.pendingApproval || null,
+          undoSnapshotId: undoCard?.undoSnapshotId,
+          metricsLabel,
           steps:
             res.steps && res.steps.length > 0
               ? res.steps
@@ -579,7 +601,7 @@ export default function AxesAgentScreen() {
         </Pressable>
         <View style={styles.headerCenter}>
           <View style={styles.headerTitleRow}>
-            <Sparkles size={14} color={colors.textPrimary} />
+            <Terminal size={14} color={colors.textPrimary} />
             <Text style={styles.headerTitle}>Axes Agent</Text>
           </View>
           <Text style={styles.headerSub} numberOfLines={1}>
@@ -633,7 +655,7 @@ export default function AxesAgentScreen() {
           {messages.length === 0 ? (
             <View style={styles.emptyWrap}>
               <View style={styles.emptyOrb}>
-                <Sparkles size={22} color={colors.textOnPrimary} />
+                <Terminal size={22} color={colors.textOnPrimary} />
               </View>
               <Text style={styles.emptyTitle}>What would you like to work on?</Text>
               <Text style={styles.emptySub}>
@@ -771,8 +793,114 @@ export default function AxesAgentScreen() {
                     <FormattedMessageBody text={msg.content} />
                   )}
 
+                  {msg.pendingApproval ? (
+                    <View style={styles.hitlCard}>
+                      <View style={styles.hitlHeader}>
+                        <ShieldAlert size={14} color={colors.textPrimary} />
+                        <Text style={styles.hitlTitle} numberOfLines={1}>
+                          Tier {msg.pendingApproval.riskTier} · {msg.pendingApproval.title}
+                        </Text>
+                      </View>
+                      {msg.pendingApproval.description ? (
+                        <Text style={styles.hitlDesc}>{msg.pendingApproval.description}</Text>
+                      ) : null}
+                      {!msg.pendingApproval.decided ? (
+                        <View style={styles.hitlActions}>
+                          <Pressable
+                            onPress={async () => {
+                              const app = msg.pendingApproval!;
+                              try {
+                                await mobileApi.rejectAgentAction({
+                                  runId: app.runId,
+                                  approvalId: app.approvalId,
+                                });
+                                setMessages((prev) =>
+                                  prev.map((m) =>
+                                    m.id === msg.id && m.pendingApproval
+                                      ? { ...m, pendingApproval: { ...m.pendingApproval, decided: "REJECTED" } }
+                                      : m
+                                  )
+                                );
+                              } catch (e: any) {
+                                setErrorMsg(e?.message || "Reject failed.");
+                              }
+                            }}
+                            style={styles.hitlRejectBtn}
+                          >
+                            <Text style={styles.hitlRejectText}>Reject</Text>
+                          </Pressable>
+                          <Pressable
+                            onPress={async () => {
+                              const app = msg.pendingApproval!;
+                              try {
+                                const res = await mobileApi.approveAgentAction({
+                                  runId: app.runId,
+                                  approvalId: app.approvalId,
+                                });
+                                setMessages((prev) => [
+                                  ...prev.map((m) =>
+                                    m.id === msg.id && m.pendingApproval
+                                      ? {
+                                          ...m,
+                                          pendingApproval: {
+                                            ...m.pendingApproval,
+                                            decided: "APPROVED" as const,
+                                          },
+                                        }
+                                      : m
+                                  ),
+                                  {
+                                    id: `res-${Date.now()}`,
+                                    role: "assistant" as const,
+                                    content: res.finalText || "Approved and executed.",
+                                    undoSnapshotId: res.undoAuditId,
+                                  },
+                                ]);
+                              } catch (e: any) {
+                                setErrorMsg(e?.message || "Approve failed.");
+                              }
+                            }}
+                            style={styles.hitlApproveBtn}
+                          >
+                            <Text style={styles.hitlApproveText}>Approve</Text>
+                          </Pressable>
+                        </View>
+                      ) : (
+                        <Text style={styles.hitlDecidedText}>Status: {msg.pendingApproval.decided}</Text>
+                      )}
+                    </View>
+                  ) : null}
+
+                  {msg.metricsLabel ? (
+                    <Text style={styles.metricsLabel}>{msg.metricsLabel}</Text>
+                  ) : null}
+
                   {!msg.stopped ? (
                     <View style={styles.asstActions}>
+                      {msg.undoSnapshotId ? (
+                        <Pressable
+                          disabled={msg.rolledBack}
+                          onPress={async () => {
+                            try {
+                              await mobileApi.undoAgentAction(msg.undoSnapshotId!);
+                              setMessages((prev) =>
+                                prev.map((m) =>
+                                  m.id === msg.id ? { ...m, rolledBack: true } : m
+                                )
+                              );
+                            } catch (e: any) {
+                              setErrorMsg(e?.message || "Undo failed.");
+                            }
+                          }}
+                          style={styles.asstActionBtn}
+                          hitSlop={6}
+                        >
+                          <RotateCcw size={13} color={colors.textPrimary} />
+                          <Text style={styles.asstActionText}>
+                            {msg.rolledBack ? "Restored" : "Undo"}
+                          </Text>
+                        </Pressable>
+                      ) : null}
                       <Pressable
                         onPress={() => handleCopy(msg.id, msg.content)}
                         style={styles.asstActionBtn}
@@ -895,7 +1023,7 @@ export default function AxesAgentScreen() {
                   style={styles.pillBtn}
                 >
                   <Text style={styles.pillText} numberOfLines={1}>
-                    {activeModel.providerId === "gemini" ? "Gemini 2.5" : "GPT-OSS"}
+                    {activeModel.providerId === "google" ? "Gemini 3 Flash" : "Llama 3.3"}
                   </Text>
                 </Pressable>
               </View>
@@ -1470,4 +1598,35 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
   emptyHist: { padding: spacing.lg, fontFamily: typography.fontSansRegular, color: colors.textSecondary },
+  hitlCard: {
+    marginTop: 8,
+    padding: 12,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: colors.borderDefault,
+    backgroundColor: colors.bgSubtle,
+    gap: 6,
+  },
+  hitlHeader: { flexDirection: "row", alignItems: "center", gap: 6 },
+  hitlTitle: { fontFamily: typography.fontSansSemiBold, fontSize: 13, color: colors.textPrimary, flex: 1 },
+  hitlDesc: { fontFamily: typography.fontSansRegular, fontSize: 12, color: colors.textSecondary },
+  hitlActions: { flexDirection: "row", justifyContent: "flex-end", gap: 8, marginTop: 4 },
+  hitlRejectBtn: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.borderDefault,
+    backgroundColor: colors.bgSurface,
+  },
+  hitlRejectText: { fontFamily: typography.fontSansMedium, fontSize: 12, color: colors.textSecondary },
+  hitlApproveBtn: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: radii.sm,
+    backgroundColor: colors.actionPrimary,
+  },
+  hitlApproveText: { fontFamily: typography.fontSansMedium, fontSize: 12, color: colors.textOnPrimary },
+  hitlDecidedText: { fontFamily: typography.fontSansMedium, fontSize: 11, color: colors.textMuted },
+  metricsLabel: { fontFamily: typography.fontSansRegular, fontSize: 11, color: colors.textMuted, marginTop: 4 },
 });

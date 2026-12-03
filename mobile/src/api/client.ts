@@ -309,8 +309,32 @@ export const mobileApi = {
   ) =>
     apiRequest<{
       conversationId: string;
+      threadId?: string;
       runId?: string;
+      status?: string;
       reply: string;
+      approvalId?: string;
+      pendingApproval?: {
+        approvalId: string;
+        runId: string;
+        riskTier: number;
+        title: string;
+        description: string;
+      } | null;
+      uiCards?: Array<{
+        callId?: string;
+        toolName?: string;
+        uiComponentType?: string;
+        undoSnapshotId?: string;
+      }>;
+      metrics?: {
+        modelId?: string;
+        inputTokens?: number;
+        outputTokens?: number;
+        cachedTokens?: number;
+        cacheHitRatio?: number;
+        latencyMs?: number;
+      };
       steps?: {
         id: string;
         label: string;
@@ -326,6 +350,34 @@ export const mobileApi = {
       usedToday?: number;
       dailyLimit?: number | null;
     }>("/api/mobile/v1/agent", { method: "POST", body: payload, signal }),
+
+  approveAgentAction: (payload: {
+    runId: string;
+    approvalId?: string;
+    typedConfirmation?: string;
+  }) =>
+    apiRequest<{
+      ok: boolean;
+      approvalId: string;
+      undoAuditId?: string;
+      finalText: string;
+      status: string;
+    }>("/api/mobile/v1/agent", {
+      method: "POST",
+      body: { action: "approve", ...payload },
+    }),
+
+  rejectAgentAction: (payload: { runId: string; approvalId?: string; reason?: string }) =>
+    apiRequest<{ ok: boolean; approvalId: string; status: string }>("/api/mobile/v1/agent", {
+      method: "POST",
+      body: { action: "reject", ...payload },
+    }),
+
+  undoAgentAction: (auditId: string) =>
+    apiRequest<{ ok: boolean; success: boolean; summary: string }>("/api/mobile/v1/agent", {
+      method: "POST",
+      body: { action: "undo", auditId },
+    }),
 
   transcribeAgentVoice: (payload: { audioBase64: string; mimeType: string }) =>
     apiRequest<{ text: string }>("/api/mobile/v1/agent", {
@@ -373,10 +425,15 @@ export const mobileApi = {
     imageBase64?: string;
     imageMimeType?: string;
   }) =>
-    apiRequest<{ ok: boolean; interactionId?: string; reply: string }>(
-      "/api/clair/chat",
-      { method: "POST", body: payload }
-    ),
+    apiRequest<{
+      ok: boolean;
+      interactionId?: string;
+      runId?: string;
+      threadId?: string;
+      status?: string;
+      approvalId?: string;
+      reply: string;
+    }>("/api/clair/chat", { method: "POST", body: payload }),
 
   clairTts: (text: string) =>
     apiRequest<{ ok: boolean; mode?: string; audioBase64: string; mimeType: string }>(

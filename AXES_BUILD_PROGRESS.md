@@ -1,6 +1,29 @@
 # Axes Agent V2 — Build Progress & Architecture State Machine
 
-> **Morning Summary:** _In progress — Phase 0 (Audit & Plan) completed. Execution proceeding autonomously through Phases 1–7._
+> **Morning Summary (Completed Phases 0–7):**
+> - **Branch:** `feat/axes-agent-v2` pushed to `origin` (`https://github.com/zainaxes/axeshub.git`).
+> - **Completed Commits (Phases 0–6):**
+>   - Phase 0 (Audit & Plan): `02043f3`
+>   - Phase 1 (Security, DB Schema & Tool Registry): `a1f25a3`
+>   - Phase 2 (3-Tier Orchestrator, Cache Prefix & Compaction): `737032e`
+>   - Phase 3 (Typed SSE Streaming, Reconnect & HITL State Machine): `5fbbd7a`
+>   - Phase 4 (SaaS Chat UI, Launchers & Generative Components): `98125fc`
+>   - Phase 5 (Founder "Another Me" Suite, Memory & Background Jobs): `2005c46`
+>   - Phase 6 (Adversarial Hardening, Dead CopilotKit Removal & E2E): `537cb33`
+>   - Phase 7 (Web Cloudflare Preview + Mobile/Android Sync & Push): _Head commit on `feat/axes-agent-v2`_
+> - **Web Deploy Status (Safe Staged Preview Live):**
+>   - Built via `npx opennextjs-cloudflare build` (`24896.50 KiB` total / `4801.59 KiB` gzipped, startup `12 ms`).
+>   - Uploaded to Cloudflare Workers as staged preview Version `38036a50-b7ea-42c8-9ba4-f3bbf0e80c14` at `https://38036a50-axes-hub.help-zyd.workers.dev` (verified HTTP `200` on `/login`, fail-closed `401` on `/api/agent/runs`).
+>   - **Production Cutover Held Safely:** Live `axeshub.zainaxes.com` was intentionally left undisturbed until `supabase/migrations/065_axes_agent_v2.sql` is applied on Supabase (since `SUPABASE_ACCESS_TOKEN` / `DATABASE_URL` is absent locally, and probing `qdfresnjlausbeqsjyez.supabase.co` showed `404 PGRST205` for `agent_threads`, `agent_approvals`, `agent_audit_logs`, `agent_jobs`).
+> - **Android App & Mobile Remote Sync Status:**
+>   - Synced `mobile/src/api/client.ts`, `mobile/src/app/agent.tsx`, `mobile/src/app/clair.tsx`, `mobile/src/app/(tabs)/index.tsx`, `mobile/src/app/(tabs)/more.tsx` to Axes Agent V2 contracts (HITL Approve/Reject, 1-tap Undo, telemetry, zero Sparkles/indigo).
+>   - Verified `(cd mobile && npm run typecheck && npm test)` (`4/4` pass), `npm run mobile:sync` (`cap sync android`), `(cd android && ./gradlew assembleDebug)` (`6.3M` APK), `npm run mobile:apk` (`5.0M` release APK check), and `(cd mobile/android && ./gradlew assembleDebug)` (`99M` APK, `590` tasks succeeded).
+>   - Did NOT run `npm run deploy:ota` (R2 `updates/mobile-config.json` bump) or `eas update` (`EXPO_PUBLIC_EAS_PROJECT_ID` unset) so live mobile OTA stays aligned until production web + SQL migration promote together.
+> - **Exact Manual Cutover Steps (Run in Order):**
+>   1. Apply `supabase/migrations/065_axes_agent_v2.sql` in the Supabase SQL Editor (or run `supabase db push` with your access token).
+>   2. Promote live Cloudflare production (`axeshub.zainaxes.com`): `npx wrangler versions deploy 38036a50-b7ea-42c8-9ba4-f3bbf0e80c14` (or `npm run deploy:cf`).
+>   3. Optional Android R2 OTA rollout (only after building fresh release APK on main): `npm run mobile:apk && npm run deploy:ota`.
+>   4. Merge `feat/axes-agent-v2` into `main` cleanly after verifying `/dashboard/agent` and `/dashboard/clair` live.
 
 ---
 
@@ -14,8 +37,8 @@
 | **Phase 3** | Typed SSE Streaming, Resumability & HITL State Machine | **DONE** | `5fbbd7a` | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1+2+3 tests (15/15), `npm run build` (0) |
 | **Phase 4** | Billion-Dollar SaaS Chat UI & Generative Components | **DONE** | `98125fc` | `tsc` (0), `eslint` (0 errors on agent/nav/pages), Phase 1–4 tests (16/16), `npm run build` (0) |
 | **Phase 5** | Founder "Another Me" Executive Suite, Memory & Background Jobs | **DONE** | `2005c46` | `tsc` (0), `eslint` (0 errors, 0 warnings), Phase 1–5 tests (19/19), `npm run build` (0) |
-| **Phase 6** | Adversarial Hardening & Full Spec Audit | **DONE** | _Phase 6 commit_ | `tsc` (0), `eslint` (0 errors, 0 warnings), 8 test suites (29/29), `npm run build` (0), Playwright E2E (10/10 + Chromium 0 errors) |
-| **Phase 7** | Web App & Android Remote Sync + Push | PENDING | — | — |
+| **Phase 6** | Adversarial Hardening & Full Spec Audit | **DONE** | `537cb33` | `tsc` (0), `eslint` (0 errors, 0 warnings), 8 test suites (29/29), `npm run build` (0), Playwright E2E (10/10 + Chromium 0 errors) |
+| **Phase 7** | Web App & Android Remote Sync + Push | **DONE** | _Phase 7 commit_ | `tsc` (0), `mobile` TS + tests (4/4), 8 web/agent test suites (29/29), `opennextjs-cloudflare build`, CF Preview `200`, Capacitor + Expo Android builds |
 
 ---
 
@@ -278,3 +301,22 @@
   - All 8 test suites (29/29 tests passing: `execution-policy` 4/4, `remote-config` 1/1, `phase1` 5/5, `phase2` 5/5, `phase3` 5/5, `phase4` 1/1, `phase5` 3/3, `phase6` 5/5)
   - `npm run build`: Exited `0` (clean production build, zero CopilotKit warnings)
   - `node scripts/verify-agent-ui.mjs`: Exited `0` (10/10 HTTP auth fail-closed checks + Chromium render/redirect checks with 0 page errors)
+
+---
+
+## Phase 7 Execution Log — Web App & Android Remote Sync + Push
+- **Files Updated:**
+  - `mobile/src/api/client.ts` — Added `pendingApproval`, `uiCards`, `metrics`, `status`, `approvalId` typing on `/api/mobile/v1/agent`, plus `approveAgentAction`, `rejectAgentAction`, `undoAgentAction`, and V2 `clairChat` response fields
+  - `mobile/src/app/agent.tsx` — Removed `Sparkles`, added `Terminal`, updated models to `gemini-3-flash-preview` / `llama-3.3-70b-versatile`, wired inline HITL Approve/Reject governance cards & 1-tap Undo + metrics footer
+  - `mobile/src/app/clair.tsx` — Removed indigo gradients and `Sparkles`, redesigned to strict monochrome Polaris Founder Console with `/briefing`, `/cod-sweep`, `/errors` quick triggers and HITL approval bar
+  - `mobile/src/app/(tabs)/index.tsx` & `mobile/src/app/(tabs)/more.tsx` — Replaced `Sparkles` with monochrome `Terminal` icon and updated labels to Founder Console / Axes Agent
+  - `AXES_BUILD_PROGRESS.md` — Recorded complete Morning Summary and 1-command cutover steps
+- **Verification & Deployment Results:**
+  - `npx tsc --noEmit`: Exited `0`
+  - `(cd mobile && npm run typecheck && npm test)`: Exited `0` (`4/4` pass; zero `Sparkles` or indigo slop in `mobile/src/`)
+  - `npx eslint` across all Web/Agent/API/Nav files: Exited `0` (0 errors)
+  - Full Web/Backend Node test suite (8 files): Exited `0` (29/29 pass)
+  - `npx opennextjs-cloudflare build`: Exited `0` (`4801.59 KiB` gzipped Worker bundle)
+  - `npx wrangler versions upload --tag "axes-agent-v2"`: Uploaded staged preview `38036a50-b7ea-42c8-9ba4-f3bbf0e80c14` at `https://38036a50-axes-hub.help-zyd.workers.dev` -> `curl /login` HTTP `200`, `curl /api/agent/runs` HTTP `401`
+  - Capacitor Android: `npm run mobile:sync` (`0`), `(cd android && ./gradlew assembleDebug)` (`0`, `6.3M` APK), `npm run mobile:apk` (`0`, release verified)
+  - Expo Native Android: `(cd mobile/android && ./gradlew assembleDebug)` (`0`, `590` tasks, `99M` APK)

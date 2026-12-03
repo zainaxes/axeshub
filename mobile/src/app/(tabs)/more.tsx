@@ -11,8 +11,8 @@ import {
   Megaphone,
   Settings,
   ShieldCheck,
-  Sparkles,
   Store,
+  Terminal,
 } from "lucide-react-native";
 import { useAuthStore } from "@/context/AuthStoreContext";
 import { ENV } from "@/config/env";
@@ -88,13 +88,13 @@ export default function MoreScreen() {
         ) : null}
         {!isFeatureDisabled("agent") ? (
           <DividerRow
-            title={isClairOwner ? "Clair (Personal AI)" : "Axes Agent AI"}
+            title={isClairOwner ? "Founder Console" : "Axes Agent AI"}
             subtitle={
               isClairOwner
-                ? "Private AI co-founder with voice & full access"
-                : "Store intelligence & task assistant"
+                ? "Executive suite with Sovereign Vault & voice"
+                : "Store intelligence & HITL operations"
             }
-            leftSlot={<Sparkles size={18} color={colors.textPrimary} />}
+            leftSlot={<Terminal size={18} color={colors.textPrimary} />}
             onPress={() => router.push(isClairOwner ? "/clair" : "/agent")}
             showBorder={false}
           />

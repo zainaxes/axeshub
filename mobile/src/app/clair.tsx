@@ -18,23 +18,26 @@ import { File, Paths } from "expo-file-system";
 import { createAudioPlayer } from "expo-audio";
 import {
   ArrowLeft,
+  ArrowUp,
   ImagePlus,
   RotateCcw,
-  Send,
-  Sparkles,
+  Terminal,
   Volume2,
   VolumeX,
   X,
 } from "lucide-react-native";
 import { mobileApi } from "@/api/client";
 import { useAuthStore } from "@/context/AuthStoreContext";
-import { colors, radii, spacing } from "@/design/tokens";
+import { colors, radii, spacing, typography } from "@/design/tokens";
 
 interface ChatMessage {
   id: string;
   role: "user" | "clair";
   text: string;
   imageUri?: string;
+  runId?: string;
+  approvalId?: string;
+  decided?: "APPROVED" | "REJECTED";
 }
 
 export default function ClairMobileScreen() {
@@ -47,13 +50,13 @@ export default function ClairMobileScreen() {
     {
       id: "welcome",
       role: "clair",
-      text: "Hey Zain — I'm Clair. Full access to your store, orders, products, and analytics. What are we doing today?",
+      text: "Axes Founder Executive Console active. Run /briefing, /cod-sweep, /store-audit, or ask any cross-store operation.",
     },
   ]);
   const [input, setInput] = useState("");
   const [interactionId, setInteractionId] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
-  const [autoSpeak, setAutoSpeak] = useState(true);
+  const [autoSpeak, setAutoSpeak] = useState(false);
   const [imageBase64, setImageBase64] = useState<string | null>(null);
   const [imageMimeType, setImageMimeType] = useState<string>("image/jpeg");
   const [imageUri, setImageUri] = useState<string | null>(null);
@@ -65,9 +68,9 @@ export default function ClairMobileScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.deniedWrap}>
-          <Text style={styles.deniedTitle}>Private Assistant</Text>
+          <Text style={styles.deniedTitle}>Founder Console</Text>
           <Text style={styles.deniedSub}>
-            Clair is locked exclusively to info.zainaxes@gmail.com.
+            Executive access is locked exclusively to verified Founder accounts.
           </Text>
           <Pressable style={styles.backBtn} onPress={() => router.back()}>
             <Text style={styles.backBtnText}>Go Back</Text>
@@ -113,12 +116,13 @@ export default function ClairMobileScreen() {
     setImageBase64(asset.base64 || null);
   }
 
-  async function handleSend() {
+  async function handleSend(overrideText?: string) {
     if (loading) return;
-    if (!input.trim() && !imageBase64) return;
+    const raw = overrideText ?? input;
+    if (!raw.trim() && !imageBase64) return;
 
     const userText =
-      input.trim() || (imageBase64 ? "What do you think of this?" : "");
+      raw.trim() || (imageBase64 ? "Analyze this uploaded visual." : "");
     setMessages((prev) => [
       ...prev,
       {
@@ -131,7 +135,7 @@ export default function ClairMobileScreen() {
 
     const imgB64 = imageBase64;
     const imgMime = imageMimeType;
-    setInput("");
+    if (overrideText === undefined) setInput("");
     setImageBase64(null);
     setImageUri(null);
     setLoading(true);
@@ -144,14 +148,22 @@ export default function ClairMobileScreen() {
         imageMimeType: imgB64 ? imgMime : undefined,
       });
 
-      if (res.interactionId) setInteractionId(res.interactionId);
+      if (res.interactionId || res.runId) {
+        setInteractionId(res.runId || res.interactionId);
+      }
       const reply = res.reply || "(Executed silently.)";
       setMessages((prev) => [
         ...prev,
-        { id: `c-${Date.now()}`, role: "clair", text: reply },
+        {
+          id: `c-${Date.now()}`,
+          role: "clair",
+          text: reply,
+          runId: res.runId || res.interactionId,
+          approvalId: res.approvalId,
+        },
       ]);
       if (autoSpeak && reply) {
-        speakText(reply);
+        void speakText(reply);
       }
     } catch (err: any) {
       setMessages((prev) => [
@@ -159,7 +171,7 @@ export default function ClairMobileScreen() {
         {
           id: `e-${Date.now()}`,
           role: "clair",
-          text: `Something went wrong: ${err?.message || "Failed"}`,
+          text: `Error: ${err?.message || "Execution failed"}`,
         },
       ]);
     } finally {
@@ -173,18 +185,17 @@ export default function ClairMobileScreen() {
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        {/* Header */}
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} hitSlop={8}>
-            <ArrowLeft size={20} color="#fff" />
+            <ArrowLeft size={20} color={colors.textPrimary} />
           </Pressable>
           <View style={styles.headerTitleWrap}>
             <View style={styles.avatar}>
-              <Sparkles size={16} color="#fff" />
+              <Terminal size={16} color={colors.textOnPrimary} />
             </View>
             <View>
-              <Text style={styles.headerTitle}>Clair</Text>
-              <Text style={styles.headerSub}>Private Co-Founder • 29 tools</Text>
+              <Text style={styles.headerTitle}>Founder Console</Text>
+              <Text style={styles.headerSub}>Executive Twin · Sovereign Vault</Text>
             </View>
           </View>
           <View style={styles.headerActions}>
@@ -195,25 +206,36 @@ export default function ClairMobileScreen() {
                   {
                     id: `w-${Date.now()}`,
                     role: "clair",
-                    text: "Fresh start. What's on your mind?",
+                    text: "New executive session ready.",
                   },
                 ]);
               }}
               hitSlop={8}
             >
-              <RotateCcw size={18} color="#a3a3a3" />
+              <RotateCcw size={18} color={colors.textSecondary} />
             </Pressable>
             <Pressable onPress={() => setAutoSpeak((v) => !v)} hitSlop={8}>
               {autoSpeak ? (
-                <Volume2 size={18} color="#818cf8" />
+                <Volume2 size={18} color={colors.textPrimary} />
               ) : (
-                <VolumeX size={18} color="#737373" />
+                <VolumeX size={18} color={colors.textMuted} />
               )}
             </Pressable>
           </View>
         </View>
 
-        {/* Messages */}
+        <View style={styles.quickStrip}>
+          {["/briefing", "/cod-sweep", "/errors"].map((cmd) => (
+            <Pressable
+              key={cmd}
+              onPress={() => void handleSend(cmd)}
+              style={styles.quickChip}
+            >
+              <Text style={styles.quickChipText}>{cmd}</Text>
+            </Pressable>
+          ))}
+        </View>
+
         <ScrollView
           ref={scrollRef}
           style={styles.flex}
@@ -243,13 +265,63 @@ export default function ClairMobileScreen() {
                     resizeMode="cover"
                   />
                 ) : null}
-                <Text style={styles.msgText}>{m.text}</Text>
+                <Text
+                  style={[
+                    styles.msgText,
+                    m.role === "user" ? styles.msgTextUser : styles.msgTextClair,
+                  ]}
+                >
+                  {m.text}
+                </Text>
+
+                {m.approvalId && m.runId && !m.decided ? (
+                  <View style={styles.approvalBar}>
+                    <Pressable
+                      onPress={async () => {
+                        await mobileApi.rejectAgentAction({
+                          runId: m.runId!,
+                          approvalId: m.approvalId!,
+                        });
+                        setMessages((prev) =>
+                          prev.map((x) =>
+                            x.id === m.id ? { ...x, decided: "REJECTED" } : x
+                          )
+                        );
+                      }}
+                      style={styles.rejectChip}
+                    >
+                      <Text style={styles.rejectChipText}>Reject</Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={async () => {
+                        const res = await mobileApi.approveAgentAction({
+                          runId: m.runId!,
+                          approvalId: m.approvalId!,
+                        });
+                        setMessages((prev) => [
+                          ...prev.map((x) =>
+                            x.id === m.id ? { ...x, decided: "APPROVED" as const } : x
+                          ),
+                          {
+                            id: `ap-${Date.now()}`,
+                            role: "clair" as const,
+                            text: res.finalText || "Executed approved action.",
+                          },
+                        ]);
+                      }}
+                      style={styles.approveChip}
+                    >
+                      <Text style={styles.approveChipText}>Approve</Text>
+                    </Pressable>
+                  </View>
+                ) : null}
+
                 {m.role === "clair" && m.id !== "welcome" ? (
                   <Pressable
-                    onPress={() => speakText(m.text)}
+                    onPress={() => void speakText(m.text)}
                     style={styles.speakChip}
                   >
-                    <Volume2 size={12} color="#a3a3a3" />
+                    <Volume2 size={12} color={colors.textSecondary} />
                     <Text style={styles.speakChipText}>Speak</Text>
                   </Pressable>
                 ) : null}
@@ -259,51 +331,49 @@ export default function ClairMobileScreen() {
           {loading ? (
             <View style={[styles.msgRow, styles.msgRowClair]}>
               <View style={[styles.bubble, styles.bubbleClair, styles.loadingRow]}>
-                <ActivityIndicator size="small" color="#818cf8" />
-                <Text style={styles.loadingText}>Clair is working...</Text>
+                <ActivityIndicator size="small" color={colors.textPrimary} />
+                <Text style={styles.loadingText}>Executing...</Text>
               </View>
             </View>
           ) : null}
         </ScrollView>
 
-        {/* Image Preview */}
         {imageUri ? (
           <View style={styles.previewStrip}>
             <Image source={{ uri: imageUri }} style={styles.previewThumb} />
-            <Text style={styles.previewLabel}>Photo attached</Text>
+            <Text style={styles.previewLabel}>Image attached</Text>
             <Pressable
               onPress={() => {
                 setImageUri(null);
                 setImageBase64(null);
               }}
             >
-              <X size={18} color="#a3a3a3" />
+              <X size={18} color={colors.textSecondary} />
             </Pressable>
           </View>
         ) : null}
 
-        {/* Input */}
         <View style={styles.inputBar}>
           <Pressable onPress={pickImage} style={styles.iconBtn}>
-            <ImagePlus size={20} color="#a3a3a3" />
+            <ImagePlus size={20} color={colors.textSecondary} />
           </Pressable>
           <TextInput
             value={input}
             onChangeText={setInput}
-            placeholder="Ask Clair anything..."
-            placeholderTextColor="#525252"
+            placeholder="Command Founder Console or type /..."
+            placeholderTextColor={colors.textMuted}
             style={styles.textInput}
             multiline
           />
           <Pressable
-            onPress={handleSend}
+            onPress={() => void handleSend()}
             disabled={loading || (!input.trim() && !imageBase64)}
             style={[
               styles.sendBtn,
               (loading || (!input.trim() && !imageBase64)) && styles.sendDisabled,
             ]}
           >
-            <Send size={18} color="#fff" />
+            <ArrowUp size={18} color={colors.textOnPrimary} />
           </Pressable>
         </View>
       </KeyboardAvoidingView>
@@ -313,7 +383,7 @@ export default function ClairMobileScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  container: { flex: 1, backgroundColor: "#0a0a0f" },
+  container: { flex: 1, backgroundColor: colors.bgSurface },
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -321,48 +391,102 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#1f1f29",
-    backgroundColor: "#111118",
+    borderBottomColor: colors.borderDefault,
+    backgroundColor: colors.bgSubtle,
   },
   headerTitleWrap: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10 },
   avatar: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: "#6366f1",
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    backgroundColor: colors.actionPrimary,
     alignItems: "center",
     justifyContent: "center",
   },
-  headerTitle: { color: "#fff", fontSize: 15, fontWeight: "700" },
-  headerSub: { color: "#737373", fontSize: 11 },
+  headerTitle: {
+    fontFamily: typography.fontSansSemiBold,
+    color: colors.textPrimary,
+    fontSize: 15,
+  },
+  headerSub: {
+    fontFamily: typography.fontSansRegular,
+    color: colors.textSecondary,
+    fontSize: 11,
+  },
   headerActions: { flexDirection: "row", alignItems: "center", gap: 14 },
+  quickStrip: {
+    flexDirection: "row",
+    gap: 8,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.borderSubdued,
+    backgroundColor: colors.bgSurface,
+  },
+  quickChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.borderDefault,
+    backgroundColor: colors.bgSubtle,
+  },
+  quickChipText: {
+    fontFamily: typography.fontSansMedium,
+    fontSize: 11,
+    color: colors.textPrimary,
+  },
   scrollContent: { padding: spacing.md, gap: 12, paddingBottom: 24 },
   msgRow: { flexDirection: "row" },
   msgRowUser: { justifyContent: "flex-end" },
   msgRowClair: { justifyContent: "flex-start" },
   bubble: {
-    maxWidth: "84%",
+    maxWidth: "85%",
     borderRadius: radii.lg,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
-  bubbleUser: { backgroundColor: "#4f46e5" },
+  bubbleUser: { backgroundColor: colors.actionPrimary },
   bubbleClair: {
-    backgroundColor: "#16161f",
+    backgroundColor: colors.bgSubtle,
     borderWidth: 1,
-    borderColor: "#262635",
+    borderColor: colors.borderDefault,
   },
-  msgImage: { width: 200, height: 150, borderRadius: 10, marginBottom: 8 },
-  msgText: { color: "#f5f5f5", fontSize: 14, lineHeight: 20 },
+  msgImage: { width: 200, height: 150, borderRadius: 8, marginBottom: 8 },
+  msgText: { fontFamily: typography.fontSansRegular, fontSize: 14, lineHeight: 20 },
+  msgTextUser: { color: colors.textOnPrimary },
+  msgTextClair: { color: colors.textPrimary },
+  approvalBar: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    gap: 8,
+    marginTop: 8,
+  },
+  rejectChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.borderDefault,
+    backgroundColor: colors.bgSurface,
+  },
+  rejectChipText: { fontSize: 12, color: colors.textSecondary },
+  approveChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: radii.sm,
+    backgroundColor: colors.actionPrimary,
+  },
+  approveChipText: { fontSize: 12, color: colors.textOnPrimary, fontWeight: "600" },
   speakChip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
     marginTop: 6,
   },
-  speakChipText: { color: "#a3a3a3", fontSize: 11 },
+  speakChipText: { color: colors.textSecondary, fontSize: 11 },
   loadingRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  loadingText: { color: "#a3a3a3", fontSize: 13 },
+  loadingText: { color: colors.textSecondary, fontSize: 13 },
   previewStrip: {
     flexDirection: "row",
     alignItems: "center",
@@ -370,37 +494,40 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
     borderTopWidth: 1,
-    borderTopColor: "#1f1f29",
-    backgroundColor: "#111118",
+    borderTopColor: colors.borderDefault,
+    backgroundColor: colors.bgSubtle,
   },
   previewThumb: { width: 40, height: 40, borderRadius: 6 },
-  previewLabel: { flex: 1, color: "#a3a3a3", fontSize: 12 },
+  previewLabel: { flex: 1, color: colors.textSecondary, fontSize: 12 },
   inputBar: {
     flexDirection: "row",
     alignItems: "flex-end",
     gap: 8,
     padding: spacing.sm,
     borderTopWidth: 1,
-    borderTopColor: "#1f1f29",
-    backgroundColor: "#111118",
+    borderTopColor: colors.borderDefault,
+    backgroundColor: colors.bgSurface,
   },
   iconBtn: { padding: 10 },
   textInput: {
     flex: 1,
     maxHeight: 100,
-    backgroundColor: "#0a0a0f",
+    backgroundColor: colors.bgSubtle,
     borderWidth: 1,
-    borderColor: "#262635",
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    color: "#fff",
+    borderColor: colors.borderDefault,
+    borderRadius: radii.md,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    color: colors.textPrimary,
     fontSize: 14,
   },
   sendBtn: {
-    backgroundColor: "#4f46e5",
-    padding: 11,
-    borderRadius: 14,
+    backgroundColor: colors.actionPrimary,
+    width: 38,
+    height: 38,
+    borderRadius: radii.md,
+    alignItems: "center",
+    justifyContent: "center",
   },
   sendDisabled: { opacity: 0.35 },
   deniedWrap: {
@@ -410,14 +537,14 @@ const styles = StyleSheet.create({
     padding: 24,
     gap: 10,
   },
-  deniedTitle: { color: "#fff", fontSize: 18, fontWeight: "700" },
-  deniedSub: { color: colors.textMuted, textAlign: "center" },
+  deniedTitle: { color: colors.textPrimary, fontSize: 18, fontWeight: "700" },
+  deniedSub: { color: colors.textSecondary, textAlign: "center" },
   backBtn: {
     marginTop: 12,
-    backgroundColor: "#4f46e5",
+    backgroundColor: colors.actionPrimary,
     paddingHorizontal: 18,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: radii.md,
   },
-  backBtnText: { color: "#fff", fontWeight: "600" },
+  backBtnText: { color: colors.textOnPrimary, fontWeight: "600" },
 });

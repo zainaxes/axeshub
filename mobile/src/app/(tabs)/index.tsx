@@ -10,8 +10,8 @@ import {
   ExternalLink,
   Plus,
   ShoppingBag,
-  Sparkles,
   Store,
+  Terminal,
   X,
 } from "lucide-react-native";
 import { useAuthStore } from "@/context/AuthStoreContext";
@@ -188,10 +188,10 @@ export default function HomeDashboardScreen() {
           style={styles.flex}
         />
         <ActionButton
-          label={isClairOwner ? "Clair" : "Axes Agent"}
+          label={isClairOwner ? "Founder Console" : "Axes Agent"}
           variant="secondary"
           compact
-          icon={<Sparkles size={15} color={colors.textPrimary} />}
+          icon={<Terminal size={15} color={colors.textPrimary} />}
           onPress={() => router.push(isClairOwner ? "/clair" : "/agent")}
           style={styles.flex}
         />
