@@ -60,8 +60,9 @@ export async function requestEmailOtp(
     rateLimitStore.set(rateKey, { count: 1, resetAt: now + 10 * 60 * 1000 });
   }
 
-  // Generate 6-digit numeric OTP code
-  const code = Math.floor(100000 + Math.random() * 900000).toString();
+  // Generate cryptographically random 6-digit numeric OTP code
+  const { generateNumericOtp } = await import("@/lib/auth/otp-crypto");
+  const code = generateNumericOtp(6);
   const codeHash = hashCode(code);
   const otpKey = getOtpKey(storeId, cleanEmail);
 

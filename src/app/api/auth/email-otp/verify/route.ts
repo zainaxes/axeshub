@@ -1,10 +1,14 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { verifyMerchantEmailOtp } from "@/lib/auth/merchant-otp";
-import { createAdminClient } from "@/lib/supabase/admin";
+import {
+  EMAIL_VERIFIED_COOKIE,
+  getOtpCookieOptions,
+  OTP_CHALLENGE_COOKIE,
+} from "@/lib/auth/otp-http";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => null);
     const email = String(body?.email || "").trim().toLowerCase();
@@ -17,31 +21,35 @@ export async function POST(req: Request) {
       );
     }
 
-    const result = await verifyMerchantEmailOtp(email, code);
+    const challengeToken = req.cookies.get(OTP_CHALLENGE_COOKIE)?.value;
+    const result = await verifyMerchantEmailOtp(email, code, { challengeToken });
 
     if (!result.success) {
-      return NextResponse.json(
+      const errorResponse = NextResponse.json(
         { error: result.error || "Verification failed." },
         { status: 401 }
       );
+      if (result.consumedChallenge) {
+        errorResponse.cookies.delete(OTP_CHALLENGE_COOKIE);
+      }
+      return errorResponse;
     }
 
-    // Set verified cookie
+    // Set verified cookie and clear single-use challenge cookie
     const response = NextResponse.json({
       success: true,
       verifiedEmail: email,
     });
 
-    response.cookies.set("ah_email_verified", `${email}:${Date.now()}`, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: 3600, // 1 hour
-    });
+    response.cookies.delete(OTP_CHALLENGE_COOKIE);
+    response.cookies.set(
+      EMAIL_VERIFIED_COOKIE,
+      `${email}:${Date.now()}`,
+      getOtpCookieOptions(3600)
+    );
 
     return response;
-  } catch (err: any) {
+  } catch (err) {
     console.error("Error in merchant OTP verification:", err);
     return NextResponse.json(
       { error: "Internal verification error." },
